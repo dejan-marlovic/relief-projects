@@ -29,3 +29,22 @@ test("measures the newly mounted notice after layout and cancels stale reveals",
     expect(form.scrollIntoView).toHaveBeenCalledTimes(1);
   } finally { form.remove(); notice.remove(); jest.restoreAllMocks(); }
 });
+
+test("a newly opened form wins over a pending parent record reveal", () => {
+  let frames = new Map(), next = 0;
+  jest.spyOn(window, "requestAnimationFrame").mockImplementation(callback => { frames.set(++next, callback); return next; });
+  jest.spyOn(window, "cancelAnimationFrame").mockImplementation(id => frames.delete(id));
+  const flush = () => { const callbacks = [...frames.values()]; frames.clear(); callbacks.forEach(callback => callback()); };
+  const record = document.createElement("section");
+  const form = document.createElement("form");
+  record.append(form); document.body.append(record);
+  record.scrollIntoView = jest.fn(); form.scrollIntoView = jest.fn();
+  try {
+    revealEditor(record);
+    revealEditor(form);
+    revealEditor(record);
+    flush(); flush();
+    expect(record.scrollIntoView).not.toHaveBeenCalled();
+    expect(form.scrollIntoView).toHaveBeenCalledTimes(1);
+  } finally { record.remove(); jest.restoreAllMocks(); }
+});

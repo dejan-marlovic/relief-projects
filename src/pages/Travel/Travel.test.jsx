@@ -66,6 +66,22 @@ test("withdrawal uses approval ID and cannot edit approved fields", async () => 
   submitted(); record.state = "APPROVED"; record.currentApproval = { id: 72, basis: record.currentSubmission.basis }; record.permissions = { canWithdrawApproval: true };
   await open(); expect(screen.queryByText("Edit trip details")).not.toBeInTheDocument(); fireEvent.click(screen.getByText("Withdraw approval")); fireEvent.change(screen.getByLabelText("Reason"), { target: { value: "Dates changed" } }); await save("Withdraw approval"); await waitFor(() => expect(writes()).toHaveLength(1)); expect(JSON.parse(writes()[0][1].body)).toEqual({ expectedRevision: 2, expectedApprovalId: 72, reason: "Dates changed" });
 });
+
+test("first withdrawal click opens and reveals the reason form", async () => {
+  submitted(); record.state = "APPROVED"; record.currentApproval = { id: 72, basis: record.currentSubmission.basis };
+  record.permissions = { canWithdrawApproval: true };
+  const original = Element.prototype.scrollIntoView;
+  const targets = [];
+  Element.prototype.scrollIntoView = function () { targets.push(this); };
+  try {
+    await open();
+    fireEvent.click(screen.getByRole("button", { name: "Withdraw approval", exact: true }));
+    const form = screen.getByRole("form", { name: "Withdraw approval" });
+    expect(within(form).getByLabelText("Reason")).toHaveFocus();
+    await waitFor(() => expect(targets[targets.length - 1]).toBe(form));
+    expect(writes()).toHaveLength(0);
+  } finally { Element.prototype.scrollIntoView = original; }
+});
 test("returned edits require reason and preserve date-only fields", async () => {
   record.state = "RETURNED"; record.currentSubmission = { id: 71 }; await open(); fireEvent.click(screen.getByText("Edit trip details")); fireEvent.change(screen.getByLabelText("Destination"), { target: { value: "Irbid" } }); fireEvent.change(screen.getByLabelText("Reason"), { target: { value: "Clarified sites" } }); await save("Edit trip details"); await waitFor(() => expect(writes()).toHaveLength(1)); expect(writes()[0][1].method).toBe("PUT"); expect(JSON.parse(writes()[0][1].body)).toMatchObject({ expectedRevision: 2, departureDate: "2026-11-10", destination: "Irbid", reason: "Clarified sites" });
 });
