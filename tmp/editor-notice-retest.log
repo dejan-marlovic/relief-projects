@@ -1,0 +1,12 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Organizations/Organization/AddressDetails.test.jsx src/pages/Organizations/Organization/BankDetails.test.jsx
+
+PASS src/pages/Organizations/Organization/BankDetails.test.jsx (15.888 s)
+PASS src/pages/Organizations/Organization/AddressDetails.test.jsx (8.961 s)
+
+Test Suites: 2 passed, 2 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        33.784 s
+Ran all test suites within paths "src/pages/Organizations/Organization/AddressDetails.test.jsx", "src/pages/Organizations/Organization/BankDetails.test.jsx".

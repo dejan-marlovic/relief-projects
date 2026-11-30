@@ -1,0 +1,21 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Management/Management.test.jsx src/pages/Travel/Travel.test.jsx src/pages/Travel/TravelSchedule.test.jsx src/pages/Results/Results.test.jsx src/pages/OrganisationAssessment/OrganisationAssessment.test.jsx src/components/FundingReceipts/FundingReceipts.test.jsx src/components/OutgoingPayments/OutgoingPayments.test.jsx src/components/FundingReturns/FundingReturns.test.jsx src/components/RecipientReturns/RecipientReturns.test.jsx src/hooks/useScrollToEditor.test.jsx src/pages/Organizations/Organization/Organization.authorization.test.js
+
+PASS src/pages/Management/Management.test.jsx (18.639 s)
+PASS src/pages/Results/Results.test.jsx (14.074 s)
+PASS src/pages/OrganisationAssessment/OrganisationAssessment.test.jsx (21.359 s)
+PASS src/pages/Travel/Travel.test.jsx (15.205 s)
+PASS src/components/OutgoingPayments/OutgoingPayments.test.jsx
+PASS src/components/RecipientReturns/RecipientReturns.test.jsx
+PASS src/components/FundingReceipts/FundingReceipts.test.jsx
+PASS src/pages/Travel/TravelSchedule.test.jsx
+PASS src/components/FundingReturns/FundingReturns.test.jsx
+PASS src/pages/Organizations/Organization/Organization.authorization.test.js (7.514 s)
+PASS src/hooks/useScrollToEditor.test.jsx
+
+Test Suites: 11 passed, 11 total
+Tests:       130 passed, 130 total
+Snapshots:   0 total
+Time:        98.322 s
+Ran all test suites within paths "src/pages/Management/Management.test.jsx", "src/pages/Travel/Travel.test.jsx", "src/pages/Travel/TravelSchedule.test.jsx", "src/pages/Results/Results.test.jsx", "src/pages/OrganisationAssessment/OrganisationAssessment.test.jsx", "src/components/FundingReceipts/FundingReceipts.test.jsx", "src/components/OutgoingPayments/OutgoingPayments.test.jsx", "src/components/FundingReturns/FundingReturns.test.jsx", "src/components/RecipientReturns/RecipientReturns.test.jsx", "src/hooks/useScrollToEditor.test.jsx", "src/pages/Organizations/Organization/Organization.authorization.test.js".

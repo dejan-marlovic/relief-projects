@@ -1,0 +1,16 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Management/Management.test.jsx src/pages/Results/Results.test.jsx src/pages/Travel/Travel.test.jsx src/context/OpenEditorContext.test.jsx src/components/SearchableSelect/SearchableSelect.test.jsx src/components/ApprovalDialog/ApprovalDialog.test.jsx
+
+PASS src/pages/Management/Management.test.jsx (33.654 s)
+PASS src/pages/Results/Results.test.jsx (19.082 s)
+PASS src/pages/Travel/Travel.test.jsx (18.728 s)
+PASS src/components/SearchableSelect/SearchableSelect.test.jsx
+PASS src/components/ApprovalDialog/ApprovalDialog.test.jsx
+PASS src/context/OpenEditorContext.test.jsx
+
+Test Suites: 6 passed, 6 total
+Tests:       78 passed, 78 total
+Snapshots:   0 total
+Time:        90.16 s
+Ran all test suites within paths "src/pages/Management/Management.test.jsx", "src/pages/Results/Results.test.jsx", "src/pages/Travel/Travel.test.jsx", "src/context/OpenEditorContext.test.jsx", "src/components/SearchableSelect/SearchableSelect.test.jsx", "src/components/ApprovalDialog/ApprovalDialog.test.jsx".

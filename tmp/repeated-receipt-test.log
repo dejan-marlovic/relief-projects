@@ -1,0 +1,20 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/components/FundingReceipts/FundingReceipts.test.jsx --testNamePattern=opening the same related receipt
+
+PASS src/components/FundingReceipts/FundingReceipts.test.jsx (10.146 s)
+  √ opening the same related receipt again scrolls back to its details (629 ms)
+  ○ skipped server totals span pages and Finance cannot correct or void
+  ○ skipped recorded returns block receipt correction and void without disabling evidence
+  ○ skipped uncertain delivery preserves exact body and UUID across remount and retry
+  ○ skipped correction defaults to no evidence and stale errors retain values and revision
+  ○ skipped unavailable comparisons never display a zero remaining amount
+  ○ skipped Admin void command sends the original revision and required reason
+  ○ skipped Admin remove command sends the original revision and required reason
+  ○ skipped precision rejects zero, overflow and rounding; receipt audit renders retained context
+
+Test Suites: 1 passed, 1 total
+Tests:       8 skipped, 1 passed, 9 total
+Snapshots:   0 total
+Time:        14.818 s
+Ran all test suites within paths "src/components/FundingReceipts/FundingReceipts.test.jsx".

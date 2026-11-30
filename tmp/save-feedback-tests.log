@@ -1,0 +1,18 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Management/Management.test.jsx src/pages/Results/Results.test.jsx src/pages/Risks/Risks.test.jsx src/pages/OrganisationAssessment/OrganisationAssessment.test.jsx src/pages/FollowUps/AttachmentDetailsEditor.test.jsx src/utils/useRecordAutosave.test.js src/utils/appFetch.test.js src/components/SuccessNotifications/SuccessNotifications.test.jsx
+
+PASS src/pages/Management/Management.test.jsx (34.606 s)
+PASS src/pages/Results/Results.test.jsx (20.817 s)
+PASS src/pages/OrganisationAssessment/OrganisationAssessment.test.jsx (23.691 s)
+PASS src/pages/Risks/Risks.test.jsx (16.95 s)
+PASS src/utils/useRecordAutosave.test.js
+PASS src/pages/FollowUps/AttachmentDetailsEditor.test.jsx (9.166 s)
+PASS src/utils/appFetch.test.js
+PASS src/components/SuccessNotifications/SuccessNotifications.test.jsx (5.38 s)
+
+Test Suites: 8 passed, 8 total
+Tests:       94 passed, 94 total
+Snapshots:   0 total
+Time:        124.906 s
+Ran all test suites within paths "src/pages/Management/Management.test.jsx", "src/pages/Results/Results.test.jsx", "src/pages/Risks/Risks.test.jsx", "src/pages/OrganisationAssessment/OrganisationAssessment.test.jsx", "src/pages/FollowUps/AttachmentDetailsEditor.test.jsx", "src/utils/useRecordAutosave.test.js", "src/utils/appFetch.test.js", "src/components/SuccessNotifications/SuccessNotifications.test.jsx".

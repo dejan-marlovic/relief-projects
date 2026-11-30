@@ -1,0 +1,111 @@
+/* src/styles/_colors.scss */
+/*
+ * Sass aliases for the runtime CSS custom properties.
+ *
+ * This file intentionally contains no CSS selectors. That prevents
+ * theme declarations from being emitted repeatedly when page-level
+ * SCSS modules import this file.
+ *
+ * Example:
+ *
+ * @use "../../styles/colors" as colors;
+ *
+ * .title {
+ *   color: colors.$primary;
+ * }
+ *
+ * Do not pass these values to Sass functions such as lighten() or
+ * darken(). CSS custom properties are resolved by the browser.
+ */
+/* Brand */
+/* Text */
+/* Surfaces */
+/* Borders */
+/* Danger */
+/* Success */
+/* Warning */
+/* Shadows */
+.activity {
+  margin: 0.35rem 0 0.6rem;
+  min-width: 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.activity > summary, .activity > button.toggle {
+  padding: 0.6rem 0.85rem;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+}
+.activity > summary span, .activity > button.toggle span {
+  color: var(--color-text-muted);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+.activity > summary:focus-visible, .activity > button.toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+:root .activity > button.toggle {
+  display: block;
+  width: 100%;
+  text-align: start;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  margin: 0;
+  font-family: inherit;
+}
+
+.toggle::before {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-inline-end: 0.65em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  vertical-align: 0.1em;
+}
+
+.toggle[aria-expanded=true]::before {
+  transform: rotate(45deg);
+}
+
+.toggle[aria-expanded=true] > :global(.expanded-record-label) {
+  display: inline-flex;
+}
+
+.toggle > :global(.expanded-record-label) {
+  pointer-events: none;
+}
+
+.activity > .content {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  padding: 0 0.75rem 0.25rem;
+  min-width: 0;
+}
+.activity > .content details > summary {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .activity > summary, .activity > button.toggle {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0.75rem;
+  }
+  .activity > .content {
+    padding: 0 0.5rem 0.25rem;
+  }
+}

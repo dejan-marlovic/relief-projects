@@ -1,0 +1,19 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/components/ActionButton/ActionButton.test.jsx
+
+PASS src/components/ActionButton/ActionButton.test.jsx (9.645 s)
+  √ adds a decorative delete icon while retaining the name, class and native handler (543 ms)
+  √ does not duplicate explicit icons or alter navigation labels (310 ms)
+  √ preserves disabled and form submission semantics (59 ms)
+  √ updates icon and tone when a dynamic action changes (40 ms)
+  √ selected item names are not interpreted as commands (16 ms)
+  √ explains an editor lock without enabling the action, and removes the hint after closing (88 ms)
+  √ a combined lock only cites an editor when one is registered (32 ms)
+  √ an open record with an editor explains both closing steps (25 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        13.947 s
+Ran all test suites within paths "src/components/ActionButton/ActionButton.test.jsx".

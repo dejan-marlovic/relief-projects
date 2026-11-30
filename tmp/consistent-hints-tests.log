@@ -1,0 +1,14 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/components/ActionButton/ActionButton.test.jsx src/context/OpenEditorContext.test.jsx src/components/FundingReceipts/FundingReceipts.test.jsx src/components/OutgoingPayments/OutgoingPayments.test.jsx
+
+PASS src/components/OutgoingPayments/OutgoingPayments.test.jsx (21.45 s)
+PASS src/components/FundingReceipts/FundingReceipts.test.jsx (7.388 s)
+PASS src/components/ActionButton/ActionButton.test.jsx
+PASS src/context/OpenEditorContext.test.jsx
+
+Test Suites: 4 passed, 4 total
+Tests:       29 passed, 29 total
+Snapshots:   0 total
+Time:        38.998 s
+Ran all test suites within paths "src/components/ActionButton/ActionButton.test.jsx", "src/context/OpenEditorContext.test.jsx", "src/components/FundingReceipts/FundingReceipts.test.jsx", "src/components/OutgoingPayments/OutgoingPayments.test.jsx".

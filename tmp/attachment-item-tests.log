@@ -1,0 +1,16 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/components/AttachmentItem/AttachmentItem.test.jsx src/pages/FollowUps/FollowUpAttachments.test.jsx src/components/FinancialDocuments/FinancialDocuments.test.jsx src/pages/Management/Management.test.jsx src/pages/Results/Results.test.jsx src/pages/Travel/Travel.test.jsx
+
+PASS src/pages/Management/Management.test.jsx (22.048 s)
+PASS src/pages/Results/Results.test.jsx (13.834 s)
+PASS src/pages/Travel/Travel.test.jsx (14.125 s)
+PASS src/pages/FollowUps/FollowUpAttachments.test.jsx
+PASS src/components/FinancialDocuments/FinancialDocuments.test.jsx
+PASS src/components/AttachmentItem/AttachmentItem.test.jsx
+
+Test Suites: 6 passed, 6 total
+Tests:       93 passed, 93 total
+Snapshots:   0 total
+Time:        60.305 s
+Ran all test suites within paths "src/components/AttachmentItem/AttachmentItem.test.jsx", "src/pages/FollowUps/FollowUpAttachments.test.jsx", "src/components/FinancialDocuments/FinancialDocuments.test.jsx", "src/pages/Management/Management.test.jsx", "src/pages/Results/Results.test.jsx", "src/pages/Travel/Travel.test.jsx".

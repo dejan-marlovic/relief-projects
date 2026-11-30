@@ -1,0 +1,31 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Management/Management.test.jsx
+
+PASS src/pages/Management/Management.test.jsx (17.771 s)
+  √ keeps resolution, outstanding acceptance and live review flags distinct (75 ms)
+  √ metadata updates allowlist fields and cannot change immutable type (3 ms)
+  √ creates a lesson without inventing a response or task (1555 ms)
+  √ autosaved creation stays editable and the next save updates the confirmed record (2840 ms)
+  √ lesson resolution uses an empty manifest and no fabricated response (387 ms)
+  √ first response uses full response fields without a replacement reason (356 ms)
+  √ replacement response requires a reason and retains its response date (403 ms)
+  √ linking an existing task sends its reviewed revision without task mutations (449 ms)
+  √ task picker pagination does not submit its surrounding form (203 ms)
+  √ resolve requires acknowledgement and sends the whole manifest, not just visible links (369 ms)
+  √ task conflict retains decision draft and requires explicit fresh-manifest review (647 ms)
+  √ exact evidence picker excludes foreign documents and posts only the selected ID (429 ms)
+  √ unavailable evidence retains captured/current names and can be removed with a reason (361 ms)
+  √ resolved records expose reopen rather than editing; task changes do not reopen them (145 ms)
+  √ reader permissions do not inherit task-assignee management rights (148 ms)
+  √ delete is explicit and revision-protected (338 ms)
+  √ restore is explicit and revision-protected (333 ms)
+  √ reopen is explicit and revision-protected (295 ms)
+  √ uncertain creation preserves draft and blocks automatic replay (1233 ms)
+  √ association pagination and removed episodes remain accessible (200 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       20 passed, 20 total
+Snapshots:   0 total
+Time:        20.523 s
+Ran all test suites within paths "src/pages/Management/Management.test.jsx".

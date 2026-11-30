@@ -1,0 +1,12 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/FollowUps/FollowUpDetails.test.jsx
+
+PASS src/pages/FollowUps/FollowUpDetails.test.jsx (11.601 s)
+  √ details disclosure keeps description and recorded activity together (281 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        24.124 s
+Ran all test suites within paths "src/pages/FollowUps/FollowUpDetails.test.jsx".

@@ -1,0 +1,477 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src\utils\followUpCalendar.test.js src\utils\budgetRevisions.test.js src\utils\budgetExecution.test.js src\components\BudgetExecution\ExecutionAuditContext.test.jsx src\components\BudgetExecution\BudgetExecution.test.jsx src\components\BudgetCurrencyDialog\BudgetCurrencyDialog.test.jsx src\components\AuditFieldChanges\CurrencyChangeContext.test.jsx src\components\AuditFieldChanges\AuditFieldChanges.test.jsx src\components\RecordHistory\RecordHistory.test.jsx src\components\OutgoingPayments\OutgoingPayments.test.jsx src\components\FundingReturns\FundingReturns.test.jsx src\components\BudgetRevisions\BudgetRevisions.test.jsx src\components\FundingReceipts\FundingReceipts.test.jsx src\components\RecipientReturns\RecipientReturns.test.jsx src\components\RevisionFundingAssignments\RevisionFundingAssignments.test.jsx src\components\ProjectCloseout\ProjectCloseout.test.jsx src\components\ProjectCloseout\ArchiveAttribution.test.jsx src\pages\Admin\AuditHistory\AuditHistory.test.js
+
+PASS src/components/RecordHistory/RecordHistory.test.jsx (16.674 s)
+PASS src/components/ProjectCloseout/ProjectCloseout.test.jsx (16.81 s)
+PASS src/pages/Admin/AuditHistory/AuditHistory.test.js (9.491 s)
+PASS src/components/OutgoingPayments/OutgoingPayments.test.jsx (6.81 s)
+FAIL src/components/BudgetRevisions/BudgetRevisions.test.jsx (12.424 s)
+  ● unavailable evidence is retained and cannot be downloaded
+
+    TestingLibraryElementError: Unable to find an element with the text: /Original report · Document #81/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    <body>
+      <div>
+        <div
+          class="panel"
+        >
+          <p
+            class="hint"
+          >
+            Selecting a current plan changes planning displays. Financial execution requires separate activation with shared cost ceilings; existing awards and commitments retain their original references.
+          </p>
+          <p
+            class="intro"
+          >
+            Prepare a revised budget, record donor decisions and choose the current plan. Financial execution is a separate activation: existing awards and commitments retain their original references.
+             Expand or collapse each step to focus on the details. Step numbers explain the process; they do not indicate completion.
+          </p>
+          <section
+            aria-label="Prepare the revised plan"
+            class="step"
+            data-mobile-tile="Prepare the revised plan"
+            data-purpose-tile=""
+          >
+            <span
+              aria-hidden="true"
+              class="marker"
+            >
+              1
+            </span>
+            <button
+              aria-controls="«rv»"
+              aria-expanded="true"
+              class="toggle"
+              type="button"
+            >
+              <span>
+                <strong>
+                  Prepare the revised plan
+                </strong>
+                <span
+                  class="description"
+                >
+                  Create a planning revision from an eligible approved budget. Edit its costs and obtain internal approval using the budget controls before moving on.
+                </span>
+              </span>
+              <svg
+                aria-hidden="true"
+                class="expanded"
+                fill="none"
+                height="1em"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="1em"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <polyline
+                  points="6 9 12 15 18 9"
+                />
+              </svg>
+            </button>
+            <div
+              class="body"
+              id="«rv»"
+            >
+              <p>
+                Current plan: 
+                <strong>
+                  Not selected — family planning total unavailable
+                </strong>
+              </p>
+              <p>
+                Original financial budget: 
+                <strong>
+                  Budget #1 · Name unavailable
+                </strong>
+                 · Latest revision: 
+                Budget #1 · Name unavailable
+              </p>
+              <ul>
+                <li>
+                  Budget #1 · Name unavailable
+                   · Internal status: 
+                  approved
+                </li>
+              </ul>
+              <button>
+                Create planning revision
+              </button>
+            </div>
+          </section>
+          <section
+            aria-label="Record donor decisions"
+            class="step"
+            data-mobile-tile="Record donor decisions"
+            data-purpose-tile=""
+          >
+            <span
+              aria-hidden="true"
+              class="marker"
+            >
+              2
+            </span>
+            <button
+              aria-controls="«r10»"
+              aria-expanded="true"
+              class="toggle"
+              type="button"
+            >
+              <span>
+                <strong>
+                  Record donor decisions
+                </strong>
+                <span
+                  class="description"
+                >
+                  Record the selected donor’s approval, rejection or addendum and any exact supporting versions. This is separate from internal budget approval and does not represent every financier’s agreement.
+                </span>
+              </span>
+              <svg
+                aria-hidden="true"
+                class="expanded"
+                fill="none"
+                height="1em"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="1em"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <polyline
+                  points="6 9 12 15 18 9"
+                />
+              </svg>
+            </button>
+            <div
+              class="body"
+              id="«r10»"
+            >
+              <button>
+                Record donor decision / addendum
+              </button>
+              <h4>
+                Recorded donor decisions and addenda
+              </h4>
+              <article
+                class="card"
+              >
+                <strong>
+                  Decision #
+                  44
+                   · 
+                  approved
+                   · 
+                  Budget #1 · Name unavailable
+                </strong>
+                <p>
+                  Donor
+                   · 
+                  2026-09-20
+                   · Reference: 
+                  None
+                </p>
+                <p />
+                <p
+                  class="hint"
+                >
+                  Recorded 
+                   by 
+                </p>
+                <p>
+                  <span
+                    class="document"
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="icon"
+                    >
+                      <svg
+                        fill="none"
+                        focusable="false"
+                        height="1em"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                        width="1em"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                        />
+                        <polyline
+                          points="14 2 14 8 20 8"
+                        />
+                        <line
+                          x1="16"
+                          x2="8"
+                          y1="13"
+                          y2="13"
+                        />
+                        <line
+                          x1="16"
+                          x2="8"
+                          y1="17"
+                          y2="17"
+                        />
+                        <polyline
+                          points="10 9 9 9 8 9"
+                        />
+                      </svg>
+                    </span>
+                    <span
+                      class="name"
+                    >
+                      Original report
+                    </span>
+                  </span>
+                   · Document #
+                  81
+                   
+                  <button
+                    disabled=""
+                  >
+                    Unavailable
+                  </button>
+                </p>
+                <div
+                  class="actions"
+                >
+                  <button>
+                    Add evidence #
+                    44
+                     · 
+                    Donor
+                  </button>
+                  <button>
+                    Remove evidence #
+                    44
+                     · 
+                    Donor
+                  </button>
+                  <button>
+                    Correct decision #
+                    44
+                     · 
+                    Donor
+                  </button>
+                  <button>
+                    Void decision #
+                    44
+                     · 
+                    Donor
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section
+            aria-label="Choose the current plan"
+            class="step"
+            data-mobile-tile="Choose the current plan"
+            data-purpose-tile=""
+          >
+            <span
+              aria-hidden="true"
+              class="marker"
+            >
+              3
+            </span>
+            <button
+              aria-controls="«r11»"
+              aria-expanded="true"
+              class="toggle"
+              type="button"
+            >
+              <span>
+                <strong>
+                  Choose the current plan
+                </strong>
+                <span
+                  class="description"
+                >
+                  Select the approved revision and its governing donor approval for planning displays. Selection alone grants no funding capacity.
+                </span>
+              </span>
+              <svg
+                aria-hidden="true"
+                class="expanded"
+                fill="none"
+                height="1em"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="1em"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <polyline
+                  points="6 9 12 15 18 9"
+                />
+              </svg>
+            </button>
+            <div
+              class="body"
+              id="«r11»"
+            >
+              <p>
+                Current plan: 
+                Not selected
+              </p>
+              <button>
+                Select as current plan
+              </button>
+            </div>
+          </section>
+          <section
+            aria-label="Activate financial execution"
+            class="step"
+            data-mobile-tile="Activate financial execution"
+            data-purpose-tile=""
+          >
+            <span
+              aria-hidden="true"
+              class="marker"
+            >
+              4
+            </span>
+            <button
+              aria-controls="«r12»"
+              aria-expanded="true"
+              class="toggle"
+              type="button"
+            >
+              <span>
+                <strong>
+                  Activate financial execution
+                </strong>
+                <span
+                  class="description"
+                >
+                  Request and review a fresh activation preview, including shared cost ceilings and retained obligations. Confirm explicitly when eligible. Funding assignments are separate decisions, and receipts or payments add no capacity.
+                </span>
+              </span>
+              <svg
+                aria-hidden="true"
+                class="expanded"
+                fill="none"
+                height="1em"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="1em"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <polyline
+                  points="6 9 12 15 18 9"
+                />
+              </svg>
+            </button>
+            <div
+              class="body"
+              id="«r12»"
+            >
+              <section
+                aria-label="Financial execution"
+                class="card"
+              >
+                <h4>
+                  Financial execution
+                </h4>
+                <p
+                  class="hint"
+                >
+                  Activation applies one set of shared cost ceilings. Existing funding and commitments keep their original references. Uncommitted planned capacity is not available cash or funding.
+                </p>
+                <p
+                  role="status"
+                >
+                  Loading execution…
+                </p>
+              </section>
+            </div>
+          </section>
+          <h4>
+            Retained family history
+          </h4>
+          <p
+            class="intro"
+          >
+            Review the recorded revision-family decisions and their saved context. Planning selection, donor decisions and execution remain distinct.
+             Expand an entry to see what changed and who recorded it. Full recorded details and references remain available inside each entry; use the history controls to browse earlier changes.
+          </p>
+          <ol
+            class="timeline"
+          />
+          <div
+            class="pagination"
+          >
+            <button
+              disabled=""
+              type="button"
+            >
+              Newer history
+            </button>
+            <span>
+              …
+               recorded changes · Page 
+              0
+               of 
+              0
+            </span>
+            <button
+              disabled=""
+              type="button"
+            >
+              Older history
+            </button>
+          </div>
+        </div>
+      </div>
+    </body>
+
+      94 |   setup(familyData()); mount();
+      95 |   expect(await screen.findByRole("button", { name: "Unavailable" })).toBeDisabled();
+    > 96 |   expect(screen.getByText(/Original report · Document #81/)).toBeInTheDocument();
+         |                 ^
+      97 |   expect(screen.getByText(/Not selected — family planning total unavailable/)).toBeInTheDocument();
+      98 | });
+      99 |
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at getByText (node_modules/@testing-library/dom/dist/query-helpers.js:95:19)
+      at Object.<anonymous> (src/components/BudgetRevisions/BudgetRevisions.test.jsx:96:17)
+
+PASS src/components/RecipientReturns/RecipientReturns.test.jsx (12.302 s)
+PASS src/components/FundingReceipts/FundingReceipts.test.jsx (14.336 s)
+PASS src/components/BudgetCurrencyDialog/BudgetCurrencyDialog.test.jsx (6.92 s)
+PASS src/components/FundingReturns/FundingReturns.test.jsx (5.88 s)
+PASS src/components/RevisionFundingAssignments/RevisionFundingAssignments.test.jsx
+PASS src/components/AuditFieldChanges/AuditFieldChanges.test.jsx
+PASS src/utils/followUpCalendar.test.js
+PASS src/components/BudgetExecution/BudgetExecution.test.jsx (6.42 s)
+PASS src/components/AuditFieldChanges/CurrencyChangeContext.test.jsx
+PASS src/utils/budgetExecution.test.js
+PASS src/components/BudgetExecution/ExecutionAuditContext.test.jsx
+PASS src/utils/budgetRevisions.test.js
+PASS src/components/ProjectCloseout/ArchiveAttribution.test.jsx
+
+Test Suites: 1 failed, 17 passed, 18 total
+Tests:       1 failed, 150 passed, 151 total
+Snapshots:   0 total
+Time:        129.482 s
+Ran all test suites within paths "src\utils\followUpCalendar.test.js", "src\utils\budgetRevisions.test.js", "src\utils\budgetExecution.test.js", "src\components\BudgetExecution\ExecutionAuditContext.test.jsx", "src\components\BudgetExecution\BudgetExecution.test.jsx", "src\components\BudgetCurrencyDialog\BudgetCurrencyDialog.test.jsx", "src\components\AuditFieldChanges\CurrencyChangeContext.test.jsx", "src\components\AuditFieldChanges\AuditFieldChanges.test.jsx", "src\components\RecordHistory\RecordHistory.test.jsx", "src\components\OutgoingPayments\OutgoingPayments.test.jsx", "src\components\FundingReturns\FundingReturns.test.jsx", "src\components\BudgetRevisions\BudgetRevisions.test.jsx", "src\components\FundingReceipts\FundingReceipts.test.jsx", "src\components\RecipientReturns\RecipientReturns.test.jsx", "src\components\RevisionFundingAssignments\RevisionFundingAssignments.test.jsx", "src\components\ProjectCloseout\ProjectCloseout.test.jsx", "src\components\ProjectCloseout\ArchiveAttribution.test.jsx", "src\pages\Admin\AuditHistory\AuditHistory.test.js".

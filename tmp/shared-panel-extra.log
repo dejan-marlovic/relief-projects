@@ -1,0 +1,12 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Admin/AuditHistory/AuditHistory.test.js src/pages/Budgets/Budget/Budget.lifecycle.test.jsx
+
+PASS src/pages/Admin/AuditHistory/AuditHistory.test.js (16.384 s)
+PASS src/pages/Budgets/Budget/Budget.lifecycle.test.jsx (15.081 s)
+
+Test Suites: 2 passed, 2 total
+Tests:       34 passed, 34 total
+Snapshots:   0 total
+Time:        36.242 s
+Ran all test suites within paths "src/pages/Admin/AuditHistory/AuditHistory.test.js", "src/pages/Budgets/Budget/Budget.lifecycle.test.jsx".

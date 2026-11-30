@@ -1,0 +1,349 @@
+/* src/styles/_colors.scss */
+/*
+ * Sass aliases for the runtime CSS custom properties.
+ *
+ * This file intentionally contains no CSS selectors. That prevents
+ * theme declarations from being emitted repeatedly when page-level
+ * SCSS modules import this file.
+ *
+ * Example:
+ *
+ * @use "../../styles/colors" as colors;
+ *
+ * .title {
+ *   color: colors.$primary;
+ * }
+ *
+ * Do not pass these values to Sass functions such as lighten() or
+ * darken(). CSS custom properties are resolved by the browser.
+ */
+/* Brand */
+/* Text */
+/* Surfaces */
+/* Borders */
+/* Danger */
+/* Success */
+/* Warning */
+/* Shadows */
+.section {
+  margin: 0.75rem 0;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  min-width: 0;
+  color: var(--color-text);
+}
+
+.section summary {
+  cursor: pointer;
+  padding: 0.9rem 1rem;
+  color: var(--color-primary);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.panel {
+  padding: 0 1rem 1rem;
+  min-width: 0;
+}
+
+.panel button {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 8px;
+  color: var(--color-primary);
+  background: var(--color-primary-a04);
+  font: inherit;
+  cursor: pointer;
+}
+
+.panel button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.panel button:focus-visible, .panel select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 700px) {
+  .actions button {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+  .panel {
+    padding: 0 0.75rem 0.75rem;
+  }
+  .picker {
+    padding: 0.75rem;
+  }
+}
+.item {
+  margin-top: 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.item summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.body {
+  padding: 0 1rem 1rem;
+}
+
+.body h4 {
+  margin-bottom: 0.5rem;
+}
+
+.badge {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.counts span {
+  padding: 0.6rem;
+  border-radius: 8px;
+  background: var(--color-primary-a04);
+}
+
+.form {
+  margin: 1rem 0;
+  padding: 0.8rem;
+  background: var(--color-primary-a04);
+  border-radius: 8px;
+}
+
+.form label {
+  display: block;
+  margin-bottom: 0.7rem;
+}
+
+.form select, .form textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem;
+  margin: 0.4rem 0;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.evidence {
+  list-style: none;
+  padding: 0;
+}
+
+.evidence li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .body {
+    padding: 0 0.65rem 0.65rem;
+  }
+  .form {
+    padding: 0.6rem;
+  }
+}
+.form textarea:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.intro {
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  max-width: 75ch;
+}
+
+.progressCard {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 10px;
+  background: var(--color-primary-a04);
+}
+
+.progressCard > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.progressCard span, .progressCard small {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.progressCard progress {
+  display: block;
+  width: 100%;
+  height: 0.65rem;
+  margin: 0.8rem 0;
+  accent-color: var(--color-primary);
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.progressCard progress::-webkit-progress-bar {
+  background: var(--color-border);
+}
+
+.progressCard progress::-webkit-progress-value {
+  background: var(--color-primary);
+}
+
+.checklistToolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.checklistToolbar label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.checklistToolbar input {
+  accent-color: var(--color-primary);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.item > summary {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto 1rem;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem;
+}
+
+.checkmark {
+  display: inline-flex;
+  width: 1.4rem;
+  height: 1.4rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-border-muted);
+  border-radius: 5px;
+  box-sizing: border-box;
+  color: var(--color-text-secondary);
+}
+
+.item[data-state=EVIDENCE_RECORDED] .checkmark {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.item[data-state=NOT_APPLICABLE] .checkmark {
+  background: var(--color-primary-a04);
+}
+
+.itemHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  color: var(--color-text);
+}
+
+.itemHeading small {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.badge {
+  padding: 0.3rem 0.6rem;
+  border-radius: 1rem;
+  background: var(--color-primary-a04);
+  font-weight: 500;
+}
+
+.item[open] > summary {
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 0.75rem;
+}
+
+.item > summary::before {
+  grid-column: 4;
+  grid-row: 1;
+}
+
+@media (max-width: 700px) {
+  .item > summary {
+    grid-template-columns: 1.5rem minmax(0, 1fr) 1rem;
+    gap: 0.6rem;
+    padding: 0.8rem;
+  }
+  .item .badge {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .item > summary::before {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .checklistToolbar label {
+    min-height: 44px;
+  }
+}
+.section {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-primary-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+  margin-block: 1.5rem;
+}
+
+.intro {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}

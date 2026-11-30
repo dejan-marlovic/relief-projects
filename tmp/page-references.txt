@@ -1,0 +1,1217 @@
+src/pages\Documents\Documents.js:123:            `Employee #${employee.id ?? employee.employeeId}`,
+src/pages\Documents\Documents.js:133:    return employeeNamesById.get(String(employeeId)) || `Employee #${employeeId}`;
+src/pages\Documents\Documents.js:172:          `${BASE_URL}/api/documents/project/${selectedProjectId}${categoryFilter ? `?category=${encodeURIComponent(categoryFilter)}` : ""}${currentOnly ? `${categoryFilter ? "&" : "?"}currentOnly=true` : ""}`,
+src/pages\Documents\Documents.js:305:      const res = await authFetch(`${BASE_URL}/api/documents/${docId}`, {
+src/pages\Documents\Documents.js:331:    recordKey: `document-${selectedProjectId}-${editing?.original.id}`,
+src/pages\Documents\Documents.js:334:      const response = await authFetch(`${BASE_URL}/api/documents/project/${selectedProjectId}`, { cache: "no-store" });
+src/pages\Documents\Documents.js:342:      const response = await authFetch(`${BASE_URL}/api/documents/${fresh.id}`, {
+src/pages\Documents\Documents.js:367:  const categoryOptions = categories.map((category) => <option key={category.id} value={category.id}>{category.label}</option>);
+src/pages\Documents\Documents.js:393:            <ProjectDocumentChecklist key={selectedProjectId} projectId={selectedProjectId} authFetch={authFetch} categories={categories} refreshKey={listRevision} />
+src/pages\Documents\Documents.js:475:            {historyDocument && <DocumentVersions key={`${selectedProjectId}-${historyDocument.id}`} document={historyDocument} authFetch={authFetch} categories={categories} canEdit={canUploadDocuments} canDelete={canDeleteDocuments} onDownload={handleDownload} downloading={downloading} revision={listRevision} onChanged={() => { setListRevision((value) => value + 1); }} onClose={() => setHistoryDocument(null)} validateFile={validateDocumentFile} />}
+src/pages\Documents\Documents.js:488:                  <li data-mobile-tile={doc.documentName} key={doc.id} className={styles.documentItem}>
+src/pages\Assessment\AssessmentEditor.jsx:23:      {action === "evidence" && <><EvidencePicker projectId={projectId} authFetch={authFetch} refresh={refresh} selected={draft.documentId} onSelect={id => update("documentId", id)} /><label>Evidence purpose<select value={draft.purpose} onChange={e => update("purpose", e.target.value)}><option value="ASSESSMENT">Assessment</option><option value="COMMITTEE_MINUTES">Committee minutes</option><option value="SUPPORTING">Supporting material</option></select></label>{record?.state === "APPROVED" && <p>Added after approval — outside the recorded decision basis.</p>}</>}
+src/pages\Budgets\Budgets.js:51:      const res = await fetch(`${BASE_URL}/api/budgets/project/${projectId}`, {
+src/pages\Budgets\Budgets.js:179:            <CreateNewBudget key={selectedProjectId}
+src/pages\Budgets\Budgets.js:199:                key={budget.id}
+src/pages\Budgets\CreateNewBudget\CreateNewBudget.js:25:      return subject ? `new-budget:${encodeURIComponent(subject)}:${selectedProjectId}` : null;
+src/pages\Budgets\CreateNewBudget\CreateNewBudget.js:514:                      <option key={c.id} value={c.id}>
+src/pages\Budgets\CreateNewBudget\CreateNewBudget.js:536:                      <option key={r.id} value={r.id}>
+src/pages\Budgets\CreateNewBudget\CreateNewBudget.js:570:                      <option key={r.id} value={r.id}>
+src/pages\Budgets\CreateNewBudget\CreateNewBudget.js:604:                      <option key={r.id} value={r.id}>
+src/pages\Assessment\Assessment.jsx:24:  return <section className={styles.panel}><h4>{title} #{value.historyId}</h4><Attribution at={value.recordedAt} actor={value.actor} /><p>Employee: {value.actor?.employeeName || "Unknown"}{value.actor?.employeeId && ` (#${value.actor.employeeId})`}</p>{value.note && <p className={styles.text}>{value.note}</p>}{value.evidenceGapExplanation && <p className={styles.text}>Missing evidence explanation: {value.evidenceGapExplanation}</p>}<details><summary>Frozen decision basis</summary><HistorySnapshot value={value.basis} /></details></section>;
+src/pages\Assessment\Assessment.jsx:27:  const base = `${BASE_URL}/api/projects/${projectId}/assessment`;
+src/pages\Assessment\Assessment.jsx:34:  useUnsavedChange(`assessment-${projectId}`, busy || draftIsDirty(form));
+src/pages\Assessment\Assessment.jsx:40:  const project = useManagementRead(authFetch, `${BASE_URL}/api/projects/${projectId}`, refresh);
+src/pages\Assessment\Assessment.jsx:51:    const path = ["create", "edit"].includes(action) ? "" : action === "evidence-remove" ? `/evidence/${form.link.id}/remove` : `/${action}`;
+src/pages\Assessment\Assessment.jsx:60:  const editor = form && <AssessmentEditor key={form.action} form={form} setForm={setForm} projectId={projectId} authFetch={authFetch} refresh={refresh} busy={busy} blocked={blocked} reviewBlocked={reviewBlocked} onSave={save} onCancel={() => setForm(null)} onReview={() => setForm(f => ({ ...f, record, expectedRevision: record?.revision, reviewRequired: false, error: "" }))} />;
+src/pages\Assessment\Assessment.jsx:71:      {record && <><label><input type="checkbox" disabled={!!form || busy} checked={removed} onChange={e => { setRemoved(e.target.checked); setEvidencePage(0); }} />Include removed evidence</label><ReadState state={evidence} />{evidence.data?.content.map(row => <article data-mobile-tile="" className={styles.panel} key={row.id}><h4><DocumentLabel>{row.capturedName || `Document #${row.documentId}`} · Version {row.versionNumber ?? "unknown"}</DocumentLabel></h4><p>{label(row.purpose)} · {row.associationActive ? "Active link" : "Removed link"} · {label(row.availability)}</p>{record.currentApproval && <p>{row.includedInCurrentApproval ? "Included in current approval" : row.associationActive ? "Added after approval — outside the decision basis" : "Outside current approval"}</p>}<p>Current name: {row.currentName || "Unavailable"} · Status: {row.currentStatus || "Unknown"}</p><p>Linked <Attribution at={row.linkedAt} actor={row.linkedBy} /></p>{row.removedAt && <p>Removed <Attribution at={row.removedAt} actor={row.removedBy} /> · {row.removalReason}</p>}<div className={styles.actions}><button disabled={!row.downloadEligible} onClick={async () => { setDownloadError(""); try { await downloadDocument(row.documentId, authFetch); } catch (error) { setDownloadError(error.message); } }}>Download document #{row.documentId} · {row.capturedName || row.currentName || "Name unavailable"}</button>{row.permissions?.canRemove && <button disabled={locked || evidence.loading} onClick={() => open("evidence-remove", row)}>Remove evidence #{row.id} · {row.capturedName || row.currentName || "Name unavailable"}</button>}</div></article>)}{evidence.data && !evidence.data.content.length && <p>No evidence on this page.</p>}<Pagination data={evidence.data} page={evidencePage} setPage={setEvidencePage} label="assessment evidence" disabled={!!form || busy || evidence.loading} /></>}
+src/pages\Assessment\Assessment.jsx:80:    <section className={styles.panel} aria-label="Assessment history"><h3>Assessment history</h3><HistoryIntro>Newest first. Submissions, decisions, corrections and evidence changes remain attributed to their recorded actors.</HistoryIntro><ReadState state={history} /><HistoryTimeline>{history.data?.content.map(event => <SnapshotHistoryEntry key={event.id} event={event} title={label(event.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline><Pagination history data={history.data} page={historyPage} setPage={setHistoryPage} label="assessment history" disabled={history.loading || busy} /></section>
+src/pages\Assessment\Assessment.jsx:88:  return <section className={styles.page}><h2>Project assessment</h2><p>Record the assessment and initial internal approval for the selected project. This is separate from donor decisions, budget approval and administrative closeout.</p>{selectedProjectId ? <AssessmentPanel key={selectedProjectId} projectId={selectedProjectId} authFetch={authFetch} /> : <p>Select a project to view its assessment.</p>}</section>;
+src/pages\FollowUps\FollowUpHistory.jsx:20:  if (key === "attachment") return `${value.documentName || "Document"} · Version ${value.versionNumber ?? "unknown"} · Document #${value.documentId} · ${value.linked ? "Linked" : "Not linked"}`;
+src/pages\FollowUps\FollowUpHistory.jsx:21:  if (key === "assignee") return value.displayName || `Employee #${value.employeeId}`;
+src/pages\FollowUps\FollowUpHistory.jsx:22:  if (key.endsWith("By")) return value.username || `User #${value.userId}`;
+src/pages\FollowUps\FollowUpHistory.jsx:29:  return <dl className={styles.historyValues}>{Object.entries(snapshot).map(([key, value]) => <React.Fragment key={key}><dt>{labels[key] || key}</dt><dd>{["id", "projectId"].includes(key) ? <RecordReference field={key} value={value} record={snapshot} currentProject={{ id: task.projectId, projectName: task.projectName }} /> : valueLabel(key, value)}{value && typeof value === "object" && key !== "attachment" && <small> · Reference {value.employeeId ?? value.userId}</small>}</dd></React.Fragment>)}</dl>;
+src/pages\FollowUps\FollowUpHistory.jsx:44:        const res = await authFetch(`${BASE_URL}/api/projects/${task.projectId}/follow-ups/${task.id}/history?page=${page}&size=20`, { signal: controller.signal, cache: "no-store" });
+src/pages\FollowUps\FollowUpHistory.jsx:66:      <HistoryTimeline>{data.content.map(entry => <HistoryEntry key={entry.id} title={actionLabel(entry)} at={entry.occurredAt} actor={entry.actor?.employeeName || entry.actor?.username || (entry.actor?.employeeId ? `Employee #${entry.actor.employeeId}` : `User #${entry.actor?.userId}`)} metadata={<>Account: {entry.actor?.username || `User #${entry.actor?.userId}`} · Revision {entry.revision}</>} references={<><p>Entry #{entry.id} · Account #{entry.actor?.userId}{entry.actor?.employeeId != null ? ` · Employee #${entry.actor.employeeId}` : " · No employee attribution recorded"}</p><h5>Before</h5><Snapshot snapshot={entry.before} task={task} /><h5>After</h5><Snapshot snapshot={entry.after} task={task} /></>}>
+src/pages\FollowUps\FollowUpHistory.jsx:71:        <p className={styles.muted}>{uploadTimeLabel(task.createdAt)} · {task.createdBy?.username || (task.createdBy?.userId ? `User #${task.createdBy.userId}` : "Creator not recorded")}</p>
+src/pages\FollowUps\FollowUpAttachments.jsx:24:const actor = value => value?.employeeName || value?.username || (value?.userId ? `User #${value.userId}` : "Not recorded");
+src/pages\FollowUps\FollowUpAttachments.jsx:28:    return subject ? `follow-up-attachment:${encodeURIComponent(subject)}:${task.projectId}:${task.id}` : null;
+src/pages\FollowUps\FollowUpAttachments.jsx:35:  const root = `${BASE_URL}/api/projects/${task.projectId}/follow-ups/${task.id}/attachments`;
+src/pages\FollowUps\FollowUpAttachments.jsx:62:  useUnsavedChange(`follow-up-attachments-${task.projectId}-${task.id}`, busy || !!chosenFile || !!uploaded || uncertainUpload || reviewRequired);
+src/pages\FollowUps\FollowUpAttachments.jsx:96:        const response = await authFetch(`${BASE_URL}/api/documents/project/${task.projectId}`, { signal: controller.signal, cache: "no-store" });
+src/pages\FollowUps\FollowUpAttachments.jsx:109:    const response = await authFetch(remove ? `${root}/${documentId}?expectedRevision=${data.followUpRevision}` : root, {
+src/pages\FollowUps\FollowUpAttachments.jsx:175:    {uploaded && <div className={styles.recovery}><p>Uploaded to Project Documents: <strong>{uploaded.name}</strong> (document #{uploaded.id}). Linking has not been confirmed. Keep this reference; do not upload the file again.</p><button type="button" disabled={blocked || !data?.permissions?.canLink} onClick={() => run(() => command(uploaded.id))}>Link uploaded document</button><button type="button" disabled={busy} onClick={() => setUploaded(null)}>Keep in Project Documents only</button></div>}
+src/pages\FollowUps\FollowUpAttachments.jsx:180:      <ul className={styles.attachmentList}>{data.content.map(item => <li key={item.documentId}>
+src/pages\FollowUps\FollowUpAttachments.jsx:187:        {editingId === item.documentId && <AttachmentDetailsEditor item={item} projectId={task.projectId} authFetch={authFetch} categories={categories} disabled={disabled || busy || !data.permissions?.canLink || !item.isCurrent || !item.downloadEligible} onOperation={onOperation} onClose={() => setEditingId(null)} onSaved={doc => {
+src/pages\FollowUps\FollowUpAttachments.jsx:201:          {documents && <><label>Exact document version<SearchableSelect documentOptions value={selected} disabled={blocked} onChange={event => setSelected(event.target.value)}><option value="">Select a document version</option>{documents.map(doc => <option key={doc.id} value={doc.id}>{doc.documentName} · Version {doc.versionNumber} · {doc.isCurrent ? "Current" : "Historical"} · #{doc.id}</option>)}</SearchableSelect></label>{!documents.length && <p>No active project documents available.</p>}<p className={styles.muted}>Includes active historical versions. Linking an already attached version does not create a duplicate.</p><button type="button" disabled={!!editingId || blocked || !selected} onClick={() => run(() => command(Number(selected)))}>Link selected version</button></>}
+src/pages\FollowUps\FollowUpAttachments.jsx:207:        <div className={styles.grid}><label>Upload category<SearchableSelect value={category} disabled={blocked} onChange={event => setCategory(event.target.value)}>{categories.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</SearchableSelect></label><label>Upload status<select value={status} disabled={blocked} onChange={event => setStatus(event.target.value)}><option value="DRAFT">Draft</option><option value="FINAL">Final</option></select></label><label>Document date (optional)<input type="date" min="1000-01-01" max="9999-12-31" value={date} disabled={blocked} onChange={event => setDate(event.target.value)} /></label></div>
+src/pages\Budgets\Budget\CreateCostDetail\CreateCostDetail.js:127:            value={form.costTypeId}
+src/pages\Budgets\Budget\CreateCostDetail\CreateCostDetail.js:133:              <option key={t.id} value={t.id}>
+src/pages\Budgets\Budget\CreateCostDetail\CreateCostDetail.js:145:            value={form.costId}
+src/pages\Budgets\Budget\CreateCostDetail\CreateCostDetail.js:151:              <option key={c.id} value={c.id}>
+src/pages\FollowUps\FollowUpDetails.jsx:23:      {expanded && authFetch && <FollowUpHistory key={`${task.projectId}-${task.id}`} task={task} authFetch={authFetch} />}
+src/pages\FollowUps\EmployeeFilter.jsx:11:    label: person.displayName || [person.firstName, person.lastName].filter(Boolean).join(" ") || `Employee #${person.id}`,
+src/pages\FollowUps\FollowUps.jsx:19:const employeeName = (person) => person.displayName || [person.firstName, person.lastName].filter(Boolean).join(" ") || `Employee #${person.id}`;
+src/pages\FollowUps\FollowUps.jsx:23:    return claims.sub ? `follow-up-draft:${encodeURIComponent(claims.sub)}:${projectId}:${taskId || "new"}` : null;
+src/pages\FollowUps\FollowUps.jsx:57:  useUnsavedChange(`follow-up-editor-${projectId}`, dirty || busy);
+src/pages\FollowUps\FollowUps.jsx:99:      <label>Responsible employee<SearchableSelect required value={assignee} onChange={(e) => setAssignee(e.target.value)}><option value="">Select an employee</option>{task?.assignee && !employees.some((p) => p.id === task.assignee.employeeId) && <option value={task.assignee.employeeId}>{task.assignee.displayName} (retained assignment)</option>}{employees.map((p) => <option key={p.id} value={p.id}>{employeeName(p)}</option>)}</SearchableSelect></label>
+src/pages\FollowUps\FollowUps.jsx:133:  useUnsavedChange(`follow-up-${mode}-${projectId}`, busy || !!retry);
+src/pages\FollowUps\FollowUps.jsx:135:  const endpoint = mode === "mine" ? `${BASE_URL}/api/follow-ups/mine` : `${BASE_URL}/api/projects/${projectId}/follow-ups`;
+src/pages\FollowUps\FollowUps.jsx:192:    authFetch(`${BASE_URL}/api/projects/${retry.task.projectId}/follow-ups/${retry.task.id}`, { signal: controller.signal, cache: "no-store" })
+src/pages\FollowUps\FollowUps.jsx:222:    const root = `${BASE_URL}/api/projects/${task?.projectId || projectId}/follow-ups`;
+src/pages\FollowUps\FollowUps.jsx:223:    let url = task ? `${root}/${task.id}` : root;
+src/pages\FollowUps\FollowUps.jsx:280:  const renderTask = task => <li data-mobile-tile={task.title} key={task.id} className={dragged?.id === task.id ? styles.dragging : undefined}>
+src/pages\FollowUps\FollowUps.jsx:314:      {mode === "project" && supported && <EmployeeFilter employees={employees} value={filters.assigneeEmployeeId} disabled={filtersDisabled} onChange={value => changeFilter("assigneeEmployeeId", value)} />}
+src/pages\FollowUps\FollowUps.jsx:321:    {form && <><TaskForm task={form.task} projectId={projectId} employees={employees} busy={busy || loading} blocked={!!retry || !!error || !data || (form.task ? !form.task.permissions?.canEdit : !data?.canCreate)} onCancel={() => { setForm(null); setRetry(null); }} onSave={values => mutate(form.task, "save", values)} />{employeeError && <p role="alert">{employeeError}</p>}</>}
+src/pages\FollowUps\AttachmentDetailsEditor.jsx:18:    const response = await authFetch(`${BASE_URL}/api/documents/project/${projectId}`, { cache: "no-store" });
+src/pages\FollowUps\AttachmentDetailsEditor.jsx:33:    recordKey: `document-${projectId}-${item.documentId}`,
+src/pages\FollowUps\AttachmentDetailsEditor.jsx:37:      const response = await authFetch(`${BASE_URL}/api/documents/${fresh.id}`, {
+src/pages\FollowUps\AttachmentDetailsEditor.jsx:49:  useUnsavedChange(`attachment-details-${projectId}-${item.documentId}`, save.dirty || save.busy);
+src/pages\FollowUps\AttachmentDetailsEditor.jsx:65:      <label>Category<SearchableSelect autoFocus value={form.category} disabled={disabled || save.busy} onChange={e => edit("category", e.target.value)}>{categories.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}</SearchableSelect></label>
+src/pages\Budgets\Budget\CostDetails\CostDetails.js:86:  useUnsavedChange(`cost-details-${budgetId}`, editingId !== null);
+src/pages\Budgets\Budget\CostDetails\CostDetails.js:106:        `${BASE_URL}/api/cost-details/by-budget/${budgetId}`,
+src/pages\Budgets\Budget\CostDetails\CostDetails.js:289:      const response = await fetch(`${BASE_URL}/api/cost-details/${costId}`, {
+src/pages\Budgets\Budget\CostDetails\CostDetails.js:351:      const response = await fetch(`${BASE_URL}/api/cost-details/${costId}`, {
+src/pages\Budgets\Budget\CostDetails\CostDetails.js:427:              <div key={typeId} className={styles.typeSection}>
+src/pages\Budgets\Budget\CostDetails\CostDetails.js:439:                    <div key={costId} className={styles.categorySection}>
+src/pages\Budgets\Budget\CostDetails\CostDetails.js:446:                          key={cost.costDetailId}
+src/pages\Budgets\Budget\CostDetails\CostDetails.js:452:                          isEditing={editingId === cost.costDetailId}
+src/pages\Budgets\Budget\CostDetails\CostDetails.js:462:                          fieldErrors={{ ...Object.fromEntries(Object.entries(externalFieldErrors).filter(([key]) => key.startsWith(`costDetails[${cost.costDetailId}].`)).map(([key, value]) => [key.split(".").pop(), value])), ...fieldErrorsById[cost.costDetailId] }}
+src/pages\Budgets\Budget\CostDetails\CostDetail\CostDetail.js:54:          ? `cost-detail-${cost.costDetailId}-${name}-error`
+src/pages\Budgets\Budget\CostDetails\CostDetail\CostDetail.js:59:          id={`cost-detail-${cost.costDetailId}-${name}-error`}
+src/pages\Budgets\Budget\CostDetails\CostDetail\CostDetail.js:81:          value={selectedCostTypeId}
+src/pages\Budgets\Budget\CostDetails\CostDetail\CostDetail.js:90:            <option key={type.id} value={type.id}>
+src/pages\Budgets\Budget\CostDetails\CostDetail\CostDetail.js:103:            <option key={c.id} value={c.id}>
+src/pages\OperationalGuide\OperationalGuide.jsx:284:              {guideSections.map(section => <li key={section.id}><a className={styles.tocLink} href={`#${section.id}`}>{section.title}</a></li>)}
+src/pages\OperationalGuide\OperationalGuide.jsx:290:            <section className={styles.part} id={section.id} key={section.id} aria-labelledby={`${section.id}-title`}>
+src/pages\OperationalGuide\OperationalGuide.jsx:291:              <h2 id={`${section.id}-title`}>{section.title}</h2>
+src/pages\Layout\Layout.js:211:                value={selectedProjectId}
+src/pages\Layout\Layout.js:217:                  <option key={project.id} value={project.id} data-muted={isArchivedProject(project) ? "true" : undefined} className={isArchivedProject(project) ? styles.archivedProject : undefined}>
+src/pages\Layout\Layout.js:329:      {isPhone && <MobileTileNavigation rootRef={contentRef} route={`${location.pathname}:${selectedProjectId}`} />}
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:12:const identity = item => item ? `${item.name || "Name unavailable"} (#${item.id})` : "Unavailable";
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:13:const actor = item => item ? `${item.username || "Unknown user"} (#${item.userId})` : "Unavailable";
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:17:function Issues({ issues = [] }) { return issues.length > 0 && <ul className={styles.issues}>{issues.map((issue, i) => <li key={i}>{issue.code}: {issue.message}{issue.lineId != null && ` · Line #${issue.lineId}`}</li>)}</ul>; }
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:27:      : funding?.budgetId != null ? <>{budgetName || "Name unavailable"} <small>(#{funding.budgetId})</small></> : "Unavailable"}</p>
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:29:      ? <>{funding.projectName || "Name unavailable"} <small>(#{funding.projectId})</small></> : "Unavailable"}</p>}
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:47:      <dt>Header transaction</dt><dd>{data.order.transactionId == null ? "No header transaction" : `#${data.order.transactionId}`}</dd>
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:54:    <Table title="Payment lines" headers={["Line / transaction", "Cost budget / revision", "Cost detail", "Organisation", "Commitment", "Currency observation"]} rows={data.lines.map(line => [<span>#{line.id} · TX #{value(line.transactionId)}</span>, <span>{value(line.budgetName)} (#{value(line.budgetId)})<br />Family #{value(line.revisionFamilyId)} · Revision {value(line.revisionNumber)}</span>, <span>#{value(line.costDetailId)} · {value(line.costDescription)}</span>, identity(line.organization), paymentMoney(line.amount), <><Currency summary={line.amountSummary || line.amountCurrency} /><FundingContext line={line} data={data} /></>])} />
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:55:    <Table title="Recipient commitments" headers={["Recipient", "Organisation", "Contributing subtotal", "Currency observation"]} rows={data.recipients.map(row => [`#${row.id}`, identity(row.organization), paymentMoney(row.amount), <Currency summary={row.amountSummary} />])} />
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:62:      {summary.totalsByCurrency?.map(total => <p key={total.currencyId}>Recorded {value(total.recordedLabel)} (#{total.currencyId}): {paymentMoney(total.amount)}</p>)}
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:64:      {binding && <p>Denomination interpretation adopted: {binding.capturedName} (#{binding.currencyId}); recipient #{binding.recipientId} · {identity(binding.organization)}; captured recipient commitment {paymentMoney(binding.recipientCommitment)}, order commitment {paymentMoney(binding.orderCommitment)}. Recorded by {actor(binding.confirmedBy)} on {stamp(binding.confirmedAt)}. This is not historical verification.{binding.labelChanged && ` Current currency label: ${binding.currentName}.`}</p>}
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:66:    <Table title="Payment entries, including voids and corrections" headers={["Entry / recipient", "Recorded amount / currency", "Paid date", "State / correction", "Attribution"]} rows={data.payments.entries.map(row => [`#${row.id} · Recipient #${row.recipientId} · ${identity(row.organization)}`, <>{paymentMoney(row.amount)} · {paymentCurrency(row.currency)}{row.currency?.labelChanged && <p>Current label: {row.currency.currentName}</p>}</>, row.paidDate, <>{row.status}{row.replacesPaymentId && <p>Corrects #{row.replacesPaymentId}</p>}{row.replacementPaymentId && <p>Replaced by #{row.replacementPaymentId}</p>}</>, <>Entered by {actor(row.createdBy)} · {stamp(row.createdAt)}{row.voidedAt && <p>Voided by {actor(row.voidedBy)} · {stamp(row.voidedAt)}</p>}</>])} />
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:70:      {data.recipientReturns.summary.totalsByCurrency?.map(group => <p key={group.currencyId}>{group.recordedLabel || "Currency"} (#{group.currencyId}): Gross {paymentMoney(group.grossPaid)} · Returned {paymentMoney(group.returnedFromRecipient)} · Net {paymentMoney(group.netPaid)}</p>)}
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:74:    <Table title="Recipient return entries, including voids and corrections" headers={["Return / original payment", "Recipient", "Amount / recorded currency", "Date / reference / reason", "State / correction", "Attribution"]} rows={data.recipientReturns.entries.map(row => [`#${row.id} · Original payment #${row.originalPaymentId}`, `Recipient #${row.recipientId} · ${identity(row.organization)}`, <>{paymentMoney(row.amount)} · {paymentCurrency(row.currency)}{row.currency?.labelChanged && <p>Current label: {row.currency.currentName}</p>}</>, <>{row.returnedDate}<p>Reference: {value(row.externalReference)}</p><p>Reason: {value(row.reason)}</p></>, <>{row.status}{row.replacesReturnId && <p>Corrects return #{row.replacesReturnId}</p>}{row.replacementReturnId && <p>Replaced by return #{row.replacementReturnId}</p>}</>, <>Entered by {actor(row.createdBy)} · {stamp(row.createdAt)}{row.voidedAt && <p>Voided by {actor(row.voidedBy)} · {stamp(row.voidedAt)} · {value(row.voidReason)}</p>}</>])} />
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:75:    <Table title="Recorded signature metadata" headers={["Signature", "Named employee", "Recorded status", "Date (local)"]} rows={data.signatures.map(row => [`#${row.id}`, identity(row.employee), identity(row.status), value(row.signatureDate)])} />
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:80:      {data.documents.map(({ document: doc, associations }) => <div className={styles.document} key={doc.documentId}>
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:81:        <h3><DocumentLabel>{doc.documentName || "Name unavailable"} · Document #{doc.documentId}</DocumentLabel></h3>
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:84:        <ul>{associations.map((link, i) => <li key={i}>{link.entityType === "PAYMENT_ORDER_FINAL_EVIDENCE" ? <>Late payment evidence · Attachment #{link.entityId} · {evidenceLabel(link.role)}. Not part of the approval decision. Attached {stamp(link.attachedAt)} by {actor(link.attachedBy)}.</> : link.entityType === "RECIPIENT_RETURN" ? <>Recipient return #{link.entityId} · Original payment #{link.originalPaymentId} · {link.status}{link.status === "VOIDED" && " · Evidence retained for a voided return"}. Not approval-time evidence.</> : <>{link.entityType} #{link.entityId} · {link.status}{link.status === "VOIDED" && " — historical payment evidence"}{(link.entityType === "PAYMENT_ORDER" || link.meaning === "ORDINARY_SUPPORT_APPROVAL_TIME_NOT_RECORDED") && " · Ordinary supporting documents — approval-time inclusion not recorded"}</>}</li>)}</ul>
+src/pages\PaymentOrderReport\PaymentOrderReport.jsx:86:        <button type="button" className={styles.noPrint} disabled={!doc.downloadEligible || downloading != null} onClick={() => onDownload(doc.documentId)}>Download exact version #{doc.documentId}</button>
+src/pages\Management\Management.jsx:22:  useUnsavedChange(`management-record-${projectId}-${id}`, busy || draftIsDirty(form));
+src/pages\Management\Management.jsx:43:    const path = action === "edit" ? "" : kind ? `/${kind}/${form.link.id}/remove` : `/${action}`;
+src/pages\Management\Management.jsx:52:    {record && <><h3>{record.title} · #{record.id}</h3><p>{label(record.type)} · {label(record.state)}{record.isDeleted ? " · Deleted" : ""}</p><WorkflowIntro>Capture an observation, decide how to respond, link any follow-up work and record a reasoned management resolution. Lessons can be retained without a management response.</WorkflowIntro><WorkflowStep number={1} title="Understand the observation" description="Describe the finding or lesson, when it was observed and its source."><p className={styles.text}>{record.observation}</p><p>Observed on {record.observedDate} · {label(record.sourceType)}{record.sourceReference ? ` · ${record.sourceReference}` : ""}</p><p>Created <Attribution at={record.createdAt} actor={record.createdBy} /></p>
+src/pages\Management\Management.jsx:59:    {form && <ManagementEditor form={form} setForm={setForm} projectId={projectId} authFetch={authFetch} refresh={refresh} today={record?.today || form.record.today} busy={busy} blocked={blocked} onSave={save} onCancel={() => setForm(null)} onReview={() => setForm(f => ({ ...f, record, expectedRevision: record.revision, manifest: { ...record.expectedFollowUpRevisions }, reviewRequired: false, error: "", draft: f.action === "actions" ? { ...f.draft, followUp: null } : f.draft }))} />}
+src/pages\Management\Management.jsx:66:  const base = `${BASE_URL}/api/projects/${projectId}/management-records`;
+src/pages\Management\Management.jsx:76:  useUnsavedChange(`new-management-${projectId}`, busy || draftIsDirty(form));
+src/pages\Management\Management.jsx:92:    <ul className={styles.list}>{list.data?.content.map(record => <li key={record.id}><div className={styles.heading}><h3>{record.title}</h3><button disabled={!!form || busy || (selected != null && selected !== record.id)} onClick={() => setSelected(record.id)}>Open record #{record.id} · {record.title || "Name unavailable"}</button></div><p>{label(record.type)} · Observed {record.observedDate}</p><DecisionSummary record={record} /></li>)}</ul>
+src/pages\Management\Management.jsx:94:    {form && <ManagementEditor form={form} setForm={setForm} projectId={projectId} authFetch={authFetch} refresh={refresh} today={list.data?.today} busy={busy} blocked={list.loading || !list.data?.canCreate} onSave={create} onCancel={() => setForm(null)} onReview={() => setForm(f => ({ ...f, error: "", reviewRequired: false }))} />}
+src/pages\Management\Management.jsx:95:    {selected && <RecordDetail key={selected} id={selected} initialForm={initialEditor} base={base} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} onClose={() => { setSelected(null); setInitialEditor(null); }} />}
+src/pages\Management\Management.jsx:102:  return <section className={styles.page}><h2>Findings & lessons</h2><p>Record observations, learning and management responses. Link actions from Follow-ups and exact supporting document versions. Resolution is an attributed management decision; it does not complete tasks or verify outcomes.</p>{selectedProjectId ? <ManagementRegister key={selectedProjectId} projectId={selectedProjectId} authFetch={authFetch} /> : <p>Select a project to view its findings and lessons.</p>}</section>;
+src/pages\Management\ManagementViews.jsx:36:  const state = useManagementRead(authFetch, `${BASE_URL}/api/projects/${projectId}/follow-ups?status=ALL&deleted=false&page=${page}&size=20`, refresh);
+src/pages\Management\ManagementViews.jsx:38:    {selected && <p>Selected: #{selected.id} · {selected.title} · {workflowLabel(selected)} · Revision {selected.revision}</p>}
+src/pages\Management\ManagementViews.jsx:39:    <ul className={styles.list}>{state.data?.content.filter(t => !t.isDeleted && String(t.projectId) === String(projectId)).map(t => <li key={t.id}><strong>#{t.id} · {t.title}</strong><p>{workflowLabel(t)} · Due {t.dueDate} · {t.assignee?.displayName || "Unknown assignee"}{t.assignee?.isDeleted !== false ? " · Assignee inactive or unavailable" : ""}</p><button type="button" disabled={state.loading} onClick={() => onSelect(t)}>Select follow-up #{t.id} · {t.title || "Name unavailable"}</button></li>)}</ul>
+src/pages\Management\ManagementViews.jsx:44:  const state = useManagementRead(authFetch, `${BASE_URL}/api/documents/project/${projectId}`, refresh);
+src/pages\Management\ManagementViews.jsx:46:  return <section><p>Select one exact document version. Historical active versions are included; replacements will not redirect this link.</p><ReadState state={state} /><label>Supporting document<SearchableSelect documentOptions value={selected || ""} disabled={state.loading} onChange={e => onSelect(e.target.value ? Number(e.target.value) : null)}><option value="">Select a document version</option>{docs.map(d => <option key={d.id} value={d.id}>{d.documentName || `Document #${d.id}`} · Version {d.versionNumber ?? "unknown"} · #{d.id} · {d.status || "Unknown status"}</option>)}</SearchableSelect></label>{state.data && !docs.length && <p>No active document versions available for this project.</p>}{selected && !docs.some(d => d.id === selected) && <p role="alert">The selected version is no longer in the available list. Refresh and select again.</p>}</section>;
+src/pages\Management\ManagementViews.jsx:53:    {state.data?.content.map(row => <article data-mobile-tile="" className={styles.panel} key={row.id}>
+src/pages\Management\ManagementViews.jsx:54:      <h4>{kind === "actions" ? `Follow-up #${row.followUpId} · ${row.capturedTitle}` : <DocumentLabel>{`${row.capturedName || `Document #${row.documentId}`} · Version ${row.versionNumber ?? "unknown"}`}</DocumentLabel>}</h4>
+src/pages\Management\ManagementViews.jsx:56:      {kind === "actions" ? <>{row.current ? <><p>Current title: {row.current.title}</p><p>Current status: {workflowLabel(row.current)}{row.current.isDeleted ? " · Task deleted; not counted as completed" : ""} · Due {row.current.dueDate}</p><p>Assigned to: {row.current.assignee?.displayName || "Unknown"}{row.current.assignee?.isDeleted !== false ? " · Inactive or unavailable" : ""} · Task revision {row.current.revision}</p></> : <p>Current task metadata unavailable.</p>}<TaskLink /></> : <><p>Current name: {row.currentName || "Unavailable"} · Status: {row.currentStatus || "Unknown"}</p><button disabled={!row.downloadEligible} onClick={async () => { setDownloadError(""); try { await downloadDocument(row.documentId, authFetch); } catch (e) { setDownloadError(e.message); } }}>Download {row.capturedName || row.currentName || "Name unavailable"} · Document #{row.documentId} · Version {row.versionNumber ?? "unknown"}</button><p className={styles.muted}>Metadata availability does not verify the stored file or its contents.</p></>}
+src/pages\Management\ManagementViews.jsx:58:      {row.permissions?.canRemove && <button disabled={locked || state.loading} onClick={() => open(`${kind}-remove`, { ...row, page, includeRemoved: removed })}>Remove {kind === "actions" ? "action" : "evidence"} association #{row.id} · {row.capturedTitle || row.capturedName || "Name unavailable"}</button>}
+src/pages\Management\ManagementViews.jsx:66:  return <section className={styles.panel} aria-label="Retained management history"><h3>Retained history</h3><HistoryIntro>Follow the observation, responses, associations and management decisions in the order returned by the register.</HistoryIntro><ReadState state={state} /><HistoryTimeline>{state.data?.content.map(event => <SnapshotHistoryEntry key={event.id} event={event} title={label(event.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline><Pagination history data={state.data} page={page} setPage={setPage} label="management history" disabled={state.loading} /></section>;
+src/pages\Admin\CreateBudget\CreateBudget.jsx:74:      currencyNameById[rate.baseCurrencyId] || `#${rate.baseCurrencyId}`;
+src/pages\Admin\CreateBudget\CreateBudget.jsx:76:      currencyNameById[rate.quoteCurrencyId] || `#${rate.quoteCurrencyId}`;
+src/pages\Admin\CreateBudget\CreateBudget.jsx:77:    return `${base} → ${quote} | rate: ${rate.rate} | id: ${rate.id}`;
+src/pages\Admin\CreateBudget\CreateBudget.jsx:235:                value={form.projectId}
+src/pages\Admin\CreateBudget\CreateBudget.jsx:240:                  <option key={p.id} value={p.id}>
+src/pages\Admin\CreateBudget\CreateBudget.jsx:241:                    {p.projectName} (id: {p.id})
+src/pages\Admin\CreateBudget\CreateBudget.jsx:298:                value={form.localCurrencyId}
+src/pages\Admin\CreateBudget\CreateBudget.jsx:303:                  <option key={c.id} value={c.id}>
+src/pages\Admin\CreateBudget\CreateBudget.jsx:315:                value={form.localCurrencyToGbpId}
+src/pages\Admin\CreateBudget\CreateBudget.jsx:320:                  <option key={c.id} value={c.id}>
+src/pages\Admin\CreateBudget\CreateBudget.jsx:332:                value={form.reportingCurrencySekId}
+src/pages\Admin\CreateBudget\CreateBudget.jsx:337:                  <option key={c.id} value={c.id}>
+src/pages\Admin\CreateBudget\CreateBudget.jsx:349:                value={form.reportingCurrencyEurId}
+src/pages\Admin\CreateBudget\CreateBudget.jsx:354:                  <option key={c.id} value={c.id}>
+src/pages\Admin\CreateBudget\CreateBudget.jsx:373:                value={form.localExchangeRateId}
+src/pages\Admin\CreateBudget\CreateBudget.jsx:378:                  <option key={r.id} value={r.id}>
+src/pages\Admin\CreateBudget\CreateBudget.jsx:390:                value={form.localExchangeRateToGbpId}
+src/pages\Admin\CreateBudget\CreateBudget.jsx:395:                  <option key={r.id} value={r.id}>
+src/pages\Admin\CreateBudget\CreateBudget.jsx:407:                value={form.reportingExchangeRateSekId}
+src/pages\Admin\CreateBudget\CreateBudget.jsx:412:                  <option key={r.id} value={r.id}>
+src/pages\Admin\CreateBudget\CreateBudget.jsx:424:                value={form.reportingExchangeRateEurId}
+src/pages\Admin\CreateBudget\CreateBudget.jsx:429:                  <option key={r.id} value={r.id}>
+src/pages\Organizations\Organizations.js:91:    recordKey: `organisation-link-${selectedProjectId}-${editingId}`,
+src/pages\Organizations\Organizations.js:103:      const response = await fetch(`${BASE_URL}/api/project-organizations/${editingId}`, {
+src/pages\Organizations\Organizations.js:207:      const response = await fetch(`${BASE_URL}/api/project-organizations/${link.id}/assessment`, { headers: authHeaders, cache: "no-store" });
+src/pages\Organizations\Organizations.js:389:      organization: (link) => link?.organizationId == null ? null : organizationNames.get(String(link.organizationId)) || `Organization ${link.organizationId}`,
+src/pages\Organizations\Organizations.js:390:      status: (link) => link?.organizationStatusId == null ? null : statusNames.get(String(link.organizationStatusId)) || `Status ${link.organizationStatusId}`,
+src/pages\Organizations\Organizations.js:440:          <label>Filter by role<SearchableSelect value={filters.status} onChange={e => setFilters(v => ({ ...v, status: e.target.value }))}><option value="">All roles</option>{statusOptions.map(s => <option key={s.id} value={s.id}>{s.organizationStatusName}</option>)}</SearchableSelect></label>
+src/pages\Organizations\Organizations.js:455:            <MobileRecordDeck key={selectedProjectId} label="Organization" locked={editingId !== null || saving} creating={editingId === "new"}>
+src/pages\Organizations\Organizations.js:460:                key={link.id}
+src/pages\Organizations\Organizations.js:462:                isEditing={editingId === link.id}
+src/pages\Budgets\Budget\Budget.js:449:        fetch(`${BASE_URL}/api/cost-details/by-budget/${budget.id}`, {
+src/pages\Budgets\Budget\Budget.js:521:        (budget.projectId ? `Project ${budget.projectId}` : "Not specified");
+src/pages\Budgets\Budget\Budget.js:561:      workbook.title = `Budget ${budget.id}`;
+src/pages\Budgets\Budget\Budget.js:562:      workbook.subject = `Budget export for budget ${budget.id}`;
+src/pages\Budgets\Budget\Budget.js:593:      worksheet.getCell("A1").value = `Budget ${budget.id} Report`;
+src/pages\Budgets\Budget\Budget.js:687:        budget.revisionFamilyId ? `${budget.id} / Revision ${budget.revisionNumber} / ${budgetFinancialRole(budget)}` : budget.id,
+src/pages\Budgets\Budget\Budget.js:1078:        `Budget_${budget.id}`,
+src/pages\Budgets\Budget\Budget.js:1110:      const response = await fetch(`${BASE_URL}/api/budgets/${budget.id}/recalculate`, {
+src/pages\Budgets\Budget\Budget.js:1120:      const fresh = await fetch(`${BASE_URL}/api/budgets/${budget.id}`, { headers });
+src/pages\Budgets\Budget\Budget.js:1245:      const check = await fetch(`${BASE_URL}/api/budgets/${budget.id}`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
+src/pages\Budgets\Budget\Budget.js:1254:      const response = await fetch(`${BASE_URL}/api/budgets/${budget.id}`, {
+src/pages\Budgets\Budget\Budget.js:1317:        `${BASE_URL}/api/budgets/${budget.id}/submit`,
+src/pages\Budgets\Budget\Budget.js:1369:        `${BASE_URL}/api/budgets/${budget.id}/${action}`,
+src/pages\Budgets\Budget\Budget.js:1425:      const response = await fetch(`${BASE_URL}/api/budgets/${budget.id}`, {
+src/pages\Budgets\Budget\Budget.js:1529:              <FinancialReviewAttribution entityType="BUDGET" entityId={budget.id} status={lifecycleStatus} refreshKey={historyRefreshKey} />
+src/pages\Budgets\Budget\Budget.js:1632:                          <option key={c.id} value={c.id}>
+src/pages\Budgets\Budget\Budget.js:1654:                          <option key={r.id} value={r.id}>
+src/pages\Budgets\Budget\Budget.js:1688:                          <option key={r.id} value={r.id}>
+src/pages\Budgets\Budget\Budget.js:1722:                          <option key={r.id} value={r.id}>
+src/pages\Budgets\Budget\Budget.js:1817:      {currencyOpen && canEditBudget && <BudgetCurrencyDialog key={`currency-${savedBudget.id}`} budget={savedBudget} currencies={currencies} rates={exchangeRates}
+src/pages\Budgets\Budget\Budget.js:1818:        initialTargetId={budget.localCurrencyId} dirty={hasUnsavedChanges}
+src/pages\Budgets\Budget\Budget.js:1827:      {savedBudget.revisionFamilyId && <p>Revision {savedBudget.revisionNumber} · Family #{savedBudget.revisionFamilyId} · {budgetFinancialRole(savedBudget)}</p>}
+src/pages\Budgets\Budget\Budget.js:1830:      <BudgetPlanning key={`planning-${savedBudget.id}`} budget={savedBudget} refreshKey={historyRefreshKey} disabled={hasUnsavedChanges || childEditing || loading || submitting || Boolean(reviewAction)} onUpdated={(updated) => { setBudget(updated); setSavedBudget(updated); setHasUnsavedChanges(false); setHistoryRefreshKey((value) => value + 1); onUpdate?.(updated); }} />
+src/pages\Budgets\Budget\Budget.js:1831:      <RecordHistory recordName={budget.budgetName} entityType="BUDGET" entityId={budget.id} lifecycleStatus={lifecycleStatus} refreshKey={historyRefreshKey} />
+src/pages\Budgets\Budget\Budget.js:1832:      <FinancialDocuments recordName={budget.budgetName} entityType="BUDGET" entityId={savedBudget.id} lifecycleStatus={lifecycleStatus} refreshKey={historyRefreshKey} editingLocked={hasUnsavedChanges || loading || submitting || Boolean(reviewAction)} />
+src/pages\Budgets\Budget\Budget.js:1833:      {returnOpen && canReviewBudget && <ReturnReasonDialog key={budget.id}
+src/pages\Budgets\Budget\Budget.js:1834:        endpoint={`/api/budgets/${budget.id}/return`} recordLabel={namedReference("budget", budget.id, budget?.budgetName)}
+src/pages\Budgets\Budget\Budget.js:1849:            budgetId={budget.id}
+src/pages\Management\ManagementEditor.jsx:68:      {action === "actions" && <TaskPicker projectId={projectId} authFetch={authFetch} refresh={refresh} selected={draft.followUp} onSelect={task => update("followUp", task)} />}
+src/pages\Management\ManagementEditor.jsx:69:      {action === "evidence" && <EvidencePicker projectId={projectId} authFetch={authFetch} refresh={refresh} selected={draft.documentId} onSelect={id => update("documentId", id)} />}
+src/pages\Management\ManagementEditor.jsx:70:      {action === "resolve" && <><p>This records a management decision. It does not complete linked tasks or certify that the finding has been remedied.</p><DecisionSummary record={record} /><p>Task revisions reviewed for this decision: {Object.entries(form.manifest || {}).map(([id, revision]) => `#${id} (revision ${revision})`).join(", ") || "No active action links"}.</p>{dateInput("resolvedDate", "Resolution date", [record.observedDate, record.response?.responseDate, record.latestReview?.reviewDate].filter(Boolean).sort().at(-1))}{textArea("outstandingActionExplanation", record.requiresOutstandingActionExplanation ? "Outstanding-action explanation (required)" : "Outstanding-action explanation (optional)", record.requiresOutstandingActionExplanation)}</>}
+src/pages\Management\ManagementEditor.jsx:73:      {action.endsWith("-remove") && <p>Remove association #{form.link.id} · {form.link.capturedTitle || form.link.capturedName || "Name unavailable"}. Its history is retained; the linked task or document is not deleted.</p>}
+src/pages\Admin\CreateBankDetail\CreateBankDetail.jsx:170:                value={form.organizationId}
+src/pages\Admin\CreateBankDetail\CreateBankDetail.jsx:175:                  <option key={o.id} value={o.id}>
+src/pages\Admin\CreateBankDetail\CreateBankDetail.jsx:176:                    {o.organizationName} (id: {o.id})
+src/pages\Admin\CreateExchangeRate\CreateExchangeRate.jsx:341:                    value={baseId}
+src/pages\Admin\CreateExchangeRate\CreateExchangeRate.jsx:347:                      <option key={c.id} value={c.id}>
+src/pages\Admin\CreateExchangeRate\CreateExchangeRate.jsx:354:                      {fieldErrors.baseCurrencyId}
+src/pages\Admin\CreateExchangeRate\CreateExchangeRate.jsx:364:                    value={quoteId}
+src/pages\Admin\CreateExchangeRate\CreateExchangeRate.jsx:371:                        key={c.id}
+src/pages\Admin\CreateExchangeRate\CreateExchangeRate.jsx:372:                        value={c.id}
+src/pages\Admin\CreateExchangeRate\CreateExchangeRate.jsx:380:                      {fieldErrors.quoteCurrencyId}
+src/pages\Admin\CreateDocument\CreateDocument.jsx:176:                value={form.projectId}
+src/pages\Admin\CreateDocument\CreateDocument.jsx:181:                  <option key={p.id} value={p.id}>
+src/pages\Admin\CreateDocument\CreateDocument.jsx:182:                    {p.projectName} (id: {p.id})
+src/pages\Admin\CreateDocument\CreateDocument.jsx:198:                {categories.map((category) => <option key={category.id} value={category.id}>{category.label}</option>)}
+src/pages\Organizations\Organization\Organization.js:47:    authFetch(`${BASE_URL}/api/project-organizations/${link.id}/assessment`, { signal: controller.signal }).then(async response => {
+src/pages\Organizations\Organization\Organization.js:92:          <option key={o.id} value={o.id}>
+src/pages\Organizations\Organization\Organization.js:114:          <option key={s.id} value={s.id}>
+src/pages\Organizations\Organization\Organization.js:138:        {!isCreate && <Link to={`/organisation-assessments/${link.id}`} onClick={e => { if (!confirmDiscardUnsavedChanges()) e.preventDefault(); }}>Open assessment</Link>}
+src/pages\Organizations\Organization\Organization.js:155:        {!isCreate && showReviews && <div className={styles.reviewsPanel}><OrganisationReviews organizationId={link.organizationId} authFetch={authFetch} /></div>}
+src/pages\Organizations\Organization\Organization.js:159:        {showAddressDetails && <AddressDetails organizationId={link.organizationId} canManage={canManageAddresses} />}
+src/pages\Organizations\Organization\Organization.js:163:        {showBankDetails && <BankDetails organizationId={link.organizationId} canManage={canManageBankDetails} />}
+src/pages\Admin\CreateEmployee\CreateEmployee.jsx:344:              value={positionId}
+src/pages\Admin\CreateEmployee\CreateEmployee.jsx:379:                    {p.positionName ?? p.name ?? `Position #${id}`}
+src/pages\Admin\CreateEmployee\CreateEmployee.jsx:384:            <div className={styles.fieldError}>{fieldErrors.positionId}</div>
+src/pages\Admin\CreateCost\CreateCost.jsx:280:                    value={costDetails.costTypeId}
+src/pages\Admin\CreateCost\CreateCost.jsx:286:                      <option key={ct.id} value={ct.id}>
+src/pages\Admin\CreateCost\CreateCost.jsx:287:                        {ct.costTypeName} (id: {ct.id})
+src/pages\Admin\CreateCost\CreateCost.jsx:293:                      {fieldErrors.costTypeId}
+src/pages\Organizations\Organization\BankDetails.js:53:      const requests = [fetch(`${BASE_URL}/api/organizations/${organizationId}/bank-details`, { headers: authHeaders })];
+src/pages\Organizations\Organization\BankDetails.js:124:    recordKey: `bank-${organizationId}-${editingId}`,
+src/pages\Organizations\Organization\BankDetails.js:127:      const response = await request(`${BASE_URL}/api/organizations/${organizationId}/bank-details`, { headers: authHeaders, cache: "no-store" }, "Could not read the latest saved details.");
+src/pages\Organizations\Organization\BankDetails.js:136:      await request(`${BASE_URL}/api/bank-details/${editingId}`, { method: "PUT", headers: authHeaders, silentSuccess: true, body: JSON.stringify({ ...payload, bankId: editingId, organizationId: Number(organizationId) }) }, "Could not save changes.");
+src/pages\Organizations\Organization\BankDetails.js:141:  useUnsavedChange(`bank-details-${organizationId}`, editingId === "new" || autosave.dirty);
+src/pages\Organizations\Organization\BankDetails.js:162:        await request(`${BASE_URL}/api/organizations/${organizationId}/bank-details`,
+src/pages\Organizations\Organization\BankDetails.js:180:      await request(`${BASE_URL}/api/organizations/${organizationId}/bank-details/${selectedId}`,
+src/pages\Organizations\Organization\BankDetails.js:193:      await request(`${BASE_URL}/api/organizations/${organizationId}/bank-details/${id}`,
+src/pages\Organizations\Organization\BankDetails.js:239:      <div><div className={styles.title}>Bank details for organization #{organizationId}</div>
+src/pages\Organizations\Organization\BankDetails.js:242:        <SearchableSelect className={styles.select} value={selectedId} onChange={(event) => setSelectedId(event.target.value)}
+src/pages\Organizations\Organization\BankDetails.js:245:          {unlinkedOptions.map((value) => <option key={value.bankId} value={value.bankId}>#{value.bankId} — {formatBankDetailLabel(value)}</option>)}
+src/pages\Admin\CreatePaymentOrder\CreatePaymentOrder.jsx:173:                value={form.transactionId}
+src/pages\Admin\CreatePaymentOrder\CreatePaymentOrder.jsx:178:                  <option key={tx.id} value={tx.id}>
+src/pages\Admin\CreatePaymentOrder\CreatePaymentOrder.jsx:179:                    Transaction #{tx.id}
+src/pages\Admin\CreateRecipient\CreateRecipient.jsx:172:                value={form.organizationId}
+src/pages\Admin\CreateRecipient\CreateRecipient.jsx:177:                  <option key={o.id} value={o.id}>
+src/pages\Admin\CreateRecipient\CreateRecipient.jsx:178:                    {o.organizationName} (id: {o.id})
+src/pages\Admin\CreateRecipient\CreateRecipient.jsx:189:                value={form.paymentOrderId}
+src/pages\Admin\CreateRecipient\CreateRecipient.jsx:194:                  <option key={po.id} value={po.id}>
+src/pages\Admin\CreateRecipient\CreateRecipient.jsx:195:                    {po.paymentOrderDescription} (id: {po.id})
+src/pages\Admin\CreateSignature\CreateSignature.jsx:186:                value={form.signatureStatusId}
+src/pages\Admin\CreateSignature\CreateSignature.jsx:191:                  <option key={s.id} value={s.id}>
+src/pages\Admin\CreateSignature\CreateSignature.jsx:192:                    {s.name} (id: {s.id})
+src/pages\Admin\CreateSignature\CreateSignature.jsx:203:                value={form.employeeId}
+src/pages\Admin\CreateSignature\CreateSignature.jsx:208:                  <option key={e.id} value={e.id}>
+src/pages\Admin\CreateSignature\CreateSignature.jsx:209:                    {e.firstName} {e.lastName} (id: {e.id})
+src/pages\Admin\CreateSignature\CreateSignature.jsx:220:                value={form.paymentOrderId}
+src/pages\Admin\CreateSignature\CreateSignature.jsx:225:                  <option key={po.id} value={po.id}>
+src/pages\Admin\CreateSignature\CreateSignature.jsx:226:                    {po.paymentOrderDescription} (id: {po.id})
+src/pages\Admin\CreateOrganization\CreateOrganization.jsx:331:                    value={organizationDetails.addressId}
+src/pages\Admin\CreateOrganization\CreateOrganization.jsx:337:                      <option key={address.id} value={address.id}>
+src/pages\Admin\CreateOrganization\CreateOrganization.jsx:338:                        {addressLabel(address)} (id: {address.id})
+src/pages\Admin\CreateOrganization\CreateOrganization.jsx:345:                      {fieldErrors.addressId}
+src/pages\OrganisationAssessment\assessmentDrafts.js:7:    return `organisation-assessment-draft:${encodeURIComponent(claims.sub)}:${relationshipId}:${action}:${linkId || ""}`;
+src/pages\Organizations\Organization\AddressDetails.jsx:68:        fetch(`${BASE_URL}/api/organizations/${organizationId}/addresses`, {
+src/pages\Organizations\Organization\AddressDetails.jsx:158:    recordKey: `address-${organizationId}-${editingId}`,
+src/pages\Organizations\Organization\AddressDetails.jsx:161:      const response = await request(`${BASE_URL}/api/organizations/${organizationId}/addresses`, { headers: authHeaders, cache: "no-store" }, "Could not read the latest saved details.");
+src/pages\Organizations\Organization\AddressDetails.jsx:170:      await request(`${BASE_URL}/api/addresses/${editingId}`, { method: "PUT", headers: authHeaders, silentSuccess: true, body: JSON.stringify({ ...payload, id: editingId }) }, "Could not save changes.");
+src/pages\Organizations\Organization\AddressDetails.jsx:175:  useUnsavedChange(`address-details-${organizationId}`, editingId === "new" || autosave.dirty);
+src/pages\Organizations\Organization\AddressDetails.jsx:199:          `${BASE_URL}/api/organizations/${organizationId}/addresses`,
+src/pages\Organizations\Organization\AddressDetails.jsx:228:        `${BASE_URL}/api/organizations/${organizationId}/addresses/${selectedAddressId}`,
+src/pages\Organizations\Organization\AddressDetails.jsx:243:    setBusyAction(`primary-${addressId}`);
+src/pages\Organizations\Organization\AddressDetails.jsx:247:        `${BASE_URL}/api/organizations/${organizationId}/addresses/${addressId}/primary`,
+src/pages\Organizations\Organization\AddressDetails.jsx:263:    setBusyAction(`unlink-${addressId}`);
+src/pages\Organizations\Organization\AddressDetails.jsx:267:        `${BASE_URL}/api/organizations/${organizationId}/addresses/${addressId}`,
+src/pages\Organizations\Organization\AddressDetails.jsx:318:              {canManage && <button type="button" className={styles.iconCircleBtn} onClick={() => startEdit(address)} disabled={Boolean(editingId) || disabled} title="Edit address" aria-label={`Edit address ${address.id}`}><FiEdit /> Edit</button>}
+src/pages\Organizations\Organization\AddressDetails.jsx:319:              {canManage && !primary && <button type="button" className={styles.iconCircleBtn} onClick={() => makePrimary(address.id)} disabled={Boolean(editingId) || disabled} title="Make primary" aria-label={`Make address ${address.id} primary`}><FiStar /> Make primary</button>}
+src/pages\Organizations\Organization\AddressDetails.jsx:320:              {canManage && <button type="button" className={styles.unlinkBtn} onClick={() => unlink(address.id)} disabled={associations.length <= 1 || Boolean(editingId) || disabled} title={associations.length <= 1 ? "An organization must keep one address" : "Remove from organization"} aria-label={`Remove address ${address.id} from organization`}><FiLink /> Unlink</button>}
+src/pages\Organizations\Organization\AddressDetails.jsx:338:          <div className={styles.title}>Addresses for organization #{organizationId}</div>
+src/pages\Organizations\Organization\AddressDetails.jsx:344:            <SearchableSelect className={styles.select} value={selectedAddressId} onChange={(event) => setSelectedAddressId(event.target.value)} disabled={!availableOptions.length || Boolean(editingId) || Boolean(busyAction)} aria-label="Existing address">
+src/pages\Organizations\Organization\AddressDetails.jsx:346:              {availableOptions.map((address) => <option key={address.id} value={address.id}>#{address.id} — {formatAddressLabel(address)}</option>)}
+src/pages\OrganisationAssessment\AssessmentEditor.jsx:25:      {action === "evidence" && <><EvidencePicker projectId={projectId} authFetch={authFetch} refresh={refresh} selected={draft.documentId} onSelect={id => update("documentId", id)} /><label>Evidence purpose<select value={draft.purpose} onChange={e => update("purpose", e.target.value)}><option value="ASSESSMENT">Assessment</option><option value="SUPPORTING">Supporting material</option></select></label>{record?.state === "REVIEWED" && <p>Added after review — outside the recorded decision basis.</p>}</>}
+src/pages\Signatures\Signatures.js:189:          `${BASE_URL}/api/signatures/by-project/${projectId}`,
+src/pages\Signatures\Signatures.js:252:          `${BASE_URL}/api/payment-orders/project/${projectId}`,
+src/pages\Signatures\Signatures.js:296:          `Status #${s.id ?? s.signatureStatusId ?? s.signature_status_id}`,
+src/pages\Signatures\Signatures.js:319:            .join(" ") || `Employee #${e.id ?? e.employeeId ?? e.employee_id}`,
+src/pages\Signatures\Signatures.js:701:    if (!paymentOrder) return `PO#${id}`;
+src/pages\Signatures\Signatures.js:706:      ? `PO#${paymentOrder.id} — ${description}`
+src/pages\Signatures\Signatures.js:707:      : `PO#${paymentOrder.id}`;
+src/pages\Signatures\Signatures.js:849:        (selectedProjectId ? `Project ${selectedProjectId}` : "Not specified");
+src/pages\Signatures\Signatures.js:1041:      status: (s) => s?.signatureStatusId == null ? null : statusNames.get(String(s.signatureStatusId)) || `Status ${s.signatureStatusId}`,
+src/pages\Signatures\Signatures.js:1042:      employee: (s) => s?.employeeId == null ? null : employeeNames.get(String(s.employeeId)) || `Employee ${s.employeeId}`,
+src/pages\Signatures\Signatures.js:1230:            <MobileRecordDeck key={selectedProjectId} label="Signature" locked={editingId !== null || saving} creating={editingId === "new"}>
+src/pages\Signatures\Signatures.js:1235:                key={s.id}
+src/pages\Signatures\Signatures.js:1238:                isEditing={editingId === s.id}
+src/pages\Signatures\Signatures.js:1247:                selectionDisabled={editingId === s.id}
+src/pages\Recipients\Recipients.js:194:          `${BASE_URL}/api/recipients/by-project/${projectId}`,
+src/pages\Recipients\Recipients.js:257:          `${BASE_URL}/api/payment-orders/project/${projectId}`,
+src/pages\Recipients\Recipients.js:310:          (id != null ? `Org #${id}` : "");
+src/pages\Recipients\Recipients.js:648:              .map((id) => `Recipient #${id}`)
+src/pages\Recipients\Recipients.js:713:    if (!paymentOrder) return `PO#${id}`;
+src/pages\Recipients\Recipients.js:722:      ? `PO#${paymentOrder.id} — ${description}`
+src/pages\Recipients\Recipients.js:723:      : `PO#${paymentOrder.id}`;
+src/pages\Recipients\Recipients.js:790:        (selectedProjectId ? `Project ${selectedProjectId}` : "Not specified");
+src/pages\Recipients\Recipients.js:948:        const row = worksheet.addRow({recipientId: "TOTAL", organization: `${group.currency.name || "Currency"} (#${group.currency.id})`, amount: fundingExcel(group.amount)});
+src/pages\Recipients\Recipients.js:1018:      organization: (r) => r?.organizationId == null ? null : organizationNames.get(String(r.organizationId)) || `Organization ${r.organizationId}`,
+src/pages\Recipients\Recipients.js:1227:            <MobileRecordDeck key={selectedProjectId} label="Recipient" locked={editingId !== null || saving} creating={editingId === "new"}>
+src/pages\Recipients\Recipients.js:1232:                key={r.id}
+src/pages\Recipients\Recipients.js:1235:                isEditing={editingId === r.id}
+src/pages\Recipients\Recipients.js:1244:                selectionDisabled={editingId === r.id}
+src/pages\Recipients\Recipient\Recipient.js:57:      <div id={`recipient-${row.id}-${name}-error`} className={styles.fieldError}>{getFieldError(name)}</div>
+src/pages\Recipients\Recipient\Recipient.js:65:        aria-describedby={hasError(field) ? `recipient-${row.id}-${field}-error` : undefined}
+src/pages\Recipients\Recipient\Recipient.js:83:        aria-describedby={hasError("paymentOrderId") ? `recipient-${row.id}-paymentOrderId-error` : undefined}
+src/pages\Recipients\Recipient\Recipient.js:97:          <option key={po.id} value={po.id}>{namedReference("Payment order", po.id, po.paymentOrderDescription)}</option>
+src/pages\Recipients\Recipient\Recipient.js:109:        aria-describedby={hasError("organizationId") ? `recipient-${row.id}-organizationId-error` : undefined}
+src/pages\Recipients\Recipient\Recipient.js:123:          <option key={o.id} value={o.id}>
+src/pages\Recipients\Recipient\Recipient.js:124:            {o.label ?? `Org #${o.id}`}
+src/pages\Recipients\Recipient\Recipient.js:134:    return hit ? (hit.label ?? `Org #${hit.id}`) : (id ?? "-");
+src/pages\Recipients\Recipient\Recipient.js:147:      aria-label={isCreate ? "New recipient" : `Recipient ${row.id}`}
+src/pages\Recipients\Recipient\Recipient.js:148:      data-mobile-tile={isCreate ? "New recipient" : `Recipient #${row.id}`} ref={editorRef}
+src/pages\Recipients\Recipient\Recipient.js:155:      <div className={styles.mobileTitle}>{isCreate ? "New recipient" : `Recipient #${row.id}`}{locked && <span>Read-only · Booked</span>}</div>
+src/pages\Recipients\Recipient\Recipient.js:200:                aria-label={`Select recipient ${row.id}`}
+src/pages\Signatures\Signature\Signature.js:73:      <div id={`signature-${row.id}-${name}-error`} className={styles.fieldError}>{getFieldError(name)}</div>
+src/pages\Signatures\Signature\Signature.js:79:    "aria-describedby": hasError(name) ? `signature-${row.id}-${name}-error` : undefined,
+src/pages\Signatures\Signature\Signature.js:111:          <option key={po.id} value={String(po.id)}>
+src/pages\Signatures\Signature\Signature.js:134:          <option key={s.id} value={String(s.id)}>
+src/pages\Signatures\Signature\Signature.js:157:          <option key={e.id} value={String(e.id)}>
+src/pages\Signatures\Signature\Signature.js:232:                //the parent sends: selectionDisabled={editingId === s.id}
+src/pages\Signatures\Signature\Signature.js:257:                aria-label={`Select signature ${row.id}`}
+src/pages\Signatures\Signature\Signature.js:301:    <section data-mobile-tile={isCreate ? "New signature" : `Signature #${row.id}`} ref={editorRef} className={styles.compactCard} aria-label={isCreate ? "New signature" : `Signature ${row.id}`}>
+src/pages\Signatures\Signature\Signature.js:302:      <div className={styles.cardTitle}>{isCreate ? "New signature" : `Signature #${row.id}`}</div>
+src/pages\Signatures\Signature\Signature.js:321:      data-mobile-tile={isCreate ? "New signature" : `Signature #${row.id}`} ref={editorRef}
+src/pages\RegisterProject\RegisterProject.js:206:          const detail = await authFetch(`${BASE_URL}/api/projects/${projects[0].id}`);
+src/pages\RegisterProject\RegisterProject.js:265:        `${BASE_URL}/api/projects/${projectId}/cover-image`,
+src/pages\RegisterProject\RegisterProject.js:597:                    value={projectDetails.projectStatusId}
+src/pages\RegisterProject\RegisterProject.js:602:                      <option key={s.id} value={s.id}>
+src/pages\RegisterProject\RegisterProject.js:619:                    value={projectDetails.projectTypeId}
+src/pages\RegisterProject\RegisterProject.js:624:                      <option key={t.id} value={t.id}>
+src/pages\RegisterProject\RegisterProject.js:641:                    value={projectDetails.addressId}
+src/pages\RegisterProject\RegisterProject.js:646:                      <option key={a.id} value={a.id}>
+src/pages\RegisterProject\RegisterProject.js:671:                      value={projectDetails.partOfId}
+src/pages\RegisterProject\RegisterProject.js:676:                        <option key={p.id} value={p.id}>
+src/pages\Risks\Risks.jsx:18:const employeeName = person => person.displayName || [person.firstName, person.lastName].filter(Boolean).join(" ") || `Employee #${person.id}`;
+src/pages\Risks\Risks.jsx:26:const recoveryKey = (projectId, risk, action) => assessmentDraftKey(`risk-${projectId}-${risk?.id || "new"}`, action);
+src/pages\Risks\Risks.jsx:34:    <dt>Owner</dt><dd>{value.ownerName} (#{value.ownerEmployeeId})</dd>
+src/pages\Risks\Risks.jsx:52:        const res = await authFetch(`${endpoint}/${risk.id}/history?page=${page}&size=20`, { signal: controller.signal });
+src/pages\Risks\Risks.jsx:64:    {data && <><HistoryTimeline>{data.content.map(event => <SnapshotHistoryEntry key={event.id} event={event} title={({ CREATE: "Created", UPDATE: "Details changed", CLOSE: "Closed", REOPEN: "Reopened", DELETE: "Deleted", RESTORE: "Restored" })[event.action] || event.action} Snapshot={Snapshot} />)}</HistoryTimeline>
+src/pages\Risks\Risks.jsx:96:          <label>Responsible employee<SearchableSelect required value={draft.ownerEmployeeId} onChange={e => onDraft("ownerEmployeeId", e.target.value)}><option value="">Select an employee</option>
+src/pages\Risks\Risks.jsx:97:            {risk && !employees.some(person => String(person.id) === String(risk.ownerEmployeeId)) && <option value={risk.ownerEmployeeId}>{risk.ownerName} (retained owner)</option>}
+src/pages\Risks\Risks.jsx:98:            {employees.map(person => <option key={person.id} value={person.id}>{employeeName(person)}</option>)}
+src/pages\Risks\Risks.jsx:111:  const endpoint = `${BASE_URL}/api/projects/${projectId}/risks`;
+src/pages\Risks\Risks.jsx:128:  useUnsavedChange(`risk-${projectId}`, !!editor && (busy || blocked || editor.savedDraft !== JSON.stringify(editor.draft)));
+src/pages\Risks\Risks.jsx:188:    let url = risk ? `${endpoint}/${risk.id}` : endpoint;
+src/pages\Risks\Risks.jsx:231:      const res = await authFetch(`${endpoint}/${editor.risk.id}`, { signal: controller.signal });
+src/pages\Risks\Risks.jsx:242:      <label>Owner filter<SearchableSelect value={filters.ownerEmployeeId} disabled={locked} onChange={e => changeFilter("ownerEmployeeId", e.target.value)}><option value="">All owners</option>
+src/pages\Risks\Risks.jsx:243:        {employees.map(person => <option key={person.id} value={person.id}>{employeeName(person)}</option>)}
+src/pages\Risks\Risks.jsx:244:        {data?.content.filter((risk, index, rows) => !employees.some(person => String(person.id) === String(risk.ownerEmployeeId)) && rows.findIndex(other => other.ownerEmployeeId === risk.ownerEmployeeId) === index).map(risk => <option key={risk.ownerEmployeeId} value={risk.ownerEmployeeId}>{risk.ownerName} (retained owner)</option>)}
+src/pages\Risks\Risks.jsx:270:      <ul className={styles.list}>{data.content.map(risk => <li data-mobile-tile={risk.title} key={risk.id}>
+src/pages\Risks\Risks.jsx:285:    {history && <History key={history.id} risk={history} endpoint={endpoint} authFetch={authFetch} onClose={() => setHistory(null)} />}
+src/pages\Risks\Risks.jsx:293:    {selectedProjectId ? <Register key={selectedProjectId} projectId={selectedProjectId} authFetch={authFetch} /> : <p>Select a project to see its risk register.</p>}
+src/pages\Travel\travelApi.js:12:export const employeeName = employee => employee.displayName || [employee.firstName, employee.lastName].filter(Boolean).join(" ") || `Employee #${employee.id}`;
+src/pages\Results\ResultsEditor.jsx:13:  const state = useIndicatorRead(authFetch, `${BASE_URL}/api/documents/project/${projectId}`, refresh);
+src/pages\Results\ResultsEditor.jsx:16:    <div className={styles.documents}>{docs.map(d => <label key={d.id}><input type="checkbox" checked={selected.includes(d.id)} onChange={e => onChange(e.target.checked ? [...selected, d.id] : selected.filter(id => id !== d.id))} disabled={!selected.includes(d.id) && selected.length >= 20} /><DocumentLabel>{d.documentName || `Document #${d.id}`}</DocumentLabel> · Version {d.versionNumber ?? "unknown"} · #{d.id} · {d.status || "Unknown status"}</label>)}</div>
+src/pages\Results\ResultsEditor.jsx:70:    <h3 ref={editor}>{title}{result ? ` · ${result.basis?.name || indicator?.name || "Name unavailable"} · Report #${result.id}` : ""}</h3>
+src/pages\Results\ResultsEditor.jsx:94:        {action === "reuse" && <p>This explicitly replaces voided report #{result.id} using the current measurement basis and target.</p>}
+src/pages\Results\ResultsEditor.jsx:97:        <DocumentChoices authFetch={authFetch} projectId={projectId} selected={draft.documentIds || []} onChange={ids => change("documentIds", ids)} refresh={refresh} />
+src/pages\Results\ResultsEditor.jsx:100:      {action === "evidence" && <><DocumentChoices authFetch={authFetch} projectId={projectId} selected={draft.documentId ? [Number(draft.documentId)] : []} onChange={ids => change("documentId", ids.at(-1) || "")} refresh={refresh} /><input className={styles.srOnly} aria-label="Selected document ID" required value={draft.documentId || ""} readOnly /></>}
+src/pages\Results\Results.jsx:20:  const state = useIndicatorRead(authFetch, `${endpoint}/results/${result.id}/evidence?page=${page}&size=20`, refresh);
+src/pages\Results\Results.jsx:21:  return <section aria-label={`Evidence for report ${result.id}`}><ReadState state={state} />{error && <p role="alert">{error}</p>}
+src/pages\Results\Results.jsx:22:    {state.data?.content.map(e => <article data-mobile-tile="" className={styles.panel} key={e.id}>
+src/pages\Results\Results.jsx:23:      <strong><DocumentLabel>{e.capturedName || `Document #${e.documentId}`} · Version {e.versionNumber ?? "unknown"}</DocumentLabel></strong>
+src/pages\Results\Results.jsx:28:        {e.permissions?.canRemove && <button disabled={locked || state.loading} onClick={() => open("remove", result, { ...e, page })}>Remove evidence #{e.id} · {e.capturedName || "Name unavailable"}</button>}
+src/pages\Results\Results.jsx:39:    <h4>{indicatorName && `${indicatorName} · `}Report #{result.id} · {words(result.state)} · Through {result.asOfDate}</h4>
+src/pages\Results\Results.jsx:42:    {result.supersedesResultId && <p>Corrects report #{result.supersedesResultId}.</p>}{result.successorResultId && <p>Replaced by report #{result.successorResultId}.</p>}{result.replacesVoidedResultId && <p>Reuses the date of voided report #{result.replacesVoidedResultId}.</p>}
+src/pages\Results\Results.jsx:46:      {result.permissions?.canCorrect && <button disabled={locked} onClick={() => open("correct", result)}>Correct report #{result.id} · {indicatorName || "Name unavailable"}</button>}
+src/pages\Results\Results.jsx:47:      {result.permissions?.canVoid && <button disabled={locked} onClick={() => open("void", result)}>Void report #{result.id} · {indicatorName || "Name unavailable"}</button>}
+src/pages\Results\Results.jsx:48:      {result.permissions?.canAddEvidence && <button disabled={locked} onClick={() => open("evidence", result)}>Add evidence to #{result.id} · {indicatorName || "Name unavailable"}</button>}
+src/pages\Results\Results.jsx:58:  return <section aria-label="Retained indicator history"><h4>Retained decision history</h4><HistoryIntro>Review indicator changes and recorded reports, including corrections and voids. Historical measurement definitions and targets remain part of each report.</HistoryIntro><ReadState state={state} /><HistoryTimeline>{state.data?.content.map(e => <SnapshotHistoryEntry key={e.id} event={e} title={words(e.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline><Pagination history data={state.data} page={page} setPage={setPage} label="history" disabled={state.loading} /></section>;
+src/pages\Results\Results.jsx:70:  const inspected = useIndicatorRead(authFetch, inspectId ? `${endpoint}/results/${inspectId}` : null, refresh);
+src/pages\Results\Results.jsx:71:  const currentResult = useIndicatorRead(authFetch, form?.result ? `${endpoint}/results/${form.result.id}` : null, refresh);
+src/pages\Results\Results.jsx:72:  const currentEvidence = useIndicatorRead(authFetch, form?.action === "remove" ? `${endpoint}/results/${form.result.id}/evidence?page=${form.evidence.page}&size=20` : null, refresh);
+src/pages\Results\Results.jsx:99:    else if (action === "remove") url += `/results/${result.id}/evidence/${evidence.id}/remove`;
+src/pages\Results\Results.jsx:100:    else if (["correct", "void", "evidence"].includes(action)) url += `/results/${result.id}/${action}`;
+src/pages\Results\Results.jsx:119:    {form && <ResultsEditor form={form} setForm={setForm} indicator={indicator || form.indicator} authFetch={authFetch} projectId={projectId} busy={busy} refresh={refresh} blocked={!indicator || state.loading || !reports.data || reports.loading || currentResult.loading || currentEvidence.loading || reviewHistory.loading || (form.reviewRequired && !reviewHistory.data) || !allowed()} onCancel={() => setForm(null)} onSave={save} onReview={() => setForm(f => ({ ...f, expectedRevision: indicator.revision, reviewRequired: false, error: "" }))} />}
+src/pages\Results\Results.jsx:123:    <ReadState state={reports} />{indicator && reports.data?.content.map(result => <Report key={result.id} result={result} endpoint={endpoint} authFetch={authFetch} refresh={refresh} open={open} indicator={indicator} locked={locked} />)}{reports.data && !reports.data.content.length && <p>No reports match these filters.</p>}<Pagination data={reports.data} page={page} setPage={setPage} label="reports" disabled={reports.loading} />
+src/pages\Results\Results.jsx:129:  const endpoint = `${BASE_URL}/api/projects/${projectId}/indicators`;
+src/pages\Results\Results.jsx:143:  useUnsavedChange(`new-indicator-${projectId}`, indicatorDirty(form) || busy);
+src/pages\Results\Results.jsx:144:  const current = useIndicatorRead(authFetch, form?.indicator ? `${endpoint}/${form.indicator.id}` : null, refresh);
+src/pages\Results\Results.jsx:150:      const data = await authFetch(editing ? `${endpoint}/${form.indicator.id}` : endpoint, { method: editing ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, ...(editing ? { expectedRevision: form.expectedRevision } : {}) }) }).then(readIndicator);
+src/pages\Results\Results.jsx:159:    <ul className={styles.list}>{state.data?.content.map(i => <li key={i.id}><div className={styles.heading}><h3>{i.name}{i.isDeleted ? " · Deleted" : ""}</h3><button disabled={!!form || (selected != null && selected !== i.id)} onClick={() => setSelected(i.id)}>Open indicator #{i.id} · {i.name || "Name unavailable"}</button></div><p>{i.periodStart} through {i.periodEnd} · Target {i.targetValue} {i.unit}</p><ResultSummary summary={i.summary} unit={i.unit} direction={i.direction} /></li>)}</ul>
+src/pages\Results\Results.jsx:163:    {form && <ResultsEditor form={form} setForm={setForm} indicator={form.indicator} authFetch={authFetch} projectId={projectId} busy={busy} refresh={refresh} blocked={state.loading || current.loading || !(form.action === "edit" ? current.data?.permissions?.canEdit : state.data?.canCreate)} onSave={save} onCancel={() => setForm(null)} onReview={() => setForm(f => ({ ...f, ...(current.data ? { indicator: current.data, expectedRevision: current.data.revision } : {}), reviewRequired: false, error: "" }))} />}
+src/pages\Results\Results.jsx:164:    {selected && <IndicatorDetail editingRef={detailEditing} key={selected} id={selected} endpoint={endpoint} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} onClose={() => setSelected(null)} />}
+src/pages\Results\Results.jsx:171:  return <section className={styles.page}><h2>Project results & indicators</h2><p>Track user-reported measurements against defined targets. Each report covers the full period from its start through the reporting date. Repeated reports are never added together, and supporting documents do not certify outcomes.</p>{selectedProjectId ? <ResultsRegister key={selectedProjectId} projectId={selectedProjectId} authFetch={authFetch} /> : <p>Select a project to view its results.</p>}</section>;
+src/pages\OrganisationAssessment\OrganisationReviews.jsx:14:  const state = useManagementRead(authFetch, `${BASE_URL}/api/organizations/${organizationId}/assessments?page=${page}&size=20&includeDeleted=${deleted}`, refresh);
+src/pages\OrganisationAssessment\OrganisationReviews.jsx:18:    {state.data?.content.map(row => <article data-mobile-tile="" className={styles.panel} key={row.scope.relationshipId}><h4>{row.scope.projectName} · {row.scope.organizationStatusLabel}</h4><p>Relationship #{row.scope.relationshipId} · {row.state}{row.deleted ? " · Assessment deleted" : ""}{!row.scopeAvailable ? " · Scope unavailable" : ""}{row.reviewRequired ? " · Review required" : ""}</p><p>{decisionLabel(row.currentDecision?.decision)}</p>{row.currentDecision?.basis?.context && <p>At decision: {row.currentDecision.basis.context.projectName} · {row.currentDecision.basis.context.organizationName} · {row.currentDecision.basis.context.organizationStatusLabel}</p>}<Link to={`/organisation-assessments/${row.scope.relationshipId}`} onClick={e => { if (!confirmDiscardUnsavedChanges()) e.preventDefault(); }}>Open relationship assessment #{row.scope.relationshipId}</Link></article>)}
+src/pages\Admin\DeleteBudget\DeleteBudget.jsx:59:    return projectNameById[projectId] || `Project id: ${projectId}`;
+src/pages\Admin\DeleteBudget\DeleteBudget.jsx:64:    return currencyNameById[currencyId] || `Currency id: ${currencyId}`;
+src/pages\Admin\DeleteBudget\DeleteBudget.jsx:178:        `${BASE_URL}/api/budgets/${selectedBudget.id}`,
+src/pages\Admin\DeleteBudget\DeleteBudget.jsx:260:                    value={selectedBudgetId}
+src/pages\Admin\DeleteBudget\DeleteBudget.jsx:266:                      <option key={budget.id} value={budget.id}>
+src/pages\Admin\DeleteBudget\DeleteBudget.jsx:291:                        {selectedBudget.id}
+src/pages\Travel\Travel.jsx:26:  useUnsavedChange(`travel-${projectId}-${id}`, busy || draftIsDirty(form));
+src/pages\Travel\Travel.jsx:44:    const path = form.action === "edit" ? "" : kind ? `/${kind}/${form.link.id}/remove` : `/${form.action}`;
+src/pages\Travel\Travel.jsx:58:  const editor = form && <><TravelEditor key={form.action} form={form} setForm={setForm} projectId={projectId} authFetch={authFetch} refresh={refresh} busy={busy} blocked={blocked} onSave={save} onCancel={() => setForm(null)} onReview={() => setForm(f => ({ ...f, record, expectedRevision: record.revision, reviewRequired: false, error: "", draft: f.action === "actions" ? { ...f.draft, followUp: null } : f.draft }))} /><ReadState state={reviewHistory} /><ReadState state={removalPage} /></>;
+src/pages\Travel\Travel.jsx:61:    {record && <><h3>{record.purpose} · Travel request #{record.id}</h3>
+src/pages\Travel\Travel.jsx:77:    {(record || retainedRecord.current) && <TravelReport endpoint={endpoint} projectId={projectId} travel={record || retainedRecord.current} authFetch={authFetch} refresh={refresh} reload={reload} parentLocked={!record || !!form || busy || detail.loading} onActivityChange={setReportActive} />}
+src/pages\Travel\Travel.jsx:86:  const base = `${BASE_URL}/api/projects/${projectId}/travel-requests`;
+src/pages\Travel\Travel.jsx:96:  useUnsavedChange(`new-travel-${projectId}`, busy || draftIsDirty(form));
+src/pages\Travel\Travel.jsx:111:      <label>Traveller employee ID<input type="number" min="1" step="1" value={filters.travellerEmployeeId} onChange={e => change("travellerEmployeeId", e.target.value)} /></label>
+src/pages\Travel\Travel.jsx:115:    <ul className={styles.list}>{list.data?.content.map(record => <li key={record.id}><div className={styles.heading}><h3>{record.purpose}</h3><button disabled={!!form || busy || (selected != null && selected !== record.id)} onClick={() => setSelected(record.id)}>Open request #{record.id} · {record.purpose || "Name unavailable"}</button></div><TravelSummary record={record} /></li>)}</ul>
+src/pages\Travel\Travel.jsx:117:    {form && <TravelEditor form={form} setForm={setForm} projectId={projectId} authFetch={authFetch} refresh={refresh} busy={busy} blocked={list.loading || !list.data?.canCreate} onSave={create} onCancel={() => setForm(null)} onReview={() => setForm(f => ({ ...f, error: "", reviewRequired: false }))} />}
+src/pages\Travel\Travel.jsx:118:    {selected && <TravelDetail key={selected} id={selected} initialForm={initialEditor} base={base} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} onClose={() => { setSelected(null); setInitialEditor(null); }} />}
+src/pages\Travel\Travel.jsx:139:    {linked ? <><ReadState state={projects} />{!valid && <p role="alert">This travel link needs a valid project and request ID.</p>}{valid && projects.data && !available && <p role="alert">This project's travel is no longer available in the active project list. Refresh the schedule.</p>}{available && !matching && <><p>This request belongs to project #{projectId}, which differs from your current selection.</p><button onClick={() => { if (confirmDiscardUnsavedChanges()) setSelectedProjectId(projectId); }}>Select request's project</button><button onClick={() => { if (confirmDiscardUnsavedChanges()) navigate("/travel"); }}>View selected project's travel</button></>}{available && matching && <TravelRegister key={`${projectId}-${requestId}`} projectId={projectId} authFetch={authFetch} initialRequestId={requestId} />}</> : selectedProjectId ? <TravelRegister key={selectedProjectId} projectId={selectedProjectId} authFetch={authFetch} /> : <p>Select a project to view its travel requests.</p>}
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:56:        fullName || employee.email || `Employee #${id}`;
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:67:      (employeeId == null ? "Employee" : `Employee #${employeeId}`);
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:75:      const label = position.positionName || position.name || position.title || `Role #${id}`;
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:86:      (positionId == null ? "Unassigned" : `Role #${positionId}`);
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:100:        `Role #${position.id ?? position.positionId}`,
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:109:      (positionId == null ? "Unassigned" : `Role #${positionId}`);
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:130:    (organizationId == null ? "Organization" : `Organization #${organizationId}`);
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:148:        ? `Recipient #${recipient.id ?? recipient.recipientId}`
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:158:      (document.id == null ? "Document" : `Document #${document.id}`)
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:229:            fetch(`${BASE_URL}/api/projects/${projectId}/budget-planning-basis`, { headers, signal: controller.signal }).then(async response => { if (!response.ok) throw new Error("Planning basis unavailable"); return selectedPlanningBudgets(await response.json()); }),
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:230:            fetchList(`/api/transactions/project/${projectId}`),
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:231:            fetchList(`/api/payment-orders/project/${projectId}`),
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:232:            fetchList(`/api/recipients/by-project/${projectId}`),
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:233:            fetchList(`/api/signatures/by-project/${projectId}`),
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:234:            fetchList(`/api/documents/project/${projectId}`),
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:242:            fetchList(`/api/cost-details/by-budget/${budget.id ?? budget.budgetId}`).then((rows) => rows.map((row) => ({ ...row, reportingCurrencyLabel: `${currencyOptions.find((currency) => String(currency.id) === String(budget.reportingCurrencySekId))?.name || "Currency"} (#${budget.reportingCurrencySekId ?? "unknown"})` })))
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:304:            Current operational overview for {projectName || `project #${projectId}`}.
+src/pages\Project\ProjectSnapshot\ProjectSnapshot.jsx:397:                        <li key={participant.id}>
+src/pages\Admin\CreateUser\CreateUser.jsx:197:      const res = await authFetch(`${BASE_URL}/api/users/${employeeId}`, {
+src/pages\Admin\CreateUser\CreateUser.jsx:283:                    value={userDetails.employeeId}
+src/pages\Admin\CreateUser\CreateUser.jsx:288:                      <option key={e.id} value={e.id}>
+src/pages\Admin\CreateUser\CreateUser.jsx:289:                        {e.firstName || ""} {e.lastName || ""} (id: {e.id})
+src/pages\Admin\CreateUser\CreateUser.jsx:295:                      {fieldErrors.employeeId}
+src/pages\Admin\DeleteBankDetail\DeleteBankDetail.jsx:51:      `Organization id: ${organizationId}`
+src/pages\Admin\DeleteBankDetail\DeleteBankDetail.jsx:141:        `Are you sure you want to delete bank details for "${selectedBankDetail.bankName}" (id: ${selectedBankDetail.bankId})?`,
+src/pages\Admin\DeleteBankDetail\DeleteBankDetail.jsx:149:        `${BASE_URL}/api/bank-details/${selectedBankDetail.bankId}`,
+src/pages\Admin\DeleteBankDetail\DeleteBankDetail.jsx:238:                    value={selectedBankDetailId}
+src/pages\Admin\DeleteBankDetail\DeleteBankDetail.jsx:244:                      <option key={bankDetail.bankId} value={bankDetail.bankId}>
+src/pages\Admin\DeleteBankDetail\DeleteBankDetail.jsx:268:                        {selectedBankDetail.bankId}
+src/pages\Project\Project.js:1508:  useUnsavedChange(`project-links-${selectedProjectId}`, sectorBusy || uploadingCover);
+src/pages\Project\Project.js:1662:          `${BASE_URL}/api/projects/${selectedProjectId}`,
+src/pages\Project\Project.js:1860:          `${BASE_URL}/api/organizations/by-project/${projectId}/options`,
+src/pages\Project\Project.js:1991:        `${BASE_URL}/api/projects/${projectDetails.id}/cover-image`,
+src/pages\Project\Project.js:2168:        `${BASE_URL}/api/project-sectors/${link.id}`,
+src/pages\Project\Project.js:2240:        `${BASE_URL}/api/project-organizations/${projectOrgId}`,
+src/pages\Project\Project.js:2331:        `${BASE_URL}/api/employee-projects/${participantId}`,
+src/pages\Project\Project.js:2361:        `${BASE_URL}/api/projects/${projectDetails.id}`,
+src/pages\Project\Project.js:2622:          <ProjectCloseout key={selectedProjectId} projectId={selectedProjectId} />
+src/pages\Project\Project.js:2625:            projectId={selectedProjectId}
+src/pages\Project\Project.js:2824:              <ProjectClassification key={selectedProjectId} projectId={selectedProjectId} authFetch={authFetch} canEdit={canEditProject} onSaved={saved => setProjectDetails(previous => ({ ...previous, ...classificationValues(saved), operatingCountryCodes: saved.operatingCountryCodes, operatingCountries: saved.operatingCountries, assessmentSummary: saved.assessmentSummary }))} />
+src/pages\Project\Project.js:2955:                            <option key={status.id} value={status.id}>
+src/pages\Project\Project.js:2977:                            <option key={type.id} value={type.id}>
+src/pages\Project\Project.js:2999:                            <option key={address.id} value={address.id}>
+src/pages\Project\Project.js:3029:                              <option key={proj.id} value={proj.id}>
+src/pages\Project\Project.js:3241:                                  <li key={po.id} className={styles.orgRow}>
+src/pages\Project\Project.js:3252:                                    <Link to={`/organisation-assessments/${po.id}`} onClick={e => { if (!confirmDiscardUnsavedChanges()) e.preventDefault(); }}>Assessment</Link>
+src/pages\Project\Project.js:3272:                              value={selectedOrgId}
+src/pages\Project\Project.js:3279:                                  key={o.id ?? o.organizationId}
+src/pages\Project\Project.js:3280:                                  value={o.id ?? o.organizationId}
+src/pages\Project\Project.js:3290:                              value={selectedOrgStatusId}
+src/pages\Project\Project.js:3353:                                <li key={p.id} className={styles.orgRow}>
+src/pages\Project\Project.js:3384:                            value={selectedEmployeeId}
+src/pages\Project\Project.js:3401:                                `Employee ${e.id}`;
+src/pages\Project\Project.js:3404:                                <option key={e.id} value={e.id}>
+src/pages\OrganisationAssessment\OrganisationAssessment.jsx:31:    <details className={layout.disclosure}><summary>Record references</summary><p>History #{value.historyId} · Employee #{value.actor?.employeeId || "Unknown"}</p></details>
+src/pages\OrganisationAssessment\OrganisationAssessment.jsx:35:  const base = `${BASE_URL}/api/project-organizations/${relationshipId}/assessment`;
+src/pages\OrganisationAssessment\OrganisationAssessment.jsx:45:  useUnsavedChange(`organisation-assessment-${relationshipId}`, !!form);
+src/pages\OrganisationAssessment\OrganisationAssessment.jsx:96:    const path = ["create", "edit"].includes(action) ? "" : action === "evidence-remove" ? `/evidence/${form.link.id}/remove` : `/${action}`;
+src/pages\OrganisationAssessment\OrganisationAssessment.jsx:125:  const editor = form && <AssessmentEditor key={["create", "edit"].includes(form.action) ? "narrative" : form.action} form={form} setForm={setForm} projectId={projectId} authFetch={authFetch} refresh={refresh} localSaved={localSaved} busy={busy} blocked={blocked} reviewBlocked={reviewBlocked} onSave={body => save(body, ["create", "edit"].includes(form.action))} onDiscard={() => { clearAssessmentDraft(form.storageKey); setForm(null); reload(); }} onCancel={() => { if (!localSaved && JSON.stringify(form.draft) !== form.savedDraft && !confirmDiscardUnsavedChanges()) return; setForm(null); reload(); }} onReview={() => setForm(f => ({ ...f, record, expectedRevision: record?.revision, reviewRequired: false, error: "" }))} />;
+src/pages\OrganisationAssessment\OrganisationAssessment.jsx:128:    {data && <section className={layout.overview} aria-label="Organisation assessment scope"><ReviewAttribution status={record?.state} submission={record?.currentSubmission} approval={record?.currentDecision} approvalLabel="Reviewed by" /><h3>{data.scope.organizationName} · {data.scope.organizationStatusLabel}</h3><p>Project: {data.scope.projectName} (#{data.scope.projectId}) · Relationship #{relationshipId}</p><p className={layout.outcome}>{decisionLabel(record?.currentDecision?.decision)}</p>{record && <span className={`${styles.statusBadge} ${styles[`status${record.state}`] || ""}`}>{record.state}{record.deleted && " · Deleted"}</span>}{!data.scopeAvailable && <p>This relationship or one of its owners is unavailable. Retained assessment information is read-only.</p>}<Issues issues={data.issues} /><Issues issues={record?.reviewIssues} />{record?.reviewRequired && <p>Review required. The retained outcome remains recorded; withdraw, revise and resubmit to reaffirm the decision.</p>}{record && <p>This relationship’s project, organisation and role are fixed by assessment history, including after deletion. Create another relationship for a different scope.</p>}</section>}
+src/pages\OrganisationAssessment\OrganisationAssessment.jsx:136:      {record && <><label><input type="checkbox" disabled={!!form || busy} checked={removed} onChange={e => { setRemoved(e.target.checked); setEvidencePage(0); }} />Include removed evidence</label><ReadState state={evidence} onRetry={reload} retryLabel="Retry evidence" retryDisabled={busy} />{evidence.data?.content.map(row => <article className={layout.evidenceCard} key={row.id}><h4><DocumentLabel>{row.capturedName || `Document #${row.documentId}`} · Version {row.versionNumber ?? "unknown"}</DocumentLabel></h4><p>{label(row.purpose)} · {row.associationActive ? "Active link" : "Removed link"} · {label(row.availability)}</p>{record.currentDecision && <p>{row.includedInCurrentDecision ? "Included in current review" : row.associationActive ? "Added after review — outside the decision basis" : "Outside current review"}</p>}<p>Current name: {row.currentName || "Unavailable"} · Status: {row.currentStatus || "Unknown"}</p><p>Linked <Attribution at={row.linkedAt} actor={row.linkedBy} /></p>{row.removedAt && <p>Removed <Attribution at={row.removedAt} actor={row.removedBy} /> · {row.removalReason}</p>}<div className={styles.actions}><button disabled={!row.downloadEligible} onClick={async () => { setDownloadError(""); try { await downloadDocument(row.documentId, authFetch); } catch (error) { setDownloadError(error.message); } }}>Download document #{row.documentId} · {row.capturedName || row.currentName || "Name unavailable"}</button>{row.permissions?.canRemove && <button disabled={locked || evidence.loading} onClick={() => open("evidence-remove", row)}>Remove evidence #{row.id} · {row.capturedName || row.currentName || "Name unavailable"}</button>}</div></article>)}{evidence.data && !evidence.data.content.length && <p>No evidence on this page.</p>}<Pagination data={evidence.data} page={evidencePage} setPage={setEvidencePage} label="assessment evidence" disabled={!!form || busy || evidence.loading} /></>}
+src/pages\OrganisationAssessment\OrganisationAssessment.jsx:145:    <section className={layout.history} aria-label="Assessment history"><h3>Assessment history</h3><HistoryIntro>Newest first. Submissions, decisions, corrections and evidence changes remain attributed to their recorded actors.</HistoryIntro><ReadState state={history} onRetry={reload} retryLabel="Retry history" retryDisabled={busy} /><details className={layout.disclosure}><summary>Show assessment history</summary><HistoryTimeline>{history.data?.content.map(event => <SnapshotHistoryEntry key={event.id} event={event} title={label(event.action)} Snapshot={AssessmentSnapshot} />)}</HistoryTimeline><Pagination history data={history.data} page={historyPage} setPage={setHistoryPage} label="assessment history" disabled={history.loading || busy} /></details></section>
+src/pages\OrganisationAssessment\OrganisationAssessment.jsx:154:  const scope = useManagementRead(authFetch, `${BASE_URL}/api/project-organizations/${relationshipId}/assessment`, scopeRefresh);
+src/pages\OrganisationAssessment\OrganisationAssessment.jsx:159:    {!sameProject && scope.data && <p>This assessment belongs to {scope.data.scope.projectName} (#{projectId}), not the selected project. {available ? <button onClick={() => setSelectedProjectId(String(projectId))}>Select this project to open assessment</button> : "Its project is unavailable in the selector; retained information follows below."}</p>}
+src/pages\OrganisationAssessment\OrganisationAssessment.jsx:160:    {scope.data && (sameProject || !available) && <OrganisationAssessmentPanel key={relationshipId} relationshipId={relationshipId} authFetch={authFetch} />}
+src/pages\Admin\DeleteAddress\DeleteAddress.jsx:112:        `Are you sure you want to delete address "${formatAddressLine(selectedAddress)}" (id: ${selectedAddress.id})?`,
+src/pages\Admin\DeleteAddress\DeleteAddress.jsx:120:        `${BASE_URL}/api/addresses/${selectedAddress.id}`,
+src/pages\Admin\DeleteAddress\DeleteAddress.jsx:205:                    value={selectedAddressId}
+src/pages\Admin\DeleteAddress\DeleteAddress.jsx:211:                      <option key={address.id} value={address.id}>
+src/pages\Admin\DeleteAddress\DeleteAddress.jsx:212:                        {formatAddressLine(address)} | Id: {address.id}
+src/pages\Admin\DeleteAddress\DeleteAddress.jsx:236:                        {selectedAddress.id}
+src/pages\Travel\TravelViews.jsx:16:    <p>{record.traveller?.displayName || `Employee #${record.travellerEmployeeId}`} · {record.destination}</p>
+src/pages\Travel\TravelViews.jsx:28:    <h4>{title} #{decision.id}</h4><Attribution at={decision.recordedAt} actor={decision.actor} />
+src/pages\Travel\TravelViews.jsx:29:    {decision.actor?.employeeName && <p>Employee: {decision.actor.employeeName} (#{decision.actor.employeeId})</p>}
+src/pages\Travel\TravelViews.jsx:40:    {state.data?.content.map(row => <article data-mobile-tile="" className={styles.panel} key={row.id}>
+src/pages\Travel\TravelViews.jsx:41:      <h4>{kind === "actions" ? `Follow-up #${row.followUpId} · ${row.capturedTitle}` : <DocumentLabel>{`${row.capturedName || `Document #${row.documentId}`} · Version ${row.versionNumber ?? "unknown"}`}</DocumentLabel>}</h4>
+src/pages\Travel\TravelViews.jsx:43:      {approved && <p><strong>{reportMode ? (row.includedInCurrentAcceptance ? "Included in accepted report submission" : row.associationActive ? "Late association — outside the accepted report" : "Outside the current accepted report") : row.includedInCurrentApproval ? "Included in approved submission" : row.associationActive ? "Added after approval — outside the approved submission" : "Outside the current approved submission"}</strong></p>}{row.changedSinceSubmission && <p>{reportMode ? "Task changed since report submission. This does not reopen the report or complete a task." : "Task changed since submission. This does not withdraw travel approval."}</p>}{kind === "actions" ? <>{row.current ? <><p>Current title: {row.current.title}</p><p>Current status: {workflowLabel(row.current)}{row.current.isDeleted ? " · Task deleted; not counted as completed" : ""} · Due {row.current.dueDate}</p><p>Assigned to: {row.current.assignee?.displayName || "Unknown"}{row.current.assignee?.isDeleted !== false ? " · Inactive or unavailable" : ""} · Task revision {row.current.revision}</p></> : <p>Current task metadata unavailable.</p>}<TaskLink /></> : <><p>Current name: {row.currentName || "Unavailable"} · Status: {row.currentStatus || "Unknown"}</p><button disabled={!row.downloadEligible} onClick={async () => { setDownloadError(""); try { await downloadDocument(row.documentId, authFetch); } catch (e) { setDownloadError(e.message); } }}>Download {row.capturedName || row.currentName || "Name unavailable"} · Document #{row.documentId} · Version {row.versionNumber ?? "unknown"}</button><p className={styles.muted}>Metadata availability does not verify the stored file or its contents.</p></>}
+src/pages\Travel\TravelViews.jsx:45:      {row.permissions?.canRemove && <button disabled={locked || state.loading} onClick={() => open(`${kind}-remove`, { ...row, page, includeRemoved: removed })}>Remove {kind === "actions" ? "action" : "evidence"} association #{row.id} · {row.capturedTitle || row.capturedName || "Name unavailable"}</button>}
+src/pages\Travel\TravelViews.jsx:54:  return <section className={styles.panel} aria-label="Retained travel history"><h3>Travel history</h3><p className={styles.muted}>Newest first. Earlier plans and decisions remain available when a request is returned, changed or cancelled.</p><ReadState state={state} /><HistoryTimeline>{state.data?.content.map(event => <SnapshotHistoryEntry key={event.id} event={event} title={historyActions[event.action] || label(event.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline><Pagination history data={state.data} page={page} setPage={setPage} label="travel history" disabled={state.loading} /></section>;
+src/pages\Admin\CreateTransaction\CreateTransaction.jsx:243:                value={form.organizationId}
+src/pages\Admin\CreateTransaction\CreateTransaction.jsx:248:                  <option key={o.id} value={o.id}>
+src/pages\Admin\CreateTransaction\CreateTransaction.jsx:249:                    {o.organizationName} (id: {o.id})
+src/pages\Admin\CreateTransaction\CreateTransaction.jsx:260:                value={form.projectId}
+src/pages\Admin\CreateTransaction\CreateTransaction.jsx:265:                  <option key={p.id} value={p.id}>
+src/pages\Admin\CreateTransaction\CreateTransaction.jsx:266:                    {p.projectName} (id: {p.id})
+src/pages\Admin\CreateTransaction\CreateTransaction.jsx:277:                value={form.budgetId}
+src/pages\Admin\CreateTransaction\CreateTransaction.jsx:282:                  <option key={b.id} value={b.id}>
+src/pages\Admin\CreateTransaction\CreateTransaction.jsx:294:                value={form.financierOrganizationId}
+src/pages\Admin\CreateTransaction\CreateTransaction.jsx:299:                  <option key={o.id} value={o.id}>
+src/pages\Admin\CreateTransaction\CreateTransaction.jsx:300:                    {o.organizationName} (id: {o.id})
+src/pages\Admin\CreateTransaction\CreateTransaction.jsx:311:                value={form.transactionStatusId}
+src/pages\Admin\CreateTransaction\CreateTransaction.jsx:316:                  <option key={s.id} value={s.id}>
+src/pages\Admin\CreateTransaction\CreateTransaction.jsx:317:                    {s.transactionStatusName} (id: {s.id})
+src/pages\Project\Memos\Memos.jsx:48:  `Emp #${e.id}`;
+src/pages\Project\Memos\Memos.jsx:51:  p.positionName ?? p.position_name ?? p.name ?? `Position #${p.id}`;
+src/pages\Project\Memos\Memos.jsx:71:  const memoSwipes = useSwipeNavigation({ enabled: isPhone && editingId === null, route: `${selectedProjectId}:${activeMemoIndex}`, onSwipe: moveMemo });
+src/pages\Project\Memos\Memos.jsx:98:    return e ? empLabel(e) : `Emp #${id}`;
+src/pages\Project\Memos\Memos.jsx:104:    return p ? posLabel(p) : `Pos #${id}`;
+src/pages\Project\Memos\Memos.jsx:304:        <option key={p.id} value={p.id}>
+src/pages\Project\Memos\Memos.jsx:319:        <option key={e.id} value={e.id}>
+src/pages\Project\Memos\Memos.jsx:362:        <div key={m.id} className={styles.memoCard}>
+src/pages\Project\Memos\Memos.jsx:376:                    value={drafts[m.id]?.positionId}
+src/pages\Project\Memos\Memos.jsx:383:                    value={drafts[m.id]?.employeeId}
+src/pages\Project\Memos\Memos.jsx:462:                value={drafts["new"]?.positionId}
+src/pages\Project\Memos\Memos.jsx:469:                value={drafts["new"]?.employeeId}
+src/pages\Statistics\Statistics.jsx:242:      const name = sectorNameMap.get(sectorId) || `Sector ${sectorId}`;
+src/pages\Statistics\Statistics.jsx:311:        : projectTypeNameMap.get(typeId) || `Type ${typeId}`;
+src/pages\Statistics\Statistics.jsx:392:        : projectStatusNameMap.get(statusId) || `Status ${statusId}`;
+src/pages\Statistics\Statistics.jsx:572:                          key={`cell-${entry.sectorId}`}
+src/pages\Transactions\Transactions.js:224:          `${BASE_URL}/api/transactions/project/${projectId}`,
+src/pages\Transactions\Transactions.js:317:          `${BASE_URL}/api/budgets/project/${selectedProjectId}`,
+src/pages\Transactions\Transactions.js:330:              `${BASE_URL}/api/cost-details/by-budget/${b.id}`,
+src/pages\Transactions\Transactions.js:338:              `Failed to load cost details for budget ${b.id}:`,
+src/pages\Transactions\Transactions.js:574:        `${BASE_URL}/api/transactions/${tx.id}/submit`,
+src/pages\Transactions\Transactions.js:625:        `${BASE_URL}/api/transactions/${tx.id}/${action}`,
+src/pages\Transactions\Transactions.js:742:          `Organization ${organizationId}`
+src/pages\Transactions\Transactions.js:748:        return projectNamesById.get(String(projectId)) || `Project ${projectId}`;
+src/pages\Transactions\Transactions.js:753:        return budgetLabelsById.get(String(budgetId)) || `Budget ${budgetId}`;
+src/pages\Transactions\Transactions.js:760:          `Organization ${organizationId}`
+src/pages\Transactions\Transactions.js:766:        return statusNamesById.get(String(statusId)) || `Status ${statusId}`;
+src/pages\Transactions\Transactions.js:1154:            `${BASE_URL}/api/cost-allocations/transaction/${transaction.id}`,
+src/pages\Transactions\Transactions.js:1165:                `Failed to load allocations for transaction ${transaction.id}.`,
+src/pages\Transactions\Transactions.js:1194:          ? `${description || "No description"} (CD#${costDetail.costDetailId})`
+src/pages\Transactions\Transactions.js:1195:          : `Cost Detail #${costDetailId}`;
+src/pages\Transactions\Transactions.js:1451:              allocation.id != null ? `A#${allocation.id}` : "↳";
+src/pages\Transactions\Transactions.js:1491:            `Allocated total for transaction ${transaction.id}`;
+src/pages\Transactions\Transactions.js:1757:            <MobileRecordDeck key={selectedProjectId} label="Transaction" locked={editingId !== null || saving} creating={editingId === "new"}>
+src/pages\Transactions\Transactions.js:1763:                key={tx.id}
+src/pages\Transactions\Transactions.js:1766:                isEditing={editingId === tx.id}
+src/pages\Transactions\Transactions.js:1775:                selectionDisabled={editingId === tx.id}
+src/pages\Transactions\Transactions.js:1786:                expanded={expandedTxId === tx.id}
+src/pages\Transactions\Transactions.js:1799:                isSubmittingLifecycle={submittingTxId === tx.id}
+src/pages\Transactions\Transactions.js:1803:                isReviewingLifecycle={reviewingTxId === tx.id}
+src/pages\Transactions\Transactions.js:1810:                    const response = await fetch(`${BASE_URL}/api/transactions/${tx.id}`, { headers: authHeaders, cache: "no-store" });
+src/pages\Admin\DeleteCurrency\DeleteCurrency.jsx:104:        `Are you sure you want to delete currency "${selectedCurrency.name}" (id: ${selectedCurrency.id})?`,
+src/pages\Admin\DeleteCurrency\DeleteCurrency.jsx:112:        `${BASE_URL}/api/currencies/${selectedCurrency.id}`,
+src/pages\Admin\DeleteCurrency\DeleteCurrency.jsx:197:                    value={selectedCurrencyId}
+src/pages\Admin\DeleteCurrency\DeleteCurrency.jsx:203:                      <option key={currency.id} value={currency.id}>
+src/pages\Admin\DeleteCurrency\DeleteCurrency.jsx:205:                        {currency.id}
+src/pages\Admin\DeleteCurrency\DeleteCurrency.jsx:229:                        {selectedCurrency.id}
+src/pages\Admin\DeleteExchangeRate\DeleteExchangeRate.jsx:59:    return currencyNameById[currencyId] || `Currency id: ${currencyId}`;
+src/pages\Admin\DeleteExchangeRate\DeleteExchangeRate.jsx:157:        `Are you sure you want to delete exchange rate "${baseLabel} -> ${quoteLabel}" (id: ${selectedExchangeRate.id})?`,
+src/pages\Admin\DeleteExchangeRate\DeleteExchangeRate.jsx:165:        `${BASE_URL}/api/exchange-rates/${selectedExchangeRate.id}`,
+src/pages\Admin\DeleteExchangeRate\DeleteExchangeRate.jsx:257:                    value={selectedExchangeRateId}
+src/pages\Admin\DeleteExchangeRate\DeleteExchangeRate.jsx:263:                      <option key={exchangeRate.id} value={exchangeRate.id}>
+src/pages\Admin\DeleteExchangeRate\DeleteExchangeRate.jsx:268:                        {exchangeRate.id}
+src/pages\Admin\DeleteExchangeRate\DeleteExchangeRate.jsx:292:                        {selectedExchangeRate.id}
+src/pages\Travel\TravelSchedule.jsx:60:    navigate(`/travel?projectId=${row.project.id}&requestId=${row.id}`, { state: { scheduleUrl: `${location.pathname}${location.search}` } });
+src/pages\Travel\TravelSchedule.jsx:70:        <label>Schedule project<SearchableSelect value={draft.projectId} onChange={e => change("projectId", e.target.value)}><option value="">All active projects</option>{draft.projectId && !projects.data?.some(p => String(p.id) === draft.projectId) && <option value={draft.projectId}>Project #{draft.projectId} (not in current lookup)</option>}{projects.data?.map(p => <option key={p.id} value={p.id}>{p.projectName || p.name}</option>)}</SearchableSelect></label>
+src/pages\Travel\TravelSchedule.jsx:72:        <label>Traveller employee ID<input type="number" min="1" step="1" value={draft.travellerEmployeeId} onChange={e => change("travellerEmployeeId", e.target.value)} /></label>
+src/pages\Travel\TravelSchedule.jsx:80:    {lookupOpen && <section className={styles.panel} aria-label="Traveller lookup"><p>Travellers represented in the applied date, project and state filters. Selecting one fills the employee ID; apply the filters to use it. Your selected ID is kept even if it is outside this lookup.</p><ReadState state={people} /><ul className={styles.list}>{people.data?.content.map(person => <li key={person.employeeId}>{person.displayName} · Employee #{person.employeeId}{!person.active && " · Inactive traveller"} <button onClick={() => change("travellerEmployeeId", String(person.employeeId))}>Select employee #{person.employeeId} · {person.displayName || "Name unavailable"}</button></li>)}</ul>{people.data && !people.data.content.length && <p>No travellers on this lookup page.</p>}<Pages data={people.data} loading={people.loading} onPage={setLookupPage} name="travellers" /></section>}
+src/pages\Travel\TravelSchedule.jsx:86:      <ul className={styles.list}>{data.content.map(row => <li key={row.id}>
+src/pages\Travel\TravelSchedule.jsx:87:        <div className={styles.heading}><h3>{row.purpose}</h3><button disabled={result.loading} onClick={() => open(row)}>Open travel request #{row.id} · {row.purpose || "Name unavailable"}</button></div>
+src/pages\Travel\TravelSchedule.jsx:88:        <p>{row.project.name} · Project #{row.project.id}</p>
+src/pages\Travel\TravelReport.jsx:23:  useUnsavedChange(`travel-report-${projectId}-${travel.id}`, busy || draftIsDirty(form));
+src/pages\Travel\TravelReport.jsx:44:    const path = ["create", "edit"].includes(action) ? "" : kind ? `/${kind}/${form.link.id}/remove` : `/${action}`;
+src/pages\Travel\TravelReport.jsx:59:  const editor = form && <><TravelReportEditor key={form.action} form={form} setForm={setForm} endpoint={travelEndpoint} projectId={projectId} authFetch={authFetch} refresh={refresh} today={data?.today} busy={busy} blocked={blocked} reviewRequired={reviewRequired} reviewBlocked={reviewBlocked} onSave={save} onCancel={() => setForm(null)} onReview={() => setForm(f => ({ ...f, record, expectedRevision: record?.revision, expectedTravelRevision: data.travelRevision, reviewRequired: false, error: "", draft: f.action === "actions" ? { ...f.draft, followUp: null } : f.draft }))} /><ReadState state={history} /><ReadState state={removal} /></>;
+src/pages\Project\ImageZoomModal\ImageZoomModal.jsx:174:            <div id={captionId} className={styles.caption}>{caption}</div>
+src/pages\Travel\TravelReportViews.jsx:12:    <p><strong>{basis.kind === "RECORDED_APPROVAL" ? `Recorded approval #${basis.approvalId}` : "Unapproved plan observation"}</strong></p>
+src/pages\Travel\TravelReportViews.jsx:13:    <dl className={styles.snapshot}><dt>Traveller</dt><dd>{basis.traveller?.displayName} (#{basis.traveller?.employeeId})</dd><dt>Purpose</dt><dd>{basis.purpose}</dd><dt>Destination</dt><dd>{basis.destination}</dd><dt>Captured planned dates</dt><dd>{basis.departureDate} through {basis.returnDate}</dd></dl>
+src/pages\Travel\TravelReportViews.jsx:28:    <h4>{title} #{decision.id}</h4><Attribution at={decision.recordedAt} actor={decision.actor} />
+src/pages\Travel\TravelReportViews.jsx:29:    {decision.actor?.employeeName && <p>Employee: {decision.actor.employeeName} (#{decision.actor.employeeId})</p>}
+src/pages\Travel\TravelReportViews.jsx:41:    <ReadState state={state} /><HistoryTimeline>{state.data?.content?.map(event => <SnapshotHistoryEntry key={event.id} event={event} title={label(event.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline>
+src/pages\Travel\TravelReportViews.jsx:53:    <p>Selected basis: {value === "" ? "None selected" : value === "unapproved" ? "Unapproved plan observation" : `Recorded approval #${value}`}</p>
+src/pages\Travel\TravelReportViews.jsx:54:    <ReadState state={state} />{approvals.map(event => <article key={event.id} className={styles.panel}>
+src/pages\Travel\TravelReportViews.jsx:55:      <label><input type="radio" name={basisGroup} checked={String(value) === String(event.id)} onChange={() => onChange(String(event.id))} />Use retained approval #{event.id}</label><Attribution at={event.occurredAt} actor={event.actor} />
+src/pages\Travel\TravelReportViews.jsx:56:      <details><summary>Inspect retained approval #{event.id}</summary><HistorySnapshot value={event.after} /></details>
+src/pages\Admin\DeleteCostType\DeleteCostType.jsx:100:        `Are you sure you want to delete cost type "${selectedCostType.costTypeName}" (id: ${selectedCostType.id})?`,
+src/pages\Admin\DeleteCostType\DeleteCostType.jsx:108:        `${BASE_URL}/api/cost-types/${selectedCostType.id}`,
+src/pages\Admin\DeleteCostType\DeleteCostType.jsx:195:                    value={selectedCostTypeId}
+src/pages\Admin\DeleteCostType\DeleteCostType.jsx:201:                      <option key={costType.id} value={costType.id}>
+src/pages\Admin\DeleteCostType\DeleteCostType.jsx:202:                        {costType.costTypeName} (id: {costType.id})
+src/pages\Admin\DeleteCostType\DeleteCostType.jsx:226:                        {selectedCostType.id}
+src/pages\Admin\DeleteEmployee\DeleteEmployee.jsx:99:        `Are you sure you want to delete employee "${selectedEmployee.firstName} ${selectedEmployee.lastName}" (id: ${selectedEmployee.id})?`,
+src/pages\Admin\DeleteEmployee\DeleteEmployee.jsx:107:        `${BASE_URL}/api/employees/${selectedEmployee.id}`,
+src/pages\Admin\DeleteEmployee\DeleteEmployee.jsx:192:                    value={selectedEmployeeId}
+src/pages\Admin\DeleteEmployee\DeleteEmployee.jsx:198:                      <option key={employee.id} value={employee.id}>
+src/pages\Admin\DeleteEmployee\DeleteEmployee.jsx:200:                        {employee.id} - position id:{" "}
+src/pages\Admin\DeleteEmployee\DeleteEmployee.jsx:225:                        {selectedEmployee.id}
+src/pages\Travel\TravelEditor.jsx:28:      {editing && <><ReadState state={employees} /><label>Traveller<SearchableSelect required value={draft.travellerEmployeeId} onChange={e => update("travellerEmployeeId", e.target.value)}><option value="">Select an employee</option>{record?.traveller && !people.some(p => p.id === record.travellerEmployeeId) && <option value={record.travellerEmployeeId}>{record.traveller.displayName} (retained traveller)</option>}{people.map(p => <option key={p.id} value={p.id}>{employeeName(p)}</option>)}</SearchableSelect></label>
+src/pages\Travel\TravelEditor.jsx:32:      {["submit", "approve"].includes(action) && <>{text("note", action === "approve" ? "Approval note" : "Submission note (optional)", action === "approve")}<p>{action === "approve" ? `Approve submission #${record.currentSubmission.id}. Another independent person must approve: the traveller, creator and latest submitter cannot approve, including as ADMIN.` : "Submitting freezes the trip details and current links until a decision is made."}</p></>}
+src/pages\Travel\TravelEditor.jsx:33:      {action === "return" && <p>Return submission #{record.currentSubmission.id} for changes. This grants no travel approval.</p>}
+src/pages\Travel\TravelEditor.jsx:34:      {action === "withdraw-approval" && <p>Withdraw approval #{record.currentApproval.id}. Earlier approval stays in history; changes require resubmission and a new approval.</p>}
+src/pages\Travel\TravelEditor.jsx:38:      {action === "actions" && <><label>Follow-up purpose<select value={draft.actionPurpose} onChange={e => update("actionPurpose", e.target.value)}><option value="PREPARATION">Preparation</option><option value="REPORTING">Reporting</option></select></label><TaskPicker projectId={projectId} authFetch={authFetch} refresh={refresh} selected={draft.followUp} onSelect={value => update("followUp", value)} /></>}
+src/pages\Travel\TravelEditor.jsx:39:      {action === "evidence" && <EvidencePicker projectId={projectId} authFetch={authFetch} refresh={refresh} selected={draft.documentId} onSelect={value => update("documentId", value)} />}
+src/pages\Travel\TravelEditor.jsx:41:      {action.endsWith("-remove") && <p>Remove association #{form.link.id} · {form.link.capturedTitle || form.link.capturedName || "Name unavailable"}. The task or document and retained association history are preserved.</p>}
+src/pages\Admin\DeleteCost\DeleteCost.jsx:45:    return costTypeNameById[costTypeId] || `Cost type id: ${costTypeId}`;
+src/pages\Admin\DeleteCost\DeleteCost.jsx:132:        `Are you sure you want to delete cost "${selectedCost.costName}" (id: ${selectedCost.id})?`,
+src/pages\Admin\DeleteCost\DeleteCost.jsx:139:      const res = await authFetch(`${BASE_URL}/api/costs/${selectedCost.id}`, {
+src/pages\Admin\DeleteCost\DeleteCost.jsx:216:                    value={selectedCostId}
+src/pages\Admin\DeleteCost\DeleteCost.jsx:222:                      <option key={cost.id} value={cost.id}>
+src/pages\Admin\DeleteCost\DeleteCost.jsx:224:                        {getCostTypeLabel(cost.costTypeId)} | Id: {cost.id}
+src/pages\Admin\DeleteCost\DeleteCost.jsx:246:                        {selectedCost.id}
+src/pages\Transactions\Transaction\TransactionAllocations\TransactionAllocations.jsx:82:    `transaction-allocations-new-${txId}`,
+src/pages\Transactions\Transaction\TransactionAllocations\TransactionAllocations.jsx:105:      const res = await fetch(`${BASE_URL}/api/transactions/${txId}`, {
+src/pages\Transactions\Transaction\TransactionAllocations\TransactionAllocations.jsx:142:        `${BASE_URL}/api/cost-allocations/transaction/${txId}`,
+src/pages\Transactions\Transaction\TransactionAllocations\TransactionAllocations.jsx:330:            Transaction #{txId} → split planned amounts by cost line. Currency is the current budget configuration, not verified historical denomination.
+src/pages\Transactions\Transaction\TransactionAllocations\TransactionAllocations.jsx:397:              value={draft.costDetailId}
+src/pages\Transactions\Transaction\TransactionAllocations\TransactionAllocations.jsx:420:                <option key={cd.costDetailId} value={cd.costDetailId}>
+src/pages\Transactions\Transaction\TransactionAllocations\TransactionAllocations.jsx:421:                  {cd.costDescription || "No description"} (CD#{cd.costDetailId}
+src/pages\Transactions\Transaction\TransactionAllocations\TransactionAllocations.jsx:428:                {fieldErrors.costDetailId}
+src/pages\Transactions\Transaction\TransactionAllocations\TransactionAllocations.jsx:505:              key={r.id}
+src/pages\Transactions\Transaction\TransactionAllocations\TransactionAllocations.jsx:515:                if (r.revisionFundingAssignmentId) return `${cd?.costDescription || `Cost detail #${r.costDetailId}`} · Assignment #${r.revisionFundingAssignmentId} — manage under Details & activity → Revision funding assignments`;
+src/pages\Transactions\Transaction\TransactionAllocations\TransactionAllocations.jsx:517:                  ? `${cd.costDescription || "No description"} (CD#${
+src/pages\Transactions\Transaction\TransactionAllocations\TransactionAllocations.jsx:520:                  : `CostDetail #${r.costDetailId}`;
+src/pages\Transactions\Transaction\TransactionAllocations\TransactionAllocations.jsx:533:              canManage={canManage && !r.revisionFundingAssignmentId}
+src/pages\Admin\DeleteDocument\DeleteDocument.jsx:57:    return projectNameById[projectId] || `Project id: ${projectId}`;
+src/pages\Admin\DeleteDocument\DeleteDocument.jsx:62:    return employeeNameById[employeeId] || `Employee id: ${employeeId}`;
+src/pages\Admin\DeleteDocument\DeleteDocument.jsx:170:        `Are you sure you want to delete document "${selectedDocument.documentName}" (id: ${selectedDocument.id})?`,
+src/pages\Admin\DeleteDocument\DeleteDocument.jsx:178:        `${BASE_URL}/api/documents/${selectedDocument.id}`,
+src/pages\Admin\DeleteDocument\DeleteDocument.jsx:263:                    value={selectedDocumentId}
+src/pages\Admin\DeleteDocument\DeleteDocument.jsx:269:                      <option key={document.id} value={document.id}>
+src/pages\Admin\DeleteDocument\DeleteDocument.jsx:272:                        {document.id}
+src/pages\Admin\DeleteDocument\DeleteDocument.jsx:296:                        {selectedDocument.id}
+src/pages\PaymentsOrders\PaymentOrders.jsx:240:          `${BASE_URL}/api/payment-orders/project/${projectId}`,
+src/pages\PaymentsOrders\PaymentOrders.jsx:284:          `${BASE_URL}/api/transactions/project/${projectId}`,
+src/pages\PaymentsOrders\PaymentOrders.jsx:318:          `${BASE_URL}/api/budgets/project/${projectId}`,
+src/pages\PaymentsOrders\PaymentOrders.jsx:327:            `${BASE_URL}/api/cost-details/by-budget/${b.id}`,
+src/pages\PaymentsOrders\PaymentOrders.jsx:500:        const poLabel = !isCreate ? `PO#${id}` : "Payment order";
+src/pages\PaymentsOrders\PaymentOrders.jsx:559:        const poLabel = `PO#${id}`;
+src/pages\PaymentsOrders\PaymentOrders.jsx:601:        `${BASE_URL}/api/payment-orders/${po.id}/submit`,
+src/pages\PaymentsOrders\PaymentOrders.jsx:645:        `${BASE_URL}/api/payment-orders/${po.id}/${action}`,
+src/pages\PaymentsOrders\PaymentOrders.jsx:809:              .map((id) => `PO#${id}`)
+src/pages\PaymentsOrders\PaymentOrders.jsx:822:            .map((id) => `PO#${id}`)
+src/pages\PaymentsOrders\PaymentOrders.jsx:920:      ? `${description || "No description"} (CD#${costDetail.costDetailId})`
+src/pages\PaymentsOrders\PaymentOrders.jsx:921:      : `Cost Detail #${id}`;
+src/pages\PaymentsOrders\PaymentOrders.jsx:1010:            `${BASE_URL}/api/payment-order-lines/payment-order/${po.id}`,
+src/pages\PaymentsOrders\PaymentOrders.jsx:1017:              data?.message || `Failed to load lines for PO#${po.id}.`,
+src/pages\PaymentsOrders\PaymentOrders.jsx:1105:          paymentOrderId: `PO#${po.id}`,
+src/pages\PaymentsOrders\PaymentOrders.jsx:1108:              ? `TX#${po.transactionId}`
+src/pages\PaymentsOrders\PaymentOrders.jsx:1174:            lineRow.getCell(1).value = line.id != null ? `L#${line.id}` : "↳";
+src/pages\PaymentsOrders\PaymentOrders.jsx:1177:                ? `TX#${line.transactionId}`
+src/pages\PaymentsOrders\PaymentOrders.jsx:1179:                  ? `TX#${po.transactionId} (header)`
+src/pages\PaymentsOrders\PaymentOrders.jsx:1184:            lineRow.getCell(7).value = line.amountCurrency?.availability === "AVAILABLE" ? `${line.amountCurrency.currency?.name || "Currency"} (#${line.amountCurrency.currency?.id})` : `Unavailable: ${line.amountCurrency?.availability || "Not recorded"}`;
+src/pages\PaymentsOrders\PaymentOrders.jsx:1211:          lineTotalRow.getCell(2).value = `Lines total for PO#${po.id}`;
+src/pages\PaymentsOrders\PaymentOrders.jsx:1233:        row.getCell(1).value = `TOTAL ${group.currency.name || "Currency"} (#${group.currency.id})`;
+src/pages\PaymentsOrders\PaymentOrders.jsx:1434:            <MobileRecordDeck key={selectedProjectId} label="Payment order" locked={editingId !== null || saving} creating={editingId === "new"}>
+src/pages\PaymentsOrders\PaymentOrders.jsx:1436:              <React.Fragment key={po.id}>
+src/pages\PaymentsOrders\PaymentOrders.jsx:1444:                  isEditing={editingId === po.id}
+src/pages\PaymentsOrders\PaymentOrders.jsx:1457:                  expanded={expandedPoId === po.id}
+src/pages\PaymentsOrders\PaymentOrders.jsx:1463:                  selectionDisabled={editingId === po.id}
+src/pages\PaymentsOrders\PaymentOrders.jsx:1468:                  isSubmittingLifecycle={submittingPoId === po.id}
+src/pages\PaymentsOrders\PaymentOrders.jsx:1472:                  isReviewingLifecycle={reviewingPoId === po.id}
+src/pages\PaymentsOrders\PaymentOrders.jsx:1480:                      paymentOrderId={po.id}
+src/pages\Admin\DeleteProjectStatus\DeleteProjectStatus.jsx:105:        `Are you sure you want to delete project status "${selectedProjectStatus.statusName}" (id: ${selectedProjectStatus.id})?`,
+src/pages\Admin\DeleteProjectStatus\DeleteProjectStatus.jsx:113:        `${BASE_URL}/api/project-statuses/${selectedProjectStatus.id}`,
+src/pages\Admin\DeleteProjectStatus\DeleteProjectStatus.jsx:206:                    value={selectedProjectStatusId}
+src/pages\Admin\DeleteProjectStatus\DeleteProjectStatus.jsx:212:                      <option key={projectStatus.id} value={projectStatus.id}>
+src/pages\Admin\DeleteProjectStatus\DeleteProjectStatus.jsx:213:                        {projectStatus.statusName} (id: {projectStatus.id})
+src/pages\Admin\DeleteProjectStatus\DeleteProjectStatus.jsx:237:                        {selectedProjectStatus.id}
+src/pages\Admin\DeleteSector\DeleteSector.jsx:96:        `Are you sure you want to delete sector "${selectedSector.sectorCode} - ${selectedSector.sectorDescription}" (id: ${selectedSector.id})?`,
+src/pages\Admin\DeleteSector\DeleteSector.jsx:104:        `${BASE_URL}/api/sectors/${selectedSector.id}`,
+src/pages\Admin\DeleteSector\DeleteSector.jsx:187:                    value={selectedSectorId}
+src/pages\Admin\DeleteSector\DeleteSector.jsx:193:                      <option key={sector.id} value={sector.id}>
+src/pages\Admin\DeleteSector\DeleteSector.jsx:195:                        {sector.id})
+src/pages\Admin\DeleteSector\DeleteSector.jsx:219:                        {selectedSector.id}
+src/pages\Transactions\Transaction\Transaction.js:158:          <option key={o.id} value={o.id}>
+src/pages\Transactions\Transaction\Transaction.js:171:        aria-label={fieldLabels.transactionStatusId}
+src/pages\Transactions\Transaction\Transaction.js:179:          <option key={s.id} value={s.id}>
+src/pages\Transactions\Transaction\Transaction.js:197:        aria-label={fieldLabels.budgetId}
+src/pages\Transactions\Transaction\Transaction.js:205:          <option key={b.id} value={b.id} disabled={!financialBudgetEligible(b) && !(String(b.id) === String(tx.budgetId) && financialReferenceEligible(b))}>
+src/pages\Transactions\Transaction\Transaction.js:244:  const txIdLabel = isCreate ? "(new)" : tx?.id != null ? `TX#${tx.id}` : "-";
+src/pages\Transactions\Transaction\Transaction.js:261:        <FinancialReviewAttribution entityType="TRANSACTION" entityId={tx.id} status={lifecycleStatus} refreshKey={historyRefreshKey} />
+src/pages\Transactions\Transaction\Transaction.js:301:                  aria-label={`Select transaction ${tx.id}`}
+src/pages\Transactions\Transaction\Transaction.js:332:                  aria-label={`Submit transaction ${tx.id} for approval`}
+src/pages\Transactions\Transaction\Transaction.js:350:                    aria-label={`Review transaction ${tx.id} approval`}
+src/pages\Transactions\Transaction\Transaction.js:364:                    aria-label={`Return transaction ${tx.id}`}
+src/pages\Transactions\Transaction\Transaction.js:494:        <RecordHistory recordName={tx.transactionDescription} entityType="TRANSACTION" entityId={tx.id} lifecycleStatus={lifecycleStatus} refreshKey={historyRefreshKey} />
+src/pages\Transactions\Transaction\Transaction.js:495:        <FundingReceipts recordName={tx.transactionDescription} transactionId={tx.id} projectId={tx.projectId} refreshKey={`${historyRefreshKey}:${lifecycleStatus}`} editingLocked={isEditing || editingLocked} onChanged={onReceiptMutationSuccess} />
+src/pages\Transactions\Transaction\Transaction.js:496:        <FinancialDocuments recordName={tx.transactionDescription} entityType="TRANSACTION" entityId={tx.id} lifecycleStatus={lifecycleStatus} refreshKey={historyRefreshKey} editingLocked={isEditing} />
+src/pages\Transactions\Transaction\Transaction.js:497:      <RevisionFundingAssignments recordName={tx.transactionDescription} transactionId={tx.id} originBudgetId={tx.budgetId} disabled={isEditing || editingLocked} refreshKey={historyRefreshKey} onChanged={onAllocationMutationSuccess} />
+src/pages\Transactions\Transaction\Transaction.js:503:            txId={tx.id}
+src/pages\Admin\DeleteProject\DeleteProject.jsx:105:        `Are you sure you want to delete project "${selectedProject.projectName}" (id: ${selectedProject.id})?`,
+src/pages\Admin\DeleteProject\DeleteProject.jsx:113:        `${BASE_URL}/api/projects/${selectedProject.id}`,
+src/pages\Admin\DeleteProject\DeleteProject.jsx:210:                    value={selectedProjectId}
+src/pages\Admin\DeleteProject\DeleteProject.jsx:216:                      <option key={project.id} value={project.id}>
+src/pages\Admin\DeleteProject\DeleteProject.jsx:218:                        {project.id})
+src/pages\Admin\DeleteProject\DeleteProject.jsx:242:                        {selectedProject.id}
+src/pages\Admin\DeletePaymentOrder\DeletePaymentOrder.jsx:59:    if (!tx) return `Transaction id: ${transactionId}`;
+src/pages\Admin\DeletePaymentOrder\DeletePaymentOrder.jsx:172:        `Are you sure you want to delete payment order "${selectedPaymentOrder.paymentOrderDescription}" (id: ${selectedPaymentOrder.id})?`,
+src/pages\Admin\DeletePaymentOrder\DeletePaymentOrder.jsx:180:        `${BASE_URL}/api/payment-orders/${selectedPaymentOrder.id}`,
+src/pages\Admin\DeletePaymentOrder\DeletePaymentOrder.jsx:206:        `Payment Order #${selectedPaymentOrder.id}`;
+src/pages\Admin\DeletePaymentOrder\DeletePaymentOrder.jsx:275:                    value={selectedPaymentOrderId}
+src/pages\Admin\DeletePaymentOrder\DeletePaymentOrder.jsx:281:                      <option key={order.id} value={order.id}>
+src/pages\Admin\DeletePaymentOrder\DeletePaymentOrder.jsx:284:                        | Id: {order.id}
+src/pages\Admin\DeletePaymentOrder\DeletePaymentOrder.jsx:308:                        {selectedPaymentOrder.id}
+src/pages\Admin\DeleteRecipient\DeleteRecipient.jsx:42:        ? `${order.paymentOrderDescription} (id: ${order.id})`
+src/pages\Admin\DeleteRecipient\DeleteRecipient.jsx:43:        : `Payment Order #${order.id}`;
+src/pages\Admin\DeleteRecipient\DeleteRecipient.jsx:58:      `Organization id: ${organizationId}`
+src/pages\Admin\DeleteRecipient\DeleteRecipient.jsx:66:      `Payment order id: ${paymentOrderId}`
+src/pages\Admin\DeleteRecipient\DeleteRecipient.jsx:178:        `Are you sure you want to delete recipient id ${selectedRecipient.id}?`,
+src/pages\Admin\DeleteRecipient\DeleteRecipient.jsx:186:        `${BASE_URL}/api/recipients/${selectedRecipient.id}`,
+src/pages\Admin\DeleteRecipient\DeleteRecipient.jsx:214:      setSuccessMessage(`Recipient id ${deletedId} was deleted successfully.`);
+src/pages\Admin\DeleteRecipient\DeleteRecipient.jsx:273:                    value={selectedRecipientId}
+src/pages\Admin\DeleteRecipient\DeleteRecipient.jsx:279:                      <option key={recipient.id} value={recipient.id}>
+src/pages\Admin\DeleteRecipient\DeleteRecipient.jsx:282:                        {recipient.id}
+src/pages\Admin\DeleteRecipient\DeleteRecipient.jsx:306:                        {selectedRecipient.id}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\RecipientConflicts.jsx:5:    <ul>{conflicts.map((conflict, index) => <li key={`${conflict.paymentOrderId}-${conflict.recipientId}-${index}`}>
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\RecipientConflicts.jsx:6:      Payment order #{conflict.paymentOrderId} · Recipient #{conflict.recipientId} · Organization #{conflict.organizationId}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrder.jsx:134:          <option key={t.id} value={t.id}>{transactionReference(t)}</option>
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrder.jsx:166:  const poIdLabel = isCreate ? "(new)" : po?.id != null ? `PO#${po.id}` : "-";
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrder.jsx:194:      <FinancialReviewAttribution entityType="PAYMENT_ORDER" entityId={po.id} status={lifecycleStatus} refreshKey={historyRefreshKey} />
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrder.jsx:242:                aria-label={`Select payment order ${po.id}`}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrder.jsx:274:                aria-label={`Submit payment order ${po.id} for approval`}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrder.jsx:292:                  aria-label={`Review payment order ${po.id} approval`}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrder.jsx:306:                  aria-label={`Return payment order ${po.id}`}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrder.jsx:407:        <p><a href={`/payment-orders/${po.id}/report`} target="_blank" rel="noopener noreferrer">View / print payment-order report</a></p>
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrder.jsx:408:        <RecordHistory recordName={po.paymentOrderDescription} entityType="PAYMENT_ORDER" entityId={po.id} lifecycleStatus={lifecycleStatus} refreshKey={historyRefreshKey} />
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrder.jsx:409:        <OutgoingPayments recordName={po.paymentOrderDescription} paymentOrderId={po.id} refreshKey={`${historyRefreshKey}:${lifecycleStatus}`} editingLocked={isEditing || saving || editingLocked} onChanged={onPaymentChanged} />
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrder.jsx:410:        <FinancialDocuments recordName={po.paymentOrderDescription} entityType="PAYMENT_ORDER" entityId={po.id} lifecycleStatus={lifecycleStatus} locked={locked} refreshKey={historyRefreshKey} editingLocked={isEditing || saving || editingLocked} />
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrder.jsx:411:        <PaymentOrderFinalEvidence paymentOrderId={po.id} refreshKey={`${historyRefreshKey}:${lifecycleStatus}`} editingLocked={isEditing || saving || editingLocked} />
+src/pages\Admin\DeletePosition\DeletePosition.jsx:103:        `Are you sure you want to delete position "${selectedPosition.positionName}" (id: ${selectedPosition.id})?`,
+src/pages\Admin\DeletePosition\DeletePosition.jsx:111:        `${BASE_URL}/api/positions/${selectedPosition.id}`,
+src/pages\Admin\DeletePosition\DeletePosition.jsx:196:                    value={selectedPositionId}
+src/pages\Admin\DeletePosition\DeletePosition.jsx:202:                      <option key={position.id} value={position.id}>
+src/pages\Admin\DeletePosition\DeletePosition.jsx:203:                        {position.positionName} (id: {position.id})
+src/pages\Admin\DeletePosition\DeletePosition.jsx:227:                        {selectedPosition.id}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:82:              `Cost detail ${costDetailId}`,
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:185:    `payment-order-lines-new-${paymentOrderId}`,
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:212:        `${BASE_URL}/api/cost-allocations/transaction/${transactionId}`,
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:220:            `Failed to load cost details for transaction ${transactionId}.`,
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:260:          costDescription: `Cost detail ${currentCostDetailId}`,
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:283:        `${BASE_URL}/api/payment-order-lines/payment-order/${paymentOrderId}`,
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:573:            Payment order #{paymentOrderId} · Calculated total
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:606:          <label htmlFor={`line-transaction-${paymentOrderId}`}>Transaction *</label>
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:607:          <SearchableSelect id={`line-transaction-${paymentOrderId}`}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:608:            value={draft.transactionId}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:620:              <option key={t.id} value={t.id}>
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:621:                TX#{t.id}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:627:              {fieldErrors.transactionId}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:633:          <label htmlFor={`line-organization-${paymentOrderId}`}>Organization *</label>
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:634:          <SearchableSelect id={`line-organization-${paymentOrderId}`}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:635:            value={draft.organizationId}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:644:              <option key={o.id} value={o.id}>
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:651:              {fieldErrors.organizationId}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:657:          <label htmlFor={`line-cost-detail-${paymentOrderId}`}>Cost detail *</label>
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:658:          <SearchableSelect id={`line-cost-detail-${paymentOrderId}`}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:659:            value={draft.costDetailId}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:668:              <option key={cd.costDetailId} value={cd.costDetailId}>
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:669:                {cd.costDescription || "No description"} (CD#{cd.costDetailId}){cd.revisionFundingAssignmentId ? ` · Funding assignment #${cd.revisionFundingAssignmentId}` : ""}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:674:            <div className={styles.fieldError}>{fieldErrors.costDetailId}</div>
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:679:          <label htmlFor={`line-amount-${paymentOrderId}`}>Amount *</label>
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:680:          <input id={`line-amount-${paymentOrderId}`}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:696:          <label htmlFor={`line-memo-${paymentOrderId}`}>Memo</label>
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:697:          <input id={`line-memo-${paymentOrderId}`}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:741:              key={r.id}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:820:          aria-label={`Transaction for line ${row.id}`}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:821:          value={transactionId}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:837:            <option key={t.id} value={t.id}>
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:838:              TX#{t.id}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:850:          aria-label={`Organization for line ${row.id}`}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:851:          value={organizationId}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:861:            <option key={o.id} value={o.id}>
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:872:          aria-label={`Cost detail for line ${row.id}`}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:873:          value={costDetailId}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:885:            <option key={cd.costDetailId} value={cd.costDetailId}>
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:886:              {cd.costDescription || "No description"} (CD#{cd.costDetailId}){cd.revisionFundingAssignmentId ? ` · Funding assignment #${cd.revisionFundingAssignmentId}` : ""}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:900:          aria-label={`Amount for line ${row.id}`}
+src/pages\PaymentsOrders\PaymentOrder\PaymentOrderLines\PaymentOrderLines.jsx:921:          aria-label={`Memo for line ${row.id}`}
+src/pages\Admin\DeleteOrganizationStatus\DeleteOrganizationStatus.jsx:111:        `Are you sure you want to delete organization status "${selectedOrganizationStatus.organizationStatusName}" (id: ${selectedOrganizationStatus.id})?`,
+src/pages\Admin\DeleteOrganizationStatus\DeleteOrganizationStatus.jsx:119:        `${BASE_URL}/api/organization-statuses/${selectedOrganizationStatus.id}`,
+src/pages\Admin\DeleteOrganizationStatus\DeleteOrganizationStatus.jsx:216:                    value={selectedOrganizationStatusId}
+src/pages\Admin\DeleteOrganizationStatus\DeleteOrganizationStatus.jsx:223:                        key={organizationStatus.id}
+src/pages\Admin\DeleteOrganizationStatus\DeleteOrganizationStatus.jsx:224:                        value={organizationStatus.id}
+src/pages\Admin\DeleteOrganizationStatus\DeleteOrganizationStatus.jsx:227:                        {organizationStatus.id})
+src/pages\Admin\DeleteOrganizationStatus\DeleteOrganizationStatus.jsx:251:                        {selectedOrganizationStatus.id}
+src/pages\Admin\DeleteProjectType\DeleteProjectType.jsx:102:        `Are you sure you want to delete project type "${selectedProjectType.projectTypeName}" (id: ${selectedProjectType.id})?`,
+src/pages\Admin\DeleteProjectType\DeleteProjectType.jsx:110:        `${BASE_URL}/api/project-types/${selectedProjectType.id}`,
+src/pages\Admin\DeleteProjectType\DeleteProjectType.jsx:197:                    value={selectedProjectTypeId}
+src/pages\Admin\DeleteProjectType\DeleteProjectType.jsx:203:                      <option key={projectType.id} value={projectType.id}>
+src/pages\Admin\DeleteProjectType\DeleteProjectType.jsx:204:                        {projectType.projectTypeName} (id: {projectType.id})
+src/pages\Admin\DeleteProjectType\DeleteProjectType.jsx:228:                        {selectedProjectType.id}
+src/pages\Admin\DeleteOrganization\DeleteOrganization.jsx:42:        : `Address id: ${address.id}`;
+src/pages\Admin\DeleteOrganization\DeleteOrganization.jsx:55:    return addressLabelById[addressId] || `Address id: ${addressId}`;
+src/pages\Admin\DeleteOrganization\DeleteOrganization.jsx:144:        `Are you sure you want to delete organization "${selectedOrganization.organizationName}" (id: ${selectedOrganization.id})?`,
+src/pages\Admin\DeleteOrganization\DeleteOrganization.jsx:152:        `${BASE_URL}/api/organizations/${selectedOrganization.id}`,
+src/pages\Admin\DeleteOrganization\DeleteOrganization.jsx:241:                    value={selectedOrganizationId}
+src/pages\Admin\DeleteOrganization\DeleteOrganization.jsx:247:                      <option key={organization.id} value={organization.id}>
+src/pages\Admin\DeleteOrganization\DeleteOrganization.jsx:249:                        {organization.contactEmail} | Id: {organization.id}
+src/pages\Admin\DeleteOrganization\DeleteOrganization.jsx:273:                        {selectedOrganization.id}
+src/pages\Admin\DeleteTransactionStatus\DeleteTransactionStatus.jsx:106:        `Are you sure you want to delete transaction status "${selectedTransactionStatus.transactionStatusName}" (id: ${selectedTransactionStatus.id})?`,
+src/pages\Admin\DeleteTransactionStatus\DeleteTransactionStatus.jsx:114:        `${BASE_URL}/api/transaction-statuses/${selectedTransactionStatus.id}`,
+src/pages\Admin\DeleteTransactionStatus\DeleteTransactionStatus.jsx:209:                    value={selectedTransactionStatusId}
+src/pages\Admin\DeleteTransactionStatus\DeleteTransactionStatus.jsx:215:                      <option key={status.id} value={status.id}>
+src/pages\Admin\DeleteTransactionStatus\DeleteTransactionStatus.jsx:216:                        {status.transactionStatusName} (id: {status.id})
+src/pages\Admin\DeleteTransactionStatus\DeleteTransactionStatus.jsx:240:                        {selectedTransactionStatus.id}
+src/pages\Admin\DeleteTransaction\DeleteTransaction.jsx:75:      `Organization id: ${organizationId}`
+src/pages\Admin\DeleteTransaction\DeleteTransaction.jsx:81:    return projectNameById[projectId] || `Project id: ${projectId}`;
+src/pages\Admin\DeleteTransaction\DeleteTransaction.jsx:86:    return budgetLabelById[budgetId] || `Budget id: ${budgetId}`;
+src/pages\Admin\DeleteTransaction\DeleteTransaction.jsx:93:      `Status id: ${transactionStatusId}`
+src/pages\Admin\DeleteTransaction\DeleteTransaction.jsx:248:        `Are you sure you want to delete transaction id ${selectedTransaction.id}?`,
+src/pages\Admin\DeleteTransaction\DeleteTransaction.jsx:256:        `${BASE_URL}/api/transactions/${selectedTransaction.id}`,
+src/pages\Admin\DeleteTransaction\DeleteTransaction.jsx:285:        `Transaction id ${deletedId} was deleted successfully.`,
+src/pages\Admin\DeleteTransaction\DeleteTransaction.jsx:346:                    value={selectedTransactionId}
+src/pages\Admin\DeleteTransaction\DeleteTransaction.jsx:352:                      <option key={transaction.id} value={transaction.id}>
+src/pages\Admin\DeleteTransaction\DeleteTransaction.jsx:353:                        Id: {transaction.id} |{" "}
+src/pages\Admin\DeleteTransaction\DeleteTransaction.jsx:381:                        {selectedTransaction.id}
+src/pages\Admin\DeleteSignatureStatus\DeleteSignatureStatus.jsx:103:        `Are you sure you want to delete signature status "${selectedSignatureStatus.name}" (id: ${selectedSignatureStatus.id})?`,
+src/pages\Admin\DeleteSignatureStatus\DeleteSignatureStatus.jsx:111:        `${BASE_URL}/api/signature-statuses/${selectedSignatureStatus.id}`,
+src/pages\Admin\DeleteSignatureStatus\DeleteSignatureStatus.jsx:206:                    value={selectedSignatureStatusId}
+src/pages\Admin\DeleteSignatureStatus\DeleteSignatureStatus.jsx:212:                      <option key={status.id} value={status.id}>
+src/pages\Admin\DeleteSignatureStatus\DeleteSignatureStatus.jsx:213:                        {status.name} (id: {status.id})
+src/pages\Admin\DeleteSignatureStatus\DeleteSignatureStatus.jsx:237:                        {selectedSignatureStatus.id}
+src/pages\Admin\DeleteSignature\DeleteSignature.jsx:49:        ? `${order.paymentOrderDescription} (id: ${order.id})`
+src/pages\Admin\DeleteSignature\DeleteSignature.jsx:50:        : `Payment Order #${order.id}`;
+src/pages\Admin\DeleteSignature\DeleteSignature.jsx:65:      `Signature status id: ${signatureStatusId}`
+src/pages\Admin\DeleteSignature\DeleteSignature.jsx:71:    return employeeNameById[employeeId] || `Employee id: ${employeeId}`;
+src/pages\Admin\DeleteSignature\DeleteSignature.jsx:78:      `Payment order id: ${paymentOrderId}`
+src/pages\Admin\DeleteSignature\DeleteSignature.jsx:215:        `Are you sure you want to delete signature "${selectedSignature.signature}" (id: ${selectedSignature.id})?`,
+src/pages\Admin\DeleteSignature\DeleteSignature.jsx:223:        `${BASE_URL}/api/signatures/${selectedSignature.id}`,
+src/pages\Admin\DeleteSignature\DeleteSignature.jsx:312:                    value={selectedSignatureId}
+src/pages\Admin\DeleteSignature\DeleteSignature.jsx:318:                      <option key={signature.id} value={signature.id}>
+src/pages\Admin\DeleteSignature\DeleteSignature.jsx:321:                        Id: {signature.id}
+src/pages\Admin\DeleteSignature\DeleteSignature.jsx:345:                        {selectedSignature.id}
+src/pages\Admin\DeleteUser\DeleteUser.jsx:97:        `Are you sure you want to delete user "${selectedUser.username}" (id: ${selectedUser.id})?`,
+src/pages\Admin\DeleteUser\DeleteUser.jsx:104:      const res = await authFetch(`${BASE_URL}/api/users/${selectedUser.id}`, {
+src/pages\Admin\DeleteUser\DeleteUser.jsx:181:                    value={selectedUserId}
+src/pages\Admin\DeleteUser\DeleteUser.jsx:187:                      <option key={user.id} value={user.id}>
+src/pages\Admin\DeleteUser\DeleteUser.jsx:211:                        {selectedUser.id}
+src/pages\Admin\RestoreBankDetail\RestoreBankDetail.jsx:56:      return `Organization id: ${organizationId}`;
+src/pages\Admin\RestoreBankDetail\RestoreBankDetail.jsx:60:      return `${organization.organizationName} - id: ${organizationId}`;
+src/pages\Admin\RestoreBankDetail\RestoreBankDetail.jsx:64:      return `${organization.name} - id: ${organizationId}`;
+src/pages\Admin\RestoreBankDetail\RestoreBankDetail.jsx:67:    return `Organization id: ${organizationId}`;
+src/pages\Admin\RestoreBankDetail\RestoreBankDetail.jsx:83:      bankDetail.bankName || `Bank detail id: ${bankDetail.bankId}`;
+src/pages\Admin\RestoreBankDetail\RestoreBankDetail.jsx:174:        `${BASE_URL}/api/bank-details/${selectedBankDetail.bankId}/restore`,
+src/pages\Admin\RestoreBankDetail\RestoreBankDetail.jsx:260:                    value={selectedBankId}
+src/pages\Admin\RestoreBankDetail\RestoreBankDetail.jsx:271:                      <option key={bankDetail.bankId} value={bankDetail.bankId}>
+src/pages\Admin\RestoreBankDetail\RestoreBankDetail.jsx:300:                        {selectedBankDetail.bankId}
+src/pages\Admin\RestoreBudget\RestoreBudget.jsx:62:      return `Project id: ${projectId}`;
+src/pages\Admin\RestoreBudget\RestoreBudget.jsx:67:    return `${code}${project.projectName || `Project id: ${projectId}`}`;
+src/pages\Admin\RestoreBudget\RestoreBudget.jsx:76:      return `Currency id: ${currencyId}`;
+src/pages\Admin\RestoreBudget\RestoreBudget.jsx:81:      : currency.name || `Currency id: ${currencyId}`;
+src/pages\Admin\RestoreBudget\RestoreBudget.jsx:90:      return `Exchange rate id: ${exchangeRateId}`;
+src/pages\Admin\RestoreBudget\RestoreBudget.jsx:221:        `${BASE_URL}/api/budgets/${selectedBudget.id}/restore`,
+src/pages\Admin\RestoreBudget\RestoreBudget.jsx:304:                    value={selectedBudgetId}
+src/pages\Admin\RestoreBudget\RestoreBudget.jsx:315:                      <option key={budget.id} value={budget.id}>
+src/pages\Admin\RestoreBudget\RestoreBudget.jsx:346:                        {selectedBudget.id}
+src/pages\Admin\RestoreCostType\RestoreCostType.jsx:98:        `${BASE_URL}/api/cost-types/${selectedCostType.id}/restore`,
+src/pages\Admin\RestoreCostType\RestoreCostType.jsx:182:                    value={selectedCostTypeId}
+src/pages\Admin\RestoreCostType\RestoreCostType.jsx:193:                      <option key={costType.id} value={costType.id}>
+src/pages\Admin\RestoreCostType\RestoreCostType.jsx:194:                        {costType.costTypeName} - id: {costType.id}
+src/pages\Admin\RestoreCostType\RestoreCostType.jsx:221:                        {selectedCostType.id}
+src/pages\Admin\RestoreAddress\RestoreAddress.jsx:50:      return `Address id: ${address.id}`;
+src/pages\Admin\RestoreAddress\RestoreAddress.jsx:53:    return `${parts.join(", ")} - id: ${address.id}`;
+src/pages\Admin\RestoreAddress\RestoreAddress.jsx:120:        `${BASE_URL}/api/addresses/${selectedAddress.id}/restore`,
+src/pages\Admin\RestoreAddress\RestoreAddress.jsx:200:                    value={selectedAddressId}
+src/pages\Admin\RestoreAddress\RestoreAddress.jsx:211:                      <option key={address.id} value={address.id}>
+src/pages\Admin\RestoreAddress\RestoreAddress.jsx:239:                        {selectedAddress.id}
+src/pages\Admin\RestoreCost\RestoreCost.jsx:45:      return `Cost type id: ${costTypeId}`;
+src/pages\Admin\RestoreCost\RestoreCost.jsx:143:        `${BASE_URL}/api/costs/${selectedCost.id}/restore`,
+src/pages\Admin\RestoreCost\RestoreCost.jsx:223:                    value={selectedCostId}
+src/pages\Admin\RestoreCost\RestoreCost.jsx:234:                      <option key={cost.id} value={cost.id}>
+src/pages\Admin\RestoreCost\RestoreCost.jsx:261:                        {selectedCost.id}
+src/pages\Admin\RestoreCurrency\RestoreCurrency.jsx:102:        `${BASE_URL}/api/currencies/${selectedCurrency.id}/restore`,
+src/pages\Admin\RestoreCurrency\RestoreCurrency.jsx:186:                    value={selectedCurrencyId}
+src/pages\Admin\RestoreCurrency\RestoreCurrency.jsx:197:                      <option key={currency.id} value={currency.id}>
+src/pages\Admin\RestoreCurrency\RestoreCurrency.jsx:225:                        {selectedCurrency.id}
+src/pages\Travel\TravelReportEditor.jsx:26:      {["create", "basis"].includes(action) && <ApprovalBasisPicker endpoint={endpoint} authFetch={authFetch} refresh={refresh} value={draft.basisApprovalId} onChange={value => update("basisApprovalId", value)} />}
+src/pages\Travel\TravelReportEditor.jsx:37:      {action === "accept" && <><ReportDecisions report={record} />{text("note", "Report review note", true)}<p>Accept report submission #{record.currentSubmission?.id}. You must be independent of the report creator, latest submitter and captured traveller, including their Employee identities. Acceptance is not verification of outcomes, travel authorization, expense approval or reconciliation.</p></>}
+src/pages\Travel\TravelReportEditor.jsx:38:      {action === "return" && <p>Return report submission #{record.currentSubmission?.id} for changes without granting acceptance.</p>}
+src/pages\Travel\TravelReportEditor.jsx:39:      {action === "reopen" && <p>Reopen acceptance #{record.currentAcceptance?.id}. Correction requires a reasoned edit, resubmission and a new independent acceptance. Earlier decisions remain in history.</p>}
+src/pages\Travel\TravelReportEditor.jsx:42:      {action === "actions" && <TaskPicker projectId={projectId} authFetch={authFetch} refresh={refresh} selected={draft.followUp} onSelect={value => update("followUp", value)} />}
+src/pages\Travel\TravelReportEditor.jsx:43:      {action === "evidence" && <EvidencePicker projectId={projectId} authFetch={authFetch} refresh={refresh} selected={draft.documentId} onSelect={value => update("documentId", value)} />}
+src/pages\Travel\TravelReportEditor.jsx:45:      {action.endsWith("-remove") && <p>Remove association #{form.link.id} · {form.link.capturedTitle || form.link.capturedName || "Name unavailable"}. The document or task and retained history remain.</p>}
+src/pages\Admin\RestoreDocument\RestoreDocument.jsx:54:      return `Employee id: ${employeeId}`;
+src/pages\Admin\RestoreDocument\RestoreDocument.jsx:62:      return `${fullName} - id: ${employeeId}`;
+src/pages\Admin\RestoreDocument\RestoreDocument.jsx:66:      return `${employee.name} - id: ${employeeId}`;
+src/pages\Admin\RestoreDocument\RestoreDocument.jsx:70:      return `${employee.email} - id: ${employeeId}`;
+src/pages\Admin\RestoreDocument\RestoreDocument.jsx:73:    return `Employee id: ${employeeId}`;
+src/pages\Admin\RestoreDocument\RestoreDocument.jsx:82:      return `Project id: ${projectId}`;
+src/pages\Admin\RestoreDocument\RestoreDocument.jsx:87:    return `${code}${project.projectName || `Project id: ${projectId}`}`;
+src/pages\Admin\RestoreDocument\RestoreDocument.jsx:93:    const name = document.documentName || `Document id: ${document.id}`;
+src/pages\Admin\RestoreDocument\RestoreDocument.jsx:191:        `${BASE_URL}/api/documents/${selectedDocument.id}/restore`,
+src/pages\Admin\RestoreDocument\RestoreDocument.jsx:275:                    value={selectedDocumentId}
+src/pages\Admin\RestoreDocument\RestoreDocument.jsx:286:                      <option key={document.id} value={document.id}>
+src/pages\Admin\RestoreDocument\RestoreDocument.jsx:316:                        {selectedDocument.id}
+src/pages\Admin\RestoreEmployee\RestoreEmployee.jsx:53:      return `Position id: ${positionId}`;
+src/pages\Admin\RestoreEmployee\RestoreEmployee.jsx:56:    return position.positionName || `Position id: ${positionId}`;
+src/pages\Admin\RestoreEmployee\RestoreEmployee.jsx:66:    return fullName || `Employee id: ${employee.id}`;
+src/pages\Admin\RestoreEmployee\RestoreEmployee.jsx:156:        `${BASE_URL}/api/employees/${selectedEmployee.id}/restore`,
+src/pages\Admin\RestoreEmployee\RestoreEmployee.jsx:240:                    value={selectedEmployeeId}
+src/pages\Admin\RestoreEmployee\RestoreEmployee.jsx:251:                      <option key={employee.id} value={employee.id}>
+src/pages\Admin\RestoreEmployee\RestoreEmployee.jsx:280:                        {selectedEmployee.id}
+src/pages\Admin\RestoreExchangeRate\RestoreExchangeRate.jsx:55:      return `Currency id: ${currencyId}`;
+src/pages\Admin\RestoreExchangeRate\RestoreExchangeRate.jsx:167:        `${BASE_URL}/api/exchange-rates/${selectedExchangeRate.id}/restore`,
+src/pages\Admin\RestoreExchangeRate\RestoreExchangeRate.jsx:254:                    value={selectedExchangeRateId}
+src/pages\Admin\RestoreExchangeRate\RestoreExchangeRate.jsx:265:                      <option key={exchangeRate.id} value={exchangeRate.id}>
+src/pages\Admin\RestoreExchangeRate\RestoreExchangeRate.jsx:296:                        {selectedExchangeRate.id}
+src/pages\Admin\RestoreOrganization\RestoreOrganization.jsx:55:      return `Address id: ${addressId}`;
+src/pages\Admin\RestoreOrganization\RestoreOrganization.jsx:67:      return `Address id: ${addressId}`;
+src/pages\Admin\RestoreOrganization\RestoreOrganization.jsx:70:    return `${parts.join(", ")} - id: ${addressId}`;
+src/pages\Admin\RestoreOrganization\RestoreOrganization.jsx:77:      organization.organizationName || `Organization id: ${organization.id}`;
+src/pages\Admin\RestoreOrganization\RestoreOrganization.jsx:169:        `${BASE_URL}/api/organizations/${selectedOrganization.id}/restore`,
+src/pages\Admin\RestoreOrganization\RestoreOrganization.jsx:255:                    value={selectedOrganizationId}
+src/pages\Admin\RestoreOrganization\RestoreOrganization.jsx:266:                      <option key={organization.id} value={organization.id}>
+src/pages\Admin\RestoreOrganization\RestoreOrganization.jsx:295:                        {selectedOrganization.id}
+src/pages\Admin\RestoreOrganizationStatus\RestoreOrganizationStatus.jsx:112:        `${BASE_URL}/api/organization-statuses/${selectedOrganizationStatus.id}/restore`,
+src/pages\Admin\RestoreOrganizationStatus\RestoreOrganizationStatus.jsx:199:                    value={selectedOrganizationStatusId}
+src/pages\Admin\RestoreOrganizationStatus\RestoreOrganizationStatus.jsx:211:                        key={organizationStatus.id}
+src/pages\Admin\RestoreOrganizationStatus\RestoreOrganizationStatus.jsx:212:                        value={organizationStatus.id}
+src/pages\Admin\RestoreOrganizationStatus\RestoreOrganizationStatus.jsx:215:                        {organizationStatus.id}
+src/pages\Admin\RestoreOrganizationStatus\RestoreOrganizationStatus.jsx:242:                        {selectedOrganizationStatus.id}
+src/pages\Admin\RestorePaymentOrder\RestorePaymentOrder.jsx:75:      return `Organization id: ${organizationId}`;
+src/pages\Admin\RestorePaymentOrder\RestorePaymentOrder.jsx:81:      `Organization id: ${organizationId}`
+src/pages\Admin\RestorePaymentOrder\RestorePaymentOrder.jsx:91:      return `Project id: ${projectId}`;
+src/pages\Admin\RestorePaymentOrder\RestorePaymentOrder.jsx:96:    return `${code}${project.projectName || `Project id: ${projectId}`}`;
+src/pages\Admin\RestorePaymentOrder\RestorePaymentOrder.jsx:105:      return `Transaction status id: ${transactionStatusId}`;
+src/pages\Admin\RestorePaymentOrder\RestorePaymentOrder.jsx:111:      `Transaction status id: ${transactionStatusId}`
+src/pages\Admin\RestorePaymentOrder\RestorePaymentOrder.jsx:121:      return `Transaction id: ${transactionId}`;
+src/pages\Admin\RestorePaymentOrder\RestorePaymentOrder.jsx:137:      `Payment order id: ${paymentOrder.id}`;
+src/pages\Admin\RestorePaymentOrder\RestorePaymentOrder.jsx:275:        `${BASE_URL}/api/payment-orders/${selectedPaymentOrder.id}/restore`,
+src/pages\Admin\RestorePaymentOrder\RestorePaymentOrder.jsx:296:        `Payment order "${selectedPaymentOrder.id}" restored successfully.`,
+src/pages\Admin\RestorePaymentOrder\RestorePaymentOrder.jsx:359:                    value={selectedPaymentOrderId}
+src/pages\Admin\RestorePaymentOrder\RestorePaymentOrder.jsx:370:                      <option key={paymentOrder.id} value={paymentOrder.id}>
+src/pages\Admin\RestorePaymentOrder\RestorePaymentOrder.jsx:402:                        {selectedPaymentOrder.id}
+src/pages\Admin\RestorePosition\RestorePosition.jsx:102:        `${BASE_URL}/api/positions/${selectedPosition.id}/restore`,
+src/pages\Admin\RestorePosition\RestorePosition.jsx:186:                    value={selectedPositionId}
+src/pages\Admin\RestorePosition\RestorePosition.jsx:197:                      <option key={position.id} value={position.id}>
+src/pages\Admin\RestorePosition\RestorePosition.jsx:198:                        {position.positionName} - id: {position.id}
+src/pages\Admin\RestorePosition\RestorePosition.jsx:225:                        {selectedPosition.id}
+src/pages\Admin\RestoreProject\RestoreProject.jsx:65:      return `Project status id: ${projectStatusId}`;
+src/pages\Admin\RestoreProject\RestoreProject.jsx:68:    return status.statusName || `Project status id: ${projectStatusId}`;
+src/pages\Admin\RestoreProject\RestoreProject.jsx:77:      return `Project type id: ${projectTypeId}`;
+src/pages\Admin\RestoreProject\RestoreProject.jsx:80:    return projectType.projectTypeName || `Project type id: ${projectTypeId}`;
+src/pages\Admin\RestoreProject\RestoreProject.jsx:89:      return `Address id: ${addressId}`;
+src/pages\Admin\RestoreProject\RestoreProject.jsx:101:      return `Address id: ${addressId}`;
+src/pages\Admin\RestoreProject\RestoreProject.jsx:104:    return `${parts.join(", ")} - id: ${addressId}`;
+src/pages\Admin\RestoreProject\RestoreProject.jsx:113:      return `Project id: ${partOfId}`;
+src/pages\Admin\RestoreProject\RestoreProject.jsx:120:    return `${code}${parentProject.projectName || `Project id: ${partOfId}`}`;
+src/pages\Admin\RestoreProject\RestoreProject.jsx:127:    const name = project.projectName || `Project id: ${project.id}`;
+src/pages\Admin\RestoreProject\RestoreProject.jsx:255:        `${BASE_URL}/api/projects/${selectedProject.id}/restore`,
+src/pages\Admin\RestoreProject\RestoreProject.jsx:337:                    value={selectedProjectId}
+src/pages\Admin\RestoreProject\RestoreProject.jsx:348:                      <option key={project.id} value={project.id}>
+src/pages\Admin\RestoreProject\RestoreProject.jsx:380:                        {selectedProject.id}
+src/pages\Admin\RestoreProjectType\RestoreProjectType.jsx:104:        `${BASE_URL}/api/project-types/${selectedProjectType.id}/restore`,
+src/pages\Admin\RestoreProjectType\RestoreProjectType.jsx:188:                    value={selectedProjectTypeId}
+src/pages\Admin\RestoreProjectType\RestoreProjectType.jsx:199:                      <option key={projectType.id} value={projectType.id}>
+src/pages\Admin\RestoreProjectType\RestoreProjectType.jsx:200:                        {projectType.projectTypeName} - id: {projectType.id}
+src/pages\Admin\RestoreProjectType\RestoreProjectType.jsx:227:                        {selectedProjectType.id}
+src/pages\Admin\RestoreRecipient\RestoreRecipient.jsx:56:      return `Organization id: ${organizationId}`;
+src/pages\Admin\RestoreRecipient\RestoreRecipient.jsx:60:      return `${organization.organizationName} - id: ${organizationId}`;
+src/pages\Admin\RestoreRecipient\RestoreRecipient.jsx:64:      return `${organization.name} - id: ${organizationId}`;
+src/pages\Admin\RestoreRecipient\RestoreRecipient.jsx:68:      return `${organization.organizationNumber} - id: ${organizationId}`;
+src/pages\Admin\RestoreRecipient\RestoreRecipient.jsx:71:    return `Organization id: ${organizationId}`;
+src/pages\Admin\RestoreRecipient\RestoreRecipient.jsx:80:      return `Payment order id: ${paymentOrderId}`;
+src/pages\Admin\RestoreRecipient\RestoreRecipient.jsx:84:      return `${paymentOrder.paymentOrderNumber} - id: ${paymentOrderId}`;
+src/pages\Admin\RestoreRecipient\RestoreRecipient.jsx:88:      return `${paymentOrder.poNumber} - id: ${paymentOrderId}`;
+src/pages\Admin\RestoreRecipient\RestoreRecipient.jsx:92:      return `${paymentOrder.referenceNumber} - id: ${paymentOrderId}`;
+src/pages\Admin\RestoreRecipient\RestoreRecipient.jsx:95:    return `Payment order id: ${paymentOrderId}`;
+src/pages\Admin\RestoreRecipient\RestoreRecipient.jsx:214:        `${BASE_URL}/api/recipients/${selectedRecipient.id}/restore`,
+src/pages\Admin\RestoreRecipient\RestoreRecipient.jsx:298:                    value={selectedRecipientId}
+src/pages\Admin\RestoreRecipient\RestoreRecipient.jsx:309:                      <option key={recipient.id} value={recipient.id}>
+src/pages\Admin\RestoreRecipient\RestoreRecipient.jsx:339:                        {selectedRecipient.id}
+src/pages\Admin\RestoreProjectStatus\RestoreProjectStatus.jsx:106:        `${BASE_URL}/api/project-statuses/${selectedProjectStatus.id}/restore`,
+src/pages\Admin\RestoreProjectStatus\RestoreProjectStatus.jsx:192:                    value={selectedProjectStatusId}
+src/pages\Admin\RestoreProjectStatus\RestoreProjectStatus.jsx:203:                      <option key={projectStatus.id} value={projectStatus.id}>
+src/pages\Admin\RestoreProjectStatus\RestoreProjectStatus.jsx:204:                        {projectStatus.statusName} - id: {projectStatus.id}
+src/pages\Admin\RestoreProjectStatus\RestoreProjectStatus.jsx:231:                        {selectedProjectStatus.id}
+src/pages\Admin\RestoreSector\RestoreSector.jsx:100:        `${BASE_URL}/api/sectors/${selectedSector.id}/restore`,
+src/pages\Admin\RestoreSector\RestoreSector.jsx:180:                    value={selectedSectorId}
+src/pages\Admin\RestoreSector\RestoreSector.jsx:191:                      <option key={sector.id} value={sector.id}>
+src/pages\Admin\RestoreSector\RestoreSector.jsx:219:                        {selectedSector.id}
+src/pages\Admin\RestoreSignature\RestoreSignature.jsx:54:      return `Signature status id: ${signatureStatusId}`;
+src/pages\Admin\RestoreSignature\RestoreSignature.jsx:57:    return status.name || `Signature status id: ${signatureStatusId}`;
+src/pages\Admin\RestoreSignature\RestoreSignature.jsx:66:      return `Employee id: ${employeeId}`;
+src/pages\Admin\RestoreSignature\RestoreSignature.jsx:74:      return `${fullName} - id: ${employeeId}`;
+src/pages\Admin\RestoreSignature\RestoreSignature.jsx:78:      return `${employee.name} - id: ${employeeId}`;
+src/pages\Admin\RestoreSignature\RestoreSignature.jsx:82:      return `${employee.email} - id: ${employeeId}`;
+src/pages\Admin\RestoreSignature\RestoreSignature.jsx:85:    return `Employee id: ${employeeId}`;
+src/pages\Admin\RestoreSignature\RestoreSignature.jsx:94:      return `Payment order id: ${paymentOrderId}`;
+src/pages\Admin\RestoreSignature\RestoreSignature.jsx:98:      return `${paymentOrder.paymentOrderNumber} - id: ${paymentOrderId}`;
+src/pages\Admin\RestoreSignature\RestoreSignature.jsx:102:      return `${paymentOrder.poNumber} - id: ${paymentOrderId}`;
+src/pages\Admin\RestoreSignature\RestoreSignature.jsx:106:      return `${paymentOrder.referenceNumber} - id: ${paymentOrderId}`;
+src/pages\Admin\RestoreSignature\RestoreSignature.jsx:109:    return `Payment order id: ${paymentOrderId}`;
+src/pages\Admin\RestoreSignature\RestoreSignature.jsx:241:        `${BASE_URL}/api/signatures/${selectedSignature.id}/restore`,
+src/pages\Admin\RestoreSignature\RestoreSignature.jsx:323:                    value={selectedSignatureId}
+src/pages\Admin\RestoreSignature\RestoreSignature.jsx:334:                      <option key={signature.id} value={signature.id}>
+src/pages\Admin\RestoreSignature\RestoreSignature.jsx:365:                        {selectedSignature.id}
+src/pages\Admin\RestoreSignatureStatus\RestoreSignatureStatus.jsx:111:        `${BASE_URL}/api/signature-statuses/${selectedSignatureStatus.id}/restore`,
+src/pages\Admin\RestoreSignatureStatus\RestoreSignatureStatus.jsx:198:                    value={selectedSignatureStatusId}
+src/pages\Admin\RestoreSignatureStatus\RestoreSignatureStatus.jsx:210:                        key={signatureStatus.id}
+src/pages\Admin\RestoreSignatureStatus\RestoreSignatureStatus.jsx:211:                        value={signatureStatus.id}
+src/pages\Admin\RestoreSignatureStatus\RestoreSignatureStatus.jsx:213:                        {signatureStatus.name} - id: {signatureStatus.id}
+src/pages\Admin\RestoreSignatureStatus\RestoreSignatureStatus.jsx:240:                        {selectedSignatureStatus.id}
+src/pages\Admin\RestoreTransaction\RestoreTransaction.jsx:66:      return `Organization id: ${organizationId}`;
+src/pages\Admin\RestoreTransaction\RestoreTransaction.jsx:72:      `Organization id: ${organizationId}`
+src/pages\Admin\RestoreTransaction\RestoreTransaction.jsx:82:      return `Project id: ${projectId}`;
+src/pages\Admin\RestoreTransaction\RestoreTransaction.jsx:87:    return `${code}${project.projectName || `Project id: ${projectId}`}`;
+src/pages\Admin\RestoreTransaction\RestoreTransaction.jsx:96:      return `Budget id: ${budgetId}`;
+src/pages\Admin\RestoreTransaction\RestoreTransaction.jsx:108:      return `Transaction status id: ${transactionStatusId}`;
+src/pages\Admin\RestoreTransaction\RestoreTransaction.jsx:114:      `Transaction status id: ${transactionStatusId}`
+src/pages\Admin\RestoreTransaction\RestoreTransaction.jsx:267:        `${BASE_URL}/api/transactions/${selectedTransaction.id}/restore`,
+src/pages\Admin\RestoreTransaction\RestoreTransaction.jsx:289:        `Transaction "${selectedTransaction.id}" restored successfully.`,
+src/pages\Admin\RestoreTransaction\RestoreTransaction.jsx:353:                    value={selectedTransactionId}
+src/pages\Admin\RestoreTransaction\RestoreTransaction.jsx:364:                      <option key={transaction.id} value={transaction.id}>
+src/pages\Admin\RestoreTransaction\RestoreTransaction.jsx:396:                        {selectedTransaction.id}
+src/pages\Admin\RestoreTransactionStatus\RestoreTransactionStatus.jsx:113:        `${BASE_URL}/api/transaction-statuses/${selectedTransactionStatus.id}/restore`,
+src/pages\Admin\RestoreTransactionStatus\RestoreTransactionStatus.jsx:200:                    value={selectedTransactionStatusId}
+src/pages\Admin\RestoreTransactionStatus\RestoreTransactionStatus.jsx:212:                        key={transactionStatus.id}
+src/pages\Admin\RestoreTransactionStatus\RestoreTransactionStatus.jsx:213:                        value={transactionStatus.id}
+src/pages\Admin\RestoreTransactionStatus\RestoreTransactionStatus.jsx:216:                        {transactionStatus.id}
+src/pages\Admin\RestoreTransactionStatus\RestoreTransactionStatus.jsx:243:                        {selectedTransactionStatus.id}
+src/pages\Admin\RestoreUser\RestoreUser.jsx:98:        `${BASE_URL}/api/users/${selectedUser.id}/restore`,
+src/pages\Admin\RestoreUser\RestoreUser.jsx:177:                    value={selectedUserId}
+src/pages\Admin\RestoreUser\RestoreUser.jsx:187:                      <option key={user.id} value={user.id}>
+src/pages\Admin\RestoreUser\RestoreUser.jsx:214:                        {selectedUser.id}
+src/pages\Admin\ThemeSettings\ThemeSettings.jsx:81:    setBusyAction(`select-${themeId}`);
+src/pages\Admin\ThemeSettings\ThemeSettings.jsx:121:    setBusyAction(isEditing ? `update-${editingThemeId}` : "create");
+src/pages\Admin\ThemeSettings\ThemeSettings.jsx:162:    setBusyAction(`delete-${theme.id}`);
+src/pages\Admin\ThemeSettings\ThemeSettings.jsx:306:              <div key={theme.id} className={styles.themeCardWrap}>
+src/pages\Admin\UpdateAddress\UpdateAddress.jsx:272:                    value={form.selectedId}
+src/pages\Admin\UpdateAddress\UpdateAddress.jsx:278:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateAddress\UpdateAddress.jsx:279:                        {buildAddressLabel(item) || `Address #${item.id}`} (id:{" "}
+src/pages\Admin\UpdateAddress\UpdateAddress.jsx:280:                        {item.id})
+src/pages\Admin\UpdateBankDetail\UpdateBankDetail.jsx:66:      acc[item.id] = item.organizationName || `Organization #${item.id}`;
+src/pages\Admin\UpdateBankDetail\UpdateBankDetail.jsx:288:                    value={form.selectedId}
+src/pages\Admin\UpdateBankDetail\UpdateBankDetail.jsx:294:                      <option key={item.bankId} value={item.bankId}>
+src/pages\Admin\UpdateBankDetail\UpdateBankDetail.jsx:297:                          `Organization #${item.organizationId}`}
+src/pages\Admin\UpdateBankDetail\UpdateBankDetail.jsx:315:                    value={form.organizationId}
+src/pages\Admin\UpdateBankDetail\UpdateBankDetail.jsx:321:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateBankDetail\UpdateBankDetail.jsx:322:                        {organizationLabelById[item.id]} (id: {item.id})
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:101:      acc[item.id] = item.projectName || item.name || `Project #${item.id}`;
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:108:      acc[item.id] = item.name || `Currency #${item.id}`;
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:115:      currencyNameById[rate.baseCurrencyId] || `#${rate.baseCurrencyId}`;
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:117:      currencyNameById[rate.quoteCurrencyId] || `#${rate.quoteCurrencyId}`;
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:119:    return `${base} → ${quote} | rate: ${rate.rate} | ${date} (id: ${rate.id})`;
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:395:        {selectedBudget && <BudgetPlanning key={selectedBudget.id} budget={selectedBudget} refreshKey={planningRefresh} disabled={saving} onUpdated={(updated) => { setBudgets((rows) => rows.map((row) => row.id === updated.id ? updated : row)); setForm((old) => ({ ...old, totalAmount: updated.totalAmount })); }} />}
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:397:        {currencyOpen && selectedBudget && <BudgetCurrencyDialog key={`currency-${selectedBudget.id}`} budget={selectedBudget} currencies={currencies} rates={exchangeRates}
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:398:          initialTargetId={form.localCurrencyId}
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:438:                    value={form.selectedId}
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:444:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:455:                      `Project #${selectedBudget.projectId}`}
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:471:                    value={form.projectId}
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:477:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:478:                        {item.projectName || item.name || `Project #${item.id}`}{" "}
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:479:                        (id: {item.id})
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:531:                    value={form.localCurrencyId}
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:537:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:538:                        {item.name} - {item.description} (id: {item.id})
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:549:                    value={form.localCurrencyToGbpId}
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:555:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:556:                        {item.name} - {item.description} (id: {item.id})
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:567:                    value={form.reportingCurrencySekId}
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:573:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:574:                        {item.name} - {item.description} (id: {item.id})
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:585:                    value={form.reportingCurrencyEurId}
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:591:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:592:                        {item.name} - {item.description} (id: {item.id})
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:603:                    value={form.localExchangeRateId}
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:609:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:621:                    value={form.localExchangeRateToGbpId}
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:627:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:639:                    value={form.reportingExchangeRateSekId}
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:645:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:657:                    value={form.reportingExchangeRateEurId}
+src/pages\Admin\UpdateBudget\UpdateBudget.jsx:663:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateCost\UpdateCost.jsx:251:                    value={form.selectedId}
+src/pages\Admin\UpdateCost\UpdateCost.jsx:257:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateCost\UpdateCost.jsx:260:                          `Cost type #${item.costTypeId}`}{" "}
+src/pages\Admin\UpdateCost\UpdateCost.jsx:261:                        (id: {item.id})
+src/pages\Admin\UpdateCost\UpdateCost.jsx:290:                    value={form.costTypeId}
+src/pages\Admin\UpdateCost\UpdateCost.jsx:296:                      <option key={ct.id} value={ct.id}>
+src/pages\Admin\UpdateCost\UpdateCost.jsx:297:                        {ct.costTypeName} (id: {ct.id})
+src/pages\Admin\UpdateCostType\UpdateCostType.jsx:231:                    value={form.selectedId}
+src/pages\Admin\UpdateCostType\UpdateCostType.jsx:237:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateCostType\UpdateCostType.jsx:238:                        {item.costTypeName} (id: {item.id})
+src/pages\Admin\UpdateCurrency\UpdateCurrency.jsx:233:                    value={form.selectedId}
+src/pages\Admin\UpdateCurrency\UpdateCurrency.jsx:239:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateCurrency\UpdateCurrency.jsx:240:                        {item.name} - {item.description} (id: {item.id})
+src/pages\Admin\AuditHistory\AuditHistory.jsx:86:      project.projectName || project.name || `Project #${project.id ?? project.projectId}`,
+src/pages\Admin\AuditHistory\AuditHistory.jsx:147:    return projectNames.get(String(projectId)) || `Project #${projectId}`;
+src/pages\Admin\AuditHistory\AuditHistory.jsx:195:          <SearchableSelect name="projectId" value={draftFilters.projectId} onChange={updateDraft}>
+src/pages\Admin\AuditHistory\AuditHistory.jsx:199:              return <option key={id} value={id}>{project.projectName || project.name || `Project #${id}`}</option>;
+src/pages\Admin\AuditHistory\AuditHistory.jsx:205:          <input type="number" min="1" name="entityId" value={draftFilters.entityId} onChange={updateDraft} placeholder="Any ID" />
+src/pages\Admin\AuditHistory\AuditHistory.jsx:233:      <HistoryTimeline aria-label="Audit events">{result.content.map(event => <HistoryEntry key={event.id} title={`${auditActionLabel(event)} · ${auditRecordName(event)}`} at={event.occurredAt} actor={event.performedByDisplay || "Unknown user"} context={<>{ENTITY_LABELS[event.entityType] || event.entityType} #{event.entityId} · {projectLabel(event.projectId)}</>} references={<p>Entry #{event.id} · User #{event.performedBy ?? "not recorded"} · Project: <RecordReference field="projectId" value={event.projectId} record={event} currentProject={projects.find(p => String(p.id ?? p.projectId) === String(event.projectId))} /></p>}>
+src/pages\Admin\UpdateDocument\UpdateDocument.jsx:73:        `Employee #${item.id}`;
+src/pages\Admin\UpdateDocument\UpdateDocument.jsx:80:      acc[item.id] = item.projectName || item.name || `Project #${item.id}`;
+src/pages\Admin\UpdateDocument\UpdateDocument.jsx:316:                    value={form.selectedId}
+src/pages\Admin\UpdateDocument\UpdateDocument.jsx:322:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateDocument\UpdateDocument.jsx:325:                          `Project #${item.projectId}`}{" "}
+src/pages\Admin\UpdateDocument\UpdateDocument.jsx:326:                        (id: {item.id})
+src/pages\Admin\UpdateDocument\UpdateDocument.jsx:351:                    value={form.employeeId}
+src/pages\Admin\UpdateDocument\UpdateDocument.jsx:357:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateDocument\UpdateDocument.jsx:358:                        {employeeLabelById[item.id]} (id: {item.id})
+src/pages\Admin\UpdateDocument\UpdateDocument.jsx:369:                    value={form.projectId}
+src/pages\Admin\UpdateDocument\UpdateDocument.jsx:375:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateDocument\UpdateDocument.jsx:376:                        {projectLabelById[item.id]} (id: {item.id})
+src/pages\Admin\UpdateDocument\UpdateDocument.jsx:396:                    {categories.map((category) => <option key={category.id} value={category.id}>{category.label}</option>)}
+src/pages\Admin\UpdateDocument\UpdateDocument.jsx:448:                disabled={saving || historical || !form.selectedId}
+src/pages\Admin\UpdateEmployee\UpdateEmployee.jsx:59:      acc[item.id] = item.positionName || `Position #${item.id}`;
+src/pages\Admin\UpdateEmployee\UpdateEmployee.jsx:269:                    value={form.selectedId}
+src/pages\Admin\UpdateEmployee\UpdateEmployee.jsx:275:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateEmployee\UpdateEmployee.jsx:278:                          `Position #${item.positionId}`}{" "}
+src/pages\Admin\UpdateEmployee\UpdateEmployee.jsx:279:                        (id: {item.id})
+src/pages\Admin\UpdateEmployee\UpdateEmployee.jsx:319:                    value={form.positionId}
+src/pages\Admin\UpdateEmployee\UpdateEmployee.jsx:325:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateEmployee\UpdateEmployee.jsx:326:                        {item.positionName} (id: {item.id})
+src/pages\Admin\UpdateOrganization\UpdateOrganization.jsx:309:                    value={form.selectedId}
+src/pages\Admin\UpdateOrganization\UpdateOrganization.jsx:315:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateOrganization\UpdateOrganization.jsx:316:                        {item.organizationName} (id: {item.id})
+src/pages\Admin\UpdateOrganization\UpdateOrganization.jsx:326:                      `Address #${selectedOrganization.addressId || "N/A"}`}
+src/pages\Admin\UpdateOrganization\UpdateOrganization.jsx:376:                    value={form.addressId}
+src/pages\Admin\UpdateOrganization\UpdateOrganization.jsx:382:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateOrganization\UpdateOrganization.jsx:383:                        {buildAddressLabel(item) || `Address #${item.id}`} (id:{" "}
+src/pages\Admin\UpdateOrganization\UpdateOrganization.jsx:384:                        {item.id})
+src/pages\Admin\UpdateExchangeRate\UpdateExchangeRate.jsx:75:      currencyNameById[item.baseCurrencyId] || `#${item.baseCurrencyId}`;
+src/pages\Admin\UpdateExchangeRate\UpdateExchangeRate.jsx:77:      currencyNameById[item.quoteCurrencyId] || `#${item.quoteCurrencyId}`;
+src/pages\Admin\UpdateExchangeRate\UpdateExchangeRate.jsx:78:    return `${base} → ${quote} | rate: ${item.rate} | id: ${item.id}`;
+src/pages\Admin\UpdateExchangeRate\UpdateExchangeRate.jsx:310:                    id="update-exchange-selected" value={form.selectedId}
+src/pages\Admin\UpdateExchangeRate\UpdateExchangeRate.jsx:316:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateExchangeRate\UpdateExchangeRate.jsx:336:                    value={form.baseCurrencyId}
+src/pages\Admin\UpdateExchangeRate\UpdateExchangeRate.jsx:342:                      <option key={c.id} value={c.id}>
+src/pages\Admin\UpdateExchangeRate\UpdateExchangeRate.jsx:354:                    value={form.quoteCurrencyId}
+src/pages\Admin\UpdateExchangeRate\UpdateExchangeRate.jsx:360:                      <option key={c.id} value={c.id}>
+src/pages\Admin\UpdateOrganizationStatus\UpdateOrganizationStatus.jsx:240:                    value={form.selectedId}
+src/pages\Admin\UpdateOrganizationStatus\UpdateOrganizationStatus.jsx:246:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateOrganizationStatus\UpdateOrganizationStatus.jsx:247:                        {item.organizationStatusName} (id: {item.id})
+src/pages\Admin\UpdatePosition\UpdatePosition.jsx:245:                    value={form.selectedId}
+src/pages\Admin\UpdatePosition\UpdatePosition.jsx:251:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdatePosition\UpdatePosition.jsx:252:                        {item.positionName} (id: {item.id})
+src/pages\Admin\UpdateProject\UpdateProject.jsx:385:        {form.selectedId && <ProjectClassification key={form.selectedId} projectId={form.selectedId} authFetch={authFetch} canEdit={!saving} onSaved={saved => setProjects(items => items.map(item => item.id === saved.id ? saved : item))} />}
+src/pages\Admin\UpdateProject\UpdateProject.jsx:425:                    value={form.selectedId}
+src/pages\Admin\UpdateProject\UpdateProject.jsx:431:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateProject\UpdateProject.jsx:432:                        {item.projectName} ({item.projectCode}) - id: {item.id}
+src/pages\Admin\UpdateProject\UpdateProject.jsx:505:                    value={form.addressId}
+src/pages\Admin\UpdateProject\UpdateProject.jsx:511:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateProject\UpdateProject.jsx:512:                        {buildAddressLabel(item) || `Address #${item.id}`} (id:{" "}
+src/pages\Admin\UpdateProject\UpdateProject.jsx:513:                        {item.id})
+src/pages\Admin\UpdateProject\UpdateProject.jsx:583:                    value={form.projectStatusId}
+src/pages\Admin\UpdateProject\UpdateProject.jsx:589:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateProject\UpdateProject.jsx:590:                        {item.statusName} (id: {item.id})
+src/pages\Admin\UpdateProject\UpdateProject.jsx:679:                    value={form.partOfId}
+src/pages\Admin\UpdateProject\UpdateProject.jsx:687:                        <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateProject\UpdateProject.jsx:689:                          {item.id}
+src/pages\Admin\UpdateProject\UpdateProject.jsx:700:                    value={form.projectTypeId}
+src/pages\Admin\UpdateProject\UpdateProject.jsx:706:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateProject\UpdateProject.jsx:707:                        {item.projectTypeName} (id: {item.id})
+src/pages\Admin\UpdateProjectType\UpdateProjectType.jsx:232:                    value={form.selectedId}
+src/pages\Admin\UpdateProjectType\UpdateProjectType.jsx:238:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateProjectType\UpdateProjectType.jsx:239:                        {item.projectTypeName} (id: {item.id})
+src/pages\Admin\UpdateProjectStatus\UpdateProjectStatus.jsx:231:                    value={form.selectedId}
+src/pages\Admin\UpdateProjectStatus\UpdateProjectStatus.jsx:237:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateProjectStatus\UpdateProjectStatus.jsx:238:                        {item.statusName} (id: {item.id})
+src/pages\Admin\UpdateRecipient\UpdateRecipient.jsx:61:        `PO #${po.id} - ${po.paymentOrderDescription || "No description"}`;
+src/pages\Admin\UpdateRecipient\UpdateRecipient.jsx:284:                    value={form.selectedId}
+src/pages\Admin\UpdateRecipient\UpdateRecipient.jsx:290:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateRecipient\UpdateRecipient.jsx:292:                          `Organization #${item.organizationId}`}{" "}
+src/pages\Admin\UpdateRecipient\UpdateRecipient.jsx:295:                          `PO #${item.paymentOrderId}`}{" "}
+src/pages\Admin\UpdateRecipient\UpdateRecipient.jsx:296:                        - amount: {exactAmount(summaryAmount(item))} · {summaryText(item.amountSummary)} (id: {item.id})
+src/pages\Admin\UpdateRecipient\UpdateRecipient.jsx:314:                    value={form.organizationId}
+src/pages\Admin\UpdateRecipient\UpdateRecipient.jsx:320:                      <option key={org.id} value={org.id}>
+src/pages\Admin\UpdateRecipient\UpdateRecipient.jsx:321:                        {org.organizationName} (id: {org.id})
+src/pages\Admin\UpdateRecipient\UpdateRecipient.jsx:332:                    value={form.paymentOrderId}
+src/pages\Admin\UpdateRecipient\UpdateRecipient.jsx:338:                      <option key={po.id} value={po.id}>
+src/pages\Admin\UpdateRecipient\UpdateRecipient.jsx:339:                        PO #{po.id} -{" "}
+src/pages\Admin\UpdateSector\UpdateSector.jsx:236:                    value={form.selectedId}
+src/pages\Admin\UpdateSector\UpdateSector.jsx:242:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateSector\UpdateSector.jsx:244:                        {item.id})
+src/pages\Admin\UpdateSignature\UpdateSignature.jsx:87:        `PO #${item.id} - ${item.paymentOrderDescription || "No description"}`;
+src/pages\Admin\UpdateSignature\UpdateSignature.jsx:327:                    value={form.selectedId}
+src/pages\Admin\UpdateSignature\UpdateSignature.jsx:333:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateSignature\UpdateSignature.jsx:335:                          `Status #${item.signatureStatusId}`}{" "}
+src/pages\Admin\UpdateSignature\UpdateSignature.jsx:338:                          `Employee #${item.employeeId}`}{" "}
+src/pages\Admin\UpdateSignature\UpdateSignature.jsx:341:                          `PO #${item.paymentOrderId}`}{" "}
+src/pages\Admin\UpdateSignature\UpdateSignature.jsx:342:                        - {item.signature} (id: {item.id})
+src/pages\Admin\UpdateSignature\UpdateSignature.jsx:360:                    value={form.signatureStatusId}
+src/pages\Admin\UpdateSignature\UpdateSignature.jsx:366:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateSignature\UpdateSignature.jsx:367:                        {item.name} (id: {item.id})
+src/pages\Admin\UpdateSignature\UpdateSignature.jsx:378:                    value={form.employeeId}
+src/pages\Admin\UpdateSignature\UpdateSignature.jsx:384:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateSignature\UpdateSignature.jsx:386:                        {item.id})
+src/pages\Admin\UpdateSignature\UpdateSignature.jsx:397:                    value={form.paymentOrderId}
+src/pages\Admin\UpdateSignature\UpdateSignature.jsx:403:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateSignature\UpdateSignature.jsx:404:                        PO #{item.id} -{" "}
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:116:      acc[item.id] = item.organizationName || `Organization #${item.id}`;
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:123:      acc[item.id] = item.projectName || `Project #${item.id}`;
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:130:      acc[item.id] = item.transactionStatusName || `Status #${item.id}`;
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:427:                    value={form.selectedId}
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:433:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:435:                          `Project #${item.projectId}`}{" "}
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:438:                          `Status #${item.transactionStatusId}`}{" "}
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:439:                        (id: {item.id})
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:457:                    value={form.organizationId}
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:463:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:464:                        {organizationLabelById[item.id]} (id: {item.id})
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:475:                    value={form.projectId}
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:481:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:482:                        {projectLabelById[item.id]} (id: {item.id})
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:493:                    value={form.budgetId}
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:499:                      <option key={item.id} value={item.id} disabled={!financialBudgetEligible(item) && !(String(item.id) === String(selectedTransaction?.budgetId) && financialReferenceEligible(item))}>
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:511:                    value={form.financierOrganizationId}
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:517:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:518:                        {organizationLabelById[item.id]} (id: {item.id})
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:529:                    value={form.transactionStatusId}
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:535:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateTransaction\UpdateTransaction.jsx:536:                        {statusLabelById[item.id]} (id: {item.id})
+src/pages\Admin\UpdateTransactionStatus\UpdateTransactionStatus.jsx:240:                    value={form.selectedId}
+src/pages\Admin\UpdateTransactionStatus\UpdateTransactionStatus.jsx:246:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateTransactionStatus\UpdateTransactionStatus.jsx:247:                        {item.transactionStatusName} (id: {item.id})
+src/pages\Admin\UpdateSignatureStatus\UpdateSignatureStatus.jsx:230:                    value={form.selectedId}
+src/pages\Admin\UpdateSignatureStatus\UpdateSignatureStatus.jsx:236:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdateSignatureStatus\UpdateSignatureStatus.jsx:237:                        {item.name} (id: {item.id})
+src/pages\Admin\UpdateUser\UpdateUser.jsx:323:                    value={userDetails.selectedUserId}
+src/pages\Admin\UpdateUser\UpdateUser.jsx:329:                      <option key={user.id} value={user.id}>
+src/pages\Admin\UpdateUser\UpdateUser.jsx:337:                      {fieldErrors.selectedUserId}
+src/pages\Admin\UpdatePaymentOrder\UpdatePaymentOrder.jsx:77:      acc[item.id] = item.projectName || `Project #${item.id}`;
+src/pages\Admin\UpdatePaymentOrder\UpdatePaymentOrder.jsx:85:        `${projectLabelById[item.projectId] || `Project #${item.projectId}`} / transaction #${item.id}`;
+src/pages\Admin\UpdatePaymentOrder\UpdatePaymentOrder.jsx:325:                    value={form.selectedId}
+src/pages\Admin\UpdatePaymentOrder\UpdatePaymentOrder.jsx:331:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UpdatePaymentOrder\UpdatePaymentOrder.jsx:332:                        {item.paymentOrderDescription} (id: {item.id})
+src/pages\Admin\UpdatePaymentOrder\UpdatePaymentOrder.jsx:350:                    value={form.transactionId}
+src/pages\Admin\UpdatePaymentOrder\UpdatePaymentOrder.jsx:356:                      <option key={item.id} value={item.id}>
+src/pages\Admin\UserRoleManagement\UserRoleManagement.jsx:175:        `${BASE_URL}/api/users/${user.id}/roles`,
+src/pages\Admin\UserRoleManagement\UserRoleManagement.jsx:261:                <tr role="row" key={user.id} className={dirty ? styles.dirtyRow : ""}>
+src/pages\Admin\UserRoleManagement\UserRoleManagement.jsx:264:                    <span>{user.email || `User #${user.id}`}</span>

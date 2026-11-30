@@ -1,0 +1,14 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/components/AllocationAuditDetails/AllocationAuditDetails.test.jsx src/components/LineAuditDetails/LineAuditDetails.test.jsx src/components/RecipientAuditDetails/RecipientAuditDetails.test.jsx src/components/RecordReference/RecordReference.test.jsx
+
+PASS src/components/LineAuditDetails/LineAuditDetails.test.jsx (7.086 s)
+PASS src/components/RecordReference/RecordReference.test.jsx
+PASS src/components/AllocationAuditDetails/AllocationAuditDetails.test.jsx
+PASS src/components/RecipientAuditDetails/RecipientAuditDetails.test.jsx
+
+Test Suites: 4 passed, 4 total
+Tests:       20 passed, 20 total
+Snapshots:   0 total
+Time:        17.312 s
+Ran all test suites within paths "src/components/AllocationAuditDetails/AllocationAuditDetails.test.jsx", "src/components/LineAuditDetails/LineAuditDetails.test.jsx", "src/components/RecipientAuditDetails/RecipientAuditDetails.test.jsx", "src/components/RecordReference/RecordReference.test.jsx".

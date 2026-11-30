@@ -1,0 +1,755 @@
+/* src/styles/_forms.scss */
+/* src/styles/_colors.scss */
+/*
+ * Sass aliases for the runtime CSS custom properties.
+ *
+ * This file intentionally contains no CSS selectors. That prevents
+ * theme declarations from being emitted repeatedly when page-level
+ * SCSS modules import this file.
+ *
+ * Example:
+ *
+ * @use "../../styles/colors" as colors;
+ *
+ * .title {
+ *   color: colors.$primary;
+ * }
+ *
+ * Do not pass these values to Sass functions such as lighten() or
+ * darken(). CSS custom properties are resolved by the browser.
+ */
+/* Brand */
+/* Text */
+/* Surfaces */
+/* Borders */
+/* Danger */
+/* Success */
+/* Warning */
+/* Shadows */
+/* Inputs */
+/* Labels */
+/* Buttons */
+.page {
+  margin: 1rem;
+  padding: 1.2rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-primary-border);
+  border-radius: 14px;
+  min-width: 0;
+}
+
+.page h2 {
+  color: var(--color-primary);
+  margin-top: 0;
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0.8rem 0;
+}
+
+.page button {
+  font: inherit;
+  padding: 0.65rem 0.8rem;
+  color: var(--color-primary);
+  background: var(--color-primary-a04);
+  border: 1px solid var(--color-primary-border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.page button[aria-pressed=true] {
+  background: var(--color-primary);
+  color: white;
+}
+
+.page button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.page input:not([type=checkbox]), .page select, .page textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem;
+  margin-top: 0.4rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.page label {
+  display: block;
+}
+
+.employeeFilter {
+  position: relative;
+  min-width: 0;
+}
+
+.employeeOptions {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem;
+  list-style: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1333333333);
+}
+
+.employeeOptions li {
+  padding: 0.65rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.employeeOptions li:hover, .activeEmployee {
+  background: var(--color-primary-a04);
+  color: var(--color-primary);
+}
+
+.filters, .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+
+.form {
+  padding: 1rem;
+  border-radius: 10px;
+  background: var(--color-primary-a04);
+  margin: 1rem 0;
+}
+
+.form label {
+  margin: 0.7rem 0;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+}
+
+.list > li {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 0.8rem 0;
+  overflow-wrap: anywhere;
+}
+
+.heading {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.heading h3 {
+  margin: 0;
+}
+
+.badge {
+  background: var(--color-primary-a04);
+  color: var(--color-primary);
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+}
+
+.description {
+  white-space: pre-wrap;
+}
+
+.page summary {
+  cursor: pointer;
+  color: var(--color-primary);
+}
+
+.page :focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.details {
+  margin-top: 0.8rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.page button.detailsToggle {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border: 0;
+  background: transparent;
+}
+
+.detailsToggle > svg {
+  flex-shrink: 0;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.page button.detailsToggle {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.details > .detailsBody {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  padding: 0.25rem 0;
+}
+.details > .detailsBody details > summary {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.taskDetails {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) 3fr;
+  gap: 0.6rem;
+}
+
+.taskDetails dt {
+  font-weight: 600;
+}
+
+.taskDetails dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .taskDetails {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .page {
+    margin: 0.5rem;
+    padding: 0.8rem;
+  }
+  .filters, .grid {
+    grid-template-columns: 1fr;
+  }
+  .actions button {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.column {
+  min-width: 0;
+  border-radius: 12px;
+  padding: 0.8rem;
+  background: var(--color-primary-a04);
+  border: 1px solid var(--color-primary-border);
+}
+
+.column > h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0;
+}
+
+.column .list > li {
+  background: var(--color-surface);
+  padding: 0.8rem;
+}
+
+@media (max-width: 1000px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
+.dragHandle {
+  display: inline-block;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  padding: 0.4rem 0;
+  margin-bottom: 0.5rem;
+}
+
+.dragHandle[draggable=true] {
+  cursor: grab;
+}
+
+.dragHandle[draggable=true]:active {
+  cursor: grabbing;
+}
+
+.dragging {
+  opacity: 0.6;
+}
+
+.dropAllowed {
+  outline: 2px dashed var(--color-primary-border);
+  outline-offset: 2px;
+}
+
+.dropOver {
+  outline: 3px solid var(--color-primary);
+  background: var(--color-surface);
+}
+
+.page {
+  box-sizing: border-box;
+  max-width: none;
+  min-width: 0;
+  margin: 0.25rem 0.5rem;
+  padding: 1rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-primary-border);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px var(--color-border-subtle);
+}
+
+.page > h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.page > h2 + p {
+  margin: 0 0 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.filters {
+  padding: 1rem;
+  background: var(--color-surface-secondary);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
+  align-items: end;
+}
+
+.filters, .grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 1.5rem;
+}
+
+.page label {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.page input:not([type=checkbox]):not([type=radio]),
+.page select, .page textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.page textarea {
+  min-height: 110px;
+  line-height: 1.6;
+}
+
+.page button {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.actions {
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+
+.panel, .form, .list > li {
+  border: 1px solid var(--color-border-soft);
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1.5rem 0;
+  background: var(--color-surface);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.panel > h3, .form > h3, .heading h3 {
+  margin-top: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--color-text-strong);
+}
+
+.summary {
+  padding: 1rem;
+  border: 1px solid var(--color-primary-border);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 10px;
+  background: var(--color-primary-a04);
+  line-height: 1.6;
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.snapshot {
+  grid-template-columns: minmax(120px, 1fr) 3fr;
+  line-height: 1.6;
+}
+
+.snapshot dd {
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .page {
+    margin: 0.25rem 0;
+    padding: 0.85rem;
+  }
+  .filters, .panel, .form, .list > li {
+    padding: 0.8rem;
+  }
+  .filters, .grid, .snapshot {
+    grid-template-columns: 1fr;
+  }
+  .actions button {
+    min-height: 44px;
+  }
+}
+.page > h2 {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.page > h2 + p, .muted {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.panel, .form, .list > li {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-primary-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.panel > h3, .form > h3, .heading h3 {
+  color: var(--color-text-strong);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.page input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]),
+.page select {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.08s ease;
+}
+.page input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color])::placeholder,
+.page select::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.9;
+}
+.page input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):hover:not(:disabled),
+.page select:hover:not(:disabled) {
+  border-color: var(--color-primary-border-strong);
+}
+.page input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):focus,
+.page select:focus {
+  outline: none;
+  border-color: var(--color-primary-border-strong);
+  box-shadow: var(--shadow-focus);
+}
+.page input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):disabled,
+.page select:disabled {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-muted);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.page textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 0.7rem 0.8rem;
+  resize: vertical;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+.page textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 0.9;
+}
+.page textarea:hover:not(:disabled) {
+  border-color: var(--color-primary-border-strong);
+}
+.page textarea:focus {
+  outline: none;
+  border-color: var(--color-primary-border-strong);
+  box-shadow: var(--shadow-focus);
+}
+.page textarea:disabled {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-muted);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.filterPanel {
+  padding: 1.2rem;
+  margin: 1rem 0;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 14px;
+  background: var(--color-primary-a04);
+}
+
+.filterPanel h3 {
+  margin: 0 0 0.4rem;
+  color: var(--color-text-strong);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.filterPanel p {
+  margin: 0.4rem 0;
+  max-width: 75ch;
+}
+
+.filterPanel .filters {
+  align-items: end;
+}
+
+.form {
+  border: 1px solid var(--color-primary-border);
+  background: var(--color-surface);
+  padding: 1.4rem;
+}
+
+.form h3 {
+  margin-top: 0;
+  color: var(--color-primary);
+}
+
+.recovery {
+  border-left: 3px solid var(--color-primary);
+  padding: 0.5rem 1rem;
+  background: var(--color-primary-a04);
+}
+
+.saveFeedback {
+  min-height: 1.5em;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.saveFeedback p {
+  margin: 0;
+}
+
+.form .draftHint {
+  margin: 0.25rem 0 1rem;
+}
+
+.form {
+  scroll-margin-top: 1rem;
+}
+
+.history {
+  margin-top: 1rem;
+}
+
+.historyNotice {
+  padding: 0.8rem;
+  border-radius: 8px;
+  background: var(--color-primary-a04);
+  line-height: 1.5;
+}
+
+.historyChange {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+
+.historyChange p {
+  white-space: pre-wrap;
+  margin: 0.4rem 0;
+}
+
+.historyValues {
+  margin: 0.8rem 0;
+}
+
+.historyValues dt {
+  font-weight: 600;
+}
+
+.historyValues dd {
+  margin: 0.25rem 0 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.attachments {
+  margin: 1.2rem 0;
+  padding: 1rem;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.attachments h4 {
+  margin: 0;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.attachmentCount {
+  font-size: 0.85rem;
+}
+
+.attachmentList {
+  list-style: none;
+  padding: 0;
+  margin: 0.8rem 0;
+}
+
+.attachmentList > li {
+  padding: 0.9rem;
+  margin: 0.7rem 0;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.attachmentList p {
+  margin: 0.5rem 0;
+}
+
+.attachmentEditor {
+  margin-top: 1rem;
+  padding: 0.9rem;
+  border-radius: 10px;
+  background: var(--color-primary-a04);
+}
+
+.attachmentEditor h5 {
+  font: inherit;
+  font-weight: 600;
+  margin: 0;
+}
+
+.page button.attachmentDrop {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.3rem 0.8rem;
+  border: 2px dashed var(--color-primary-border);
+  background: var(--color-surface);
+}
+
+.attachmentDrop svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.attachmentDrop small {
+  color: var(--color-text-muted);
+}
+
+.form button[type=submit]:active:not(:disabled), .attachmentEditor button[type=submit]:active:not(:disabled) {
+  background: var(--color-primary);
+  color: white;
+  transform: translateY(1px);
+}
+
+.queueToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 0.75rem 1.25rem;
+  margin: 1rem 0;
+}
+
+:root .queueToolbar > [data-action-group][data-action-group] {
+  width: auto;
+  margin: 0;
+  align-items: center;
+}

@@ -1,0 +1,444 @@
+/* src/styles/global.scss */
+/* src/styles/_colors.scss */
+/*
+ * Sass aliases for the runtime CSS custom properties.
+ *
+ * This file intentionally contains no CSS selectors. That prevents
+ * theme declarations from being emitted repeatedly when page-level
+ * SCSS modules import this file.
+ *
+ * Example:
+ *
+ * @use "../../styles/colors" as colors;
+ *
+ * .title {
+ *   color: colors.$primary;
+ * }
+ *
+ * Do not pass these values to Sass functions such as lighten() or
+ * darken(). CSS custom properties are resolved by the browser.
+ */
+/* Brand */
+/* Text */
+/* Surfaces */
+/* Borders */
+/* Danger */
+/* Success */
+/* Warning */
+/* Shadows */
+/*
+ * Default runtime theme.
+ *
+ * These declarations are loaded once through global.scss.
+ * Future themes can override the same custom properties using:
+ *
+ * [data-theme="green"] { ... }
+ * [data-theme="purple"] { ... }
+ */
+:root,
+[data-theme=default] {
+  color-scheme: light;
+  /* Brand */
+  --color-primary: #4a90e2;
+  --color-primary-hover: #357abd;
+  --color-primary-dark: #286aa8;
+  --color-primary-soft: rgba(74, 144, 226, 0.05);
+  --color-primary-soft-hover: rgba(74, 144, 226, 0.1);
+  --color-primary-soft-active: rgba(74, 144, 226, 0.14);
+  --color-primary-border: rgba(74, 144, 226, 0.22);
+  --color-primary-border-strong: rgba(74, 144, 226, 0.55);
+  --color-primary-focus: rgba(74, 144, 226, 0.18);
+  --color-primary-a04: color-mix(in srgb, var(--color-primary) 4%, transparent);
+  --color-primary-a06: color-mix(in srgb, var(--color-primary) 6%, transparent);
+  --color-primary-a08: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  --color-primary-a12: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  --color-primary-a25: color-mix(in srgb, var(--color-primary) 25%, transparent);
+  --color-primary-a35: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  --color-primary-a45: color-mix(in srgb, var(--color-primary) 45%, transparent);
+  --color-primary-a60: color-mix(in srgb, var(--color-primary) 60%, transparent);
+  /* Text */
+  --color-text: #111827;
+  --color-text-secondary: #374151;
+  --color-text-muted: #6b7280;
+  --color-text-disabled: rgba(17, 24, 39, 0.55);
+  --color-text-on-primary: #ffffff;
+  --color-text-strong: #1f2937;
+  --color-text-neutral: #666666;
+  /* Surfaces */
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f8fafc;
+  --color-surface-muted: #f6f7f9;
+  --color-surface-hover: #f5faff;
+  --color-surface-striped: #fafafa;
+  --color-surface-tint: #f6f7fb;
+  /* Borders */
+  --color-border: rgba(0, 0, 0, 0.18);
+  --color-border-soft: rgba(0, 0, 0, 0.12);
+  --color-border-subtle: rgba(0, 0, 0, 0.06);
+  --color-divider: #f1f1f1;
+  --color-border-muted: #d1d5db;
+  --color-border-pale: #eef2f7;
+  --color-neutral-a04: rgba(0, 0, 0, 0.04);
+  --color-neutral-a07: rgba(0, 0, 0, 0.07);
+  --color-neutral-a08: rgba(0, 0, 0, 0.08);
+  --color-neutral-a10: rgba(0, 0, 0, 0.1);
+  --color-surface-a55: rgba(255, 255, 255, 0.55);
+  --color-surface-a70: rgba(255, 255, 255, 0.7);
+  --color-surface-a96: rgba(255, 255, 255, 0.96);
+  /* Danger */
+  --color-danger: #e74c3c;
+  --color-danger-dark: #b00020;
+  --color-danger-text: #b00000;
+  --color-danger-soft: rgba(231, 76, 60, 0.08);
+  --color-danger-border: rgba(231, 76, 60, 0.25);
+  --color-danger-focus: rgba(231, 76, 60, 0.18);
+  --color-danger-soft-strong: #ffe6e6;
+  --color-danger-border-strong: #ffb3b3;
+  --color-danger-soft-alt: #fff5f5;
+  /* Success */
+  --color-success: #1f9d55;
+  --color-success-dark: #166534;
+  --color-success-soft: #eafaf1;
+  --color-success-border: #b7ebc6;
+  /* Warning */
+  --color-warning: #f59e0b;
+  --color-warning-dark: #9a3412;
+  --color-warning-soft: #fff7ed;
+  --color-warning-border: #fed7aa;
+  --color-warning-soft-alt: #fff7f0;
+  --color-warning-border-alt: #ffd5a3;
+  /* Shadows */
+  --shadow-small: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 6px 16px rgba(0, 0, 0, 0.05);
+  --shadow-raised: 0 10px 24px rgba(0, 0, 0, 0.06);
+  --shadow-focus: 0 0 0 4px var(--color-primary-focus);
+}
+
+[data-theme=forest] {
+  --color-primary: #16866f;
+  --color-primary-hover: #116b59;
+  --color-primary-dark: #0d5749;
+  --color-primary-soft: rgba(22, 134, 111, 0.05);
+  --color-primary-soft-hover: rgba(22, 134, 111, 0.1);
+  --color-primary-soft-active: rgba(22, 134, 111, 0.14);
+  --color-primary-border: rgba(22, 134, 111, 0.22);
+  --color-primary-border-strong: rgba(22, 134, 111, 0.55);
+  --color-primary-focus: rgba(22, 134, 111, 0.18);
+  --color-surface-hover: #f2fbf8;
+}
+
+[data-theme=purple] {
+  --color-primary: #7656c9;
+  --color-primary-hover: #6245b2;
+  --color-primary-dark: #52389b;
+  --color-primary-soft: rgba(118, 86, 201, 0.05);
+  --color-primary-soft-hover: rgba(118, 86, 201, 0.1);
+  --color-primary-soft-active: rgba(118, 86, 201, 0.14);
+  --color-primary-border: rgba(118, 86, 201, 0.22);
+  --color-primary-border-strong: rgba(118, 86, 201, 0.55);
+  --color-primary-focus: rgba(118, 86, 201, 0.18);
+  --color-surface-hover: #f8f5ff;
+}
+
+[data-theme=rose] {
+  --color-primary: #c4516c;
+  --color-primary-hover: #aa425b;
+  --color-primary-dark: #92364c;
+  --color-primary-soft: rgba(196, 81, 108, 0.05);
+  --color-primary-soft-hover: rgba(196, 81, 108, 0.1);
+  --color-primary-soft-active: rgba(196, 81, 108, 0.14);
+  --color-primary-border: rgba(196, 81, 108, 0.22);
+  --color-primary-border-strong: rgba(196, 81, 108, 0.55);
+  --color-primary-focus: rgba(196, 81, 108, 0.18);
+  --color-surface-hover: #fff6f8;
+}
+
+/* Global foundation */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--color-background);
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Generic headings and links */
+h1,
+h2,
+h3 {
+  color: var(--color-primary);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+/* Generic primary button */
+.btn-primary {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-1px);
+}
+.btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+.btn-primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Generic danger button */
+.btn-danger {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-danger);
+  color: var(--color-text-on-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, filter 0.2s ease, transform 0.12s ease;
+}
+.btn-danger:hover:not(:disabled) {
+  box-shadow: var(--shadow-card);
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+.btn-danger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--color-danger-focus);
+}
+.btn-danger:active:not(:disabled) {
+  transform: translateY(0);
+}
+.btn-danger:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* Shared visual state for opened records; independent of workflow status. */
+:root [data-open-record=true], :root details[data-record-disclosure=true][open] {
+  border: 1px solid var(--color-primary-border);
+  border-inline-start: 3px solid var(--color-primary);
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+/* Nested record bodies need breathing room inside their parent card. */
+:root [data-open-record=true][data-record-inset] {
+  margin: 0.75rem;
+  padding: 1rem;
+}
+
+@media (max-width: 600px) {
+  :root [data-open-record=true][data-record-inset] {
+    margin: 0.5rem;
+    padding: 0.75rem;
+  }
+}
+.open-record-label, .expanded-record-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.4rem;
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+.open-record-label {
+  margin-block-end: 0.65rem;
+}
+
+.open-record-label::before, .expanded-record-label::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.expanded-record-label {
+  display: none;
+  margin-inline-start: 0.6rem;
+}
+
+details[data-record-disclosure=true][open] > summary > .expanded-record-label {
+  display: inline-flex;
+}
+
+/* Match the Project header: actions share a right-hand anchor and spacing.
+   Inline row actions remain in their own cell; form actions follow the fields. */
+:root [data-action-group][data-action-group] {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  min-width: 0;
+  max-width: 100%;
+  text-align: start;
+}
+
+:root [data-action-group=header] {
+  margin-inline-start: auto;
+}
+
+:root [data-action-group=section] {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+:root [data-action-group=inline][data-action-group] {
+  display: inline-flex;
+  vertical-align: top;
+}
+
+:root [data-action-group] > button,
+:root [data-action-group] > span:has(> button) {
+  max-width: 100%;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+:root [data-action-group] > button {
+  white-space: normal;
+}
+
+@media (max-width: 640px) {
+  :root [data-action-group=header] {
+    width: 100%;
+  }
+  :root [data-action-group] > button,
+  :root [data-action-group] > span:has(> button) {
+    overflow-wrap: anywhere;
+  }
+}
+/* A wrapped hint must not pull its disabled button away from the action edge. */
+:root [data-action-group] > span:has(> button) {
+  align-items: flex-end;
+}
+
+:root [data-record-card=true][data-record-item=card] {
+  min-width: 0;
+  border: 2px solid color-mix(in srgb, var(--color-primary) 38%, var(--color-surface));
+  border-radius: 14px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 6px var(--color-primary-a04);
+}
+
+@media (min-width: 1101px) {
+  :root [data-action-group][data-action-group][data-financial-row-actions] {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 34px);
+    justify-content: end;
+    align-items: center;
+    justify-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    white-space: normal;
+  }
+  :root [data-financial-row-actions] > input[type=checkbox] {
+    margin: 0;
+  }
+  :root [data-financial-row-actions] > button {
+    margin: 0;
+    flex-shrink: 0;
+  }
+  :root [data-financial-row-actions] > span:has(> button) {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+}
+:root [data-financial-toolbar] > button,
+:root [data-financial-toolbar] > span > button,
+:root [data-financial-toolbar] > div > button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  height: auto;
+  padding: 0.625rem 0.875rem;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  margin: 0;
+  flex: 0 1 auto;
+}
+
+:root [data-financial-toolbar] button > svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+:root [data-financial-toolbar] > div {
+  min-width: 0;
+  max-width: 100%;
+}
+
+:root [data-record-card=true][data-record-item=card],
+:root [data-record-card=true][data-open-record=true] {
+  border: 2px solid color-mix(in srgb, var(--color-primary) 38%, var(--color-surface));
+  border-inline-start: 3px solid var(--color-primary);
+}
+
+:root [data-record-card=true] :is(section:not([role=alert]):not([role=note]):not([role=status]),
+[data-purpose-tile]:not([role=alert]):not([role=note]):not([role=status]),
+details[data-record-disclosure=true],
+[data-record-card=true][data-record-item=card],
+[data-record-card=true][data-open-record=true]) {
+  border-color: var(--color-border-subtle);
+  border-width: 1px;
+  box-shadow: none;
+}
+
+select option:checked {
+  background-color: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+  color: var(--color-text);
+}

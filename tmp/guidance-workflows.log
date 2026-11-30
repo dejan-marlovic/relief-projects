@@ -1,0 +1,13 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Risks/Risks.test.jsx src/pages/Management/Management.test.jsx src/pages/Layout/Layout.authorization.test.js
+
+PASS src/pages/Management/Management.test.jsx (31.719 s)
+PASS src/pages/Risks/Risks.test.jsx (12.97 s)
+PASS src/pages/Layout/Layout.authorization.test.js (6.678 s)
+
+Test Suites: 3 passed, 3 total
+Tests:       58 passed, 58 total
+Snapshots:   0 total
+Time:        55.884 s
+Ran all test suites within paths "src/pages/Risks/Risks.test.jsx", "src/pages/Management/Management.test.jsx", "src/pages/Layout/Layout.authorization.test.js".

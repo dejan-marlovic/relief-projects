@@ -1,0 +1,33 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/components/ActionButton/ActionButton.test.jsx src/pages/Management/Management.test.jsx src/components/SearchableSelect/SearchableSelect.test.jsx src/components/ApprovalDialog/ApprovalDialog.test.jsx src/pages/Transactions/Transaction/Transaction.responsive.test.jsx src/pages/PaymentsOrders/PaymentOrder/PaymentOrder.responsive.test.jsx src/pages/FollowUps/FollowUps.test.jsx src/pages/Results/Results.test.jsx
+
+FAIL src/pages/Management/Management.test.jsx (54.305 s)
+  ● autosaved creation stays editable and the next save updates the confirmed record
+
+    thrown: "Exceeded timeout of 5000 ms for a test.
+    Use jest.setTimeout(newTimeout) to increase the timeout value, if this is a long-running test."
+
+      46 |   expect(JSON.parse(writes()[0][1].body)).toEqual({ type: "LESSON", title: "Translation helped", observation: "Use local languages", sourceType: "OPERATIONAL_EXPERIENCE", sourceReference: null, observedDate: "2026-09-30" });
+      47 | });
+    > 48 | test("autosaved creation stays editable and the next save updates the confirmed record", async () => {
+         | ^
+      49 |   writeHandler = (url, options) => {
+      50 |     const body = JSON.parse(options.body);
+      51 |     record = { ...record, ...body, revision: options.method === "POST" ? 0 : record.revision + 1 };
+
+      at Object.<anonymous> (src/pages/Management/Management.test.jsx:48:1)
+
+PASS src/pages/FollowUps/FollowUps.test.jsx (26.587 s)
+PASS src/pages/Results/Results.test.jsx (28.205 s)
+PASS src/components/SearchableSelect/SearchableSelect.test.jsx (5.669 s)
+PASS src/components/ApprovalDialog/ApprovalDialog.test.jsx (10.459 s)
+PASS src/pages/Transactions/Transaction/Transaction.responsive.test.jsx (28.401 s)
+PASS src/pages/PaymentsOrders/PaymentOrder/PaymentOrder.responsive.test.jsx (15.231 s)
+PASS src/components/ActionButton/ActionButton.test.jsx (9.475 s)
+
+Test Suites: 1 failed, 7 passed, 8 total
+Tests:       1 failed, 89 passed, 90 total
+Snapshots:   0 total
+Time:        191.628 s
+Ran all test suites within paths "src/components/ActionButton/ActionButton.test.jsx", "src/pages/Management/Management.test.jsx", "src/components/SearchableSelect/SearchableSelect.test.jsx", "src/components/ApprovalDialog/ApprovalDialog.test.jsx", "src/pages/Transactions/Transaction/Transaction.responsive.test.jsx", "src/pages/PaymentsOrders/PaymentOrder/PaymentOrder.responsive.test.jsx", "src/pages/FollowUps/FollowUps.test.jsx", "src/pages/Results/Results.test.jsx".

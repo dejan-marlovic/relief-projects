@@ -1,0 +1,33 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Layout/Layout.authorization.test.js
+
+PASS src/pages/Layout/Layout.authorization.test.js (14.532 s)
+  √ groups collapse on Escape/outside interaction and indicate the active child (861 ms)
+  √ archived projects are optional, labelled and still selectable (100 ms)
+  √ an archived-only list can be shown and selected without an active project (80 ms)
+  role-aware navigation
+    √ Travel is available under Project work (675 ms)
+    √ ADMIN sees Admin and New Project (124 ms)
+    √ PROJECT_MANAGER sees New Project but not Admin (130 ms)
+    √ FINANCE sees neither privileged navigation item (303 ms)
+    √ APPROVER sees neither privileged navigation item (207 ms)
+    √ VIEWER sees neither privileged navigation item (209 ms)
+    √ uses the selected project name as the project tab label (95 ms)
+    √ uses Project while no selected project name is available (128 ms)
+    √ keeps the user on the current tab when unsaved budget changes are not discarded (326 ms)
+  phone navigation
+    √ ADMIN receives the correct page choices (543 ms)
+    √ PROJECT_MANAGER receives the correct page choices (232 ms)
+    √ FINANCE receives the correct page choices (198 ms)
+    √ APPROVER receives the correct page choices (169 ms)
+    √ VIEWER receives the correct page choices (170 ms)
+    √ canceled navigation retains the selected page; confirmed navigation opens the destination (102 ms)
+    √ swipes stay on the page; explicit page buttons protect unfinished edits (162 ms)
+    √ project selection keeps its unsaved-change guard (89 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       20 passed, 20 total
+Snapshots:   0 total
+Time:        21.547 s
+Ran all test suites within paths "src/pages/Layout/Layout.authorization.test.js".

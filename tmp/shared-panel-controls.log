@@ -1,0 +1,23 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/components/FilterPanel/FilterPanel.test.jsx src/components/RecordHeader/RecordHeader.test.jsx src/components/ColumnFilter/ColumnFilter.test.jsx src/pages/Documents/Documents.metadata.test.js
+
+PASS src/pages/Documents/Documents.metadata.test.js (15.17 s)
+PASS src/components/FilterPanel/FilterPanel.test.jsx
+PASS src/components/RecordHeader/RecordHeader.test.jsx
+FAIL src/components/ColumnFilter/ColumnFilter.test.jsx
+  ● Test suite failed to run
+
+    ENOENT: no such file or directory, open 'D:\projects\relief-projects\src\components\ColumnFilter\ColumnFilter.test.jsx'
+
+      at runTestInternal (node_modules/jest-runner/build/runTest.js:202:27)
+      at TestScheduler.scheduleTests (node_modules/@jest/core/build/TestScheduler.js:333:13)
+      at runJest (node_modules/@jest/core/build/runJest.js:404:19)
+      at _run10000 (node_modules/@jest/core/build/cli/index.js:320:7)
+      at runCLI (node_modules/@jest/core/build/cli/index.js:173:3)
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       13 passed, 13 total
+Snapshots:   0 total
+Time:        25.116 s
+Ran all test suites within paths "src/components/FilterPanel/FilterPanel.test.jsx", "src/components/RecordHeader/RecordHeader.test.jsx", "src/components/ColumnFilter/ColumnFilter.test.jsx", "src/pages/Documents/Documents.metadata.test.js".

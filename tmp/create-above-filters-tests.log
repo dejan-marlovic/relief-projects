@@ -1,0 +1,13 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/FollowUps/FollowUps.test.jsx src/pages/Risks/Risks.test.jsx src/pages/Results/Results.test.jsx
+
+PASS src/pages/FollowUps/FollowUps.test.jsx (18.956 s)
+PASS src/pages/Results/Results.test.jsx (13.465 s)
+PASS src/pages/Risks/Risks.test.jsx (8.759 s)
+
+Test Suites: 3 passed, 3 total
+Tests:       61 passed, 61 total
+Snapshots:   0 total
+Time:        46.038 s
+Ran all test suites within paths "src/pages/FollowUps/FollowUps.test.jsx", "src/pages/Risks/Risks.test.jsx", "src/pages/Results/Results.test.jsx".

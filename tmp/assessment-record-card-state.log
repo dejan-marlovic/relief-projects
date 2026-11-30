@@ -1,0 +1,29 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Assessment/Assessment.test.jsx -t shared record styling
+
+PASS src/pages/Assessment/Assessment.test.jsx (6.969 s)
+  √ shared record styling appears only for a saved assessment (695 ms)
+  ○ skipped legacy Yes is labelled without inventing an assessment or an approval
+  ○ skipped create sends expectedAbsent with only draft fields, not legacy approval or identity
+  ○ skipped editing after a submission requires a reason and uses the captured revision
+  ○ skipped submission is a command, not an optimistic approval toggle
+  ○ skipped independent approval requires note and gap explanation and renders the frozen basis
+  ○ skipped self approval capability denial offers no bypass
+  ○ skipped evidence links preserve selected exact version and purpose
+  ○ skipped approved basis links cannot be removed but late links can
+  ○ skipped withdrawal is an explicit reasoned command
+  ○ skipped restoration does not reinstate approval or invent a decision
+  ○ skipped review warnings retain approval while unavailable evidence disables submission
+  ○ skipped stale errors retain input, refresh history and require explicit review before retry
+  ○ skipped lost response after successful creation does not offer a duplicate retry
+  ○ skipped read-only inactive parent retains history without writes
+  ○ skipped draft stays visible after a failed refresh
+  ○ skipped provenance helper and metadata payload prevent manual/stale approval echoes
+  ○ skipped payload validation and notices keep assessment separate from ordinary project approval
+
+Test Suites: 1 passed, 1 total
+Tests:       17 skipped, 1 passed, 18 total
+Snapshots:   0 total
+Time:        9.565 s
+Ran all test suites within paths "src/pages/Assessment/Assessment.test.jsx".

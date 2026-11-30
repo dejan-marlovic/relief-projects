@@ -1,0 +1,21 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Layout/Layout.test.jsx src/pages/Risks/Risks.test.jsx
+
+PASS src/pages/Risks/Risks.test.jsx (25 s)
+FAIL src/pages/Layout/Layout.test.jsx
+  ● Test suite failed to run
+
+    ENOENT: no such file or directory, open 'D:\projects\relief-projects\src\pages\Layout\Layout.test.jsx'
+
+      at runTestInternal (node_modules/jest-runner/build/runTest.js:202:27)
+      at TestScheduler.scheduleTests (node_modules/@jest/core/build/TestScheduler.js:333:13)
+      at runJest (node_modules/@jest/core/build/runJest.js:404:19)
+      at _run10000 (node_modules/@jest/core/build/cli/index.js:320:7)
+      at runCLI (node_modules/@jest/core/build/cli/index.js:173:3)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       16 passed, 16 total
+Snapshots:   0 total
+Time:        33.923 s
+Ran all test suites within paths "src/pages/Layout/Layout.test.jsx", "src/pages/Risks/Risks.test.jsx".

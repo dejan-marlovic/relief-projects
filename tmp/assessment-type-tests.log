@@ -1,0 +1,28 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Assessment/Assessment.test.jsx
+
+PASS src/pages/Assessment/Assessment.test.jsx (18.966 s)
+  √ legacy Yes is labelled without inventing an assessment or an approval (209 ms)
+  √ create sends expectedAbsent with only draft fields, not legacy approval or identity (1640 ms)
+  √ editing after a submission requires a reason and uses the captured revision (1500 ms)
+  √ submission is a command, not an optimistic approval toggle (249 ms)
+  √ independent approval requires note and gap explanation and renders the frozen basis (348 ms)
+  √ self approval capability denial offers no bypass (129 ms)
+  √ evidence links preserve selected exact version and purpose (430 ms)
+  √ approved basis links cannot be removed but late links can (299 ms)
+  √ withdrawal is an explicit reasoned command (283 ms)
+  √ restoration does not reinstate approval or invent a decision (289 ms)
+  √ review warnings retain approval while unavailable evidence disables submission (92 ms)
+  √ stale errors retain input, refresh history and require explicit review before retry (2747 ms)
+  √ lost response after successful creation does not offer a duplicate retry (1400 ms)
+  √ read-only inactive parent retains history without writes (82 ms)
+  √ draft stays visible after a failed refresh (1382 ms)
+  √ provenance helper and metadata payload prevent manual/stale approval echoes (1 ms)
+  √ payload validation and notices keep assessment separate from ordinary project approval (37 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       17 passed, 17 total
+Snapshots:   0 total
+Time:        24.621 s
+Ran all test suites within paths "src/pages/Assessment/Assessment.test.jsx".

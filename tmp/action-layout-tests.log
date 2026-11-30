@@ -1,0 +1,14 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Transactions/Transaction/Transaction.responsive.test.jsx src/pages/PaymentsOrders/PaymentOrder/PaymentOrder.responsive.test.jsx src/pages/Recipients/Recipient/Recipient.responsive.test.jsx src/pages/Signatures/Signature/Signature.responsive.test.jsx
+
+PASS src/pages/Transactions/Transaction/Transaction.responsive.test.jsx (12.559 s)
+PASS src/pages/Signatures/Signature/Signature.responsive.test.jsx
+PASS src/pages/Recipients/Recipient/Recipient.responsive.test.jsx
+PASS src/pages/PaymentsOrders/PaymentOrder/PaymentOrder.responsive.test.jsx
+
+Test Suites: 4 passed, 4 total
+Tests:       17 passed, 17 total
+Snapshots:   0 total
+Time:        25.767 s
+Ran all test suites within paths "src/pages/Transactions/Transaction/Transaction.responsive.test.jsx", "src/pages/PaymentsOrders/PaymentOrder/PaymentOrder.responsive.test.jsx", "src/pages/Recipients/Recipient/Recipient.responsive.test.jsx", "src/pages/Signatures/Signature/Signature.responsive.test.jsx".

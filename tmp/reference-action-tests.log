@@ -1,0 +1,1496 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Management/Management.test.jsx src/pages/Results/Results.test.jsx src/pages/Travel/Travel.test.jsx src/pages/Travel/TravelReport.test.jsx src/pages/Travel/TravelSchedule.test.jsx
+
+FAIL src/pages/Travel/TravelReport.test.jsx (32.165 s)
+  ● accepted evidence distinguishes reviewed links from late additions and respects remove permission
+
+    TestingLibraryElementError: Unable to find an element with the text: Download document #109 version 2. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    <body>
+      <div>
+        <section
+          aria-label="Post-trip reporting"
+        >
+          <p
+            class="muted"
+          >
+            After travel concludes—or when it was not taken—record what actually happened, then request independent review. Reports and acceptance remain separate from travel authorization, payments and task completion.
+          </p>
+          <details>
+            <summary>
+              Current live travel plan and authorization
+            </summary>
+            <dl
+              class="snapshot"
+            >
+              <dt>
+                Traveller
+              </dt>
+              <dd />
+              <dt>
+                Purpose
+              </dt>
+              <dd />
+              <dt>
+                Destination
+              </dt>
+              <dd />
+              <dt>
+                Planned dates
+              </dt>
+              <dd>
+                 through 
+              </dd>
+              <dt>
+                Authorization state
+              </dt>
+              <dd />
+            </dl>
+            <p>
+              This is the current request, separate from the report’s captured plan and actual dates.
+            </p>
+          </details>
+          <section
+            aria-label="Report the actual outcome"
+            class="step"
+            data-mobile-tile="Report the actual outcome"
+            data-purpose-tile=""
+          >
+            <span
+              aria-hidden="true"
+              class="marker"
+            >
+              3
+            </span>
+            <button
+              aria-controls="«rq»"
+              aria-expanded="true"
+              class="toggle"
+              type="button"
+            >
+              <span>
+                <strong>
+                  Report the actual outcome
+                </strong>
+                <span
+                  class="description"
+                >
+                  Choose a saved approval or an explicit unapproved plan basis. Record actual dates, outcome and any differences. Add exact report documents and existing follow-ups; nothing is inherited automatically from the trip plan.
+                </span>
+              </span>
+              <svg
+                aria-hidden="true"
+                class="expanded"
+                fill="none"
+                height="1em"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="1em"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <polyline
+                  points="6 9 12 15 18 9"
+                />
+              </svg>
+            </button>
+            <div
+              class="body"
+              id="«rq»"
+            >
+              <div
+                aria-label="Review attribution"
+                class="attribution"
+              >
+                <span>
+                  Accepted by
+                   
+                  <strong>
+                    Not recorded
+                  </strong>
+                </span>
+              </div>
+              <p>
+                <span
+                  class="statusBadge statusAPPROVED"
+                >
+                  Report 
+                  accepted
+                </span>
+              </p>
+              <section
+                aria-label="Captured report plan"
+              >
+                <h4>
+                  Captured report plan
+                </h4>
+                <p>
+                  <strong>
+                    Recorded approval #72
+                  </strong>
+                </p>
+                <dl
+                  class="snapshot"
+                >
+                  <dt>
+                    Traveller
+                  </dt>
+                  <dd>
+                    Alex Traveller
+                     (#
+                    18
+                    )
+                  </dd>
+                  <dt>
+                    Purpose
+                  </dt>
+                  <dd>
+                    Partner monitoring
+                  </dd>
+                  <dt>
+                    Destination
+                  </dt>
+                  <dd>
+                    Amman
+                  </dd>
+                  <dt>
+                    Captured planned dates
+                  </dt>
+                  <dd>
+                    2026-09-10
+                     through 
+                    2026-09-13
+                  </dd>
+                </dl>
+                <p
+                  class="muted"
+                >
+                  This saved basis stays separate from the live travel plan and the actual account. Reporting does not grant retrospective travel approval.
+                </p>
+              </section>
+              <section
+                aria-label="Reported travel outcome"
+              >
+                <h4>
+                  Reported outcome: 
+                  completed
+                </h4>
+                <p>
+                  Actual dates: 
+                  2026-09-10
+                   through 
+                  2026-09-13
+                </p>
+                <p
+                  class="text"
+                >
+                  Visited two partner sites
+                </p>
+                <p>
+                  Material differences: 
+                  No
+                </p>
+              </section>
+              <p>
+                Report created 
+                <span>
+                  Unknown
+                   · 
+                  Unknown actor[...
+
+       99 |   evidence = [{ id: 51, documentId: 109, capturedName: "Reviewed.pdf", associationActive: true, includedInCurrentAcceptance: true, downloadEligible: true, versionNumber: 2, permissions: { canRemove: false } }, { id: 52, documentId: 110, capturedName: "Late.pdf", associationActive: true, includedInCurrentAcceptance: false, downloadEligible: false, permissions: { canRemove: true } }];
+      100 |   await mount(); expect(await screen.findByText("Included in accepted report submission")).toBeVisible(); expect(screen.getByText("Late association — outside the accepted report")).toBeVisible(); expect(screen.queryByText(/Remove evidence association \#51 ·/)).not.toBeInTheDocument();
+    > 101 |   fireEvent.click(screen.getByText("Download document #109 version 2")); await waitFor(() => expect(downloadDocument).toHaveBeenCalledWith(109, fetcher));
+          |                          ^
+      102 |   fireEvent.click(screen.getByText(/Remove evidence association \#52 ·/)); change("Report change reason", "Duplicate supporting material"); await save("Remove report document link"); await waitFor(() => expect(writes()).toHaveLength(1)); expect(writes()[0][0]).toBe(`${endpoint}/report/evidence/52/remove`);
+      103 | });
+      104 | test.each([["delete", "Delete report"], ["restore", "Restore report"]])("%s preserves report identity and requires reason", async (action, title) => {
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at getByText (node_modules/@testing-library/dom/dist/query-helpers.js:95:19)
+      at Object.<anonymous> (src/pages/Travel/TravelReport.test.jsx:101:26)
+
+FAIL src/pages/Management/Management.test.jsx (18.666 s)
+  ● unavailable evidence retains captured/current names and can be removed with a reason
+
+    Found multiple elements with the text: /Original evaluation.pdf/
+
+    Here are the matching elements:
+
+    Ignored nodes: comments, script, style
+    <span
+      class="name"
+    >
+      Original evaluation.pdf · Version 2
+    </span>
+
+    Ignored nodes: comments, script, style
+    <button
+      disabled=""
+    >
+      Download 
+      Original evaluation.pdf
+       · Document #
+      92
+       · Version 
+      2
+    </button>
+
+    Ignored nodes: comments, script, style
+    <button>
+      Remove 
+      evidence
+       association #
+      18
+       · 
+      Original evaluation.pdf
+    </button>
+
+    (If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+    Ignored nodes: comments, script, style
+    <body>
+      <div>
+        <div
+          class="actions"
+        >
+          <button
+            disabled=""
+          >
+            Create finding or lesson
+          </button>
+        </div>
+        <div
+          class="filters"
+        >
+          <label>
+            Record type filter
+            <select>
+              <option
+                value="ALL"
+              >
+                Findings and lessons
+              </option>
+              <option
+                value="FINDING"
+              >
+                Findings
+              </option>
+              <option
+                value="LESSON"
+              >
+                Lessons
+              </option>
+            </select>
+          </label>
+          <label>
+            Management state
+            <select>
+              <option
+                value="OPEN"
+              >
+                Open
+              </option>
+              <option
+                value="RESOLVED"
+              >
+                Resolved
+              </option>
+              <option
+                value="ALL"
+              >
+                All states
+              </option>
+            </select>
+          </label>
+          <label>
+            <input
+              type="checkbox"
+            />
+            Show deleted records only
+          </label>
+        </div>
+        <ul
+          class="list"
+        >
+          <li>
+            <div
+              class="heading"
+            >
+              <h3>
+                Missing distribution checks
+              </h3>
+              <button>
+                Open record #
+                51
+                 · 
+                Missing distribution checks
+              </button>
+            </div>
+            <p>
+              finding
+               · Observed 
+              2026-09-01
+            </p>
+            <section
+              aria-label="Management decision and linked work"
+              class="summary"
+            >
+              <h4>
+                Management resolution: 
+                Open
+              </h4>
+              <p>
+                Linked actions across all active associations: 
+                <strong>
+                  0
+                   completed · 
+                  0
+                   open · 
+                  0
+                   unavailable
+                </strong>
+                 (
+                0
+                 total).
+              </p>
+            </section>
+          </li>
+        </ul>
+        <div
+          class="actions"
+        >
+          <button
+            disabled=""
+            type="button"
+          >
+            Previous 
+            records
+          </button>
+          <span>
+            1
+             entries · Page 
+            1
+             of 
+            1
+          </span>
+          <button
+            disabled=""
+            type="button"
+          >
+            Next 
+            records
+          </button>
+        </div>
+        <section
+          aria-label="Finding or lesson details"
+          class="panel"
+        >
+          <div
+            class="actions"
+          >
+            <button>
+              Close record
+            </button>
+          </div>
+          <h3>
+            Missing distribution checks
+             · #
+            51
+          </h3>
+          <p>
+            finding
+             · 
+            open
+          </p>
+          <p
+            class="intro"
+          >
+            Capture an observation, decide how to respond, link any follow-up work and record a reasoned management resolution. Lessons can be retained without a management response.
+             Expand or collapse each step to focus on the details. Step numbers explain the process; they do not indicate completion.
+          </p>
+          <section
+            aria-label="Understand the observation"
+            class="step"
+            data-mobile-tile="Understand the observation"
+            data-purpose-tile=""
+          >
+            <span
+              aria-hidden="true"
+              class="marker"
+            >
+              1
+            </span>
+            <button
+              aria-controls="«r19»"
+              aria-expanded="true"
+              class="toggle"
+              type="button"
+            >
+              <span>
+                <strong>
+                  Understand the observation
+                </strong>
+                <span
+                  class="description"
+                >
+                  Describe the finding or lesson, when it was observed and its source.
+                </span>
+              </span>
+              <svg
+                aria-hidden="true"
+                class="expanded"
+                fill="none"
+                height="1em"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="1em"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <polyline
+                  points="6 9 12 15 18 9"
+                />
+              </svg>
+            </button>
+            <div
+              class="body"
+              id="«r19»"
+            >
+              <p
+                class="text"
+              >
+                Three unsigned lists
+              </p>
+        ...
+
+      112 | });
+      113 | test("unavailable evidence retains captured/current names and can be removed with a reason", async () => {
+    > 114 |   await open(); expect(await screen.findByText(/Original evaluation.pdf/)).toBeInTheDocument(); expect(screen.getByText(/Current name: Evaluation.pdf/)).toBeInTheDocument(); expect(screen.getByText("Download document #92 version 2")).toBeDisabled();
+          |                                     ^
+      115 |   fireEvent.click(screen.getByText(/Remove evidence association \#18 ·/)); fireEvent.change(screen.getByLabelText("Reason"), { target: { value: "Wrong reference" } }); await save("Remove evidence association"); await waitFor(() => expect(writes()).toHaveLength(1)); expect(writes()[0][0]).toMatch(/evidence\/18\/remove$/); expect(JSON.parse(writes()[0][1].body)).toEqual({ expectedRevision: 2, reason: "Wrong reference" });
+      116 | });
+      117 | test("resolved records expose reopen rather than editing; task changes do not reopen them", async () => {
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at findByText (node_modules/@testing-library/dom/dist/query-helpers.js:86:33)
+      at Object.<anonymous> (src/pages/Management/Management.test.jsx:114:37)
+
+  ● association pagination and removed episodes remain accessible
+
+    Found multiple elements with the text: /Retained old version/
+
+    Here are the matching elements:
+
+    Ignored nodes: comments, script, style
+    <span
+      class="name"
+    >
+      Retained old version · Version 2
+    </span>
+
+    Ignored nodes: comments, script, style
+    <button
+      disabled=""
+    >
+      Download 
+      Retained old version
+       · Document #
+      92
+       · Version 
+      2
+    </button>
+
+    (If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+    Ignored nodes: comments, script, style
+    <body>
+      <div>
+        <div
+          class="actions"
+        >
+          <button
+            disabled=""
+          >
+            Create finding or lesson
+          </button>
+        </div>
+        <div
+          class="filters"
+        >
+          <label>
+            Record type filter
+            <select>
+              <option
+                value="ALL"
+              >
+                Findings and lessons
+              </option>
+              <option
+                value="FINDING"
+              >
+                Findings
+              </option>
+              <option
+                value="LESSON"
+              >
+                Lessons
+              </option>
+            </select>
+          </label>
+          <label>
+            Management state
+            <select>
+              <option
+                value="OPEN"
+              >
+                Open
+              </option>
+              <option
+                value="RESOLVED"
+              >
+                Resolved
+              </option>
+              <option
+                value="ALL"
+              >
+                All states
+              </option>
+            </select>
+          </label>
+          <label>
+            <input
+              type="checkbox"
+            />
+            Show deleted records only
+          </label>
+        </div>
+        <ul
+          class="list"
+        >
+          <li>
+            <div
+              class="heading"
+            >
+              <h3>
+                Missing distribution checks
+              </h3>
+              <button>
+                Open record #
+                51
+                 · 
+                Missing distribution checks
+              </button>
+            </div>
+            <p>
+              finding
+               · Observed 
+              2026-09-01
+            </p>
+            <section
+              aria-label="Management decision and linked work"
+              class="summary"
+            >
+              <h4>
+                Management resolution: 
+                Open
+              </h4>
+              <p>
+                Linked actions across all active associations: 
+                <strong>
+                  0
+                   completed · 
+                  0
+                   open · 
+                  0
+                   unavailable
+                </strong>
+                 (
+                0
+                 total).
+              </p>
+            </section>
+          </li>
+        </ul>
+        <div
+          class="actions"
+        >
+          <button
+            disabled=""
+            type="button"
+          >
+            Previous 
+            records
+          </button>
+          <span>
+            1
+             entries · Page 
+            1
+             of 
+            1
+          </span>
+          <button
+            disabled=""
+            type="button"
+          >
+            Next 
+            records
+          </button>
+        </div>
+        <section
+          aria-label="Finding or lesson details"
+          class="panel"
+        >
+          <div
+            class="actions"
+          >
+            <button>
+              Close record
+            </button>
+          </div>
+          <h3>
+            Missing distribution checks
+             · #
+            51
+          </h3>
+          <p>
+            finding
+             · 
+            open
+          </p>
+          <p
+            class="intro"
+          >
+            Capture an observation, decide how to respond, link any follow-up work and record a reasoned management resolution. Lessons can be retained without a management response.
+             Expand or collapse each step to focus on the details. Step numbers explain the process; they do not indicate completion.
+          </p>
+          <section
+            aria-label="Understand the observation"
+            class="step"
+            data-mobile-tile="Understand the observation"
+            data-purpose-tile=""
+          >
+            <span
+              aria-hidden="true"
+              class="marker"
+            >
+              1
+            </span>
+            <button
+              aria-controls="«r21»"
+              aria-expanded="true"
+              class="toggle"
+              type="button"
+            >
+              <span>
+                <strong>
+                  Understand the observation
+                </strong>
+                <span
+                  class="description"
+                >
+                  Describe the finding or lesson, when it was observed and its source.
+                </span>
+              </span>
+              <svg
+                aria-hidden="true"
+                class="expanded"
+                fill="none"
+                height="1em"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="1em"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <polyline
+                  points="6 9 12 15 18 9"
+                />
+              </svg>
+            </button>
+            <div
+              class="body"
+              id="«r21»"
+            >
+              <p
+                class="text"
+              >
+                Three unsigned lists
+              </p>
+        ...
+
+      134 | test("association pagination and removed episodes remain accessible", async () => {
+      135 |   const normal = fetcher.getMockImplementation(); fetcher.mockImplementation((url, options) => url.includes("/evidence?") ? Promise.resolve(response({ ...page([{ ...evidenceLinks[0], id: url.includes("page=1") ? 30 : 18, capturedName: url.includes("page=1") ? "Retained old version" : "First version", associationActive: false, permissions: {} }]), totalPages: 2, totalElements: 21 })) : normal(url, options));
+    > 136 |   await open(); const evidence = within(screen.getByRole("region", { name: "Supporting documents" })); fireEvent.click(evidence.getByLabelText("Include removed associations")); await waitFor(() => expect(fetcher.mock.calls.some(([url]) => url.includes("evidence?includeRemoved=true"))).toBe(true)); await waitFor(() => expect(evidence.getByText("Next evidence")).toBeEnabled()); fireEvent.click(evidence.getByText("Next evidence")); await screen.findByText(/Retained old version/); expect(evidence.getByText(/Removed association/)).toBeInTheDocument();
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                               ^
+      137 | });
+      138 |
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at findByText (node_modules/@testing-library/dom/dist/query-helpers.js:86:33)
+      at Object.<anonymous> (src/pages/Management/Management.test.jsx:136:447)
+
+PASS src/pages/Results/Results.test.jsx (18.931 s)
+FAIL src/pages/Travel/Travel.test.jsx (22.546 s)
+  ● approved links distinguish basis from late evidence and disable unavailable downloads
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Download document #109 version 1"
+
+    Here are the accessible roles:
+
+      button:
+
+      Name "Create travel request":
+      <button
+        disabled=""
+      />
+
+      Name "Open request #31 · Monitor distributions":
+      <button />
+
+      Name "Previous travel requests":
+      <button
+        disabled=""
+        type="button"
+      />
+
+      Name "Next travel requests":
+      <button
+        disabled=""
+        type="button"
+      />
+
+      Name "Close request":
+      <button />
+
+      Name "Plan the trip Submitted plan Alex Example · Amman · 2026-11-10 – 2026-11-13":
+      <button
+        aria-controls="«rq»-plan"
+        aria-expanded="true"
+        class="stepToggle"
+        type="button"
+      />
+
+      Name "Previous actions":
+      <button
+        disabled=""
+        type="button"
+      />
+
+      Name "Next actions":
+      <button
+        disabled=""
+        type="button"
+      />
+
+      Name "Download ToR · Document #109 · Version 1":
+      <button
+        disabled=""
+      />
+
+      Name "Download Report · Document #110 · Version 2":
+      <button
+        disabled=""
+      />
+
+      Name "Remove evidence association #2 · Report":
+      <button />
+
+      Name "Previous evidence":
+      <button
+        disabled=""
+        type="button"
+      />
+
+      Name "Next evidence":
+      <button
+        disabled=""
+        type="button"
+      />
+
+      Name "Travel approval Approval recorded Submitted by manager":
+      <button
+        aria-controls="«rq»-approval"
+        aria-expanded="true"
+        class="stepToggle"
+        type="button"
+      />
+
+      Name "Newer history":
+      <button
+        disabled=""
+        type="button"
+      />
+
+      Name "Older history":
+      <button
+        disabled=""
+        type="button"
+      />
+
+      --------------------------------------------------
+      combobox:
+
+      Name "Travel state":
+      <select />
+
+      --------------------------------------------------
+      option:
+
+      Name "All states":
+      <option
+        value="ALL"
+      />
+
+      Name "Draft":
+      <option
+        value="DRAFT"
+      />
+
+      Name "Submitted":
+      <option
+        value="SUBMITTED"
+      />
+
+      Name "Returned":
+      <option
+        value="RETURNED"
+      />
+
+      Name "Approved":
+      <option
+        value="APPROVED"
+      />
+
+      Name "Cancelled":
+      <option
+        value="CANCELLED"
+      />
+
+      --------------------------------------------------
+      spinbutton:
+
+      Name "Traveller employee ID":
+      <input
+        min="1"
+        step="1"
+        type="number"
+        value=""
+      />
+
+      --------------------------------------------------
+      checkbox:
+
+      Name "Show deleted requests only":
+      <input
+        type="checkbox"
+      />
+
+      Name "Include removed associations":
+      <input
+        type="checkbox"
+      />
+
+      Name "Include removed associations":
+      <input
+        type="checkbox"
+      />
+
+      --------------------------------------------------
+      list:
+
+      Name "":
+      <ul
+        class="list"
+      />
+
+      Name "Travel workflow":
+      <ol
+        aria-label="Travel workflow"
+        class="steps"
+      />
+
+      Name "":
+      <ol
+        class="timeline"
+      />
+
+      --------------------------------------------------
+      listitem:
+
+      Name "":
+      <li />
+
+      Name "":
+      <li
+        class="step"
+      />
+
+      Name "":
+      <li
+        class="step"
+      />
+
+      Name "":
+      <li />
+
+      --------------------------------------------------
+      heading:
+
+      Name "Monitor distributions":
+      <h3 />
+
+      Name "Travel status: APPROVED":
+      <h4 />
+
+      Name "Monitor distributions · Travel request #31":
+      <h3 />
+
+      Name "Travel status: APPROVED":
+      <h4 />
+
+      Name "Trip details":
+      <h4 />
+
+      Name "Linked follow-ups":
+      <h3 />
+
+      Name "Supporting documents":
+      <h3 />
+
+      Name "ToR · Version 1":
+      <h4 />
+
+      Name "Report · Version 2":
+      <h4 />
+
+      Name "Current submission #71":
+      <h4 />
+
+      Name "Request actions":
+      <h4 />
+
+      Name "Travel history":
+      <h3 />
+
+      Name "Before":
+      <h5 />
+
+      Name "After":
+      <h5 />
+
+      --------------------------------------------------
+      region:
+
+      Name "Travel state and linked work":
+      <section
+        aria-label="Travel state and linked work"
+        class="summary"
+      />
+
+      Name "Travel request details":
+      <section
+        aria-label="Travel request details"
+        class="panel"
+      />
+
+      Name "Travel state and linked work":
+      <section
+        aria-label="Travel state and linked work"
+        class="summary"
+      />
+
+      Name "Linked follow-ups":
+      <section
+        aria-label="Linked follow-ups"
+        class="panel"
+      />
+
+      Name "Supporting documents":
+      <section
+        aria-label="Supporting documents"
+        class="panel"
+      />
+
+      Name "Request administration":
+      <section
+        aria-label="Request administration"
+      />
+
+      Name "Retained travel history":
+      <section
+        aria-label="Retained travel history"
+        class="panel"
+      />
+
+      --------------------------------------------------
+      strong:
+
+      Name "":
+      <strong />
+
+      Name "":
+      <strong />
+
+      Name "":
+      <strong />
+
+      Name "":
+      <strong />
+
+      Name "":
+      <strong />
+
+      Name "":
+      <strong />
+
+      Name "":
+      <strong />
+
+      Name "":
+      <strong />
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      <p />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p
+        class="muted"
+      />
+
+      Name "":
+      <p
+        class="muted"
+      />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p
+        class="muted"
+      />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p
+        class="muted"
+      />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p
+        class="muted"
+      />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p
+        class="muted"
+      />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p
+        class="muted"
+      />
+
+      Name "":
+      <p
+        class="meta"
+      />
+
+      Name "":
+      <p />
+
+      Name "":
+      <p />
+
+      --------------------------------------------------
+      term:
+
+      Name "":
+      <dt />
+
+      Name "":
+      <dt />
+
+      Name "":
+      <dt />
+
+      Name "":
+      <dt />
+
+      Name "":
+      <dt />
+
+      Name "":
+      <dt />
+
+      Name "":
+      <dt />
+
+      --------------------------------------------------
+      definition:
+
+      Name "":
+      <dd />
+
+      Name "":
+      <dd />
+
+      Name "":
+      <dd />
+
+      Name "":
+      <dd />
+
+      Name "":
+      <dd />
+
+      Name "":
+      <dd />
+
+      Name "":
+      <dd />
+
+      --------------------------------------------------
+      article:
+
+      Name "":
+      <article
+        class="panel"
+        data-mobile-tile=""
+      />
+
+      Name "":
+      <article
+        class="panel"
+        data-mobile-tile=""
+      />
+
+      --------------------------------------------------
+      group:
+
+      Name "":
+      <details />
+
+      Name "":
+      <details
+        class="entry"
+      />
+
+      Name "":
+      <details
+        class="full"
+      />
+
+      --------------------------------------------------
+      time:
+
+      Name "":
+      <time />
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    <body>
+      <div>
+        <div
+          class="actions"
+        >
+          <button
+            disabled=""
+          >
+            Create travel request
+          </button>
+        </div>
+        <div
+          class="filters"
+        >
+          <label>
+            Travel state
+            <select>
+              <option
+                value="ALL"
+              >
+                All states
+              </option>
+              <option
+                value="DRAFT"
+              >
+                Draft
+              </option>
+              <option
+                value="SUBMITTED"
+              >
+                Submitted
+              </option>
+              <option
+                value="RETURNED"
+              >
+                Returned
+              </option>
+              <option
+                value="APPROVED"
+              >
+                Approved
+              </option>
+              <option
+                value="CANCELLED"
+              >
+                Cancelled
+              </option>
+            </select>
+          </label>
+          <label>
+            Traveller employee ID
+            <input
+              min="1"
+              step="1"
+              type="number"
+              value=""
+            />
+          </label>
+          <label>
+            Departure from
+            <input
+              type="date"
+              value=""
+            />
+          </label>
+          <label>
+            Departure through
+            <input
+              type="date"
+              value=""
+            />
+          </label>
+          <label>
+            <input
+              type="checkbox"
+            />
+            Show deleted requests only
+          </label>
+        </div>
+        <ul
+          class="list"
+        >
+          <li>
+            <div
+              class="heading"
+            >
+              <h3>
+                Monitor distributions
+              </h3>
+              <button>
+                Open request #
+                31
+                 · 
+                Monitor distributions
+              </button>
+            </div>
+            <section
+              aria-label="Travel state and linked work"
+              class="summary"
+            >
+              <div
+                aria-label="Review attribution"
+                class="attribution"
+              >
+                <span>
+                  Submitted by 
+                  <strong>
+                    manager
+                  </strong>
+                </span>
+              </div>
+              <h4>
+                <span
+                  aria-label="Travel status: APPROVED"
+                  class="statusBadge statusAPPROVED"
+                >
+                  APPROVED
+                </span>
+              </h4>
+              <p>
+                Alex Example
+                 · 
+                Amman
+              </p>
+              <p>
+                Planned: 
+                2026-11-10
+                 through 
+                2026-11-13
+              </p>
+            </section>
+          </li>
+        </ul>
+        <div
+          class="actions"
+        >
+          <button
+            disabled=""
+            type="button"
+          >
+            Previous 
+            travel requests
+          </button>
+          <span>
+            1
+             entries · Page 
+            1
+             of 
+            1
+          </span>
+          <button
+            disabled=""
+            type="button"
+          >
+            Next 
+            travel requests
+          </button>
+        </div>
+        <section
+          aria-label="Travel request details"
+          class="panel"
+        >
+          <div
+            class="actions"
+          >
+            <button>
+              Close request
+            </button>
+          </div>
+          <h3>
+            Monitor distributions
+             · Travel request #
+            31
+          </h3>
+          <section
+            aria-label="Travel state and linked work"
+            class="summary"
+          >
+            <div
+              aria-label="Review attribution"
+              class="attribution"
+            >
+              <span>
+                Submitted by 
+                <strong>
+                  manager
+                </strong>
+              </span>
+            </div>
+            <h4>
+              <span
+                aria-label="Travel status: APPROVED"
+                class="statusBadge statusAPPROVED"
+              >
+                APPROVED
+              </span>
+            </h4>
+            <p>
+              Alex Example
+               · 
+              Amman
+            </p>
+            <p>
+              Planned: 
+              2026-11-10
+               through 
+              2026-11-13
+            </p>
+          </section>
+          <p
+            class="muted"
+          >
+            Prepare the trip, then request independent approval. Expand each step to review its details and available actions. The recorded status determines what you can do next.
+          </p>
+          <ol
+            aria-label="Travel workflow"
+            class="steps"
+          >
+            <li
+              class="step"
+            >
+              <span
+                aria-hidden="true"
+                class="stepMarker "
+              >
+                1
+              [3...
+
+      85 |   submitted(); record.state = "APPROVED"; record.permissions = {};
+      86 |   evidenceLinks = [{ id: 1, documentId: 109, capturedName: "ToR", versionNumber: 1, includedInCurrentApproval: true, associationActive: true, downloadEligible: false, permissions: { canRemove: false } }, { id: 2, documentId: 110, capturedName: "Report", versionNumber: 2, includedInCurrentApproval: false, associationActive: true, permissions: { canRemove: true } }];
+    > 87 |   await open(); expect(await screen.findByText("Included in approved submission")).toBeInTheDocument(); expect(screen.getByText("Added after approval — outside the approved submission")).toBeInTheDocument(); expect(screen.getByRole("button", { name: "Download document #109 version 1" })).toBeDisabled(); expect(screen.queryByText(/Remove evidence association \#1 ·/)).not.toBeInTheDocument();
+         |                                                                                                                                                                                                                               ^
+      88 | });
+      89 | test("removal addresses association episode and includes reason", async () => {
+      90 |   evidenceLinks = [{ id: 6, documentId: 109, capturedName: "ToR", permissions: { canRemove: true } }]; await open(); fireEvent.click(await screen.findByText(/Remove evidence association \#6 ·/)); fireEvent.change(screen.getByLabelText("Reason"), { target: { value: "Wrong attachment" } }); await save("Remove evidence association"); await waitFor(() => expect(writes()).toHaveLength(1)); expect(writes()[0][0]).toMatch(/evidence\/6\/remove$/); expect(JSON.parse(writes()[0][1].body)).toEqual({ expectedRevision: 2, reason: "Wrong attachment" });
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at getByRole (node_modules/@testing-library/dom/dist/query-helpers.js:95:19)
+      at Object.<anonymous> (src/pages/Travel/Travel.test.jsx:87:223)
+
+PASS src/pages/Travel/TravelSchedule.test.jsx
+
+Test Suites: 3 failed, 2 passed, 5 total
+Tests:       4 failed, 86 passed, 90 total
+Snapshots:   0 total
+Time:        100.706 s
+Ran all test suites within paths "src/pages/Management/Management.test.jsx", "src/pages/Results/Results.test.jsx", "src/pages/Travel/Travel.test.jsx", "src/pages/Travel/TravelReport.test.jsx", "src/pages/Travel/TravelSchedule.test.jsx".

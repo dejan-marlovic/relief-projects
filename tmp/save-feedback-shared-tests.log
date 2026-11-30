@@ -1,0 +1,13 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/components/ScrollToForm/ScrollToForm.autosave.test.jsx src/utils/useRecordAutosave.test.js src/utils/useProjectAutosave.test.js
+
+PASS src/utils/useProjectAutosave.test.js (6.418 s)
+PASS src/utils/useRecordAutosave.test.js
+PASS src/components/ScrollToForm/ScrollToForm.autosave.test.jsx
+
+Test Suites: 3 passed, 3 total
+Tests:       19 passed, 19 total
+Snapshots:   0 total
+Time:        15.429 s
+Ran all test suites within paths "src/components/ScrollToForm/ScrollToForm.autosave.test.jsx", "src/utils/useRecordAutosave.test.js", "src/utils/useProjectAutosave.test.js".

@@ -1,0 +1,12 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Project/Memos/Memos.mobile.test.jsx src/pages/Budgets/Budget/CostDetails/CostDetail/CostDetail.test.jsx
+
+PASS src/pages/Budgets/Budget/CostDetails/CostDetail/CostDetail.test.jsx (22.53 s)
+PASS src/pages/Project/Memos/Memos.mobile.test.jsx (5.348 s)
+
+Test Suites: 2 passed, 2 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        44.447 s
+Ran all test suites within paths "src/pages/Project/Memos/Memos.mobile.test.jsx", "src/pages/Budgets/Budget/CostDetails/CostDetail/CostDetail.test.jsx".

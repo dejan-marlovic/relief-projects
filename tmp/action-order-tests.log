@@ -1,0 +1,12 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Results/Results.test.jsx src/pages/Budgets/Budget/Budget.lifecycle.test.jsx
+
+PASS src/pages/Results/Results.test.jsx (23.339 s)
+PASS src/pages/Budgets/Budget/Budget.lifecycle.test.jsx (12.052 s)
+
+Test Suites: 2 passed, 2 total
+Tests:       45 passed, 45 total
+Snapshots:   0 total
+Time:        40.843 s
+Ran all test suites within paths "src/pages/Results/Results.test.jsx", "src/pages/Budgets/Budget/Budget.lifecycle.test.jsx".

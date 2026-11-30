@@ -1,0 +1,31 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/OrganisationAssessment/OrganisationAssessment.test.jsx
+
+PASS src/pages/OrganisationAssessment/OrganisationAssessment.test.jsx (29.461 s)
+  √ create is relationship-owned and sends only narratives plus expectedAbsent (1092 ms)
+  √ independent SUITABLE_FOR_STATED_ROLE review sends outcome, explanation and evidence gap (718 ms)
+  √ independent NOT_RECOMMENDED_FOR_STATED_ROLE review sends outcome, explanation and evidence gap (1306 ms)
+  √ capability denial prevents self-review and unavailable evidence submission (378 ms)
+  √ same-project exact-version evidence uses its selected ID (805 ms)
+  √ review basis evidence is protected while late evidence can be removed (996 ms)
+  √ stale writes retain draft and require deliberate review before using a new revision (1575 ms)
+  √ lost create response with a recorded assessment cannot be retried as duplicate (671 ms)
+  √ unavailable scope retains decision and history without controls (334 ms)
+  √ organisation summary is bounded, names each relationship and includes deleted on request (96 ms)
+  √ success messages distinguish informational review from project approval (16 ms)
+  √ returning to the page refreshes assessment, evidence and history without a refresh button (435 ms)
+  √ automatic refresh waits while editing, then cancellation reloads the latest state (745 ms)
+  √ a failed load offers Retry and reconnecting refreshes again (482 ms)
+  √ hidden pages do not refresh on focus or reconnect (218 ms)
+  √ typing creates one draft and later autosaves use the returned revision (2332 ms)
+  √ review draft survives remount but never records a decision automatically (1987 ms)
+  √ automatic save conflict retains text and stops further automatic attempts (2504 ms)
+  √ withdrawal reasons recover without withdrawing and remain isolated by account (727 ms)
+  √ invalid draft stays local and explains why automatic saving is waiting (1403 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       20 passed, 20 total
+Snapshots:   0 total
+Time:        36.772 s
+Ran all test suites within paths "src/pages/OrganisationAssessment/OrganisationAssessment.test.jsx".

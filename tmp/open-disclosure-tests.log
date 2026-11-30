@@ -1,0 +1,12 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/components/FundingReceipts/FundingReceipts.test.jsx src/components/OutgoingPayments/OutgoingPayments.test.jsx
+
+PASS src/components/OutgoingPayments/OutgoingPayments.test.jsx (15.152 s)
+PASS src/components/FundingReceipts/FundingReceipts.test.jsx (8.665 s)
+
+Test Suites: 2 passed, 2 total
+Tests:       19 passed, 19 total
+Snapshots:   0 total
+Time:        29.4 s
+Ran all test suites within paths "src/components/FundingReceipts/FundingReceipts.test.jsx", "src/components/OutgoingPayments/OutgoingPayments.test.jsx".

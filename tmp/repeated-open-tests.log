@@ -1,0 +1,15 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/components/FundingReceipts/FundingReceipts.test.jsx src/components/OutgoingPayments/OutgoingPayments.test.jsx src/components/FundingReturns/FundingReturns.test.jsx src/components/RecipientReturns/RecipientReturns.test.jsx src/hooks/useScrollToEditor.test.jsx
+
+PASS src/components/OutgoingPayments/OutgoingPayments.test.jsx (16.909 s)
+PASS src/components/RecipientReturns/RecipientReturns.test.jsx (7.411 s)
+PASS src/components/FundingReceipts/FundingReceipts.test.jsx (10.546 s)
+PASS src/components/FundingReturns/FundingReturns.test.jsx
+PASS src/hooks/useScrollToEditor.test.jsx
+
+Test Suites: 5 passed, 5 total
+Tests:       34 passed, 34 total
+Snapshots:   0 total
+Time:        47.329 s
+Ran all test suites within paths "src/components/FundingReceipts/FundingReceipts.test.jsx", "src/components/OutgoingPayments/OutgoingPayments.test.jsx", "src/components/FundingReturns/FundingReturns.test.jsx", "src/components/RecipientReturns/RecipientReturns.test.jsx", "src/hooks/useScrollToEditor.test.jsx".

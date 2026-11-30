@@ -1,0 +1,32 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Management/Management.test.jsx --testNamePattern=autosaved creation stays editable --testTimeout=15000
+
+PASS src/pages/Management/Management.test.jsx (27.34 s)
+  √ autosaved creation stays editable and the next save updates the confirmed record (6535 ms)
+  ○ skipped keeps resolution, outstanding acceptance and live review flags distinct
+  ○ skipped metadata updates allowlist fields and cannot change immutable type
+  ○ skipped creates a lesson without inventing a response or task
+  ○ skipped lesson resolution uses an empty manifest and no fabricated response
+  ○ skipped first response uses full response fields without a replacement reason
+  ○ skipped replacement response requires a reason and retains its response date
+  ○ skipped linking an existing task sends its reviewed revision without task mutations
+  ○ skipped task picker pagination does not submit its surrounding form
+  ○ skipped resolve requires acknowledgement and sends the whole manifest, not just visible links
+  ○ skipped task conflict retains decision draft and requires explicit fresh-manifest review
+  ○ skipped exact evidence picker excludes foreign documents and posts only the selected ID
+  ○ skipped unavailable evidence retains captured/current names and can be removed with a reason
+  ○ skipped resolved records expose reopen rather than editing; task changes do not reopen them
+  ○ skipped reader permissions do not inherit task-assignee management rights
+  ○ skipped delete is explicit and revision-protected
+  ○ skipped restore is explicit and revision-protected
+  ○ skipped reopen is explicit and revision-protected
+  ○ skipped uncertain creation preserves draft and blocks automatic replay
+  ○ skipped association pagination and removed episodes remain accessible
+  ○ skipped opening a finding reveals its loaded details and focuses the close control
+
+Test Suites: 1 passed, 1 total
+Tests:       20 skipped, 1 passed, 21 total
+Snapshots:   0 total
+Time:        39.111 s
+Ran all test suites within paths "src/pages/Management/Management.test.jsx".

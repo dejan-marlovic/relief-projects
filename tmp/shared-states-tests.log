@@ -1,0 +1,18 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/components/ReadState/ReadState.test.jsx src/pages/Management/Management.test.jsx src/pages/Results/Results.test.jsx src/pages/FollowUps/FollowUps.test.jsx src/pages/Documents/Documents.metadata.test.js src/components/FundingReceipts/FundingReceipts.test.jsx src/components/OutgoingPayments/OutgoingPayments.test.jsx src/pages/Admin/AuditHistory/AuditHistory.test.js
+
+PASS src/pages/Management/Management.test.jsx (22.674 s)
+PASS src/pages/FollowUps/FollowUps.test.jsx (14.853 s)
+PASS src/pages/Results/Results.test.jsx (24.565 s)
+PASS src/pages/Admin/AuditHistory/AuditHistory.test.js (8.117 s)
+PASS src/pages/Documents/Documents.metadata.test.js (9.529 s)
+PASS src/components/OutgoingPayments/OutgoingPayments.test.jsx (7.663 s)
+PASS src/components/FundingReceipts/FundingReceipts.test.jsx
+PASS src/components/ReadState/ReadState.test.jsx
+
+Test Suites: 8 passed, 8 total
+Tests:       113 passed, 113 total
+Snapshots:   0 total
+Time:        95.863 s
+Ran all test suites within paths "src/components/ReadState/ReadState.test.jsx", "src/pages/Management/Management.test.jsx", "src/pages/Results/Results.test.jsx", "src/pages/FollowUps/FollowUps.test.jsx", "src/pages/Documents/Documents.metadata.test.js", "src/components/FundingReceipts/FundingReceipts.test.jsx", "src/components/OutgoingPayments/OutgoingPayments.test.jsx", "src/pages/Admin/AuditHistory/AuditHistory.test.js".

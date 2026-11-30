@@ -1,0 +1,120 @@
+/* src/styles/_colors.scss */
+/*
+ * Sass aliases for the runtime CSS custom properties.
+ *
+ * This file intentionally contains no CSS selectors. That prevents
+ * theme declarations from being emitted repeatedly when page-level
+ * SCSS modules import this file.
+ *
+ * Example:
+ *
+ * @use "../../styles/colors" as colors;
+ *
+ * .title {
+ *   color: colors.$primary;
+ * }
+ *
+ * Do not pass these values to Sass functions such as lighten() or
+ * darken(). CSS custom properties are resolved by the browser.
+ */
+/* Brand */
+/* Text */
+/* Surfaces */
+/* Borders */
+/* Danger */
+/* Success */
+/* Warning */
+/* Shadows */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.3333333333);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.picker {
+  box-sizing: border-box;
+  width: min(100%, 520px);
+  max-height: 85dvh;
+  overflow: auto;
+  padding: 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2666666667);
+}
+
+.picker h3 {
+  margin: 0 0 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.picker input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.75rem;
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.picker ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.6rem 0;
+  max-height: 45dvh;
+  overflow-y: auto;
+}
+
+.picker li {
+  padding: 0.75rem;
+  min-height: 24px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+}
+
+.picker li[aria-selected=true] {
+  background: var(--color-primary-a06);
+  color: var(--color-text);
+}
+
+.picker li:not([aria-disabled=true]):hover, .picker li.active {
+  background: var(--color-primary-a12);
+}
+
+.picker li.active {
+  box-shadow: inset 2px 0 0 var(--color-primary);
+}
+
+.picker li[aria-disabled=true] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.picker li.muted {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.picker button {
+  padding: 0.65rem 1rem;
+  font: inherit;
+  cursor: pointer;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-primary-border);
+  border-radius: 8px;
+}
+
+.picker :focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

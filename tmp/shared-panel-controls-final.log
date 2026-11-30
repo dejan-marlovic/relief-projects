@@ -1,0 +1,14 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/components/FilterPanel/FilterPanel.test.jsx src/components/RecordHeader/RecordHeader.test.jsx src/components/ColumnFilter/ColumnFilter.test.jsx src/pages/Documents/Documents.metadata.test.js
+
+PASS src/pages/Documents/Documents.metadata.test.js (17.155 s)
+PASS src/components/FilterPanel/FilterPanel.test.jsx
+PASS src/components/ColumnFilter/ColumnFilter.test.jsx
+PASS src/components/RecordHeader/RecordHeader.test.jsx
+
+Test Suites: 4 passed, 4 total
+Tests:       14 passed, 14 total
+Snapshots:   0 total
+Time:        25.772 s
+Ran all test suites within paths "src/components/FilterPanel/FilterPanel.test.jsx", "src/components/RecordHeader/RecordHeader.test.jsx", "src/components/ColumnFilter/ColumnFilter.test.jsx", "src/pages/Documents/Documents.metadata.test.js".

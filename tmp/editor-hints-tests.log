@@ -1,0 +1,15 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/components/ActionButton/ActionButton.test.jsx src/context/OpenEditorContext.test.jsx src/pages/Management/Management.test.jsx src/pages/Results/Results.test.jsx src/pages/FollowUps/FollowUps.test.jsx --testTimeout=15000
+
+PASS src/pages/Management/Management.test.jsx (40.886 s)
+PASS src/pages/FollowUps/FollowUps.test.jsx (19.59 s)
+PASS src/pages/Results/Results.test.jsx (22.118 s)
+PASS src/components/ActionButton/ActionButton.test.jsx
+PASS src/context/OpenEditorContext.test.jsx (7.777 s)
+
+Test Suites: 5 passed, 5 total
+Tests:       75 passed, 75 total
+Snapshots:   0 total
+Time:        103.501 s
+Ran all test suites within paths "src/components/ActionButton/ActionButton.test.jsx", "src/context/OpenEditorContext.test.jsx", "src/pages/Management/Management.test.jsx", "src/pages/Results/Results.test.jsx", "src/pages/FollowUps/FollowUps.test.jsx".

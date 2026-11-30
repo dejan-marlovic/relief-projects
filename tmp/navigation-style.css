@@ -1,0 +1,882 @@
+/* src/styles/_colors.scss */
+/*
+ * Sass aliases for the runtime CSS custom properties.
+ *
+ * This file intentionally contains no CSS selectors. That prevents
+ * theme declarations from being emitted repeatedly when page-level
+ * SCSS modules import this file.
+ *
+ * Example:
+ *
+ * @use "../../styles/colors" as colors;
+ *
+ * .title {
+ *   color: colors.$primary;
+ * }
+ *
+ * Do not pass these values to Sass functions such as lighten() or
+ * darken(). CSS custom properties are resolved by the browser.
+ */
+/* Brand */
+/* Text */
+/* Surfaces */
+/* Borders */
+/* Danger */
+/* Success */
+/* Warning */
+/* Shadows */
+.archiveToggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.archiveToggle input {
+  margin: 0;
+  width: auto;
+}
+
+.archivedProject, .archiveNotice {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.archiveNotice {
+  font-size: 0.75rem;
+}
+
+.layoutShell {
+  padding: 1rem;
+  min-width: 0;
+}
+
+/* List-heavy pages give their tables a dedicated scrollable workspace. */
+.fixedTableViewport {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.fixedTableViewport .content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.content {
+  padding: 0.25rem;
+}
+
+/* ================= HEADER ================= */
+.headerBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "title controls logo";
+  align-items: start;
+  gap: 1rem;
+  padding: 1.2rem 1.3rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--color-text-on-primary) 0%, var(--color-surface-secondary) 100%);
+  border-radius: 14px;
+  border: 1px solid var(--color-primary-border);
+  box-shadow: 0 10px 20px var(--color-border-subtle);
+}
+
+.headerTitleBlock {
+  grid-area: title;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brandIcon {
+  color: var(--color-primary);
+  font-size: 1.3rem;
+}
+
+.headerTitle {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.headerTitleAccent {
+  font-weight: 800;
+}
+
+.headerSubtitle {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.headerRight {
+  grid-area: controls;
+  align-self: center;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.projectContextNote {
+  grid-area: context;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 12px;
+  background: var(--color-primary-soft);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.projectContextNote > svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--color-primary);
+}
+.projectContextNote strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+.projectContextNote p {
+  margin: 0;
+}
+
+.selectorInline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 240px;
+}
+
+.selectorLabel {
+  grid-area: selectorLabel;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.selectorControl {
+  grid-area: controls;
+  min-width: 0;
+  width: 100%;
+}
+.selectorControl > * {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.selectorExtras {
+  grid-area: extras;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.selectInput {
+  padding: 0.7rem;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+}
+
+.logoWrap {
+  grid-area: logo;
+  justify-self: end;
+  align-self: start;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-surface);
+  border-radius: 12px;
+  border: 1px solid var(--color-border-muted);
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: 80px;
+  max-width: 180px;
+  object-fit: contain;
+}
+
+.logoutIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--color-danger-border);
+  background: var(--color-surface);
+  color: var(--color-danger);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+/* ================= TABS ================= */
+.nav {
+  position: relative;
+  z-index: 40;
+  flex-shrink: 0;
+  min-width: 0;
+  margin-bottom: 1rem;
+  padding: 22px 8px;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.tabList {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: stretch;
+  gap: 8px;
+  margin: 0;
+  padding: 2px;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.tabItem {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.tabLink {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 66px;
+  white-space: nowrap;
+  padding: 11px 16px;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tabLink:hover {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-border-strong);
+  color: var(--color-primary-dark);
+  box-shadow: none;
+}
+
+.projectTab {
+  max-width: 100%;
+  overflow: hidden;
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-border);
+  color: var(--color-primary-dark);
+}
+
+.projectTabName {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+
+.projectTabSubtitle {
+  display: block;
+  margin-top: 3px;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.tabLink.active {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  box-shadow: none;
+}
+
+/* Responsive */
+@media (min-width: 1101px) {
+  .tabList {
+    gap: 6px;
+  }
+  .tabLink {
+    padding-inline: 12px;
+  }
+  .headerBar {
+    grid-template-columns: fit-content(26vw) minmax(0, 1fr) minmax(200px, 24vw) auto;
+    grid-template-areas: "title context controls logo" ". . . logout";
+  }
+  .headerRight {
+    display: contents;
+  }
+  .projectContextNote {
+    justify-self: center;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 28rem;
+  }
+  .selectorInline {
+    grid-area: controls;
+    align-self: start;
+    min-width: 0;
+  }
+  .logoutIcon {
+    grid-area: logout;
+    justify-self: end;
+  }
+}
+@media (max-width: 1100px) {
+  .headerBar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title logo" "context context" "controls controls";
+  }
+  .headerRight {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    row-gap: 0.25rem;
+  }
+  .selectorInline {
+    display: contents;
+  }
+  .selectorInline .selectorLabel {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .selectorInline .selectInput {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+  }
+  .logoutIcon {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+  .logoutIcon:only-child {
+    grid-row: 1;
+  }
+  .tabList {
+    overflow: visible;
+  }
+}
+.groupItem {
+  position: relative;
+}
+
+.groupTrigger {
+  cursor: pointer;
+  font-family: inherit;
+  min-width: 8rem;
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+.groupTrigger[aria-expanded=true] {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-border);
+}
+
+.groupTrigger[aria-expanded=true] svg {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 13rem;
+  max-width: calc(100vw - 48px);
+  max-height: min(60vh, 25rem);
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.dropdown li {
+  margin: 0;
+}
+.dropdown a {
+  display: block;
+  padding: 0.8rem 0.9rem;
+  border-radius: 8px;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dropdown a:hover, .dropdown a[aria-current=page] {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+.dropdown a[aria-current=page] {
+  font-weight: 700;
+}
+.dropdown a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.adminTab {
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger-border-strong);
+  color: var(--color-danger-text);
+}
+
+.adminTab:hover, .tabLink.active.adminTab {
+  background: var(--color-danger-soft-strong);
+  border-color: var(--color-danger-border-strong);
+  color: var(--color-danger-text);
+}
+
+.tabLink.active.adminTab {
+  box-shadow: inset 0 -2px 0 var(--color-danger);
+}
+
+@media (max-width: 700px) {
+  .layoutShell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    padding: 8px;
+  }
+  .layoutShell .content {
+    overflow: visible;
+    min-width: 0;
+    padding: 0;
+  }
+  .layoutShell .headerBar {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .layoutShell .headerTitle {
+    font-size: 1.4rem;
+  }
+  .layoutShell .headerSubtitle {
+    font-size: 0.8rem;
+  }
+  .layoutShell .headerRight {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .layoutShell .selectorInline {
+    min-width: 0;
+    flex: 1 1 180px;
+  }
+  .layoutShell .selectInput {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .layoutShell .tabList {
+    max-width: 100%;
+  }
+  .layoutShell .tabLink {
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+}
+.pagePicker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  background: var(--color-surface-secondary);
+  border: 1px solid var(--color-primary-border);
+  border-radius: 12px;
+}
+
+.selectInput {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+}
+
+.tabLink:focus-visible, .selectInput:focus-visible, .logoutIcon:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.headerBar {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.headerRight {
+  min-width: 0;
+}
+
+.selectorInline {
+  max-width: 100%;
+}
+
+.logoutIcon {
+  flex-shrink: 0;
+}
+
+@media (max-width: 700px) {
+  .logo {
+    height: 36px;
+    max-width: 140px;
+  }
+  .nav {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .selectInput {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tabLink {
+    transition: none;
+  }
+}
+@media (min-width: 701px) {
+  .fixedTableViewport {
+    height: max(100vh + 8rem, 56rem);
+    height: max(100dvh + 8rem, 56rem);
+  }
+  .layoutShell {
+    padding: 0.75rem;
+  }
+  .layoutShell .headerBar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(200px, 1fr) auto auto;
+    grid-template-areas: "title context controls logo logout";
+    align-items: center;
+    padding: 1rem 1.15rem;
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .layoutShell .headerRight {
+    display: contents;
+  }
+  .layoutShell .headerTitle {
+    font-size: 1.5rem;
+  }
+  .layoutShell .headerSubtitle {
+    font-size: 0.8rem;
+    margin-bottom: 0;
+  }
+  .layoutShell .projectContextNote {
+    padding: 0.65rem 0.8rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+  .layoutShell .selectorInline {
+    display: flex;
+    grid-area: controls;
+    align-self: center;
+    min-width: 0;
+  }
+  .layoutShell .selectorInline .selectorLabel {
+    grid-area: selectorLabel;
+  }
+  .layoutShell .selectInput {
+    min-height: 44px;
+    padding: 0.5rem;
+  }
+  .layoutShell .logoWrap {
+    align-self: center;
+    padding: 0.25rem;
+    box-sizing: border-box;
+    height: 96px;
+    margin-top: 0;
+  }
+  .layoutShell .logo {
+    height: 86px;
+    max-width: 130px;
+  }
+  .layoutShell .logoutIcon {
+    grid-area: logout;
+    justify-self: end;
+    margin-top: 0;
+  }
+  .layoutShell .nav {
+    padding: 10px;
+    margin-bottom: 0.75rem;
+  }
+  .layoutShell .tabList {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .layoutShell .tabLink {
+    min-height: 56px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+  .layoutShell .groupTrigger {
+    min-width: 0;
+  }
+  .layoutShell .groupTitle {
+    gap: 0.4rem;
+  }
+}
+@media (max-width: 700px) {
+  .layoutShell .headerBar {
+    grid-template-columns: minmax(0, 1fr) 96px 44px;
+    grid-template-areas: "title logo logout" "context context context" "controls controls controls";
+    align-items: center;
+    gap: 12px 8px;
+  }
+  .layoutShell .headerRight {
+    display: contents;
+  }
+  .layoutShell .selectorInline {
+    display: flex;
+    grid-area: controls;
+  }
+  .layoutShell .logoWrap {
+    align-self: center;
+    width: 96px;
+    height: 96px;
+    box-sizing: border-box;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .layoutShell .logo {
+    width: 100%;
+    height: 86px;
+  }
+  .layoutShell .logoutIcon, .layoutShell .logoutIcon:only-child {
+    grid-area: logout;
+    align-self: center;
+  }
+  .layoutShell .brandIcon {
+    flex-shrink: 0;
+  }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .layoutShell .headerBar {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 1fr) auto auto;
+    grid-template-areas: "title controls logo logout" "context context context context";
+  }
+  .layoutShell .projectContextNote {
+    max-width: none;
+    width: auto;
+    justify-self: stretch;
+  }
+  .layoutShell .projectContextNote strong {
+    display: inline;
+    margin-right: 0.5rem;
+  }
+  .layoutShell .projectContextNote p {
+    display: inline;
+  }
+  .layoutShell .tabLink {
+    padding: 10px 8px;
+    font-size: 0.8rem;
+  }
+}
+.navigationLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 6px 4px;
+  color: var(--color-text-secondary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+@media (min-width: 701px) {
+  .layoutShell .nav {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary-border-strong);
+    border-top: 3px solid var(--color-primary);
+    box-shadow: var(--shadow-small);
+  }
+  .tabLink.active:not(.adminTab) {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-dark);
+    border-color: var(--color-primary-border);
+    box-shadow: none;
+  }
+  .tabLink.active:not(.adminTab) .projectTabSubtitle {
+    color: var(--color-text-muted);
+  }
+  .groupTitle > svg {
+    flex-shrink: 0;
+    padding: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--color-primary-a08);
+  }
+}
+.pageActions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pageActions button {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pageActions button:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-border-strong);
+}
+.pageActions button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.pageActions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (max-width: 700px) {
+  .content {
+    padding-bottom: calc(90px + env(safe-area-inset-bottom));
+  }
+  .content [data-mobile-tile] {
+    scroll-margin-top: 16px;
+  }
+}
+.content {
+  --tile-gap: 1.5rem;
+}
+
+.content [data-mobile-tile] {
+  scroll-margin-top: 20px;
+}
+
+.content :where(div, section, fieldset):has(> [data-mobile-tile]) {
+  gap: var(--tile-gap);
+}
+
+.content [data-purpose-tile] {
+  min-width: 0;
+}
+
+.content [data-tile-description] {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 0.5rem 0 1rem;
+  max-width: 85ch;
+  overflow-wrap: anywhere;
+}
+
+.content [data-purpose-tile=section] {
+  margin-block: var(--tile-gap);
+  padding: 1rem;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+/* The layout owns the outer inset, regardless of whether a page supplies
+   a separate wrapper or uses its root as the main tile. */
+.content {
+  padding: 0.25rem 0.5rem;
+}
+
+.content > [data-page-shell][data-page-shell] {
+  box-sizing: border-box;
+  margin: 0;
+  min-width: 0;
+  max-width: none;
+  width: 100%;
+}
+
+.content > [data-page-shell=wrapper][data-page-shell] {
+  padding: 0;
+}
+
+.content > [data-page-shell=surface][data-page-shell] {
+  padding: 1.25rem;
+}
+
+@media (max-width: 600px) {
+  .content {
+    padding-inline: 0;
+  }
+  .content > [data-page-shell=surface][data-page-shell] {
+    padding: 0.85rem;
+  }
+}
+@media (max-width: 700px) {
+  .content {
+    padding-inline: 0;
+    padding-bottom: calc(90px + env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 701px) {
+  .nav .tabLink {
+    min-height: 64px;
+  }
+}
+@media (max-width: 700px) {
+  .layoutShell .content {
+    padding: 0.25rem 0 calc(90px + env(safe-area-inset-bottom));
+  }
+}
+.content [data-tile-description] {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}

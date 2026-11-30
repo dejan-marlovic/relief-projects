@@ -1,0 +1,592 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/context/OpenEditorContext.test.jsx src/hooks/useScrollToEditor.test.jsx src/components/ScrollToForm/ScrollToForm.test.jsx src/components/ScrollToForm/ScrollToForm.autosave.test.jsx src/pages/Management/Management.test.jsx src/pages/FollowUps/FollowUps.test.jsx src/pages/Organizations/Organization/AddressDetails.test.jsx src/pages/Organizations/Organization/BankDetails.test.jsx src/pages/Organizations/Organization/Organization.authorization.test.js src/components/ProjectCloseout/ProjectCloseout.test.jsx
+
+PASS src/pages/Management/Management.test.jsx (33.354 s)
+PASS src/pages/FollowUps/FollowUps.test.jsx (27.093 s)
+PASS src/components/ProjectCloseout/ProjectCloseout.test.jsx (18.263 s)
+FAIL src/pages/Organizations/Organization/BankDetails.test.jsx (6.266 s)
+  ● existing bank details autosave on leaving a field and retain edits on failure
+
+    Unable to find an element with the text: Saved. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    <body>
+      <div>
+        <div
+          class="container"
+        >
+          <div
+            class="header"
+          >
+            <div>
+              <div
+                class="title"
+              >
+                Bank details for organization #
+                5
+              </div>
+              <div
+                class="subtitle"
+              >
+                1
+                 linked bank detail
+              </div>
+            </div>
+            <div
+              class="headerRight"
+            >
+              <select
+                aria-label="Existing bank detail"
+                class="select"
+                disabled=""
+              >
+                <option
+                  value=""
+                >
+                  Add an existing bank detail…
+                </option>
+              </select>
+              <button
+                class="secondaryBtn"
+                disabled=""
+                type="button"
+              >
+                <svg
+                  fill="none"
+                  height="1em"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="1em"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
+                  />
+                  <path
+                    d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+                  />
+                </svg>
+                 Add existing
+              </button>
+              <button
+                class="primaryBtn"
+                disabled=""
+                type="button"
+              >
+                <svg
+                  fill="none"
+                  height="1em"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="1em"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <line
+                    x1="12"
+                    x2="12"
+                    y1="5"
+                    y2="19"
+                  />
+                  <line
+                    x1="5"
+                    x2="19"
+                    y1="12"
+                    y2="12"
+                  />
+                </svg>
+                 New Bank Detail
+              </button>
+            </div>
+          </div>
+          <p>
+            Existing details save automatically after a short typing pause or when you leave a field. Wait for the corner save notification before leaving. New records still require Save.
+          </p>
+          <div
+            aria-live="polite"
+          />
+          <div
+            class="table"
+          >
+            <div
+              class="gridRow headerRow"
+            >
+              <div
+                class="headerCell stickyColHeader"
+              >
+                Actions
+              </div>
+              <div
+                class="headerCell"
+              >
+                Bank name
+              </div>
+              <div
+                class="headerCell"
+              >
+                Account number
+              </div>
+              <div
+                class="headerCell"
+              >
+                Branch
+              </div>
+              <div
+                class="headerCell"
+              >
+                SWIFT
+              </div>
+            </div>
+            <div
+              class="gridRow dataRow zebraEven hoverable"
+            >
+              <div
+                class="cell stickyCol"
+              >
+                <div
+                  class="actions"
+                >
+                  <button
+                    aria-label="Done editing bank detail 21"
+                    class="dangerIconBtn"
+                    type="button"
+                  >
+                    <svg
+                      fill="none"
+                      height="1em"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="1em"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <line
+                        x1="18"
+                        x2="6"
+                        y1="6"
+                        y2="18"
+                      />
+                      <line
+                        x1="6"
+                        x2="18"
+                        y1="6"
+                        y2="18"
+                      />
+                    </svg>
+                     
+                    Done editing
+                  </button>
+                </div>
+              </div>
+              <div
+                class="cell"
+              >
+                <span
+                  class="fieldLabel"
+                >
+                  Bank name
+                </span>
+                <input
+                  aria-label="Bank name"
+                  class="input "
+                  placeholder="Bank name"
+                  value="Demo Bank"
+                />
+              </div>
+              <div
+                class="cell"
+              >
+                <span
+                  class="fieldLabel"
+                >
+                  Account number
+                </span>
+                <input
+                  aria-label="Account number"
+                  class="input "
+                  maxlength="50"
+                  placeholder="Account number"
+                  value="TEST-100"
+                />
+              </div>
+              <div
+                class="cell"
+              >
+                <span
+                  class="fieldLabel"
+                >
+                  Branch
+                </span>
+                <input
+                  aria-label="Branch"
+                  class="input "
+                  placeholder="Branch"
+                  value="New branch"
+                />
+              </div>
+              <div
+                class="cell"
+              >
+                <span
+                  class="fieldLabel"
+                >
+                  SWIFT
+                </span>
+                <input
+                  aria-label="SWIFT"
+                  class="input "
+                  maxlength="20"
+                  placeholder="SWIFT"
+                  value="TEST"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </body>
+
+      134 |   reject = false;
+      135 |   fireEvent.click(screen.getByRole("button", { name: "Retry saving" }));
+    > 136 |   expect(await screen.findByText("Saved")).toBeInTheDocument();
+          |                       ^
+      137 |   expect(stored.branchName).toBe("New branch");
+      138 |   expect(stored.accountNumber).toBe("TEST-100");
+      139 | });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at findByText (node_modules/@testing-library/dom/dist/query-helpers.js:86:33)
+      at Object.<anonymous> (src/pages/Organizations/Organization/BankDetails.test.jsx:136:23)
+
+FAIL src/pages/Organizations/Organization/AddressDetails.test.jsx (9.403 s)
+  ● existing address autosaves after typing without changing other saved fields
+
+    Unable to find an element with the text: Saved. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    <body>
+      <div>
+        <div
+          class="container"
+        >
+          <div
+            class="header"
+          >
+            <div>
+              <div
+                class="title"
+              >
+                Addresses for organization #
+                5
+              </div>
+              <div
+                class="subtitle"
+              >
+                1
+                 linked address
+              </div>
+            </div>
+            <div
+              class="headerRight"
+            >
+              <select
+                aria-label="Existing address"
+                class="select"
+                disabled=""
+              >
+                <option
+                  value=""
+                >
+                  Add an existing address…
+                </option>
+              </select>
+              <button
+                class="secondaryBtn"
+                disabled=""
+                type="button"
+              >
+                <svg
+                  fill="none"
+                  height="1em"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="1em"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
+                  />
+                  <path
+                    d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+                  />
+                </svg>
+                 Add existing
+              </button>
+              <button
+                class="primaryBtn"
+                disabled=""
+                type="button"
+              >
+                <svg
+                  fill="none"
+                  height="1em"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="1em"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <line
+                    x1="12"
+                    x2="12"
+                    y1="5"
+                    y2="19"
+                  />
+                  <line
+                    x1="5"
+                    x2="19"
+                    y1="12"
+                    y2="12"
+                  />
+                </svg>
+                 New Address
+              </button>
+            </div>
+          </div>
+          <p>
+            Existing details save automatically after a short typing pause or when you leave a field. Wait for the corner save notification before leaving. New records still require Save.
+          </p>
+          <div
+            aria-live="polite"
+          />
+          <div
+            class="table"
+          >
+            <div
+              class="gridRow headerRow"
+            >
+              <div
+                class="headerCell stickyColHeader"
+              >
+                Actions
+              </div>
+              <div
+                class="headerCell"
+              >
+                Type
+              </div>
+              <div
+                class="headerCell"
+              >
+                Street
+              </div>
+              <div
+                class="headerCell"
+              >
+                City
+              </div>
+              <div
+                class="headerCell"
+              >
+                State
+              </div>
+              <div
+                class="headerCell"
+              >
+                Postal
+              </div>
+              <div
+                class="headerCell"
+              >
+                Country
+              </div>
+            </div>
+            <div
+              class="gridRow dataRow hoverable primaryRow"
+            >
+              <div
+                class="cell stickyCol"
+              >
+                <div
+                  class="actions"
+                >
+                  <button
+                    aria-label="Done editing address 10"
+                    class="dangerIconBtn"
+                    title="Done editing"
+                    type="button"
+                  >
+                    <svg
+                      fill="none"
+                      height="1em"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="1em"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <line
+                        x1="18"
+                        x2="6"
+                        y1="6"
+                        y2="18"
+                      />
+                      <line
+                        x1="6"
+                        x2="18"
+                        y1="6"
+                        y2="18"
+                      />
+                    </svg>
+                     
+                    Done editing
+                  </button>
+                </div>
+              </div>
+              <div
+                class="cell"
+              >
+                <span
+                  class="fieldLabel"
+                >
+                  Type
+                </span>
+                <span
+                  class="primaryBadge"
+                >
+                  <svg
+                    fill="none"
+                    height="1em"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="1em"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    />
+                  </svg>
+                   Primary
+                </span>
+              </div>
+              <div
+                class="cell"
+              >
+                <span
+                  class="fieldLabel"
+                >
+                  Street
+                </span>
+                <input
+                  class="input "
+                  placeholder="Street"
+                  type="text"
+                  value="Updated street"
+                />
+              </div>
+              <div
+                class="cell"
+              >
+                <span
+                  class="fieldLabel"
+                >
+                  City
+                </span>
+                <input
+                  class="input "
+                  placeholder="City"
+                  type="text"
+                  value="Stockholm"
+                />
+              </div>
+              <div
+                class="cell"
+              >
+                <span
+                  class="fieldLabel"
+                >
+                  State
+                </span>
+                <input
+                  class="input "
+                  placeholder="State"
+                  type="text"
+                  value=""
+                />
+              </div>
+              <div
+                class="cell"
+              >
+                <span
+                  class="fieldLabel"
+                >
+                  Postal code
+                </span>
+                <input
+                  class="input "
+                  placeholder="Postal code"
+                  type="text"
+                  value="22233"
+                />
+              </div>
+              <div
+                class="cell"
+              >
+                <span
+                  class="fieldLabel"
+                >
+                  Country
+                </span>
+                <input
+                  class="input "
+                  placeholder="Country"
+                  type="text"
+                  value="Sweden"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </body>
+
+      102 |   stored = { ...stored, postalCode: "22233" };
+      103 |   fireEvent.change(screen.getByPlaceholderText("Street"), { target: { value: "Updated street" } });
+    > 104 |   await waitFor(() => expect(screen.getByText("Saved")).toBeInTheDocument(), { timeout: 2500 });
+          |                ^
+      105 |   expect(stored.street).toBe("Updated street");
+      106 |   expect(stored.postalCode).toBe("22233");
+      107 |   expect(screen.getByPlaceholderText("Postal code")).toHaveValue("22233");
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at Object.<anonymous> (src/pages/Organizations/Organization/AddressDetails.test.jsx:104:16)
+
+PASS src/pages/Organizations/Organization/Organization.authorization.test.js (11.917 s)
+PASS src/context/OpenEditorContext.test.jsx
+PASS src/components/ScrollToForm/ScrollToForm.autosave.test.jsx
+PASS src/hooks/useScrollToEditor.test.jsx
+PASS src/components/ScrollToForm/ScrollToForm.test.jsx
+
+Test Suites: 2 failed, 8 passed, 10 total
+Tests:       2 failed, 83 passed, 85 total
+Snapshots:   0 total
+Time:        124.911 s
+Ran all test suites within paths "src/context/OpenEditorContext.test.jsx", "src/hooks/useScrollToEditor.test.jsx", "src/components/ScrollToForm/ScrollToForm.test.jsx", "src/components/ScrollToForm/ScrollToForm.autosave.test.jsx", "src/pages/Management/Management.test.jsx", "src/pages/FollowUps/FollowUps.test.jsx", "src/pages/Organizations/Organization/AddressDetails.test.jsx", "src/pages/Organizations/Organization/BankDetails.test.jsx", "src/pages/Organizations/Organization/Organization.authorization.test.js", "src/components/ProjectCloseout/ProjectCloseout.test.jsx".

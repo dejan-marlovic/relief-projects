@@ -1,0 +1,32 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Management/Management.test.jsx
+
+PASS src/pages/Management/Management.test.jsx (18.193 s)
+  √ keeps resolution, outstanding acceptance and live review flags distinct (109 ms)
+  √ metadata updates allowlist fields and cannot change immutable type (3 ms)
+  √ creates a lesson without inventing a response or task (1827 ms)
+  √ autosaved creation stays editable and the next save updates the confirmed record (2761 ms)
+  √ lesson resolution uses an empty manifest and no fabricated response (388 ms)
+  √ first response uses full response fields without a replacement reason (319 ms)
+  √ replacement response requires a reason and retains its response date (319 ms)
+  √ linking an existing task sends its reviewed revision without task mutations (358 ms)
+  √ task picker pagination does not submit its surrounding form (170 ms)
+  √ resolve requires acknowledgement and sends the whole manifest, not just visible links (342 ms)
+  √ task conflict retains decision draft and requires explicit fresh-manifest review (640 ms)
+  √ exact evidence picker excludes foreign documents and posts only the selected ID (451 ms)
+  √ unavailable evidence retains captured/current names and can be removed with a reason (514 ms)
+  √ resolved records expose reopen rather than editing; task changes do not reopen them (104 ms)
+  √ reader permissions do not inherit task-assignee management rights (115 ms)
+  √ delete is explicit and revision-protected (292 ms)
+  √ restore is explicit and revision-protected (343 ms)
+  √ reopen is explicit and revision-protected (314 ms)
+  √ uncertain creation preserves draft and blocks automatic replay (1268 ms)
+  √ association pagination and removed episodes remain accessible (183 ms)
+  √ opening a finding reveals its loaded details and focuses the close control (244 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       21 passed, 21 total
+Snapshots:   0 total
+Time:        21.55 s
+Ran all test suites within paths "src/pages/Management/Management.test.jsx".

@@ -1,0 +1,22 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src\components\BudgetRevisions\BudgetRevisions.test.jsx src\utils\transactionFunding.test.js src\utils\projectDisplay.test.js src\utils\budgetRevisions.test.js src\utils\budgetDisplay.test.js src\utils\auditEvents.names.test.js src\components\FinancialDocuments\FinancialDocuments.test.jsx src\pages\Transactions\Transactions.lifecycle.test.js src\components\RecordReference\RecordReference.test.jsx src\pages\FollowUps\EmployeeFilter.test.jsx src\pages\PaymentsOrders\PaymentOrders.lifecycle.test.js src\pages\Admin\TransactionFunding.test.jsx
+
+PASS src/components/FinancialDocuments/FinancialDocuments.test.jsx (14.429 s)
+PASS src/components/BudgetRevisions/BudgetRevisions.test.jsx (12.118 s)
+PASS src/pages/Admin/TransactionFunding.test.jsx (7.623 s)
+PASS src/pages/Transactions/Transactions.lifecycle.test.js (9.011 s)
+PASS src/components/RecordReference/RecordReference.test.jsx
+PASS src/utils/transactionFunding.test.js
+PASS src/pages/FollowUps/EmployeeFilter.test.jsx
+PASS src/pages/PaymentsOrders/PaymentOrders.lifecycle.test.js (16.095 s)
+PASS src/utils/budgetRevisions.test.js
+PASS src/utils/auditEvents.names.test.js
+PASS src/utils/budgetDisplay.test.js
+PASS src/utils/projectDisplay.test.js
+
+Test Suites: 12 passed, 12 total
+Tests:       62 passed, 62 total
+Snapshots:   0 total
+Time:        75.225 s
+Ran all test suites within paths "src\components\BudgetRevisions\BudgetRevisions.test.jsx", "src\utils\transactionFunding.test.js", "src\utils\projectDisplay.test.js", "src\utils\budgetRevisions.test.js", "src\utils\budgetDisplay.test.js", "src\utils\auditEvents.names.test.js", "src\components\FinancialDocuments\FinancialDocuments.test.jsx", "src\pages\Transactions\Transactions.lifecycle.test.js", "src\components\RecordReference\RecordReference.test.jsx", "src\pages\FollowUps\EmployeeFilter.test.jsx", "src\pages\PaymentsOrders\PaymentOrders.lifecycle.test.js", "src\pages\Admin\TransactionFunding.test.jsx".

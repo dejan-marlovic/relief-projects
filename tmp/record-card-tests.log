@@ -1,0 +1,732 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/components/RecordCard/RecordCard.test.jsx src/pages/Management/Management.test.jsx src/pages/Results/Results.test.jsx src/pages/Risks/Risks.test.jsx src/pages/Travel/Travel.test.jsx src/pages/FollowUps/FollowUpDetails.test.jsx src/components/FundingReceipts/FundingReceipts.test.jsx src/components/OutgoingPayments/OutgoingPayments.test.jsx
+
+PASS src/pages/Management/Management.test.jsx (40.037 s)
+FAIL src/pages/Results/Results.test.jsx (26.901 s)
+  ● latest snapshot uses captured target and never sums snapshots
+
+    TestingLibraryElementError: Unable to find an element with the text: /Reports are not added/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    <body>
+      <div>
+        <section
+          aria-label="Latest reported result"
+          class="summary"
+        >
+          <h4>
+            Latest user-reported result
+          </h4>
+          <p>
+            <strong>
+              450
+               
+              households
+            </strong>
+             · Through 
+            2026-09-25
+          </p>
+          <p>
+            Recorded target: 
+            at least
+             
+            500
+             
+            households
+          </p>
+          <p
+            role="note"
+          >
+            Target changed. Current target: 
+            600
+             
+            households
+            . This report keeps its earlier target; comparison with the current target is unavailable. Recorded target: 
+            not met numerically
+            .
+          </p>
+          <aside
+            aria-label="Guidance"
+            class="note muted"
+          >
+            <svg
+              aria-hidden="true"
+              class="info"
+              fill="none"
+              height="1em"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="1em"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+              />
+              <line
+                x1="12"
+                x2="12"
+                y1="16"
+                y2="12"
+              />
+              <line
+                x1="12"
+                x2="12.01"
+                y1="8"
+                y2="8"
+              />
+            </svg>
+            <div
+              class="content"
+            >
+              <button
+                aria-expanded="false"
+                class="reopen"
+                type="button"
+              >
+                Show 
+                guidance
+              </button>
+            </div>
+          </aside>
+        </section>
+      </div>
+    </body>
+
+      41 | test("latest snapshot uses captured target and never sums snapshots", () => {
+      42 |   render(<ResultSummary unit="households" summary={{ latestResult: { value: "450", asOfDate: "2026-09-25", basis: { targetValue: "500", unit: "households" } }, recordedTargetValue: "500", currentTargetValue: "600", comparisonStatus: "TARGET_CHANGED", recordedBasisTargetMet: false }} />);
+    > 43 |   expect(screen.getByText("450 households")).toBeInTheDocument(); expect(screen.getByText(/Current target: 600/)).toBeInTheDocument(); expect(screen.queryByText(/770/)).not.toBeInTheDocument(); expect(screen.getByText(/Reports are not added/)).toBeInTheDocument();
+         |                                                                                                                                                                                                                 ^
+      44 | });
+      45 | test("records exact quantities and date strings with explicit evidence", async () => {
+      46 |   indicator.measurementType = "QUANTITY"; await open(); fireEvent.click(screen.getByText("Record result"));
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at getByText (node_modules/@testing-library/dom/dist/query-helpers.js:95:19)
+      at Object.<anonymous> (src/pages/Results/Results.test.jsx:43:209)
+
+PASS src/pages/Travel/Travel.test.jsx (33.194 s)
+PASS src/pages/Risks/Risks.test.jsx (17.065 s)
+FAIL src/components/OutgoingPayments/OutgoingPayments.test.jsx (15.206 s)
+  ● recipient excess stays primary when the whole order still has remaining commitments
+
+    TestingLibraryElementError: Unable to find an element with the text: /Order remaining is not authorization/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    <body>
+      <div>
+        <div
+          class="panel"
+        >
+          <aside
+            aria-label="Guidance"
+            class="note hint"
+          >
+            <svg
+              aria-hidden="true"
+              class="info"
+              fill="none"
+              height="1em"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="1em"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+              />
+              <line
+                x1="12"
+                x2="12"
+                y1="16"
+                y2="12"
+              />
+              <line
+                x1="12"
+                x2="12.01"
+                y1="8"
+                y2="8"
+              />
+            </svg>
+            <div
+              class="content"
+            >
+              <button
+                aria-expanded="false"
+                class="reopen"
+                type="button"
+              >
+                Show 
+                guidance
+              </button>
+            </div>
+          </aside>
+          <div
+            class="actions"
+            data-action-group="section"
+          >
+            <button
+              class="standard"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="icon"
+              >
+                <svg
+                  fill="none"
+                  focusable="false"
+                  height="1em"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="1em"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"
+                  />
+                  <rect
+                    height="4"
+                    rx="1"
+                    ry="1"
+                    width="8"
+                    x="8"
+                    y="2"
+                  />
+                </svg>
+              </span>
+              Record outgoing payment
+            </button>
+          </div>
+          <h4>
+            Over paid
+          </h4>
+          <p
+            class="hint"
+          >
+            Current order currency: 
+            USD (#3)
+            . Totals include all pages and exclude voided entries.
+          </p>
+          <p>
+            Recipient: 
+            <strong>
+              Recipient organization
+            </strong>
+             (#17)
+          </p>
+          <dl
+            class="totals"
+          >
+            <div>
+              <dt>
+                Paid
+              </dt>
+              <dd>
+                7000.000001
+              </dd>
+            </div>
+            <div>
+              <dt>
+                Recipient commitments
+              </dt>
+              <dd>
+                6000.000000
+              </dd>
+            </div>
+            <div>
+              <dt>
+                Recipient remaining
+              </dt>
+              <dd>
+                0.000000
+              </dd>
+            </div>
+            <div>
+              <dt>
+                Recipient excess
+              </dt>
+              <dd>
+                1000.000001
+              </dd>
+            </div>
+          </dl>
+          <p
+            role="status"
+          >
+            Payments exceed this recipient’s commitments. The excess does not increase spending capacity.
+          </p>
+          <aside
+            aria-label="Guidance"
+            class="note hint"
+          >
+            <svg
+              aria-hidden="true"
+              class="info"
+              fill="none"
+              height="1em"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="1em"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+              />
+              <line
+                x1="12"
+                x2="12"
+                y1="16"
+                y2="12"
+              />
+              <line
+                x1="12"
+                x2="12.01"
+                y1="8"
+                y2="8"
+              />
+            </svg>
+            <div
+              class="content"
+            >
+              <button
+                aria-expanded="false"
+                class="reopen"
+                type="button"
+              >
+                Show 
+                guidance
+              </button>
+            </div>
+          </aside>
+          <p
+            class="hint"
+          >
+            Return information unavailable. This does not mean no funds were returned.
+          </p>
+          <details>
+            <summary>
+              Whole-order comparison
+            </summary>
+            <aside
+              aria-label="Guidance"
+              class="note hint"
+            >
+              <svg
+                aria-hidden="true"
+                class="info"
+                fill="none"
+                height="1em"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="1em"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+                <line
+                  x1="12"
+                  x2="12"
+                  y1="16"
+                  y2="12"
+                />
+                <line
+                  x1="12"
+                  x2="12.01"
+                  y1="8"
+                  y2="8"
+                />
+              </svg>
+              <div
+                class="content"
+              >
+                <button
+                  aria-expanded="false"
+                  class="reopen"
+                  type="button"
+                >
+                  Show 
+                  guidance
+                </button>
+              </div>
+            </aside>
+            <dl
+              class="totals"
+            >
+              <div>
+                <dt>
+                  Order commitments
+                </dt>
+                <dd>
+                  10000.000000
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  Order remaining
+                </dt>
+                <dd>
+                  2999.999999
+                </dd>
+              </div>
+              <div>
+                <dt>
+                  Order excess
+                </dt>
+                <dd>
+                  0.000000
+                </dd>
+              </div>
+            </dl>
+          </details>
+          <p
+            class="hint"
+          >
+            Comparison: 
+            Available
+            .
+          </p>
+          <article
+            aria-label="Payment 41"
+            class="entry "
+            data-record-item="card"
+          >
+            <span
+              class="label"
+            >
+              <span
+                aria-hidden="true"
+                class="icon"
+              >
+                <svg
+                  fill="none"
+                  focusable="false"
+                  height="1em"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="1em"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
+                    height="16"
+                    rx="2"
+                    ry="2"
+                    width="22"
+                    x="1"
+                    y="4"
+                  />
+                  <line
+                    x1="1"
+                    x2="23"
+                    y1="10"
+                    y2="10"
+                  />
+                </svg>
+              </span>
+               Payment 
+            </span>
+            <h4>
+              Payment #
+              41
+               · 
+              Recipient organization
+               · 
+              Recorded
+            </h4>
+            <p>
+              <strong>
+                7000.000001
+                 
+                USD (#3)
+              </strong>
+               · Paid on 
+              2026-09-25
+            </p>
+            <p>
+              Recipient organization: 
+              Recipient organization
+               · Entered 
+              Unknown
+               by 
+              Unknown
+            </p>
+            <ul
+              class="evidence"
+            >
+              <li>
+                <span
+                  class="document"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="icon"
+                  >
+                    <svg
+                      fill="none"
+                      focusable="false"
+                      height="1em"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="1em"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                      />
+                      <polyline
+                        points="14 2 14 8 20 8"
+                      />
+                      <line
+                        x1="16"
+                        x2="8"
+                        y1="13"
+                        y2="13"
+                      />
+                      <line
+                        x1="16"
+                        x2="8"
+                        y1="17"
+                        y2="17"
+                      />
+                      <polyline
+                        points="10 9 9 9 8 9"
+                      />
+                    </svg>
+                  </span>
+                  <span
+                    class="name"
+                  >
+                    Original evidence
+                  </span>
+                </span>
+                 · v
+                1
+                 · 
+                Unknown status
+                 · Unavailable for download
+                <div
+                  class="actions"
+                  data-action-group="section"
+                >
+                  <button
+                    class="standard"
+                    disabled=""
+                    type="button"
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="icon"
+                    >
+                      <svg
+                        fill="none"
+                        focusable="false"
+                        height="1em"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                        width="1em"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                        />
+                        <polyline
+                          points="7 10 12 15 17 10"
+                        />
+                        <line
+                          x1="12"
+                          x2="12"
+                          y1="15"
+                          y2="3"
+                        />
+                      </svg>
+                    </span>
+                    Download evidence #
+                    81
+                     · 
+                    Original evidence
+                  </button>
+                  <button
+                    class="standard danger"
+                    type="button"
+                  >
+                    <span
+                      aria-hidden="true"
+                      class="icon"
+                    >
+                      <svg
+                        fill="none"
+                        focusable="false"
+                        height="1em"
+                        stroke="currentColor"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        viewBox="0 0 24 24"
+                        width="1em"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="10"
+                        />
+                        <line
+                          x1="8"
+                          x2="16"
+                          y1="12"
+                          y2="12"
+                        />
+                      </svg>
+                    </span>
+                    Remove evidence #
+                    81
+                     · 
+                    Original evidence
+                  </button>
+                </div>
+              </li>
+            </ul>
+            <details>
+              <summary>
+                Payment action availability
+              </summary>
+              <p>
+                ADMIN is required to void payments.
+              </p>
+            </details>
+            <div
+              class="actions"
+              data-action-group="section"
+            >
+              <button
+                class="standard"
+                type="button"
+              >
+                <span
+                  aria-hidden="true"
+                  class="icon"
+                >
+                  <svg
+                    fill="none"
+                    focusable="false"
+                    height="1em"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="1em"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <line
+                      x1="12"
+                      x2="12"
+                      y1="5"
+                      y2="19"
+                    />
+                    <line
+                      x1="5"
+                      x2="19"
+                      y1="12"
+                      y2="12"
+                    />
+                  </svg>
+                </span>
+                Add evidence
+                 #
+                41
+                 · 
+                Recipient organization
+              </button>
+            </div>
+            <p
+              class="hint"
+            >
+              Recipient-return information unavailable. Refresh after backend deployment; missing information does not mean zero returns.
+            </p>
+          </article>
+          <div
+            class="actions"
+            data-action-group="section"
+          >
+            <span>
+              41
+               payments · Page 
+              1
+               of 
+              3
+            </span>
+            <button
+              disabled=""
+              type="button"
+            >
+              Previous payments
+            </button>
+            <button
+              type="button"
+            >
+              Next payments
+            </button>
+          </div>
+        </div>
+      </div>
+    </body>
+
+      27 |   expect(screen.getByText("Recipient excess").parentElement).toHaveTextContent("1000.000001");
+      28 |   expect(screen.getByText("Order remaining").parentElement).toHaveTextContent("2999.999999");
+    > 29 |   expect(screen.getByText(/Order remaining is not authorization/)).toBeInTheDocument();
+         |                 ^
+      30 |   expect(screen.getByText(/41 payments/)).toBeInTheDocument();
+      31 |   expect(screen.getByRole("button", { name: /Add evidence #41/ })).toBeEnabled();
+      32 |   expect(screen.queryByRole("button", { name: /Void payment #41/ })).not.toBeInTheDocument();
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at getByText (node_modules/@testing-library/dom/dist/query-helpers.js:95:19)
+      at Object.<anonymous> (src/components/OutgoingPayments/OutgoingPayments.test.jsx:29:17)
+
+PASS src/components/FundingReceipts/FundingReceipts.test.jsx (14.339 s)
+PASS src/components/RecordCard/RecordCard.test.jsx (6.426 s)
+PASS src/pages/FollowUps/FollowUpDetails.test.jsx (10.101 s)
+
+Test Suites: 2 failed, 6 passed, 8 total
+Tests:       2 failed, 100 passed, 102 total
+Snapshots:   0 total
+Time:        172.446 s
+Ran all test suites within paths "src/components/RecordCard/RecordCard.test.jsx", "src/pages/Management/Management.test.jsx", "src/pages/Results/Results.test.jsx", "src/pages/Risks/Risks.test.jsx", "src/pages/Travel/Travel.test.jsx", "src/pages/FollowUps/FollowUpDetails.test.jsx", "src/components/FundingReceipts/FundingReceipts.test.jsx", "src/components/OutgoingPayments/OutgoingPayments.test.jsx".

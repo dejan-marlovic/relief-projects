@@ -1,0 +1,21 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/components/OutgoingPayments/OutgoingPayments.test.jsx
+
+PASS src/components/OutgoingPayments/OutgoingPayments.test.jsx (15.325 s)
+  √ server return guards hide original-payment correction and void actions (680 ms)
+  √ recipient excess stays primary when the whole order still has remaining commitments (331 ms)
+  √ headerless orders use envelope project/currency and send exact six-decimal amounts (783 ms)
+  √ per-record permissions allow correction even though envelope actions are false (707 ms)
+  √ uncertain correction reuses exact persisted command and accepts payment replay envelope (706 ms)
+  √ reasoned void uses the displayed revision (471 ms)
+  √ reasoned remove uses the displayed revision (506 ms)
+  √ missing recipient is actionable and unavailable comparisons do not become zero (122 ms)
+  √ voided rows remain visible but cannot change evidence (91 ms)
+  √ exact precision and retained audit context (20 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        21.974 s
+Ran all test suites within paths "src/components/OutgoingPayments/OutgoingPayments.test.jsx".

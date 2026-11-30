@@ -1,0 +1,19 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/pages/Management/Management.test.jsx src/pages/Travel/Travel.test.jsx src/pages/Travel/TravelReport.test.jsx src/pages/Assessment/Assessment.test.jsx src/pages/OrganisationAssessment/OrganisationAssessment.test.jsx src/components/PaymentOrderFinalEvidence/PaymentOrderFinalEvidence.test.jsx src/pages/Transactions/Transactions.lifecycle.test.js src/pages/PaymentsOrders/PaymentOrders.lifecycle.test.js src/pages/Budgets/Budget/Budget.lifecycle.test.jsx
+
+PASS src/pages/Travel/TravelReport.test.jsx (40.246 s)
+PASS src/pages/Management/Management.test.jsx (20.849 s)
+PASS src/pages/OrganisationAssessment/OrganisationAssessment.test.jsx (24.777 s)
+PASS src/pages/Travel/Travel.test.jsx (13.461 s)
+PASS src/pages/Assessment/Assessment.test.jsx (16.938 s)
+PASS src/pages/Budgets/Budget/Budget.lifecycle.test.jsx (14.926 s)
+PASS src/components/PaymentOrderFinalEvidence/PaymentOrderFinalEvidence.test.jsx
+PASS src/pages/Transactions/Transactions.lifecycle.test.js (10.309 s)
+PASS src/pages/PaymentsOrders/PaymentOrders.lifecycle.test.js
+
+Test Suites: 9 passed, 9 total
+Tests:       130 passed, 130 total
+Snapshots:   0 total
+Time:        153.68 s
+Ran all test suites within paths "src/pages/Management/Management.test.jsx", "src/pages/Travel/Travel.test.jsx", "src/pages/Travel/TravelReport.test.jsx", "src/pages/Assessment/Assessment.test.jsx", "src/pages/OrganisationAssessment/OrganisationAssessment.test.jsx", "src/components/PaymentOrderFinalEvidence/PaymentOrderFinalEvidence.test.jsx", "src/pages/Transactions/Transactions.lifecycle.test.js", "src/pages/PaymentsOrders/PaymentOrders.lifecycle.test.js", "src/pages/Budgets/Budget/Budget.lifecycle.test.jsx".

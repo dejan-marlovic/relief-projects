@@ -1,0 +1,12 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand --runTestsByPath src/utils/recordLabels.test.js src/components/RecordReference/RecordReference.test.jsx
+
+PASS src/components/RecordReference/RecordReference.test.jsx (11.442 s)
+PASS src/utils/recordLabels.test.js
+
+Test Suites: 2 passed, 2 total
+Tests:       7 passed, 7 total
+Snapshots:   0 total
+Time:        16.219 s
+Ran all test suites within paths "src/utils/recordLabels.test.js", "src/components/RecordReference/RecordReference.test.jsx".
