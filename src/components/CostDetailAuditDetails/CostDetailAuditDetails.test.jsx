@@ -18,7 +18,7 @@ test("move preserves both configurations and exact integer differences", () => {
     costDetailContext: { ...base.costDetailContext, previousConfiguredCurrencies: { local: { id: "8", label: "UGX" } } },
     fieldChangesVersion: 1, fieldChanges: [{ field: "noOfUnits", type: "INTEGER", oldValue: "2", newValue: "9007199254740993" }] };
   render(<CostDetailAuditDetails event={event} />);
-  expect(screen.getByText("Moved from budget #11 to #12")).toBeInTheDocument();
+  expect(screen.getByText("Moved from budget #11 (name not recorded) to #12 (name not recorded)")).toBeInTheDocument();
   expect(screen.getByText("UGX (ID 8)")).toBeInTheDocument();
   expect(screen.getByText("9007199254740993")).toBeInTheDocument();
   expect(screen.getByText("Units")).toBeInTheDocument();

@@ -1,3 +1,6 @@
+import PaginationControls from "../PaginationControls/PaginationControls";
+import DocumentVersionSelect from "../DocumentVersionSelect/DocumentVersionSelect";
+import DetailsGrid from "../DetailsGrid/DetailsGrid";
 import AttentionNotice from "../AttentionNotice/AttentionNotice";
 import { LoadingState, ErrorState, EmptyState } from "../ReadState/ReadState";
 import RecordExcerpt from "../RecordCard/RecordExcerpt";
@@ -10,7 +13,6 @@ import useScrollToEditor from "../../hooks/useScrollToEditor";
 import DocumentLabel from "../DocumentLabel/DocumentLabel";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
 import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
-import SearchableSelect from "../SearchableSelect/SearchableSelect";
 import StepEditor from "../StepEditor/StepEditor";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import FundingReturns from "../FundingReturns/FundingReturns";
@@ -174,7 +176,7 @@ export function ReceiptsPanel({ transactionId, projectId, refreshKey, editingLoc
     {summary && <>
       <h4>{receiptStatus(summary.status)}</h4>
       <p className={styles.hint}>Current funding currency: {receiptCurrency(currency)}. Totals include all pages and exclude voided entries.</p>
-      <dl className={styles.totals}>{[["Approved funding", summary.approvedFunding], ["Received", summary.receivedTotal], ["Remaining to receive", summary.remainingToReceive], ["Excess received", summary.excessReceived]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{receiptMoney(value)}</dd></div>)}</dl>
+      <DetailsGrid className={styles.totals}>{[["Approved funding", summary.approvedFunding], ["Received", summary.receivedTotal], ["Remaining to receive", summary.remainingToReceive], ["Excess received", summary.excessReceived]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{receiptMoney(value)}</dd></div>)}</DetailsGrid>
       <GuidanceNote className={styles.hint}>These are gross receipts versus approved funding; recorded returns do not change remaining-to-receive or excess comparisons.</GuidanceNote>
       <FundingReturnSummary summary={summary.returns} />
       {summary.status === "OVER_RECEIVED" && <AttentionNotice role="status">Receipts exceed approved funding. The excess does not increase spending capacity.</AttentionNotice>}
@@ -199,10 +201,10 @@ export function ReceiptsPanel({ transactionId, projectId, refreshKey, editingLoc
         {evidenceForm && <>
           <label><input type="checkbox" checked={historical} onChange={event => { setHistorical(event.target.checked); setForm(current => ({ ...current, documentIds: [], documentId: "" })); }} /> Include active historical document versions</label>
           {documentError && <ErrorState>{documentError}</ErrorState>}
-          <label>{form.kind === "add" ? "Exact document version" : "Evidence versions (optional; select one or more)"}<SearchableSelect documentOptions multiple={form.kind !== "add"} required={form.kind === "add"} value={form.kind === "add" ? form.documentId : form.documentIds} onChange={event => form.kind === "add" ? change("documentId", event.target.value) : change("documentIds", Array.from(event.target.selectedOptions, option => option.value))}>
+          <label>{form.kind === "add" ? "Exact document version" : "Evidence versions (optional; select one or more)"}<DocumentVersionSelect documents={documents.filter(doc => form.kind !== "add" || !form.receipt.documents?.some(link => link.documentId === doc.id))}  multiple={form.kind !== "add"} required={form.kind === "add"} value={form.kind === "add" ? form.documentId : form.documentIds} onChange={event => form.kind === "add" ? change("documentId", event.target.value) : change("documentIds", Array.from(event.target.selectedOptions, option => option.value))}>
             {form.kind === "add" && <option value="">Select a document version</option>}
-            {documents.filter(doc => form.kind !== "add" || !form.receipt.documents?.some(link => link.documentId === doc.id)).map(doc => <option key={doc.id} value={doc.id}>{doc.documentName} · v{doc.versionNumber} · {doc.status || "Unknown status"} · {doc.isCurrent ? "Current" : "Historical"} (#{doc.id})</option>)}
-          </SearchableSelect></label>
+
+          </DocumentVersionSelect></label>
           <GuidanceNote className={styles.hint}>Links retain the exact selected version. Upload new files in Documents. Draft/Final does not mean evidence has been verified.</GuidanceNote>
         </>}
 
@@ -227,7 +229,7 @@ export function ReceiptsPanel({ transactionId, projectId, refreshKey, editingLoc
       {receipt.status === "RECORDED" && <RecordCardActions as="div" placement="section" className={styles.actions}>{[["add", "Add evidence"], ["correct", "Correct receipt"], ["void", "Void receipt"]].map(([kind, label]) => can(kind) && <ActionButton editorBlocked={Boolean(form)} key={kind} type="button" disabled={busy || !!form || !!pending || (["correct", "void"].includes(kind) && receipt.returns?.blocksSourceChanges)} onClick={() => open(kind, receipt)}>{label} #{receipt.id} · {receipt.financier?.name || "Name unavailable"}</ActionButton>)}</RecordCardActions>}
       {receipt.returns ? <FundingReturns receipt={receipt} refreshKey={`${revision}:${refreshKey}`} editingLocked={editingLocked || busy || !!form || !!pending} onChanged={() => { refresh(); onChanged?.(); }} /> : <GuidanceNote className={styles.hint}>Returns feature unavailable for this receipt. Refresh after backend deployment; absence does not mean zero returns.</GuidanceNote>}
     </RecordCard>)}
-    {data && <div data-action-group="section" className={styles.actions}><span>{data.totalElements} receipts · Page {page + 1} of {Math.max(1, Math.ceil(data.totalElements / 20))}</span><ActionButton editorBlocked={Boolean(form)} type="button" disabled={busy || loading || !!form || !!pending || page === 0} onClick={() => setPage(value => value - 1)}>Previous receipts</ActionButton><ActionButton editorBlocked={Boolean(form)} type="button" disabled={busy || loading || !!form || !!pending || (page + 1) * 20 >= data.totalElements} onClick={() => setPage(value => value + 1)}>Next receipts</ActionButton></div>}
+    {data && <PaginationControls page={page} totalPages={Math.ceil(data.totalElements / 20)} totalElements={data.totalElements} onPage={setPage} label="receipts" countLabel="receipts" editorBlocked={Boolean(form)} disabled={busy || loading || !!form || !!pending} />}
   </div>;
 }
 

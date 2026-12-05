@@ -1,3 +1,4 @@
+import DetailsGrid from "../DetailsGrid/DetailsGrid";
 import React from "react";
 import ExecutionAuditContext from "../BudgetExecution/ExecutionAuditContext";
 import AuditFieldChanges, { formatFieldValue } from "../AuditFieldChanges/AuditFieldChanges";
@@ -13,10 +14,10 @@ export default function AllocationAuditDetails({ event }) {
     <p>{moved ? `Moved from transaction #${event.previousParentTransactionId} to #${event.parentTransactionId}`
       : event.parentTransactionId != null ? `Transaction #${event.parentTransactionId}` : "Transaction not recorded"}</p>
     {!context ? <p>No allocation context recorded.</p> : context.version !== 1 ? <p>Allocation context uses an unsupported format.</p> :
-      <dl className={styles.context} aria-label="Allocation context">
+      <DetailsGrid className={styles.context} aria-label="Allocation context">
         {[["Cost detail", context.costDetail, "REFERENCE"], ["Planned amount", context.plannedAmount, "DECIMAL"]].map(([label, value, type]) =>
           <div key={label}><dt>{label}</dt><dd>{formatFieldValue(value, type)}</dd></div>)}
-      </dl>}
+      </DetailsGrid>}
     {hasChanges && <div className={styles.changes}><AuditFieldChanges event={event} /></div>}
     {context?.version === 1 && <ExecutionAuditContext context={context.execution} />}
   </div>;

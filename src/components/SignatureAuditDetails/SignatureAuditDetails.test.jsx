@@ -19,7 +19,7 @@ test.each(["REDACTED", "TEXT"])("signature changes with type %s never render sup
     fieldChanges: [{ field: "signature", type, oldValue: "secret old", newValue: "secret new" }] };
   const view = render(<SignatureAuditDetails event={event} />);
   expect(screen.getByText("Signature content changed; values not retained.")).toBeInTheDocument();
-  expect(screen.getByText("Moved from payment order #119 to #120")).toBeInTheDocument();
+  expect(screen.getByText("Moved from payment order #119 (name not recorded) to #120 (name not recorded)")).toBeInTheDocument();
   expect(view.container).not.toHaveTextContent("secret");
   expect(view.container).not.toHaveTextContent("Before");
   expect(auditActionLabel(event)).toBe("Signature #77 moved");

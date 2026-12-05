@@ -1,3 +1,4 @@
+import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
 import { ErrorState } from "../../components/ReadState/ReadState";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
@@ -70,7 +71,7 @@ export default function TravelReport({ endpoint: travelEndpoint, projectId, trav
     {awaitingSavedReport && <p role="status">Refreshing the saved report before enabling another change…</p>}
     {mismatchedTravel && <ErrorState>The travel request changed. Refresh report and travel together before making a report decision.</ErrorState>}
     <Issues issues={data?.issues} />
-    <details><summary>Current live travel plan and authorization</summary><dl className={styles.snapshot}><dt>Traveller</dt><dd>{travel.traveller?.displayName}</dd><dt>Purpose</dt><dd>{travel.purpose}</dd><dt>Destination</dt><dd>{travel.destination}</dd><dt>Planned dates</dt><dd>{travel.departureDate} through {travel.returnDate}</dd><dt>Authorization state</dt><dd>{label(travel.state)}</dd></dl><p>This is the current request, separate from the report’s captured plan and actual dates.</p></details>
+    <details><summary>Current live travel plan and authorization</summary><DetailsGrid className={styles.snapshot}><dt>Traveller</dt><dd>{travel.traveller?.displayName}</dd><dt>Purpose</dt><dd>{travel.purpose}</dd><dt>Destination</dt><dd>{travel.destination}</dd><dt>Planned dates</dt><dd>{travel.departureDate} through {travel.returnDate}</dd><dt>Authorization state</dt><dd>{label(travel.state)}</dd></DetailsGrid><p>This is the current request, separate from the report’s captured plan and actual dates.</p></details>
     <WorkflowStep number={3} title="Report the actual outcome" description="Choose a saved approval or an explicit unapproved plan basis. Record actual dates, outcome and any differences. Add exact report documents and existing follow-ups; nothing is inherited automatically from the trip plan." keepOpen={!!form && !reviewForm}>
       {data && !record && <p>No post-trip report recorded. This does not mean the trip failed or that a report is overdue.</p>}
       {data?.canCreate && !record && <ActionButton editorBlocked={Boolean(form)} disabled={locked} onClick={() => open("create")}>{reportTitles.create}</ActionButton>}

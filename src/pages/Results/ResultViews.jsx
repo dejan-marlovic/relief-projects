@@ -1,6 +1,7 @@
+import PaginationControls from "../../components/PaginationControls/PaginationControls";
+import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
 import AttentionNotice from "../../components/AttentionNotice/AttentionNotice";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
-import ActionButton from "../../components/ActionButton/ActionButton";
 import RecordReference, { isRecordReference } from "../../components/RecordReference/RecordReference";
 import { HistoryPagination } from "../../components/ActivityHistory/ActivityHistory";
 import React from "react";
@@ -12,7 +13,7 @@ export function Issues({ issues = [] }) { return issues.map((issue, i) => <Atten
 export { default as ReadState } from "../../components/ReadState/ReadState";
 export function Pagination({ data, page, setPage, label, disabled, history = false }) {
   if (history) return <HistoryPagination page={page} totalPages={data?.totalPages} totalElements={data?.totalElements} onPage={setPage} disabled={disabled} />;
-  return <div data-action-group="section" className={styles.actions}><ActionButton type="button" disabled={disabled || !page} onClick={() => setPage(n => n - 1)}>Previous {label}</ActionButton><span>{data?.totalElements ?? "…"} entries · Page {data?.totalPages ? page + 1 : 0} of {data?.totalPages ?? "…"}</span><ActionButton type="button" disabled={disabled || !data || page + 1 >= data.totalPages} onClick={() => setPage(n => n + 1)}>Next {label}</ActionButton></div>;
+  return <PaginationControls page={page} totalPages={data?.totalPages} totalElements={data?.totalElements} onPage={setPage} label={label} disabled={disabled} />;
 }
 export function ResultSummary({ summary, unit, direction }) {
   if (!summary) return <p>Latest report unavailable.</p>;
@@ -31,18 +32,18 @@ export function ResultSummary({ summary, unit, direction }) {
 }
 export function MeasurementBasis({ basis }) {
   if (!basis || basis.version !== 1) return <p>Recorded measurement basis unavailable or unsupported.</p>;
-  return <dl className={styles.snapshot}>
+  return <DetailsGrid className={styles.snapshot}>
     <dt>Name at reporting</dt><dd>{basis.name}</dd><dt>Definition</dt><dd>{basis.definition}</dd>
     <dt>Type / unit</dt><dd>{words(basis.measurementType)} · {basis.unit}</dd>
     <dt>Reporting window</dt><dd>{basis.periodStart} through {basis.periodEnd}, inclusive</dd>
     <dt>Baseline</dt><dd>{basis.baselineKnown ? `${showValue(basis.baselineValue)} ${basis.unit} · ${basis.baselineDate}` : "Unknown"}</dd>
     <dt>Recorded target</dt><dd>{targetDirection(basis.direction)} {showValue(basis.targetValue)} {basis.unit} · Target revision {basis.targetRevision}</dd>
-  </dl>;
+  </DetailsGrid>;
 }
 export function Attribution({ at, actor }) { return <span>{uploadTimeLabel(at)} · {actor?.username || "Unknown actor"}</span>; }
 export function HistorySnapshot({ value }) {
   if (value == null) return <span>Not set</span>;
   if (typeof value !== "object") return <span>{String(value)}</span>;
   if (Array.isArray(value)) return value.length ? <ul>{value.map((row, i) => <li key={i}><HistorySnapshot value={row} /></li>)}</ul> : <span>None</span>;
-  return <dl className={styles.snapshot}>{Object.entries(value).filter(([key]) => key !== "version").map(([key, item]) => <React.Fragment key={key}><dt>{key.replace(/([A-Z])/g, " $1")}</dt><dd>{isRecordReference(key) && (item == null || typeof item !== "object") ? <RecordReference field={key} value={item} record={value} /> : <HistorySnapshot value={item} />}</dd></React.Fragment>)}</dl>;
+  return <DetailsGrid className={styles.snapshot}>{Object.entries(value).filter(([key]) => key !== "version").map(([key, item]) => <React.Fragment key={key}><dt>{key.replace(/([A-Z])/g, " $1")}</dt><dd>{isRecordReference(key) && (item == null || typeof item !== "object") ? <RecordReference field={key} value={item} record={value} /> : <HistorySnapshot value={item} />}</dd></React.Fragment>)}</DetailsGrid>;
 }

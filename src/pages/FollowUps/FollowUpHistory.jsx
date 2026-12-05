@@ -1,3 +1,4 @@
+import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
 import { LoadingState, ErrorState, EmptyState } from "../../components/ReadState/ReadState";
 import ActionButton from "../../components/ActionButton/ActionButton";
 import RecordReference from "../../components/RecordReference/RecordReference";
@@ -28,7 +29,7 @@ function valueLabel(key, value) {
 }
 function Snapshot({ snapshot, task }) {
   if (!snapshot) return <p>No earlier state: this entry records creation.</p>;
-  return <dl className={styles.historyValues}>{Object.entries(snapshot).map(([key, value]) => <React.Fragment key={key}><dt>{labels[key] || key}</dt><dd>{["id", "projectId"].includes(key) ? <RecordReference field={key} value={value} record={snapshot} currentProject={{ id: task.projectId, projectName: task.projectName }} /> : valueLabel(key, value)}{value && typeof value === "object" && key !== "attachment" && <small> · Reference {value.employeeId ?? value.userId}</small>}</dd></React.Fragment>)}</dl>;
+  return <DetailsGrid className={styles.historyValues}>{Object.entries(snapshot).map(([key, value]) => <React.Fragment key={key}><dt>{labels[key] || key}</dt><dd>{["id", "projectId"].includes(key) ? <RecordReference field={key} value={value} record={snapshot} currentProject={{ id: task.projectId, projectName: task.projectName }} /> : valueLabel(key, value)}{value && typeof value === "object" && key !== "attachment" && <small> · Reference {value.employeeId ?? value.userId}</small>}</dd></React.Fragment>)}</DetailsGrid>;
 }
 export default function FollowUpHistory({ task, authFetch }) {
   const [paging, setPaging] = useState({ revision: task.revision, page: 0 });

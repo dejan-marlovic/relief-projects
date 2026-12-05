@@ -32,14 +32,15 @@ test("save uses fresh required fields and sends only the edited optional propert
 });
 test("failed save retains the draft and offers an explicit retry", async () => {
   const fetch = jest.fn().mockResolvedValueOnce(response(project)).mockResolvedValueOnce(response(project)).mockRejectedValueOnce(new Error("Network failed"));
-  render(<ProjectClassification projectId={1} authFetch={fetch} canEdit />);
+  const onSaved = jest.fn();
+  render(<ProjectClassification projectId={1} authFetch={fetch} canEdit onSaved={onSaved} />);
   fireEvent.change(await screen.findByLabelText(/Swedish title/), { target: { value: "Ny titel" } });
   fireEvent.blur(screen.getByLabelText(/Swedish title/));
   await screen.findByText(/Network failed/);
   expect(screen.getByLabelText(/Swedish title/)).toHaveValue("Ny titel");
   fetch.mockResolvedValueOnce(response(project)).mockResolvedValueOnce(response(project)).mockResolvedValueOnce(response({ ...project, projectNameSv: "Ny titel" }));
   fireEvent.click(screen.getByRole("button", { name: "Retry saving" }));
-  await screen.findByText("Saved");
+  await waitFor(() => expect(onSaved).toHaveBeenCalledWith(expect.objectContaining({ projectNameSv: "Ny titel" })));
   expect(screen.getByLabelText(/Swedish title/)).toHaveValue("Ny titel");
 });
 

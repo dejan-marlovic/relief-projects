@@ -1,3 +1,5 @@
+import DecisionPanel from "../../components/DecisionPanel/DecisionPanel";
+import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
 import AttentionNotice from "../../components/AttentionNotice/AttentionNotice";
 import { EmptyState, ErrorState } from "../../components/ReadState/ReadState";
 import RecordCard, { RecordCardActions } from "../../components/RecordCard/RecordCard";
@@ -27,15 +29,15 @@ import styles from "../Travel/Travel.module.scss";
 
 function Decision({ title, value }) {
   if (!value) return null;
-  return <section className={layout.decisionCard}>
-    <header><h4>{title}</h4><Attribution at={value.recordedAt} actor={value.actor} /><p>Reviewed or submitted by <strong>{value.actor?.employeeName || value.actor?.username || "Unknown"}</strong></p></header>
+  return <DecisionPanel title={title} attribution={<Attribution at={value.recordedAt} actor={value.actor} />} className={layout.decisionCard}>
+    <p>Reviewed or submitted by <strong>{value.actor?.employeeName || value.actor?.username || "Unknown"}</strong></p>
     {value.decision && <p className={layout.outcome}>{decisionLabel(value.decision)}</p>}
     {value.decisionExplanation && <div className={layout.readingBlock}><h5>Decision explanation</h5><p>{value.decisionExplanation}</p></div>}
     {value.note && <div className={layout.readingBlock}><h5>Submission note</h5><p>{value.note}</p></div>}
     {value.evidenceGapExplanation && <div className={layout.readingBlock}><h5>Evidence limitations</h5><p>{value.evidenceGapExplanation}</p></div>}
     <details className={layout.disclosure}><summary>Frozen decision basis</summary><p>The assessment and evidence captured for this decision. Later changes do not rewrite this record.</p><AssessmentSnapshot value={value.basis} /></details>
     <details className={layout.disclosure}><summary>Record references</summary><p>History #{value.historyId} · Employee #{value.actor?.employeeId || "Unknown"}</p></details>
-  </section>;
+  </DecisionPanel>;
 }
 export function OrganisationAssessmentPanel({ relationshipId, authFetch }) {
   const base = `${BASE_URL}/api/project-organizations/${relationshipId}/assessment`;
@@ -136,7 +138,7 @@ export function OrganisationAssessmentPanel({ relationshipId, authFetch }) {
     <WorkflowIntro>Assess an organisation for its specific role in this project, select evidence and request independent review. Outcomes are informational; they do not certify due diligence, change the assigned role or grant funding.</WorkflowIntro>
     <WorkflowStep number={1} title="Prepare the assessment" description="Describe capacity, suitability for this role and material concerns. Drafts may be incomplete; all three narratives are needed before submission." keepOpen={editorStep === 1}>
       {!record && data && <p>No assessment has been recorded for this relationship. Reviews from other projects or roles do not apply here.</p>}
-      {record && <><dl className={layout.narrativeGrid}>{Object.entries(fields).map(([key, title]) => <div className={layout.narrativeTile} key={key}><dt>{title}</dt><dd>{record[key] || "Not set"}</dd></div>)}</dl><p>Created <Attribution at={record.createdAt} actor={record.createdBy} /></p></>}{buttons(["create", "edit"])}{editorStep === 1 && editor}
+      {record && <><DetailsGrid className={layout.narrativeGrid}>{Object.entries(fields).map(([key, title]) => <div className={layout.narrativeTile} key={key}><dt>{title}</dt><dd>{record[key] || "Not set"}</dd></div>)}</DetailsGrid><p>Created <Attribution at={record.createdAt} actor={record.createdBy} /></p></>}{buttons(["create", "edit"])}{editorStep === 1 && editor}
     </WorkflowStep>
     <WorkflowStep number={2} title="Select supporting evidence" description="Link exact document versions from this project. Evidence is optional; an empty selection requires an explanation at review. Unavailable selected evidence blocks submission and review. Links are not inherited from the checklist." keepOpen={editorStep === 2}>
       {record?.evidenceSummary && <p>Across all active links: {record.evidenceSummary.activeLinks} linked · {record.evidenceSummary.includedInDecision} in decision · {record.evidenceSummary.lateLinks} late · {record.evidenceSummary.unavailableLinks} unavailable.</p>}

@@ -1,10 +1,11 @@
+import LinkedRecordSection from "../../components/LinkedRecordSection/LinkedRecordSection";
+import DocumentVersionSelect from "../../components/DocumentVersionSelect/DocumentVersionSelect";
 import { EmptyState, ErrorState } from "../../components/ReadState/ReadState";
 import AttachmentItem from "../../components/AttachmentItem/AttachmentItem";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import DocumentLabel from "../../components/DocumentLabel/DocumentLabel";
-import SearchableSelect from "../../components/SearchableSelect/SearchableSelect";
 import { HistoryTimeline, SnapshotHistoryEntry } from "../../components/ActivityHistory/ActivityHistory";
 import { workflowLabel } from "../FollowUps/workflow";
 import { HistoryIntro } from "../../components/Workflow/Workflow";
@@ -48,22 +49,22 @@ export function TaskPicker({ projectId, authFetch, refresh, selected, onSelect }
 export function EvidencePicker({ projectId, authFetch, refresh, selected, onSelect }) {
   const state = useManagementRead(authFetch, `${BASE_URL}/api/documents/project/${projectId}`, refresh);
   const docs = Array.isArray(state.data) ? state.data.filter(d => d.isDeleted === false && String(d.projectId) === String(projectId)) : [];
-  return <section><p>Select one exact document version. Historical active versions are included; replacements will not redirect this link.</p><ReadState state={state} /><label>Supporting document<SearchableSelect documentOptions value={selected || ""} disabled={state.loading} onChange={e => onSelect(e.target.value ? Number(e.target.value) : null)}><option value="">Select a document version</option>{docs.map(d => <option key={d.id} value={d.id}>{d.documentName || `Document #${d.id} · Name unavailable`} · Version {d.versionNumber ?? "unknown"} · #{d.id} · {d.status || "Unknown status"}</option>)}</SearchableSelect></label>{state.data && !docs.length && <EmptyState>No active document versions available for this project.</EmptyState>}{selected && !docs.some(d => d.id === selected) && <ErrorState>The selected version is no longer in the available list. Refresh and select again.</ErrorState>}</section>;
+  return <section><p>Select one exact document version. Historical active versions are included; replacements will not redirect this link.</p><ReadState state={state} /><label>Supporting document<DocumentVersionSelect documents={docs}  value={selected || ""} disabled={state.loading} onChange={e => onSelect(e.target.value ? Number(e.target.value) : null)}><option value="">Select a document version</option></DocumentVersionSelect></label>{state.data && !docs.length && <EmptyState>No active document versions available for this project.</EmptyState>}{selected && !docs.some(d => d.id === selected) && <ErrorState>The selected version is no longer in the available list. Refresh and select again.</ErrorState>}</section>;
 }
 
 export function Associations({ kind, endpoint, authFetch, refresh, open, locked }) {
   const [page, setPage] = useState(0), [removed, setRemoved] = useState(false), [downloadError, setDownloadError] = useState("");
   const state = useManagementRead(authFetch, `${endpoint}/${kind}?includeRemoved=${removed}&page=${page}&size=20`, refresh);
-  return <section aria-label={kind === "actions" ? "Linked follow-ups" : "Supporting documents"} className={styles.panel}><h3>{kind === "actions" ? "Linked follow-ups" : "Supporting documents"}</h3><label><input type="checkbox" checked={removed} onChange={e => { setRemoved(e.target.checked); setPage(0); }} />Include removed associations</label><ReadState state={state} />{downloadError && <ErrorState>{downloadError}</ErrorState>}
+  return <LinkedRecordSection title={kind === "actions" ? "Linked follow-ups" : "Supporting documents"} className={styles.panel} includeRemoved={removed} onIncludeRemoved={value => { setRemoved(value); setPage(0); }} state={state} error={downloadError} pagination={<Pagination data={state.data} page={page} setPage={setPage} label={kind} disabled={state.loading} />}>
     {state.data?.content.map(row => <AttachmentItem as="article" compact={kind !== "actions"} data-mobile-tile="" className={styles.panel} key={row.id}>
       <h4>{kind === "actions" && <RecordIcon type="followUp" />}{kind === "actions" ? `Follow-up #${row.followUpId} · ${row.capturedTitle}` : <DocumentLabel>{`${row.capturedName || `Document #${row.documentId} · Name unavailable`} · Version ${row.versionNumber ?? "unknown"}`}</DocumentLabel>}</h4>
       <p>{row.associationActive ? "Active association" : "Removed association"} · {label(row.availability)}</p>
       {kind === "actions" ? <>{row.current ? <><p>Current title: {row.current.title}</p><p>Current status: {workflowLabel(row.current)}{row.current.isDeleted ? " · Task deleted; not counted as completed" : ""} · Due {row.current.dueDate}</p><p>Assigned to: {row.current.assignee?.displayName || "Unknown"}{row.current.assignee?.isDeleted !== false ? " · Inactive or unavailable" : ""} · Task revision {row.current.revision}</p></> : <p>Current task metadata unavailable.</p>}<TaskLink /></> : <><p>Current name: {row.currentName || "Unavailable"} · Status: {row.currentStatus || "Unknown"}</p><span data-action-group="section"><ActionButton disabled={!row.downloadEligible} onClick={async () => { setDownloadError(""); try { await downloadDocument(row.documentId, authFetch); } catch (e) { setDownloadError(e.message); } }}>Download {row.capturedName || row.currentName || "Name unavailable"} · Document #{row.documentId} · Version {row.versionNumber ?? "unknown"}</ActionButton></span><GuidanceNote className={styles.muted}>Metadata availability does not verify the stored file or its contents.</GuidanceNote></>}
       <p>Linked <Attribution at={row.linkedAt} actor={row.linkedBy} /></p>{row.removedAt && <p>Removed <Attribution at={row.removedAt} actor={row.removedBy} /> · {row.removalReason}</p>}
       {row.permissions?.canRemove && <span data-action-group="section"><ActionButton editorBlocked="registered" disabled={locked || state.loading} onClick={() => open(`${kind}-remove`, { ...row, page, includeRemoved: removed })}>Remove {kind === "actions" ? "action" : "evidence"} association #{row.id} · {row.capturedTitle || row.capturedName || "Name unavailable"}</ActionButton></span>}
-    </AttachmentItem>)}{state.data && !state.data.content.length && <EmptyState>No associations on this page.</EmptyState>}
-    <Pagination data={state.data} page={page} setPage={setPage} label={kind} disabled={state.loading} />
-  </section>;
+    </AttachmentItem>)}
+
+  </LinkedRecordSection>;
 }
 export function ManagementHistory({ endpoint, authFetch, refresh }) {
   const [page, setPage] = useState(0);

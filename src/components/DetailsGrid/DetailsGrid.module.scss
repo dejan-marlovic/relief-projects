@@ -1,0 +1,5 @@
+.grid { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr); gap: .5rem 1rem; margin: .85rem 0; min-width: 0; }
+.grid > dt { font-weight: 600; overflow-wrap: anywhere; }
+.grid > dd { margin: 0; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.grid > div { grid-column: 1 / -1; min-width: 0; }
+@media (max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr); gap: .25rem; } .grid > dd { margin-bottom: .6rem; } }

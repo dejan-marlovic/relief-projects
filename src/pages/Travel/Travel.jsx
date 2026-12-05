@@ -1,3 +1,4 @@
+import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
 import { EmptyState, ErrorState } from "../../components/ReadState/ReadState";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
 import RecordHeader from "../../components/RecordHeader/RecordHeader";
@@ -72,7 +73,7 @@ function TravelDetail({ openSequence = 0, id, base, projectId, authFetch, refres
     {record && <><h3>{record.purpose} · Travel request #{record.id}</h3>
       <TravelSummary record={record} />
       <TravelSteps record={record} editingStep={formStep} plan={<>
-        <h4>Trip details</h4><dl className={styles.snapshot}><dt>Traveller</dt><dd>{record.traveller?.displayName}</dd><dt>Purpose</dt><dd>{record.purpose}</dd><dt>Destination</dt><dd>{record.destination}</dd><dt>Planned dates</dt><dd>{record.departureDate} through {record.returnDate}</dd></dl>
+        <h4>Trip details</h4><DetailsGrid className={styles.snapshot}><dt>Traveller</dt><dd>{record.traveller?.displayName}</dd><dt>Purpose</dt><dd>{record.purpose}</dd><dt>Destination</dt><dd>{record.destination}</dd><dt>Planned dates</dt><dd>{record.departureDate} through {record.returnDate}</dd></DetailsGrid>
         {record.notes && <p className={styles.text}>{record.notes}</p>}<p>Created <Attribution at={record.createdAt} actor={record.createdBy} /></p>
         <GuidanceNote className={styles.muted}>Supporting documents and follow-ups are optional. Later additions remain separate from an earlier approval.</GuidanceNote>
         {buttons(planActions)}{formStep === "plan" && editor}

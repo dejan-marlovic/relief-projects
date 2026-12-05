@@ -1,3 +1,4 @@
+import DocumentVersionSelect from "../DocumentVersionSelect/DocumentVersionSelect";
 import { ErrorState, EmptyState, LoadingState } from "../ReadState/ReadState";
 import AttachmentItem from "../AttachmentItem/AttachmentItem";
 import GuidanceNote from "../GuidanceNote/GuidanceNote";
@@ -86,7 +87,7 @@ function Item({ item, generation, editable, documents, categories, busy, mutate:
       </AttachmentItem>)}</ul>
       {editable && !canLink && <GuidanceNote className={styles.muted}>Save Applicable above before adding evidence. Existing links remain available.</GuidanceNote>}
       {editable && <form className={styles.form} onSubmit={(e) => { e.preventDefault(); if (selected && canLink && availableDocuments.some(doc => String(doc.id) === selected)) mutate(item, "evidence", "POST", { documentId: Number(selected) }); }}>
-        <label>Document evidence<SearchableSelect documentOptions value={selected} disabled={busy || !canLink || !availableDocuments.length} onChange={(e) => { setDirty(true); setSelected(e.target.value); }}><option value="">{availableDocuments.length ? "Select an exact document version" : "No additional document versions available"}</option>{availableDocuments.map((doc) => <option key={doc.id} value={doc.id}>{doc.documentName} · Version {doc.versionNumber} · {statusLabel(doc.status)} · {doc.isCurrent ? "Current" : "Historical"} (#{doc.id})</option>)}</SearchableSelect></label>
+        <label>Document evidence<DocumentVersionSelect documents={availableDocuments}  value={selected} disabled={busy || !canLink || !availableDocuments.length} onChange={(e) => { setDirty(true); setSelected(e.target.value); }}><option value="">{availableDocuments.length ? "Select an exact document version" : "No additional document versions available"}</option></DocumentVersionSelect></label>
         {!availableDocuments.length && <EmptyState className={styles.muted}>No additional document versions available. Upload another document or adjust the evidence filters.</EmptyState>}
         <span data-action-group="section"><ActionButton type="submit" disabled={busy || !canLink || !selected || !availableDocuments.some(doc => String(doc.id) === selected)}>Link evidence</ActionButton></span>
       </form>}

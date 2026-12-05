@@ -1,3 +1,6 @@
+import PaginationControls from "../PaginationControls/PaginationControls";
+import DocumentVersionSelect from "../DocumentVersionSelect/DocumentVersionSelect";
+import DetailsGrid from "../DetailsGrid/DetailsGrid";
 import AttentionNotice from "../AttentionNotice/AttentionNotice";
 import { LoadingState, ErrorState, EmptyState } from "../ReadState/ReadState";
 import RecordExcerpt from "../RecordCard/RecordExcerpt";
@@ -10,7 +13,6 @@ import useScrollToEditor from "../../hooks/useScrollToEditor";
 import DocumentLabel from "../DocumentLabel/DocumentLabel";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
 import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
-import SearchableSelect from "../SearchableSelect/SearchableSelect";
 import StepEditor from "../StepEditor/StepEditor";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import RecipientReturns from "../RecipientReturns/RecipientReturns";
@@ -174,11 +176,11 @@ export function PaymentsPanel({ paymentOrderId, refreshKey, editingLocked, onCha
       <h4>{paymentStatus(summary.status)}</h4>
       <p className={styles.hint}>Current order currency: {paymentCurrency(currency)}. Totals include all pages and exclude voided entries.</p>
       <p>Recipient: <strong>{eligibility.recipient?.organizationName || binding?.organization?.name || "Unavailable"}</strong>{eligibility.recipient?.id && ` (#${eligibility.recipient.id})`}</p>
-      <dl className={styles.totals}>{[["Paid", summary.paidTotal], ["Recipient commitments", summary.recipientCommitment], ["Recipient remaining", summary.recipientRemaining], ["Recipient excess", summary.recipientExcess]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{paymentMoney(value)}</dd></div>)}</dl>
+      <DetailsGrid className={styles.totals}>{[["Paid", summary.paidTotal], ["Recipient commitments", summary.recipientCommitment], ["Recipient remaining", summary.recipientRemaining], ["Recipient excess", summary.recipientExcess]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{paymentMoney(value)}</dd></div>)}</DetailsGrid>
       {summary.status === "OVER_PAID" && <p role="status">Payments exceed this recipient’s commitments. The excess does not increase spending capacity.</p>}
       <GuidanceNote className={styles.hint}>Commitment comparisons use gross paid. Recipient returns do not change these statuses, remaining amounts or spending capacity.</GuidanceNote>
       <RecipientReturnSummary summary={summary.returns} />
-      <details><summary>Whole-order comparison</summary><GuidanceNote className={styles.hint}>Order remaining is not authorization to pay that amount to this recipient. The order can include other organizations’ commitments. These totals describe the same payments; do not add them to recipient totals.</GuidanceNote><dl className={styles.totals}>{[["Order commitments", summary.orderCommitment], ["Order remaining", summary.orderRemaining], ["Order excess", summary.orderExcess]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{paymentMoney(value)}</dd></div>)}</dl></details>
+      <details><summary>Whole-order comparison</summary><GuidanceNote className={styles.hint}>Order remaining is not authorization to pay that amount to this recipient. The order can include other organizations’ commitments. These totals describe the same payments; do not add them to recipient totals.</GuidanceNote><DetailsGrid className={styles.totals}>{[["Order commitments", summary.orderCommitment], ["Order remaining", summary.orderRemaining], ["Order excess", summary.orderExcess]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{paymentMoney(value)}</dd></div>)}</DetailsGrid></details>
       <p className={styles.hint}>Comparison: {summary.comparisonStatus === "AVAILABLE" ? "Available" : summary.comparisonStatus === "UNCONFIRMED" ? "Awaiting explicit denomination confirmation" : "Unavailable; unknown amounts are not zero"}.</p>
       {summary.totalsByCurrency?.map(total => <p key={total.currencyId}>Recorded {total.recordedLabel} (#{total.currencyId}): {paymentMoney(total.amount)}</p>)}
       {[...(summary.issues || []), ...(eligibility.recordingIssues || [])].filter((issue, index, all) => all.findIndex(item => JSON.stringify(item) === JSON.stringify(issue)) === index).map((issue, index) => <AttentionNotice key={index} role="status">{issue.message}</AttentionNotice>)}
@@ -202,10 +204,10 @@ export function PaymentsPanel({ paymentOrderId, refreshKey, editingLocked, onCha
         {evidenceForm && <>
           <label><input type="checkbox" checked={historical} onChange={event => { setHistorical(event.target.checked); setForm(current => ({ ...current, documentIds: [], documentId: "" })); }} /> Include active historical document versions</label>
           {documentError && <ErrorState>{documentError}</ErrorState>}
-          <label>{form.kind === "add" ? "Exact document version" : "Evidence versions (optional; select one or more)"}<SearchableSelect documentOptions multiple={form.kind !== "add"} required={form.kind === "add"} value={form.kind === "add" ? form.documentId : form.documentIds} onChange={event => form.kind === "add" ? change("documentId", event.target.value) : change("documentIds", Array.from(event.target.selectedOptions, option => option.value))}>
+          <label>{form.kind === "add" ? "Exact document version" : "Evidence versions (optional; select one or more)"}<DocumentVersionSelect documents={documents.filter(doc => form.kind !== "add" || !form.payment.documents?.some(link => link.documentId === doc.id))}  multiple={form.kind !== "add"} required={form.kind === "add"} value={form.kind === "add" ? form.documentId : form.documentIds} onChange={event => form.kind === "add" ? change("documentId", event.target.value) : change("documentIds", Array.from(event.target.selectedOptions, option => option.value))}>
             {form.kind === "add" && <option value="">Select a document version</option>}
-            {documents.filter(doc => form.kind !== "add" || !form.payment.documents?.some(link => link.documentId === doc.id)).map(doc => <option key={doc.id} value={doc.id}>{doc.documentName} · v{doc.versionNumber} · {doc.status || "Unknown status"} · {doc.isCurrent ? "Current" : "Historical"} (#{doc.id})</option>)}
-          </SearchableSelect></label>
+
+          </DocumentVersionSelect></label>
           <GuidanceNote className={styles.hint}>Links retain the exact selected version. Upload new files in Documents. Draft/Final does not mean evidence has been verified.</GuidanceNote>
         </>}
 
@@ -229,7 +231,7 @@ export function PaymentsPanel({ paymentOrderId, refreshKey, editingLocked, onCha
       {payment.status === "RECORDED" && <RecordCardActions as="div" placement="section" className={styles.actions}>{[["add", "Add evidence"], ["correct", "Correct payment"], ["void", "Void payment"]].map(([kind, label]) => can(kind, payment) && <ActionButton editorBlocked={Boolean(form)} key={kind} type="button" disabled={busy || !!form || !!pending} onClick={() => open(kind, payment)}>{label} #{payment.id} · {payment.organization?.name || "Name unavailable"}</ActionButton>)}</RecordCardActions>}
       {payment.returns ? <RecipientReturns payment={{ ...payment, paymentOrderId }} refreshKey={`${revision}:${refreshKey}`} editingLocked={editingLocked || busy || !!form || !!pending} onChanged={() => { refresh(); onChanged?.(); }} /> : <p className={styles.hint}>Recipient-return information unavailable. Refresh after backend deployment; missing information does not mean zero returns.</p>}
     </RecordCard>)}
-    {data && <div data-action-group="section" className={styles.actions}><span>{data.totalElements} payments · Page {page + 1} of {Math.max(1, Math.ceil(data.totalElements / 20))}</span><ActionButton editorBlocked={Boolean(form)} type="button" disabled={busy || loading || !!form || !!pending || page === 0} onClick={() => setPage(value => value - 1)}>Previous payments</ActionButton><ActionButton editorBlocked={Boolean(form)} type="button" disabled={busy || loading || !!form || !!pending || (page + 1) * 20 >= data.totalElements} onClick={() => setPage(value => value + 1)}>Next payments</ActionButton></div>}
+    {data && <PaginationControls page={page} totalPages={Math.ceil(data.totalElements / 20)} totalElements={data.totalElements} onPage={setPage} label="payments" countLabel="payments" editorBlocked={Boolean(form)} disabled={busy || loading || !!form || !!pending} />}
   </div>;
 }
 

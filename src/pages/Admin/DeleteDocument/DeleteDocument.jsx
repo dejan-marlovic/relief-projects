@@ -1,9 +1,9 @@
+import DocumentVersionSelect from "../../../components/DocumentVersionSelect/DocumentVersionSelect";
 import AttentionNotice from "../../../components/AttentionNotice/AttentionNotice";
 import GuidanceNote from "../../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../../components/ActionButton/ActionButton";
 import useRefreshLoading from "../../../hooks/useRefreshLoading";
 import useAutomaticRefresh from "../../../hooks/useAutomaticRefresh";
-import SearchableSelect from "../../../components/SearchableSelect/SearchableSelect";
 import useTransientMessage from "../../../hooks/useTransientMessage";
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -260,7 +260,7 @@ const DeleteDocument = () => {
 
                 <div className={styles.formGroup}>
                   <label htmlFor="deleteDocumentSelect">Document</label>
-                  <SearchableSelect documentOptions
+                  <DocumentVersionSelect getContext={document => getProjectLabel(document.projectId)} documents={documents}
                     id="deleteDocumentSelect"
                     className={inputClass}
                     value={selectedDocumentId}
@@ -268,14 +268,8 @@ const DeleteDocument = () => {
                     disabled={deleting}
                   >
                     <option value="">Select document</option>
-                    {documents.map((document) => (
-                      <option key={document.id} value={document.id}>
-                        {document.documentName} |{" "}
-                        {getProjectLabel(document.projectId)} | Id:{" "}
-                        {document.id}
-                      </option>
-                    ))}
-                  </SearchableSelect>
+
+                  </DocumentVersionSelect>
                 </div>
 
                 <GuidanceNote className={styles.mutedHint}>

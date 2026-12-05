@@ -1,3 +1,4 @@
+import DetailsGrid from "../DetailsGrid/DetailsGrid";
 import { LoadingState, ErrorState } from "../ReadState/ReadState";
 import GuidanceNote from "../GuidanceNote/GuidanceNote";
 import ActionButton from "../ActionButton/ActionButton";
@@ -58,7 +59,7 @@ export default function BudgetPlanning({ budget, refreshKey = 0, disabled = fals
     {initialLoading && <LoadingState>Loading planning summary…</LoadingState>}{error && <ErrorState>{error}</ErrorState>}{message && <p role="status">{message}</p>}
     {summary && <>
       <p><strong>{labels[summary.status] || summary.status}</strong></p>
-      <dl className={styles.totals}><div><dt>Budget limit ({summary.localCurrency?.name || "currency unavailable"}){!summary.limitCurrencyConfirmed ? " — meaning unconfirmed" : ""}</dt><dd>{summary.budgetLimit ?? "Unavailable"}</dd></div><div><dt>Planned costs</dt><dd>{summary.plannedCosts ?? "Unavailable"}</dd></div><div><dt>Remaining to allocate</dt><dd>{summary.remainingToAllocate ?? "Unavailable"}</dd></div></dl>
+      <DetailsGrid className={styles.totals}><div><dt>Budget limit ({summary.localCurrency?.name || "currency unavailable"}){!summary.limitCurrencyConfirmed ? " — meaning unconfirmed" : ""}</dt><dd>{summary.budgetLimit ?? "Unavailable"}</dd></div><div><dt>Planned costs</dt><dd>{summary.plannedCosts ?? "Unavailable"}</dd></div><div><dt>Remaining to allocate</dt><dd>{summary.remainingToAllocate ?? "Unavailable"}</dd></div></DetailsGrid>
       {!summary.limitCurrencyConfirmed && <p>Confirm or correct the limit in the local currency before cost edits, recalculation or submission. Confirmation declares its meaning now; it does not convert the value. Approved budgets remain read-only; submitted budgets must first be returned.</p>}
       {summary.status === "OVER_LIMIT" && <p>Reduce planned costs or increase the limit. Additions and restorations are blocked during repair; existing commitments may prevent reductions.</p>}
       {summary.status === "UNAVAILABLE" && <p>Check the limit, currency and saved cost amounts. Known valid subtotal: {summary.knownPlannedCosts ?? "Unavailable"} (partial, not total). Invalid cost-detail IDs: {summary.invalidCostDetailIds?.join(", ") || "None reported"}. Unknown amounts do not create capacity.</p>}

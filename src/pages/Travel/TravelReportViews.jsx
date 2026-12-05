@@ -1,3 +1,5 @@
+import DecisionPanel from "../../components/DecisionPanel/DecisionPanel";
+import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
 import { EmptyState } from "../../components/ReadState/ReadState";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import { HistoryTimeline, SnapshotHistoryEntry } from "../../components/ActivityHistory/ActivityHistory";
@@ -13,7 +15,7 @@ export function ReportBasis({ basis }) {
   if (!basis) return <p>No captured plan basis.</p>;
   return <section aria-label="Captured report plan"><h4>Captured report plan</h4>
     <p><strong>{basis.kind === "RECORDED_APPROVAL" ? `Recorded approval #${basis.approvalId}` : "Unapproved plan observation"}</strong></p>
-    <dl className={styles.snapshot}><dt>Traveller</dt><dd>{basis.traveller?.displayName} (#{basis.traveller?.employeeId})</dd><dt>Purpose</dt><dd>{basis.purpose}</dd><dt>Destination</dt><dd>{basis.destination}</dd><dt>Captured planned dates</dt><dd>{basis.departureDate} through {basis.returnDate}</dd></dl>
+    <DetailsGrid className={styles.snapshot}><dt>Traveller</dt><dd>{basis.traveller?.displayName} (#{basis.traveller?.employeeId})</dd><dt>Purpose</dt><dd>{basis.purpose}</dd><dt>Destination</dt><dd>{basis.destination}</dd><dt>Captured planned dates</dt><dd>{basis.departureDate} through {basis.returnDate}</dd></DetailsGrid>
     {basis.approvalRecordedAt && <p>Approval recorded {uploadTimeLabel(basis.approvalRecordedAt)}</p>}
     <GuidanceNote className={styles.muted}>This saved basis stays separate from the live travel plan and the actual account. Reporting does not grant retrospective travel approval.</GuidanceNote>
   </section>;
@@ -27,14 +29,14 @@ export function ReportAccount({ report }) {
   </section>;
 }
 export function ReportDecisions({ report }) {
-  return <>{[["Report submission", report.currentSubmission], ["Report acceptance", report.currentAcceptance]].map(([title, decision]) => decision && <section key={title} className={styles.panel} aria-label={title}>
-    <h4>{title} #{decision.id}</h4><Attribution at={decision.recordedAt} actor={decision.actor} />
+  return <>{[["Report submission", report.currentSubmission], ["Report acceptance", report.currentAcceptance]].map(([title, decision]) => decision && <DecisionPanel title={<>{title} #{decision.id}</>} attribution={<Attribution at={decision.recordedAt} actor={decision.actor} />} key={title} className={styles.panel} aria-label={title}>
+
     {decision.actor?.employeeName && <p>Employee: {decision.actor.employeeName} (#{decision.actor.employeeId})</p>}
     <p className={styles.text}>{decision.note}</p>
     <details open={report.state === "SUBMITTED"}><summary>Frozen report, plan and submitted links</summary><HistorySnapshot value={decision.basis} /></details>
     <details><summary>Authorization observed at this report decision</summary><HistorySnapshot value={decision.authorizationObservation} /></details>
     {decision.observedEvidence && <details><summary>Evidence availability observed at acceptance</summary><HistorySnapshot value={decision.observedEvidence} /></details>}
-  </section>)}</>;
+  </DecisionPanel>)}</>;
 }
 export function ReportHistory({ endpoint, authFetch, refresh }) {
   const [page, setPage] = useState(0);

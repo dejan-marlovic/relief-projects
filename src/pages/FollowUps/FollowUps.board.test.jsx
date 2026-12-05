@@ -66,7 +66,10 @@ test("three bounded compatible queries keep deadline and progress separate", asy
   expect(screen.queryByLabelText("Status")).not.toBeInTheDocument(); expect(screen.queryByLabelText("Deadline group")).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "List", exact: true }));
   expect(await screen.findByLabelText("Status")).toBeEnabled();
-  expect(screen.getByLabelText("Deadline group")).toBeEnabled();
+  expect(screen.getByLabelText("Status")).toHaveValue("ALL");
+  expect(screen.getByLabelText("Deadline group")).toBeDisabled();
+  fireEvent.change(screen.getByLabelText("Status"), { target: { value: "OPEN" } });
+  await waitFor(() => expect(screen.getByLabelText("Deadline group")).toBeEnabled());
 });
 test("start work uses only the captured revision and target; refresh moves the card", async () => {
   write = async () => { current = { ...current, workflowState: "IN_PROGRESS", revision: 5, permissions: { canReturnToTodo: true } }; return response(current); };

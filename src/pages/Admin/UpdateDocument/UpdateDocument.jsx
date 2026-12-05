@@ -1,3 +1,4 @@
+import DocumentVersionSelect from "../../../components/DocumentVersionSelect/DocumentVersionSelect";
 import { ErrorState } from "../../../components/ReadState/ReadState";
 import ActionButton from "../../../components/ActionButton/ActionButton";
 import useRefreshLoading from "../../../hooks/useRefreshLoading";
@@ -313,22 +314,15 @@ const UpdateDocument = () => {
 
                 <div className={styles.formGroup}>
                   <label>Document</label>
-                  <SearchableSelect documentOptions
+                  <DocumentVersionSelect getContext={document => projectLabelById[document.projectId] || `Project #${document.projectId} · Name unavailable`} documents={documents}
                     className={inputClass("selectedId")}
                     value={form.selectedId}
                     onChange={handleSelectChange}
                     disabled={saving}
                   >
                     <option value="">Select document</option>
-                    {documents.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.documentName} -{" "}
-                        {projectLabelById[item.projectId] ||
-                          `Project #${item.projectId} · Name unavailable`}{" "}
-                        (id: {item.id})
-                      </option>
-                    ))}
-                  </SearchableSelect>
+
+                  </DocumentVersionSelect>
                 </div>
               </div>
 

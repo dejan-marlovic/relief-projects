@@ -1,3 +1,4 @@
+import DetailsGrid from "../DetailsGrid/DetailsGrid";
 import AttentionNotice from "../AttentionNotice/AttentionNotice";
 import { LoadingState, ErrorState } from "../ReadState/ReadState";
 import GuidanceNote from "../GuidanceNote/GuidanceNote";
@@ -18,7 +19,7 @@ import styles from "../ProjectCloseout/ProjectCloseout.module.scss";
 export function CapacityBasis({ rows = [] }) {
   return <div>{rows.map(row => <div className={styles.card} key={row.bucketId}>
     <strong>Cost bucket #{row.bucketId} · {row.costDescription || row.name || "Name unavailable"}</strong>
-    <dl className={styles.fields}><dt>Ceiling</dt><dd>{exactAmount(row.cap)}</dd><dt>Retained obligations</dt><dd>{exactAmount(row.obligations)}</dd><dt>Uncommitted planned capacity</dt><dd>{exactAmount(row.remaining)}</dd></dl>
+    <DetailsGrid className={styles.fields}><dt>Ceiling</dt><dd>{exactAmount(row.cap)}</dd><dt>Retained obligations</dt><dd>{exactAmount(row.obligations)}</dd><dt>Uncommitted planned capacity</dt><dd>{exactAmount(row.remaining)}</dd></DetailsGrid>
   </div>)}</div>;
 }
 
@@ -68,7 +69,7 @@ export default function BudgetExecution({ familyId, budgetId, budgets = [], disa
     <GuidanceNote className={styles.hint}>Activation applies one set of shared cost ceilings. Existing funding and commitments keep their original references. Uncommitted planned capacity is not available cash or funding.</GuidanceNote>
     {(error || blocked) && <ActionButton disabled={loading || busy} onClick={() => setTick(n => n + 1)}>Retry execution</ActionButton>}
     {initialLoading && <LoadingState>Loading execution…</LoadingState>}{error && <ErrorState>{error}</ErrorState>}
-    {data && <><dl className={styles.fields}><dt>Status</dt><dd>{data.executionStatus.replaceAll("_", " ")}</dd><dt>Origin budget</dt><dd>{budgetReference(data.originBudgetId)}</dd><dt>Current plan</dt><dd>{data.currentPlanBudgetId == null ? "Not selected" : budgetReference(data.currentPlanBudgetId)}</dd><dt>Executable budget</dt><dd>{data.executableBudgetId == null ? "Not activated; original-budget rules apply" : budgetReference(data.executableBudgetId)}</dd><dt>Currency</dt><dd>{data.currency?.name || "Unknown"} {data.currency?.id != null && `(#${data.currency.id})`}</dd><dt>Coverage</dt><dd>{data.coverage?.capacity?.replaceAll("_", " ") || "Unavailable"}</dd><dt>Retained obligations</dt><dd>{exactAmount(data.obligations)}</dd><dt>Uncommitted planned capacity</dt><dd>{exactAmount(data.uncommittedPlannedCapacity)}</dd></dl>
+    {data && <><DetailsGrid className={styles.fields}><dt>Status</dt><dd>{data.executionStatus.replaceAll("_", " ")}</dd><dt>Origin budget</dt><dd>{budgetReference(data.originBudgetId)}</dd><dt>Current plan</dt><dd>{data.currentPlanBudgetId == null ? "Not selected" : budgetReference(data.currentPlanBudgetId)}</dd><dt>Executable budget</dt><dd>{data.executableBudgetId == null ? "Not activated; original-budget rules apply" : budgetReference(data.executableBudgetId)}</dd><dt>Currency</dt><dd>{data.currency?.name || "Unknown"} {data.currency?.id != null && `(#${data.currency.id})`}</dd><dt>Coverage</dt><dd>{data.coverage?.capacity?.replaceAll("_", " ") || "Unavailable"}</dd><dt>Retained obligations</dt><dd>{exactAmount(data.obligations)}</dd><dt>Uncommitted planned capacity</dt><dd>{exactAmount(data.uncommittedPlannedCapacity)}</dd></DetailsGrid>
       {data.executionStatus === "SUSPENDED" && <ErrorState>Execution suspended. New or increased commitments need explicit reaffirmation with valid donor approval. Retained history and otherwise permitted reductions remain available.</ErrorState>}
       {data.executableBudgetId != null && data.executableBudgetId !== data.currentPlanBudgetId && <p>Current planning and financial execution use different revisions.</p>}
       {(data.issues || []).map((issue, i) => <AttentionNotice key={i}>{issue.message}</AttentionNotice>)}

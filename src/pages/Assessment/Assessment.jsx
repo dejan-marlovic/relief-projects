@@ -1,3 +1,5 @@
+import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
+import DecisionPanel from "../../components/DecisionPanel/DecisionPanel";
 import AttentionNotice from "../../components/AttentionNotice/AttentionNotice";
 import { EmptyState, ErrorState } from "../../components/ReadState/ReadState";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
@@ -26,7 +28,7 @@ import styles from "../Travel/Travel.module.scss";
 
 function Decision({ title, value }) {
   if (!value) return null;
-  return <section className={styles.panel}><h4>{title} #{value.historyId}</h4><Attribution at={value.recordedAt} actor={value.actor} /><p>Employee: {value.actor?.employeeName || "Unknown"}{value.actor?.employeeId && ` (#${value.actor.employeeId})`}</p>{value.note && <p className={styles.text}>{value.note}</p>}{value.evidenceGapExplanation && <p className={styles.text}>Missing evidence explanation: {value.evidenceGapExplanation}</p>}<details><summary>Frozen decision basis</summary><HistorySnapshot value={value.basis} /></details></section>;
+  return <DecisionPanel title={<>{title} #{value.historyId}</>} attribution={<Attribution at={value.recordedAt} actor={value.actor} />} className={styles.panel}><p>Employee: {value.actor?.employeeName || "Unknown"}{value.actor?.employeeId && ` (#${value.actor.employeeId})`}</p>{value.note && <p className={styles.text}>{value.note}</p>}{value.evidenceGapExplanation && <p className={styles.text}>Missing evidence explanation: {value.evidenceGapExplanation}</p>}<details><summary>Frozen decision basis</summary><HistorySnapshot value={value.basis} /></details></DecisionPanel>;
 }
 export function AssessmentPanel({ projectId, authFetch }) {
   const base = `${BASE_URL}/api/projects/${projectId}/assessment`;
@@ -69,7 +71,7 @@ export function AssessmentPanel({ projectId, authFetch }) {
     <WorkflowIntro>Explain the project proposal, select its assessment evidence and submit it for an independent decision. Recorded approval is informational: it does not grant funding, verify committee signatures or change operational status.</WorkflowIntro>
     <WorkflowStep number={1} title="Prepare the assessment" description="Describe the need, feasibility and risks. Drafts may be incomplete; all three narratives and a recommendation are needed before submission." keepOpen={editorStep === 1}>
       {!record && data && <p>No assessment has been recorded. Legacy approval values are retained separately and have no inferred decision date or actor.</p>}
-      {record && <><dl className={styles.snapshot}>{Object.entries(fields).map(([key, title]) => <React.Fragment key={key}><dt>{title}</dt><dd>{record[key] || "Not set"}</dd></React.Fragment>)}<dt>Recommendation</dt><dd>{record.recommendation ? label(record.recommendation) : "Not set"}</dd></dl><p>Created <Attribution at={record.createdAt} actor={record.createdBy} /></p></>}{buttons(["create", "edit"])}{editorStep === 1 && editor}
+      {record && <><DetailsGrid className={styles.snapshot}>{Object.entries(fields).map(([key, title]) => <React.Fragment key={key}><dt>{title}</dt><dd>{record[key] || "Not set"}</dd></React.Fragment>)}<dt>Recommendation</dt><dd>{record.recommendation ? label(record.recommendation) : "Not set"}</dd></DetailsGrid><p>Created <Attribution at={record.createdAt} actor={record.createdBy} /></p></>}{buttons(["create", "edit"])}{editorStep === 1 && editor}
     </WorkflowStep>
     <WorkflowStep number={2} title="Select supporting evidence" description="Link exact document versions for the assessment and committee minutes. Evidence does not verify contents or signatures, and checklist links are not copied automatically." keepOpen={editorStep === 2}>
       {record?.evidenceSummary && <p>Across all active links: {record.evidenceSummary.activeLinks} linked · {record.evidenceSummary.includedInApproval} in approval · {record.evidenceSummary.lateLinks} late · {record.evidenceSummary.unavailableLinks} unavailable.</p>}

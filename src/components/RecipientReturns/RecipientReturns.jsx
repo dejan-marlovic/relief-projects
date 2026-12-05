@@ -1,3 +1,5 @@
+import PaginationControls from "../PaginationControls/PaginationControls";
+import DocumentVersionSelect from "../DocumentVersionSelect/DocumentVersionSelect";
 import AttentionNotice from "../AttentionNotice/AttentionNotice";
 import { EmptyState, LoadingState, ErrorState } from "../ReadState/ReadState";
 import RecordExcerpt from "../RecordCard/RecordExcerpt";
@@ -10,7 +12,6 @@ import useScrollToEditor from "../../hooks/useScrollToEditor";
 import DocumentLabel from "../DocumentLabel/DocumentLabel";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
 import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
-import SearchableSelect from "../SearchableSelect/SearchableSelect";
 import StepEditor from "../StepEditor/StepEditor";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -166,7 +167,7 @@ export function RecipientReturnsPanel({ payment, refreshKey, editingLocked, onCh
         {kind === "correct" && <><label>Correction explanation<textarea required maxLength={1000} value={form.correctionReason} onChange={e => change("correctionReason", e.target.value)} /></label><p>The erroneous return is voided and replaced atomically against the same payment. Select replacement evidence explicitly; nothing is inherited.</p></>}
         {kind === "void" && <p>Only invalidate an entry that was wrong. Do not void genuine returned money to unlock a payment correction.</p>}
         {kind === "remove" && <p>Remove the association to {form.document.documentName || `document #${form.document.documentId} · Name unavailable`}? The file and audit history remain.</p>}
-        {evidence && <>{documentError && <ErrorState>{documentError}</ErrorState>}<label>{kind === "add" ? "Exact document version" : "Evidence versions (optional)"}<SearchableSelect documentOptions required={kind === "add"} multiple={kind !== "add"} value={kind === "add" ? form.documentId : form.documentIds} onChange={e => kind === "add" ? change("documentId", e.target.value) : change("documentIds", Array.from(e.target.selectedOptions, option => option.value))}>{kind === "add" && <option value="">Select a version</option>}{documents.filter(doc => kind !== "add" || !form.row.documents?.some(link => link.documentId === doc.id)).map(doc => <option key={doc.id} value={doc.id}>{doc.documentName || "Name unavailable"} · #{doc.id} · v{doc.versionNumber} · {doc.status || "Unknown status"} · {doc.isCurrent ? "Current" : "Historical"}</option>)}</SearchableSelect></label><GuidanceNote className={styles.hint}>Optional evidence links retain exact versions; they do not certify bank movement, signatures or completeness. Upload files through Documents separately.</GuidanceNote></>}
+        {evidence && <>{documentError && <ErrorState>{documentError}</ErrorState>}<label>{kind === "add" ? "Exact document version" : "Evidence versions (optional)"}<DocumentVersionSelect documents={documents.filter(doc => kind !== "add" || !form.row.documents?.some(link => link.documentId === doc.id))}  required={kind === "add"} multiple={kind !== "add"} value={kind === "add" ? form.documentId : form.documentIds} onChange={e => kind === "add" ? change("documentId", e.target.value) : change("documentIds", Array.from(e.target.selectedOptions, option => option.value))}>{kind === "add" && <option value="">Select a version</option>}</DocumentVersionSelect></label><GuidanceNote className={styles.hint}>Optional evidence links retain exact versions; they do not certify bank movement, signatures or completeness. Upload files through Documents separately.</GuidanceNote></>}
 
       </fieldset>
       {reviewRequired && <AttentionNotice>Review refreshed entries before preparing another command. No retry has been sent.</AttentionNotice>}
@@ -176,7 +177,7 @@ export function RecipientReturnsPanel({ payment, refreshKey, editingLocked, onCh
     {related && <aside ref={relatedRef} style={{ scrollMarginTop: 16 }}><h4>Related return detail</h4>{entry(related, true)}<span data-action-group="section"><ActionButton onClick={() => setRelated(null)}><RecordIcon type="close" />Close related return</ActionButton></span></aside>}
     {!initialLoading && data?.content.length === 0 && <EmptyState>No returns on this page.</EmptyState>}
     {data?.content.map(row => entry(row))}
-    {data && <div data-action-group="section" className={styles.actions}><span>{data.totalElements} returns · Page {page + 1}</span><ActionButton editorBlocked={Boolean(form)} disabled={busy || loading || !!form || !!pending || page === 0} onClick={() => setPage(n => n - 1)}>Previous returns</ActionButton><ActionButton editorBlocked={Boolean(form)} disabled={busy || loading || !!form || !!pending || (page + 1) * 20 >= data.totalElements} onClick={() => setPage(n => n + 1)}>Next returns</ActionButton></div>}
+    {data && <PaginationControls page={page} totalPages={Math.ceil(data.totalElements / 20)} totalElements={data.totalElements} onPage={setPage} label="returns" countLabel="returns" editorBlocked={Boolean(form)} disabled={busy || loading || !!form || !!pending} />}
     <GuidanceNote className={styles.hint}>Retained return and evidence activity appears in this payment order’s History with child activity included.</GuidanceNote>
   </div>;
 }

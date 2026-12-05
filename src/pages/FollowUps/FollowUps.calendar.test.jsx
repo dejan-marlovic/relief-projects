@@ -18,6 +18,7 @@ test("read-only readers can download one loaded open task without any API write"
   mount(); fireEvent.click(await screen.findByRole("button", { name: "Download calendar entry (.ics)" }));
   expect(downloadFollowUpCalendar).toHaveBeenCalledWith(task);
   expect(screen.getByText(/Calendar file downloaded/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /Show calendar downloads/i }));
   expect(screen.getByText(/Reimporting may create duplicates/)).toBeInTheDocument();
   expect(fetch).toHaveBeenCalledTimes(1);
   expect(screen.queryByText("Edit follow-up")).not.toBeInTheDocument();

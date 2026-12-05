@@ -1,3 +1,4 @@
+import DetailsGrid from "../DetailsGrid/DetailsGrid";
 import React from "react";
 import styles from "../LineAuditDetails/LineAuditDetails.module.scss";
 
@@ -9,11 +10,11 @@ export default function ExecutionAuditContext({ context }) {
     ["Target budget", context.targetBudgetId], ["Cost bucket", context.bucketId], ["Funding assignment", context.assignmentId]];
   return <section aria-label="Recorded execution context">
     <strong>Financial execution recorded at this event</strong>
-    <dl className={styles.context}>
+    <DetailsGrid className={styles.context}>
       {fields.map(([label, id]) => <div key={label}><dt>{label}</dt><dd>{id == null ? "Not recorded" : `#${id} · Name not recorded`}</dd></div>)}
       <div><dt>Recorded currency</dt><dd>{context.currencyId == null ? "Not recorded" : `${context.capturedCurrencyName || "Currency"} (#${context.currencyId})`}</dd></div>
       {context.reason && <div><dt>Reason</dt><dd>{context.reason}</dd></div>}
-    </dl>
+    </DetailsGrid>
     <p>Captured execution context; later activation does not rewrite this history.</p>
   </section>;
 }

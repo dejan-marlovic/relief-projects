@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import ProjectDocumentChecklist from "./ProjectDocumentChecklist";
 import { downloadDocument } from "../../utils/documentDownload";
 jest.mock("../../utils/documentDownload", () => ({ downloadDocument: jest.fn() }));
@@ -148,6 +148,7 @@ test("combined cards preserve drafts when collapsed and block evidence while the
   expect(assessment).toHaveAttribute("aria-expanded", "false");
   expect(screen.queryByRole("combobox", { name: "Applicability" })).not.toBeInTheDocument();
   expect(screen.queryByRole("combobox", { name: "Document evidence" })).not.toBeInTheDocument();
+  fireEvent.click(within(screen.getByRole("region", { name: "Review coverage" })).getByRole("button", { name: /Show guidance/i }));
   expect(screen.getByRole("region", { name: "Review coverage" })).toHaveTextContent("These totals cover the whole checklist");
   expect(writes()).toHaveLength(0);
   fireEvent.click(assessment);

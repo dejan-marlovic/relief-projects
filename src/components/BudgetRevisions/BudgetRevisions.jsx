@@ -1,3 +1,4 @@
+import DetailsGrid from "../DetailsGrid/DetailsGrid";
 import AttentionNotice from "../AttentionNotice/AttentionNotice";
 import { LoadingState, ErrorState } from "../ReadState/ReadState";
 import GuidanceNote from "../GuidanceNote/GuidanceNote";
@@ -156,7 +157,7 @@ function HistoryDetails({ details }) {
   if (details == null) return <span>Not set</span>;
   if (typeof details !== "object") return <span>{String(details)}</span>;
   if (Array.isArray(details)) return <ul>{details.map((entry, i) => <li key={i}><HistoryDetails details={entry} /></li>)}</ul>;
-  return <dl className={styles.fields}>{Object.entries(details).filter(([key]) => key !== "version").map(([key, value]) => <React.Fragment key={key}><dt>{key.replace(/([A-Z])/g, " $1")}</dt><dd>{isRecordReference(key) && (value == null || typeof value !== "object") ? <RecordReference field={key} value={value} record={details} /> : <HistoryDetails details={value} />}</dd></React.Fragment>)}</dl>;
+  return <DetailsGrid className={styles.fields}>{Object.entries(details).filter(([key]) => key !== "version").map(([key, value]) => <React.Fragment key={key}><dt>{key.replace(/([A-Z])/g, " $1")}</dt><dd>{isRecordReference(key) && (value == null || typeof value !== "object") ? <RecordReference field={key} value={value} record={details} /> : <HistoryDetails details={value} />}</dd></React.Fragment>)}</DetailsGrid>;
 }
 export default function BudgetRevisions(props) {
   const [opened, setOpened] = useState(false);

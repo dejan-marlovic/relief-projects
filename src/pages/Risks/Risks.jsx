@@ -1,3 +1,5 @@
+import PaginationControls from "../../components/PaginationControls/PaginationControls";
+import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
 import RecordMeta from "../../components/RecordMeta/RecordMeta";
 import { ErrorState, LoadingState, EmptyState } from "../../components/ReadState/ReadState";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
@@ -38,7 +40,7 @@ function RatingOptions({ filter = false }) {
 }
 function Snapshot({ value }) {
   if (!value) return <p>No earlier record.</p>;
-  return <dl className={styles.snapshot}>
+  return <DetailsGrid className={styles.snapshot}>
     <dt>Title</dt><dd>{value.title}</dd><dt>Description</dt><dd>{value.description || "—"}</dd>
     <dt>Owner</dt><dd>{value.ownerName} (#{value.ownerEmployeeId})</dd>
     <dt>Likelihood / impact</dt><dd>{rating(value.likelihood)} / {rating(value.impact)}</dd>
@@ -47,7 +49,7 @@ function Snapshot({ value }) {
     <dt>Closure reason</dt><dd>{value.closureReason || "—"}</dd>
     {value.closedAt && <><dt>Closed</dt><dd>{uploadTimeLabel(value.closedAt)} · {value.closedBy?.username}</dd></>}
     {value.deletedAt && <><dt>Deleted</dt><dd>{uploadTimeLabel(value.deletedAt)}</dd></>}
-  </dl>;
+  </DetailsGrid>;
 }
 function History({ risk, endpoint, authFetch, onClose }) {
   const [page, setPage] = useState(0);
@@ -293,7 +295,7 @@ function Register({ projectId, authFetch }) {
           <ActionButton disabled={busy} onClick={() => setHistory(risk)}>View history</ActionButton>
         </RecordCardActions>
       </RecordCard>)}</ul>
-      <div data-action-group="section" className={styles.actions}><ActionButton editorBlocked={Boolean(editor)} disabled={locked || loading || !page} onClick={() => setPage(p => p - 1)}>Previous page</ActionButton><span>{data.totalElements} risks · Page {data.totalPages ? page + 1 : 0} of {data.totalPages}</span><ActionButton editorBlocked={Boolean(editor)} disabled={locked || loading || page + 1 >= data.totalPages} onClick={() => setPage(p => p + 1)}>Next page</ActionButton></div>
+      <PaginationControls page={page} totalPages={data.totalPages} totalElements={data.totalElements} onPage={setPage} countLabel="risks" editorBlocked={Boolean(editor)} disabled={locked || loading} />
     </>}
     {history && <History key={history.id} risk={history} endpoint={endpoint} authFetch={authFetch} onClose={() => setHistory(null)} />}
   </>;

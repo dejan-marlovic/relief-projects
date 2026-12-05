@@ -1,3 +1,4 @@
+import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
 import RecordActivity from "../../components/RecordActivity/RecordActivity";
 import RecordListLabel from "../../components/RecordListLabel/RecordListLabel";
 import FollowUpAttachments from "./FollowUpAttachments";
@@ -12,11 +13,11 @@ export default function FollowUpDetails({ task, authFetch, disabled, onAttachmen
     {authFetch && Number.isInteger(task.attachmentCount) && <FollowUpAttachments task={task} authFetch={authFetch} disabled={disabled} onOperation={onAttachmentOperation} observation={observation} />}
     <RecordActivity expanded={expanded} onExpandedChange={setExpanded}>
       <RecordListLabel type="followUp">Follow-up</RecordListLabel>
-      <dl className={styles.taskDetails}>
+      <DetailsGrid className={styles.taskDetails}>
         <dt>Responsible employee</dt><dd>{task.assignee?.displayName || "Unavailable"}</dd>
         <dt>Deadline</dt><dd>{task.dueDate}</dd>
         <dt>Description</dt><dd className={styles.description}>{task.description || "No description recorded."}</dd>
-      </dl>
+      </DetailsGrid>
       {expanded && authFetch && <FollowUpHistory key={`${task.projectId}-${task.id}`} task={task} authFetch={authFetch} />}
     </RecordActivity></>;
 }

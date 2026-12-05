@@ -1,3 +1,4 @@
+import DocumentVersionSelect from "../DocumentVersionSelect/DocumentVersionSelect";
 import AttentionNotice from "../AttentionNotice/AttentionNotice";
 import { LoadingState, ErrorState } from "../ReadState/ReadState";
 import AttachmentItem from "../AttachmentItem/AttachmentItem";
@@ -126,7 +127,7 @@ export function FinalEvidencePanel({ paymentOrderId, refreshKey, editingLocked }
       {selecting && <>
         <p>All active exact versions from the header transaction’s project are listed, including historical versions. FINANCE classification is suggested, not required.</p>
         {candidateError && <ErrorState>{candidateError}</ErrorState>}
-        <label>Exact document version<SearchableSelect documentOptions required disabled={busy || candidateLoading} value={form.documentId} onChange={e => setForm({ ...form, documentId: e.target.value })}><option value="">{candidateLoading ? "Loading documents…" : "Select a version"}</option>{docs.filter(doc => !data?.entries.some(entry => entry.documentId === doc.id && entry.id !== form.entryId)).map(doc => <option key={doc.id} value={doc.id}>{doc.documentName || "Name unavailable"} · #{doc.id} · Version {doc.versionNumber ?? "Unknown"} · {doc.status || "Status unknown"}{doc.isCurrent ? " · Current" : " · Historical"}</option>)}</SearchableSelect></label>
+        <label>Exact document version<DocumentVersionSelect documents={docs.filter(doc => !data?.entries.some(entry => entry.documentId === doc.id && entry.id !== form.entryId))}  required disabled={busy || candidateLoading} value={form.documentId} onChange={e => setForm({ ...form, documentId: e.target.value })}><option value="">{candidateLoading ? "Loading documents…" : "Select a version"}</option></DocumentVersionSelect></label>
         {selected && <p>Selected exact version #{selected.id}: {selected.status || "Unknown status"}{!selected.isCurrent && " · Historical version"}. This selection will not follow future replacements.</p>}
         <label>Evidence description<SearchableSelect value={form.role} disabled={busy} onChange={e => setForm({ ...form, role: e.target.value })}>{["SIGNED_PAYMENT_ORDER", "COMBINED_PAYMENT_EVIDENCE"].map(role => <option key={role} value={role}>{evidenceRole(role)}</option>)}</SearchableSelect></label>
       </>}
