@@ -3,7 +3,7 @@ import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
 import { draftIsDirty, savedDraft } from "../../utils/savedDraft";
 import ReviewAttribution from "../../components/ReviewAttribution/ReviewAttribution";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { useUnsavedChange } from "../../context/UnsavedChangesContext";
 import { WorkflowStep } from "../../components/Workflow/Workflow";
 import { Attribution, HistorySnapshot, Issues, ReadState } from "../Results/ResultViews";
@@ -16,6 +16,7 @@ import TravelActionIcon, { approvalStyle } from "./TravelActionIcon";
 import styles from "./Travel.module.scss";
 
 export default function TravelReport({ endpoint: travelEndpoint, projectId, travel, authFetch, refresh, reload, parentLocked, onActivityChange }) {
+  const editorHintId = useId();
   const endpoint = `${travelEndpoint}/report`;
   const state = useTravelRead(authFetch, endpoint, refresh);
   const [form, setForm] = useState(null), [busy, setBusy] = useState(false);
@@ -23,7 +24,7 @@ export default function TravelReport({ endpoint: travelEndpoint, projectId, trav
   const pending = useRef(false), alive = useRef(true);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   useEffect(() => { onActivityChange?.(!!form || busy); return () => onActivityChange?.(false); }, [form, busy, onActivityChange]);
-  useUnsavedChange(`travel-report-${projectId}-${travel.id}`, busy || draftIsDirty(form));
+  useUnsavedChange(`travel-report-${projectId}-${travel.id}`, busy || draftIsDirty(form) || !!(form?.basisEditing && (form.basisDraft?.basisApprovalId || form.basisDraft?.reason)));
   const validEnvelope = state.data && Object.prototype.hasOwnProperty.call(state.data, "report") && Number.isSafeInteger(state.data.travelRevision);
   const data = validEnvelope ? state.data : null, record = data?.report;
   const awaitingSavedReport = savedRevision != null && (record?.revision ?? -1) < savedRevision;
@@ -40,26 +41,28 @@ export default function TravelReport({ endpoint: travelEndpoint, projectId, trav
   function open(action, link) {
     setForm({ action, link, record, draft: reportDraft(action === "edit" ? record : undefined), expectedRevision: record?.revision, expectedTravelRevision: data.travelRevision });
   }
-  async function save(body) {
-    if (pending.current || blocked || reviewRequired) return;
+  async function save(body, inlineBasis = false) {
+    if (pending.current || blocked || reviewRequired || (inlineBasis && (form.action !== "edit" || !record?.permissions?.canChangeBasis))) return;
     pending.current = true; setBusy(true);
-    const action = form.action;
+    const action = inlineBasis ? "basis" : form.action;
     const path = ["create", "edit"].includes(action) ? "" : kind ? `/${kind}/${form.link.id}/remove` : `/${action}`;
     const payload = { ...body, expectedTravelRevision: form.expectedTravelRevision, ...(action !== "create" ? { expectedRevision: form.expectedRevision } : {}) };
     try {
       const result = await authFetch(`${endpoint}${path}`, { method: action === "edit" ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).then(readTravel);
       if (!result.report || !Number.isSafeInteger(result.report.revision) || !Number.isSafeInteger(result.travelRevision)) throw new Error("The save response was incomplete. Check the refreshed report before retrying.");
-      if (alive.current) { setSavedRevision(result.report.revision); setForm(["create", "edit"].includes(action) ? savedDraft(form, result.report, { expectedTravelRevision: result.travelRevision }) : null); }
+      // Changing basis must not mark unfinished account text as saved or remount its editor.
+      if (alive.current) { setSavedRevision(result.report.revision); setForm(inlineBasis ? { ...form, record: result.report, expectedRevision: result.report.revision, expectedTravelRevision: result.travelRevision, basisEditing: false, basisDraft: undefined, error: "", reviewRequired: false } : ["create", "edit"].includes(action) ? savedDraft(form, result.report, { expectedTravelRevision: result.travelRevision }) : null); }
     } catch (err) { if (alive.current) setForm(f => ({ ...f, error: err.message, reviewRequired: true })); }
     finally { pending.current = false; if (alive.current) { setBusy(false); reload(); } }
   }
-  const buttons = actions => <div data-action-group="section" className={styles.actions}>{actions.map(action => {
+  const buttons = (actions, grouped = false) => <div data-action-group="section" className={styles.actions}>{actions.map(action => {
     const [title, flag] = reportCommands[action];
     const styleAction = action === "accept" ? "approve" : action === "reopen" ? "return" : action;
-    return record?.permissions?.[flag] && <ActionButton editorBlocked={Boolean(form)} key={action} disabled={locked} className={approvalStyle(styleAction, styles)} onClick={() => open(action)}><TravelActionIcon action={styleAction} />{title}</ActionButton>;
+    return record?.permissions?.[flag] && <ActionButton editorBlocked={!grouped && Boolean(form)} aria-describedby={grouped && form ? editorHintId : undefined} key={action} disabled={locked} className={approvalStyle(styleAction, styles)} onClick={() => open(action)}><TravelActionIcon action={styleAction} />{title}</ActionButton>;
   })}</div>;
+  const actionGroup = (title, description, actions) => actions.some(action => record?.permissions?.[reportCommands[action][1]]) && <section className={styles.reportActionGroup} aria-label={title}><div><h4>{title}</h4><p>{description}</p></div>{buttons(actions, true)}</section>;
   const reviewForm = form && ["submit", "accept", "return", "reopen"].includes(form.action);
-  const editor = form && <><TravelReportEditor key={["create", "edit"].includes(form.action) ? "report-draft" : form.action} form={form} setForm={setForm} endpoint={travelEndpoint} projectId={projectId} authFetch={authFetch} refresh={refresh} today={data?.today} busy={busy} blocked={blocked} reviewRequired={reviewRequired} reviewBlocked={reviewBlocked} onSave={save} onCancel={() => setForm(null)} onReview={() => setForm(f => ({ ...f, record, expectedRevision: record?.revision, expectedTravelRevision: data.travelRevision, reviewRequired: false, error: "", draft: f.action === "actions" ? { ...f.draft, followUp: null } : f.draft }))} /><ReadState state={history} /><ReadState state={removal} /></>;
+  const editor = form && <><TravelReportEditor key={["create", "edit"].includes(form.action) ? "report-draft" : form.action} form={form} setForm={setForm} endpoint={travelEndpoint} projectId={projectId} authFetch={authFetch} refresh={refresh} today={data?.today} busy={busy} blocked={blocked} reviewRequired={reviewRequired} reviewBlocked={reviewBlocked} onSave={save} onSaveBasis={body => save(body, true)} canChangeBasis={!!record?.permissions?.canChangeBasis} onCancel={() => setForm(null)} onReview={() => setForm(f => ({ ...f, record, expectedRevision: record?.revision, expectedTravelRevision: data.travelRevision, reviewRequired: false, error: "", draft: f.action === "actions" ? { ...f.draft, followUp: null } : f.draft }))} /><ReadState state={history} /><ReadState state={removal} /></>;
   return <section aria-label="Post-trip reporting">
     <GuidanceNote className={styles.muted}>After travel concludes—or when it was not taken—record what actually happened, then request independent review. Reports and acceptance remain separate from travel authorization, payments and task completion.</GuidanceNote>
     {(mismatchedTravel || (state.data && !validEnvelope) || state.error) && <ActionButton disabled={busy} onClick={reload}>Retry report and travel</ActionButton>}<ReadState state={state} />
@@ -77,7 +80,10 @@ export default function TravelReport({ endpoint: travelEndpoint, projectId, trav
         {record.linkedActionSummary && <p>Report follow-ups across all active links: {record.linkedActionSummary.completed} completed · {record.linkedActionSummary.open} open · {record.linkedActionSummary.unavailable} unavailable.</p>}
         {record.state === "SUBMITTED" && <p>Report content and associations are frozen until a reviewer accepts or returns the submission.</p>}
         {record.state === "ACCEPTED" && <p>Reopen before correcting the accepted account or removing accepted links. Late links stay outside the acceptance.</p>}
-        {buttons(["edit", "basis", "evidence", "actions", "delete", "restore"])}
+        {form && <p id={editorHintId} className={styles.reportActionHint}>A report form is open below. Finish and close it before choosing another report action. Previously saved changes remain saved.</p>}
+        {actionGroup("Write the actual account", "Use Edit report to enter the outcome, actual dates and summary. The saved plan basis stays unchanged.", ["edit"])}
+        {actionGroup("Add supporting links", "Link report documents and follow-ups where useful. Links from the travel request are not copied automatically.", ["evidence", "actions"])}
+        {actionGroup("Manage the report", "Change the plan basis only if the captured plan is wrong. Delete or restore affects this report, not the travel request.", ["basis", "delete", "restore"])}
       </>}
       {!reviewForm && editor}
       {record && <><Associations kind="evidence" endpoint={endpoint} authFetch={authFetch} refresh={refresh} open={open} locked={locked} reportMode approved={record.state === "ACCEPTED"} /><Associations kind="actions" endpoint={endpoint} authFetch={authFetch} refresh={refresh} open={open} locked={locked} reportMode approved={record.state === "ACCEPTED"} /></>}

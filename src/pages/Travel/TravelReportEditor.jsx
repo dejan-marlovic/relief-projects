@@ -9,26 +9,39 @@ import TravelActionIcon, { approvalStyle } from "./TravelActionIcon";
 import { reportPayload, reportTitles } from "./travelReportApi";
 import styles from "./Travel.module.scss";
 
-export default function TravelReportEditor({ form, setForm, endpoint, projectId, authFetch, refresh, today, busy, blocked, reviewRequired, reviewBlocked, onReview, onSave, onCancel }) {
+export default function TravelReportEditor({ form, setForm, endpoint, projectId, authFetch, refresh, today, busy, blocked, reviewRequired, reviewBlocked, onReview, onSave, onSaveBasis, canChangeBasis, onCancel }) {
   const [error, setError] = useState("");
   const { action, draft, record } = form;
   const initial = useRef({ action, draft: JSON.stringify(draft) });
   if (initial.current.action !== action) initial.current = { action, draft: JSON.stringify(draft) };
   const close = () => {
-    const dirty = JSON.stringify(draft) !== (form.savedDraft ?? initial.current.draft);
+    const dirty = JSON.stringify(draft) !== (form.savedDraft ?? initial.current.draft) || !!(form.basisEditing && (form.basisDraft?.basisApprovalId || form.basisDraft?.reason));
     if (!dirty || window.confirm("Discard unfinished changes? Previously saved changes will remain.")) onCancel();
   };
   const update = (key, value) => setForm(f => ({ ...f, draft: { ...f.draft, [key]: value } }));
   const text = (key, title, required = false) => <label>{title}<textarea rows={3} required={required} value={draft[key] || ""} onChange={e => update(key, e.target.value)} /></label>;
   const styleAction = action === "accept" ? "approve" : action === "reopen" ? "return" : action;
-  return <ScrollToForm autosave={["create", "edit"].includes(action) ? { value: JSON.stringify(draft), saved: form.savedDraft, blocked: busy || blocked || reviewRequired, busy, paused: reviewRequired } : undefined} scrollKey={action} aria-label={reportTitles[action]} className={styles.panel} onSubmit={e => {
-    e.preventDefault(); if (busy || blocked || reviewRequired) return;
+  return <ScrollToForm autosave={["create", "edit"].includes(action) ? { value: JSON.stringify(draft), saved: form.savedDraft, blocked: busy || blocked || reviewRequired || form.basisEditing, busy, paused: reviewRequired } : undefined} scrollKey={action} aria-label={reportTitles[action]} className={styles.panel} onSubmit={e => {
+    e.preventDefault(); if (busy || blocked || reviewRequired || form.basisEditing) return;
     setError(""); try { onSave(reportPayload(form)); } catch (err) { setError(err.message); }
   }}>
     <h3>{reportTitles[action]}</h3><fieldset disabled={busy}>
+      {action === "edit" && <section className={styles.reportActionGroup} aria-label="Approval used by this report">
+        <div><h4>Approval used by this report</h4><p>{record?.planBasis?.kind === "RECORDED_APPROVAL" ? `Recorded approval #${record.planBasis.approvalId}` : "Unapproved plan observation"}</p><p>Selected the wrong approval? Change it here without closing the report editor. Your outcome and dates stay in this form.</p></div>
+        {canChangeBasis && !form.basisEditing && <ActionButton type="button" disabled={blocked || reviewRequired} onClick={() => setForm(f => ({ ...f, basisEditing: true, basisDraft: { basisApprovalId: "", reason: "" } }))}>Change approval for this report</ActionButton>}
+        {form.basisEditing && <div className={styles.inlineBasisEditor}>
+          <p>Report text autosave is paused while choosing a replacement. Saving the approval change records its own history entry; it does not save unfinished report text.</p>
+          <ApprovalBasisPicker endpoint={endpoint} authFetch={authFetch} refresh={refresh} currentBasis={record?.planBasis} value={form.basisDraft.basisApprovalId} onChange={value => setForm(f => ({ ...f, basisDraft: { ...f.basisDraft, basisApprovalId: value } }))} />
+          <label>Reason for changing the report approval<textarea rows={2} maxLength={1000} value={form.basisDraft.reason} onChange={e => setForm(f => ({ ...f, basisDraft: { ...f.basisDraft, reason: e.target.value } }))} /></label>
+          <div data-action-group="section" className={styles.actions}>
+            <ActionButton type="button" disabled={busy || blocked || reviewRequired || !canChangeBasis || !form.basisDraft.basisApprovalId || !form.basisDraft.reason.trim()} onClick={() => { try { setError(""); onSaveBasis(reportPayload({ action: "basis", draft: form.basisDraft })); } catch (failure) { setError(failure.message); } }}>Save approval change</ActionButton>
+            <ActionButton type="button" onClick={() => setForm(f => ({ ...f, basisEditing: false, basisDraft: undefined }))}>Cancel approval change</ActionButton>
+          </div>
+        </div>}
+      </section>}
       {["edit", "basis", "return", "reopen", "delete", "restore", "evidence-remove", "actions-remove"].includes(action) && text("reason", "Report change reason", action !== "edit" || !!record?.currentSubmission)}
       {action === "edit" && !record?.currentSubmission && <p className={styles.muted}>A change reason is optional before the first report submission.</p>}
-      {["create", "basis"].includes(action) && <ApprovalBasisPicker endpoint={endpoint} authFetch={authFetch} refresh={refresh} value={draft.basisApprovalId} onChange={value => update("basisApprovalId", value)} />}
+      {["create", "basis"].includes(action) && <ApprovalBasisPicker endpoint={endpoint} authFetch={authFetch} refresh={refresh} value={draft.basisApprovalId} onChange={value => update("basisApprovalId", value)} currentBasis={action === "basis" ? record?.planBasis : undefined} />}
       {["create", "edit"].includes(action) && <>
         <label>Reported outcome<select value={draft.outcome} onChange={e => update("outcome", e.target.value)}><option value="">Not assessed — draft</option><option value="COMPLETED">Completed travel</option><option value="PARTIALLY_COMPLETED">Partially completed — concluded but curtailed</option><option value="NOT_TAKEN">Not taken — no travel occurred</option></select></label>
         <GuidanceNote>Record actual dates yourself; planned dates are not proof of travel. Ongoing travel or unknown actual dates should remain a draft. For Not taken, explicitly clear both date fields.</GuidanceNote>
@@ -53,7 +66,7 @@ export default function TravelReportEditor({ form, setForm, endpoint, projectId,
       {error && <ErrorState>{error}</ErrorState>}{form.error && <ErrorState>{form.error}</ErrorState>}
       {reviewRequired && <ErrorState as="div" ><p>Draft retained. Review the refreshed report, travel request, links and report history. Check whether the intended change already succeeded before enabling an explicit retry. Nothing is retried automatically.</p><ActionButton type="button" disabled={reviewBlocked} onClick={onReview}>I reviewed report and travel state; use current revisions</ActionButton></ErrorState>}
       <p className={styles.muted}>Selected travel revision: {form.expectedTravelRevision}{form.expectedRevision != null ? ` · Report revision: ${form.expectedRevision}` : " · New report"}. Refreshing retains this draft and its original revisions until you explicitly review.</p>
-      <div data-action-group="section" className={styles.actions}>{!["create", "edit"].includes(action) && <ActionButton type="submit" disabled={busy || blocked || reviewRequired} className={approvalStyle(styleAction, styles)}><TravelActionIcon action={styleAction} />Save {reportTitles[action].toLowerCase()}</ActionButton>}<ActionButton type="button" onClick={close}>Cancel report draft</ActionButton></div>
+      <div data-action-group="section" className={styles.actions}>{!["create", "edit"].includes(action) && <ActionButton type="submit" disabled={busy || blocked || reviewRequired} className={approvalStyle(styleAction, styles)}><TravelActionIcon action={styleAction} />Save {reportTitles[action].toLowerCase()}</ActionButton>}<ActionButton type="button" onClick={close}>Close editor</ActionButton></div>
     </fieldset>
   </ScrollToForm>;
 }

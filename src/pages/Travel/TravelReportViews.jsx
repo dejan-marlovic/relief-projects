@@ -7,6 +7,7 @@ import { Attribution, HistorySnapshot, Pagination, ReadState } from "../Results/
 import { HistoryIntro } from "../../components/Workflow/Workflow";
 import { label, useTravelRead } from "./travelApi";
 import styles from "./Travel.module.scss";
+import pickerStyles from "./ApprovalBasisPicker.module.scss";
 
 export function ReportBasis({ basis }) {
   if (!basis) return <p>No captured plan basis.</p>;
@@ -45,18 +46,29 @@ export function ReportHistory({ endpoint, authFetch, refresh }) {
   </section>;
 }
 
-export function ApprovalBasisPicker({ endpoint, authFetch, refresh, value, onChange }) {
+export function ApprovalBasisPicker({ endpoint, authFetch, refresh, value, onChange, currentBasis }) {
   const basisGroup = useId();
   const [page, setPage] = useState(0);
   const state = useTravelRead(authFetch, `${endpoint}/history?page=${page}&size=20`, refresh);
   const approvals = state.data?.content?.filter(event => event.action === "APPROVE") || [];
-  return <section aria-label="Choose report plan basis"><GuidanceNote>Choose the retained approval that describes this trip, including a withdrawn approval when appropriate. Or explicitly capture the current plan without approval. Nothing is selected automatically.</GuidanceNote>
-    <label><input type="radio" name={basisGroup} checked={value === "unapproved"} onChange={() => onChange("unapproved")} />Use current plan as an unapproved observation</label>
-    <p>Selected basis: {value === "" ? "None selected" : value === "unapproved" ? "Unapproved plan observation" : `Recorded approval #${value}`}</p>
-    <ReadState state={state} />{approvals.map(event => <article key={event.id} className={styles.panel}>
-      <label><input type="radio" name={basisGroup} checked={String(value) === String(event.id)} onChange={() => onChange(String(event.id))} />Use retained approval #{event.id}</label><Attribution at={event.occurredAt} actor={event.actor} />
-      <details><summary>Inspect retained approval #{event.id}</summary><HistorySnapshot value={event.after} /></details>
-    </article>)}{state.data && !approvals.length && <EmptyState>No approvals on this history page. Check earlier pages or explicitly choose the unapproved observation.</EmptyState>}
-    <Pagination data={state.data} page={page} setPage={setPage} label="approval history" disabled={state.loading} />
+  return <section className={pickerStyles.picker} aria-label="Choose report plan basis">
+    <h4>Choose the plan this report refers to</h4>
+    <p>Choose one retained approval, or explicitly use the current plan without approval. Inspect the recorded details before choosing; an older approval may have been withdrawn.</p>
+    {currentBasis && <div className={pickerStyles.selection}><strong>Currently saved basis</strong><p>{currentBasis.kind === "RECORDED_APPROVAL" ? `Recorded approval #${currentBasis.approvalId}` : "Unapproved plan observation"}</p><p>It stays saved until you choose a replacement and save the change below.</p></div>}
+    <div className={pickerStyles.selection} role="status"><strong>{currentBasis ? "Replacement selection" : "Selected basis"}</strong><p>{value === "" ? (currentBasis ? "No replacement chosen — the saved basis is unchanged." : "Choose an option below. Nothing is selected automatically.") : value === "unapproved" ? "Unapproved plan observation" : `Recorded approval #${value}`}</p></div>
+    <fieldset className={pickerStyles.group}><legend>Retained approvals</legend>
+      <p>Each option is a separate recorded decision. The date and reviewer help distinguish repeated approvals. Selecting an option does not approve travel.</p>
+      <ReadState state={state} />{approvals.map(event => <article key={event.id} className={pickerStyles.choice} data-selected={String(value) === String(event.id)}>
+        <label><input type="radio" name={basisGroup} checked={String(value) === String(event.id)} onChange={() => onChange(String(event.id))} /><strong>Use retained approval #{event.id}</strong></label>
+        <div className={pickerStyles.choiceBody}><Attribution at={event.occurredAt} actor={event.actor} />
+          <details><summary>Inspect retained approval #{event.id}</summary><HistorySnapshot value={event.after} /></details>
+        </div>
+      </article>)}{state.data && !approvals.length && <EmptyState>No approvals on this history page. Check earlier pages or explicitly choose the unapproved observation.</EmptyState>}
+      <div className={pickerStyles.pagination}><Pagination data={state.data} page={page} setPage={setPage} label="approval history" disabled={state.loading} /></div>
+    </fieldset>
+    <fieldset className={pickerStyles.group}><legend>Alternative: no approval basis</legend>
+      <label className={pickerStyles.choice}><input type="radio" name={basisGroup} checked={value === "unapproved"} onChange={() => onChange("unapproved")} /><strong>Use current plan as an unapproved observation</strong></label>
+      <p>This captures the live plan without treating it as approved. Explain this choice in the report; it does not grant retrospective authorization.</p>
+    </fieldset>
   </section>;
 }

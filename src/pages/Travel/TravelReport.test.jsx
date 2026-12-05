@@ -46,6 +46,65 @@ async function save(title) {
 const change = (name, value) => fireEvent.change(screen.getByLabelText(name), { target: { value } });
 function submitted() { data.report = { ...makeReport(), state: "SUBMITTED", currentSubmission: { id: 180, basis: { fields: { outcomeSummary: "Frozen submitted account" } }, actor: { username: "manager" } }, permissions: { canAccept: true, canReturn: true } }; }
 
+test("report actions are grouped and share one explanation while editing", async () => {
+  await mount();
+  expect(screen.getByRole("region", { name: "Write the actual account" })).toBeVisible();
+  expect(screen.getByRole("region", { name: "Add supporting links" })).toBeVisible();
+  expect(screen.getByRole("region", { name: "Manage the report" })).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Edit report", exact: true }));
+  const hint = screen.getByText(/A report form is open below/);
+  expect(screen.getByRole("button", { name: "Change report plan basis", exact: true })).toHaveAttribute("aria-describedby", hint.id);
+  expect(screen.getByRole("button", { name: "Link report document", exact: true })).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: "Close editor", exact: true }));
+  expect(screen.queryByText(/A report form is open below/)).not.toBeInTheDocument();
+});
+
+test("approval can change inside Edit report without losing unfinished text or the editor", async () => {
+  writer = (url, options) => {
+    const body = JSON.parse(options.body);
+    data = { ...data, report: { ...data.report, revision: data.report.revision + 1, ...(url.endsWith("/basis") ? { planBasis: { ...data.report.planBasis, kind: "UNAPPROVED_PLAN", approvalId: null } } : body) } };
+    return response(data);
+  };
+  await mount(); fireEvent.click(screen.getByRole("button", { name: "Edit report", exact: true }));
+  const field = screen.getByLabelText("Outcome summary (required before submission)");
+  const editor = field.closest("form");
+  change("Outcome summary (required before submission)", "Keep my unfinished report text");
+  fireEvent.click(screen.getByRole("button", { name: "Change approval for this report" }));
+  fireEvent.click(screen.getByLabelText("Use current plan as an unapproved observation"));
+  change("Reason for changing the report approval", "Correct the captured plan");
+  await act(async () => { await new Promise(resolve => setTimeout(resolve, 1100)); });
+  expect(writes()).toHaveLength(0);
+  fireEvent.click(screen.getByRole("button", { name: "Save approval change" }));
+  await waitFor(() => expect(writes()).toHaveLength(1));
+  expect(writes()[0][0]).toBe(`${endpoint}/report/basis`);
+  expect(JSON.parse(writes()[0][1].body)).toEqual({ basisApprovalId: null, reason: "Correct the captured plan", expectedRevision: 2, expectedTravelRevision: 6 });
+  await waitFor(() => expect(screen.queryByRole("button", { name: "Save approval change" })).not.toBeInTheDocument());
+  expect(screen.getByLabelText("Outcome summary (required before submission)")).toBe(field);
+  expect(field.closest("form")).toBe(editor);
+  expect(field).toHaveValue("Keep my unfinished report text");
+  await waitFor(() => expect(writes()).toHaveLength(2), { timeout: 3000 });
+  expect(JSON.parse(writes()[1][1].body)).toMatchObject({ expectedRevision: 3, outcomeSummary: "Keep my unfinished report text" });
+});
+
+test("inline approval change retains choices after conflict", async () => {
+  await mount(); fireEvent.click(screen.getByRole("button", { name: "Edit report", exact: true }));
+  fireEvent.click(screen.getByRole("button", { name: "Change approval for this report" }));
+  fireEvent.click(screen.getByLabelText("Use current plan as an unapproved observation"));
+  change("Reason for changing the report approval", "Correct basis");
+  writer = () => response({ message: "Report changed elsewhere" }, 409);
+  fireEvent.click(screen.getByRole("button", { name: "Save approval change" }));
+  await screen.findByText("Report changed elsewhere");
+  expect(screen.getByLabelText("Reason for changing the report approval")).toHaveValue("Correct basis");
+  expect(screen.getByRole("button", { name: "Save approval change" })).toBeDisabled();
+});
+
+test("editing a report does not grant permission to change its approval", async () => {
+  data.report.permissions.canChangeBasis = false;
+  await mount(); fireEvent.click(screen.getByRole("button", { name: "Edit report", exact: true }));
+  expect(screen.getByRole("region", { name: "Approval used by this report" })).toBeVisible();
+  expect(screen.queryByRole("button", { name: "Change approval for this report" })).not.toBeInTheDocument();
+});
+
 test("creation requires explicit basis, never prefills actual dates and can save an incomplete unapproved draft", async () => {
   data.report = null; data.canCreate = true; await mount(); fireEvent.click(screen.getByRole("button", { name: "Create post-trip report" }));
   expect(screen.getByLabelText("Actual departure")).toHaveValue(""); expect(screen.getByLabelText("Actual return")).toHaveValue("");
@@ -90,7 +149,7 @@ test("uncertain successful creation cannot be replayed when refresh discovers th
   writer = () => { data = { ...data, canCreate: false, report: makeReport() }; throw new Error("Connection interrupted"); };
   await mount(); fireEvent.click(screen.getByText("Create post-trip report")); fireEvent.click(screen.getByLabelText("Use current plan as an unapproved observation")); await save("Create post-trip report");
   const review = await screen.findByRole("button", { name: "I reviewed report and travel state; use current revisions" });
-  await screen.findByText("Visited two partner sites"); expect(review).toBeDisabled(); expect(writes()).toHaveLength(1); expect(screen.getByRole("button", { name: "Cancel report draft" })).toBeEnabled();
+  await screen.findByText("Visited two partner sites"); expect(review).toBeDisabled(); expect(writes()).toHaveLength(1); expect(screen.getByRole("button", { name: "Close editor" })).toBeEnabled();
 });
 test("exact-version evidence and task links use distinct report endpoints and task revision", async () => {
   await mount(); fireEvent.click(screen.getByText("Link report document")); await screen.findByRole("option", { name: /Trip account.pdf/ }); change("Supporting document", "109"); await save("Link report document"); await waitFor(() => expect(writes()).toHaveLength(1));
@@ -134,7 +193,12 @@ test("parent refresh failure retains the report editor and report editing locks 
 });
 test("changing the captured basis is explicit and reasoned", async () => {
   await mount(); fireEvent.click(screen.getByText("Change report plan basis"));
-  expect(screen.getByText("Selected basis: None selected")).toBeVisible();
+  expect(screen.getByText("Currently saved basis")).toBeVisible();
+  expect(screen.getByText("No replacement chosen — the saved basis is unchanged.")).toBeVisible();
+  expect(screen.getByRole("group", { name: "Retained approvals" })).toBeVisible();
+  expect(screen.getByRole("group", { name: "Alternative: no approval basis" })).toBeVisible();
+  expect(screen.getByLabelText("Use current plan as an unapproved observation")).not.toBeChecked();
+  expect(writes()).toHaveLength(0);
   fireEvent.click(screen.getByLabelText("Use current plan as an unapproved observation")); change("Report change reason", "Report concerns the revised unapproved plan"); await save("Change report plan basis");
   await waitFor(() => expect(writes()).toHaveLength(1)); expect(writes()[0][0]).toBe(`${endpoint}/report/basis`); expect(JSON.parse(writes()[0][1].body)).toEqual({ basisApprovalId: null, reason: "Report concerns the revised unapproved plan", expectedRevision: 2, expectedTravelRevision: 6 });
 });

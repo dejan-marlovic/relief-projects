@@ -7,6 +7,22 @@
 .page label, .page select, .page input { max-width: 100%; min-width: 0; }
 .summary { padding: .75rem 1rem; background: var(--color-primary-a04); border-left: 3px solid var(--color-primary-border); border-radius: .4rem; }
 .summary h4 { margin-top: 0; }
+.reportActionHint { padding: .65rem .85rem; background: var(--color-primary-a04); border-radius: 8px; font-size: .85rem; }
+.inlineBasisEditor { flex: 1 1 100%; min-width: 0; }
+.reportActionGroup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  margin: .75rem 0;
+  padding: .85rem;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 8px;
+  > div:first-child { flex: 1 1 16rem; }
+  h4 { margin: 0; }
+  p { margin: .35rem 0 0; font-size: .85rem; color: var(--color-text-muted); }
+}
 .statusBadge {
   display: inline-block;
   border-radius: 999px;
