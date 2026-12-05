@@ -27,6 +27,30 @@ beforeEach(() => {
   });
 });
 const mount = () => render(<ResultsRegister projectId={2} authFetch={fetcher} />);
+test("first indicator save keeps the same field focused instead of revealing the edit form", async () => {
+  const original = Element.prototype.scrollIntoView;
+  const scroll = jest.fn();
+  Element.prototype.scrollIntoView = scroll;
+  try {
+    mount();
+    fireEvent.click(await screen.findByRole("button", { name: "Create indicator" }));
+    await waitFor(() => expect(scroll).toHaveBeenCalled());
+    const field = screen.getByLabelText("Definition and population");
+    fireEvent.change(screen.getByLabelText("Indicator name"), { target: { value: "Test indicator" } });
+    fireEvent.change(screen.getByLabelText("Unit"), { target: { value: "items" } });
+    fireEvent.change(screen.getByLabelText("Target value"), { target: { value: "5" } });
+    fireEvent.change(screen.getByLabelText("Reporting starts"), { target: { value: "2026-01-01" } });
+    fireEvent.change(screen.getByLabelText("Reporting ends (inclusive)"), { target: { value: "2026-12-31" } });
+    field.focus();
+    scroll.mockClear();
+    fireEvent.change(field, { target: { value: "Distinct test items" } });
+    fireEvent.submit(field.closest("form"));
+    await screen.findByRole("form", { name: "Edit indicator" });
+    expect(screen.getByLabelText("Definition and population")).toBe(field);
+    expect(field).toHaveFocus();
+    expect(scroll).not.toHaveBeenCalled();
+  } finally { Element.prototype.scrollIntoView = original; }
+});
 async function open() { mount(); fireEvent.click(await screen.findByText(/Open indicator \#41 ·/)); await screen.findByText("Record result"); }
 test.each([
   ["999999999999999999.999999", "QUANTITY", true], ["0", "COUNT", true], ["1.5", "COUNT", false],

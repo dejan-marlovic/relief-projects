@@ -144,9 +144,13 @@ test("typing creates one draft and later autosaves use the returned revision", a
     return response(envelope);
   };
   mount(); await start("Create assessment");
+  const capacityField = screen.getByLabelText("Capacity");
+  capacityField.focus();
   fireEvent.change(screen.getByLabelText("Capacity"), { target: { value: "First automatic draft" } });
   await waitFor(() => expect(writes).toHaveLength(1), { timeout: 2500 });
   await waitFor(() => expect(screen.queryByText("Saving…")).not.toBeInTheDocument());
+  expect(screen.getByLabelText("Capacity")).toBe(capacityField);
+  expect(capacityField).toHaveFocus();
   fireEvent.change(screen.getByLabelText("Notes"), { target: { value: "Second automatic draft" } });
   await waitFor(() => expect(writes).toHaveLength(2), { timeout: 2500 });
   expect(writes[0].method).toBe("POST");

@@ -164,3 +164,29 @@ test("reason precedes fields and survives consecutive autosaves without a discar
   expect(confirm).not.toHaveBeenCalled();
   confirm.mockRestore();
 });
+
+
+test("first autosave preserves the active field and does not reveal the editor again", async () => {
+  writer = () => {
+    envelope.assessment = { id: 8, revision: 0, state: "DRAFT", ...writes[writes.length - 1].body };
+    envelope.permissions = { canEdit: true };
+    return response(envelope);
+  };
+  mount(); await start("Create assessment");
+  const field = screen.getByLabelText("Rationale and need");
+  const form = screen.getByRole("form", { name: "Create assessment" });
+  await act(async () => { await new Promise(resolve => setTimeout(resolve, 200)); });
+  field.focus();
+  const previousScroll = Element.prototype.scrollIntoView;
+  const scroll = jest.fn();
+  Element.prototype.scrollIntoView = scroll;
+  fireEvent.change(field, { target: { value: "Training assessment" } });
+  await save("Create assessment");
+  await waitFor(() => expect(screen.getByLabelText("Reason for changes (optional)")).toBeInTheDocument());
+  expect(screen.getByLabelText("Rationale and need")).toBe(field);
+  expect(screen.getByRole("form", { name: "Edit assessment" })).toBe(form);
+  expect(field).toHaveFocus();
+  expect(scroll).not.toHaveBeenCalled();
+  if (previousScroll) Element.prototype.scrollIntoView = previousScroll;
+  else delete Element.prototype.scrollIntoView;
+});

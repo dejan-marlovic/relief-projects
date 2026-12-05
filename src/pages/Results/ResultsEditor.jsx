@@ -27,6 +27,7 @@ export default function ResultsEditor({ form, setForm, indicator, authFetch, pro
   const [error, setError] = useState("");
   const { action, draft, reason = "", result } = form;
   const isIndicator = action === "create" || action === "edit";
+  // Creating and editing an indicator share one uninterrupted autosave session.
   const isReport = ["report", "correct", "reuse"].includes(action);
   const frozen = action === "edit" && indicator?.measurementBasisFrozen;
   const needsReason = !["create", "report", "evidence"].includes(action);
@@ -51,7 +52,7 @@ export default function ResultsEditor({ form, setForm, indicator, authFetch, pro
   const change = (key, value) => setForm(f => ({ ...f, draft: { ...f.draft, [key]: value } }));
   const input = (key, label, props = {}) => <label>{label}<input value={draft[key] ?? ""} onChange={e => change(key, e.target.value)} {...props} /></label>;
   const title = { create: "Create indicator", edit: "Edit indicator", report: "Record result", correct: "Correct report", reuse: "Report again for voided date", void: "Void report", delete: "Delete indicator", restore: "Restore indicator", evidence: "Add supporting document", remove: "Remove evidence association" }[action];
-  return <ScrollToForm scrollKey={action} className={styles.panel} aria-label={title} onSubmit={event => {
+  return <ScrollToForm scrollKey={isIndicator ? "indicator-draft" : action} className={styles.panel} aria-label={title} onSubmit={event => {
     event.preventDefault(); setError("");
     if (isIndicator && !dirty) return;
     if (isIndicator || isReport) {

@@ -50,8 +50,12 @@ test("creation requires explicit basis, never prefills actual dates and can save
   data.report = null; data.canCreate = true; await mount(); fireEvent.click(screen.getByRole("button", { name: "Create post-trip report" }));
   expect(screen.getByLabelText("Actual departure")).toHaveValue(""); expect(screen.getByLabelText("Actual return")).toHaveValue("");
   await save("Create post-trip report"); expect(writes()).toHaveLength(0);
+  const outcomeField = screen.getByLabelText("Outcome summary (required before submission)");
+  outcomeField.focus();
   fireEvent.click(screen.getByLabelText("Use current plan as an unapproved observation")); await save("Create post-trip report");
   await waitFor(() => expect(writes()).toHaveLength(1));
+  await waitFor(() => expect(screen.getByLabelText("Outcome summary (required before submission)")).toBe(outcomeField));
+  expect(outcomeField).toHaveFocus();
   expect(JSON.parse(writes()[0][1].body)).toEqual({ basisApprovalId: null, expectedTravelRevision: 6, outcome: null, actualDepartureDate: null, actualReturnDate: null, outcomeSummary: null, materialDifferences: null, explanation: null });
 });
 test("retained approval selection pages V41 history and sends the chosen approval ID", async () => {

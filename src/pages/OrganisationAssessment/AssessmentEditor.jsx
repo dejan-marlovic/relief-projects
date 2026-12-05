@@ -17,7 +17,8 @@ export default function AssessmentEditor({ form, setForm, projectId, authFetch, 
   }
   const update = (key, value) => setForm(f => ({ ...f, draft: { ...f.draft, [key]: value } }));
   const textarea = (key, title, required = false) => <label>{title}<textarea rows={3} required={required} value={draft[key] || ""} onChange={e => update(key, e.target.value)} /></label>;
-  return <ScrollToForm scrollKey={action} className={styles.panel} aria-label={commands[action][0]} onSubmit={e => { e.preventDefault(); if (busy || blocked || form.reviewRequired) return; try { setError(""); onSave(assessmentPayload(action, draft, record)); } catch (failure) { setError(failure.message); } }}>
+  // First autosave changes the action, not the user's editing session.
+  return <ScrollToForm scrollKey={["create", "edit"].includes(action) ? "assessment-draft" : action} className={styles.panel} aria-label={commands[action][0]} onSubmit={e => { e.preventDefault(); if (busy || blocked || form.reviewRequired) return; try { setError(""); onSave(assessmentPayload(action, draft, record)); } catch (failure) { setError(failure.message); } }}>
     <h3>{commands[action][0]}</h3>
     {(busy || !(["create", "edit"].includes(action) && form.savedDraft === JSON.stringify(draft) && action === "edit")) && <p role="status">{busy ? "Saving…" : localSaved ? "Unfinished work saved in this browser tab." : "Changes are not yet saved. Keep this page open."}</p>}
     <p>{["create", "edit"].includes(action) ? "Assessment text saves automatically after a short pause. Saving a draft does not submit it for review." : "Your unfinished entries are kept in this tab. Use the action button below to record the change; nothing is submitted automatically."} Tab drafts are not shared with other devices and are lost when this tab is closed.</p>
