@@ -446,6 +446,52 @@ details[data-record-disclosure="true"][open] > summary > .expanded-record-label 
 }
 :root details:not([data-custom-disclosure-icon])[open] > summary::before { transform: rotate(45deg); }
 
+// Entered values have a clear reading hierarchy across full and compact editors.
+// Preserve each control's geometry and all existing focus/validation styling.
+:root :is(input:not([type]), input[type="text"], input[type="email"],
+  input[type="password"], input[type="search"], input[type="tel"],
+  input[type="url"], input[type="number"], input[type="date"],
+  input[type="datetime-local"], input[type="time"], textarea, select):not(:disabled):not([readonly]) {
+  color: var(--color-text-strong);
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: normal;
+  background-color: color-mix(in srgb, var(--color-primary) 3%, var(--color-surface));
+  caret-color: var(--color-primary);
+  // Quiet inset accent gives the writing area depth without another outer frame.
+  &:not(:focus):not(:invalid):not([aria-invalid="true"]) {
+    box-shadow: inset 3px 0 0 color-mix(in srgb, var(--color-primary) 25%, transparent);
+  }
+  &::selection {
+    background: var(--color-primary-soft-active);
+    color: var(--color-text-strong);
+  }
+  &:is(textarea) {
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.65;
+  }
+  &::placeholder {
+    color: var(--color-text-muted);
+    font-weight: 400;
+    opacity: 1;
+  }
+}
+
+// Let saved notes and newly typed text determine the writing area's height.
+// Older browsers retain their native resizable, scrollable textarea fallback.
+@supports (field-sizing: content) {
+  :root textarea {
+    field-sizing: content;
+    height: auto;
+    min-height: 7.5rem;
+    max-height: none;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
 // Give record names a consistent emphasis without bolding metadata or content.
 :root [data-record-card="true"] > :is(h2, h3, h4),
 :root [data-record-header="true"] :is(h2, h3, h4),
