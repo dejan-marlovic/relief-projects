@@ -1,3 +1,8 @@
 .panel { padding: 1rem; margin: .85rem 0; border: 1px solid var(--color-border-soft); border-radius: 12px; min-width: 0; }
 .panel > h4 { margin: 0 0 .5rem; }
 .attribution { color: var(--color-text-muted); font-size: .9rem; }
+.panel > details { margin-top: .85rem; padding-top: .75rem; border-top: 1px solid var(--color-border-soft); }
+.panel > details > summary { font-weight: 600; font-size: .95rem; }
+.panel dl dt { color: var(--color-text-muted); font-size: .8rem; font-weight: 600; }
+.panel dl dd { color: var(--color-text); font-size: .9rem; line-height: 1.6; overflow-wrap: anywhere; }
+.panel > p { line-height: 1.6; white-space: pre-wrap; }

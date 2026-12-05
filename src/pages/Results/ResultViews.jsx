@@ -2,7 +2,7 @@ import PaginationControls from "../../components/PaginationControls/PaginationCo
 import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
 import AttentionNotice from "../../components/AttentionNotice/AttentionNotice";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
-import RecordReference, { isRecordReference } from "../../components/RecordReference/RecordReference";
+import RecordedDetails from "../../components/DecisionPanel/RecordedDetails";
 import { HistoryPagination } from "../../components/ActivityHistory/ActivityHistory";
 import React from "react";
 import { showValue, targetDirection, words } from "./indicatorApi";
@@ -42,8 +42,5 @@ export function MeasurementBasis({ basis }) {
 }
 export function Attribution({ at, actor }) { return <span>{uploadTimeLabel(at)} · {actor?.username || "Unknown actor"}</span>; }
 export function HistorySnapshot({ value }) {
-  if (value == null) return <span>Not set</span>;
-  if (typeof value !== "object") return <span>{String(value)}</span>;
-  if (Array.isArray(value)) return value.length ? <ul>{value.map((row, i) => <li key={i}><HistorySnapshot value={row} /></li>)}</ul> : <span>None</span>;
-  return <DetailsGrid className={styles.snapshot}>{Object.entries(value).filter(([key]) => key !== "version").map(([key, item]) => <React.Fragment key={key}><dt>{key.replace(/([A-Z])/g, " $1")}</dt><dd>{isRecordReference(key) && (item == null || typeof item !== "object") ? <RecordReference field={key} value={item} record={value} /> : <HistorySnapshot value={item} />}</dd></React.Fragment>)}</DetailsGrid>;
+  return <RecordedDetails value={value} />;
 }
