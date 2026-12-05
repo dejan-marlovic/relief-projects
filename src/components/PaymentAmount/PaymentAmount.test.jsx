@@ -15,6 +15,6 @@ test("history uses captured before and after currency and leaves old history unk
  const {rerender}=render(<PaymentCurrencyContext event={{entityType:"PAYMENT_ORDER_LINE"}}/>);
  expect(screen.getByText(/not recorded/)).toBeInTheDocument();
  rerender(<PaymentCurrencyContext event={{entityType:"PAYMENT_ORDER_LINE",paymentCurrencyContext:{version:1,previous:{status:"CONSISTENT",currency:{id:1,name:"Old currency"}},current:{status:"CONSISTENT",currency:{id:2,name:"New currency"}}}}}/>);
- expect(screen.getByText(/Before:.*Old currency/)).toBeInTheDocument();
- expect(screen.getByText(/After:.*New currency/)).toBeInTheDocument();
+ expect(screen.getByText("Before:").closest("p")).toHaveTextContent("Old currency");
+ expect(screen.getByText("After:").closest("p")).toHaveTextContent("New currency");
 });

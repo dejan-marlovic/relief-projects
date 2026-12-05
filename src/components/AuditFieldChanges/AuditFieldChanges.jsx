@@ -2,6 +2,7 @@ import DetailsGrid from "../DetailsGrid/DetailsGrid";
 import React from "react";
 import CurrencyChangeContext from "./CurrencyChangeContext";
 import styles from "./AuditFieldChanges.module.scss";
+import comparison from "../ActivityHistory/HistoryComparison.module.scss";
 const labels = {
   signatureStatusId: "Signature status", employeeId: "Named signer", signatureDate: "Signature date", signature: "Signature content",
   costTypeId: "Type", costId: "Category", costDescription: "Description",
@@ -45,8 +46,8 @@ export default function AuditFieldChanges({ event }) {
       <dt>{["PAYMENT_ORDER_LINE", "COST_DETAIL_ALLOCATION"].includes(event.entityType) && change.field === "transactionId" ? "Transaction" : labels[change.field] || change.field || "Unknown field"}</dt>
       {change.type === "REDACTED" || (event.entityType === "SIGNATURE" && change.field === "signature") ?
         <dd>Signature content changed; values not retained.</dd> : <>
-      <dd><span className={styles.label}>Before</span><span className={styles.value}>{formatFieldValue(change.oldValue, change.type)}</span></dd>
-      <dd><span className={styles.label}>After</span><span className={styles.value}>{formatFieldValue(change.newValue, change.type)}</span></dd>
+      <dd className={comparison.cell}><span className={comparison.label}>Before</span><span className={comparison.value}>{formatFieldValue(change.oldValue, change.type)}</span></dd>
+      <dd className={comparison.cell}><span className={comparison.label}>After</span><span className={comparison.value}>{formatFieldValue(change.newValue, change.type)}</span></dd>
       </>}
     </div>)}
   </DetailsGrid></>;

@@ -1,3 +1,4 @@
+import { HistoryChange, HistorySnapshots } from "./HistoryComparison";
 import PaginationControls from "../PaginationControls/PaginationControls";
 import React from "react";
 import { uploadTimeLabel } from "../../utils/documentMetadata";
@@ -46,9 +47,9 @@ export function SnapshotHistoryEntry({ event, title, Snapshot, children }) {
   return <HistoryEntry title={actionTitle} at={event.occurredAt}
     actor={event.actor?.employeeName || event.actor?.username || "Actor not recorded"}
     metadata={<>Revision {event.revision ?? "not recorded"}</>}
-    references={<><p>Entry #{event.id}{event.actor?.username && <> · Account: {event.actor.username}</>}{event.actor?.userId != null && <> · Account #{event.actor.userId}</>}</p><h5>Before</h5><Snapshot value={before} /><h5>After</h5><Snapshot value={after} />{children}</>}>
+    references={<><p>Entry #{event.id}{event.actor?.username && <> · Account: {event.actor.username}</>}{event.actor?.userId != null && <> · Account #{event.actor.userId}</>}</p><HistorySnapshots before={<Snapshot value={before} />} after={<Snapshot value={after} />} />{children}</>}>
     {event.reason && <p>Reason: {event.reason}</p>}
-    {changes.map(([key, label]) => <div className={styles.change} key={key}><strong>{label}</strong>{before && <p><b>Before: </b>{valueLabel(beforeFields[key])}</p>}<p><b>{before ? "After" : event.action === "CREATE" ? "Initial value" : "Recorded value"}: </b>{valueLabel(afterFields?.[key])}</p></div>)}
+    {changes.map(([key, label]) => <HistoryChange key={key} label={label} hasBefore={Boolean(before)} before={valueLabel(beforeFields?.[key])} after={valueLabel(afterFields?.[key])} afterLabel={before ? "After" : event.action === "CREATE" ? "Initial value" : "Recorded value"} />)}
     {!changes.length && <p>Expand the full recorded details to review this change.</p>}
   </HistoryEntry>;
 }
