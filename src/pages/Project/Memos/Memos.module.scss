@@ -73,6 +73,7 @@
 
 .actions {
   display: flex;
+  align-items: center;
   gap: 8px;
   margin-top: 8px;
 }
@@ -100,6 +101,31 @@
   cursor: pointer;
 }
 
+.actions .actionBtn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid colors.$primary-border;
+  border-radius: 6px;
+  background: colors.$surface;
+  color: colors.$primary;
+  cursor: pointer;
+
+  svg { width: 16px; height: 16px; }
+  &:hover:not(:disabled) { background: colors.$primary-soft; }
+  &:focus-visible { outline: 2px solid colors.$primary; outline-offset: 2px; }
+  &.danger {
+    color: colors.$danger;
+    background: colors.$danger-soft-alt;
+    border-color: colors.$danger-border-strong;
+  }
+}
+
 .note {
   margin: 0;
   color: colors.$text-neutral;
@@ -114,6 +140,7 @@
   .textarea { box-sizing: border-box; min-width: 0; max-width: 100%; font-size: 16px; }
   .memoText, .note, .error { overflow-wrap: anywhere; }
   .container button { min-height: 44px; }
+  .actions .actionBtn { flex-basis: 44px; width: 44px; height: 44px; }
 }
 
 .memoNavigation {
