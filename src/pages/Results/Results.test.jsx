@@ -131,7 +131,7 @@ test("permission loss after conflict blocks explicit retry", async () => {
   const normal = fetcher.getMockImplementation(); fetcher.mockImplementation((url, options) => { if (options?.method === "PUT") { indicator.permissions = {}; return Promise.resolve(response({ message: "Access changed" }, 403)); } return normal(url, options); });
   await open(); fireEvent.click(screen.getByText("Edit indicator")); fireEvent.change(screen.getByLabelText("Target value"), { target: { value: "600" } }); fireEvent.change(screen.getByLabelText("Reason"), { target: { value: "Reviewed" } });
    await screen.findByText("Access changed", {}, { timeout: 2500 });
-  expect(screen.getByText("I reviewed the refreshed records; enable retry")).toBeDisabled(); expect(screen.queryByText("Save edit indicator")).not.toBeInTheDocument(); expect(screen.getByText("Discard unfinished entries")).toBeEnabled();
+  expect(screen.getByText("I reviewed the refreshed records; enable retry")).toBeDisabled(); expect(screen.queryByText("Save edit indicator")).not.toBeInTheDocument(); expect(screen.getByRole("button", { name: "Close editor" })).toBeEnabled();
 });
 
 test("opening an indicator does not save; edits wait for a reason and remain open after saving", async () => {

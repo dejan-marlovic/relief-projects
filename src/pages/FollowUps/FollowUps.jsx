@@ -1,3 +1,4 @@
+import StepEditor from "../../components/StepEditor/StepEditor";
 import RecordMeta from "../../components/RecordMeta/RecordMeta";
 import { ErrorState, LoadingState, EmptyState } from "../../components/ReadState/ReadState";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
@@ -93,12 +94,12 @@ function TaskForm({ task, projectId, employees, busy, onSave, onCancel, blocked 
       setStored(true);
     } catch { setStored(false); }
   }, [key, title, description, date, assignee, dirty, saved]);
-  return <form ref={formRef} className={styles.form} onBlur={event => { if (event.target.matches("input, textarea, select") && event.relatedTarget?.tagName !== "BUTTON") flush(); }} onSubmit={(event) => {
+  return <StepEditor nativeFormRef={formRef} title={<>{task ? "Edit follow-up" : "New follow-up"}</>} description="Record the task, deadline and responsible employee. Saving these details does not complete the task or approve linked records." heading={<h3>{task ? "Edit follow-up" : "New follow-up"}</h3>} saveMode="automatic" footer={<><ActionButton disabled={busy || blocked || !reviewed} type="submit">{busy ? "Saving follow-up…" : "Save follow-up"}</ActionButton><ActionButton disabled={busy} type="button" onClick={() => { if (window.confirm("Discard these unfinished follow-up entries?")) { clearDraft(key); onCancel(); } }}>Discard unfinished entries</ActionButton><ActionButton disabled={busy} type="button" onClick={onCancel}><RecordIcon type="close" />Close editor</ActionButton></>}  className={styles.form} onBlur={event => { if (event.target.matches("input, textarea, select") && event.relatedTarget?.tagName !== "BUTTON") flush(); }} onSubmit={(event) => {
     event.preventDefault();
     if (!valid) { setError("Enter a title (up to 200 characters), deadline and responsible employee. Description may contain up to 4,000 characters."); return; }
     flush(true);
   }}>
-    <h3>{task ? "Edit follow-up" : "New follow-up"}</h3>
+
     <GuidanceNote className={styles.muted}>Details save automatically after a short pause or when you leave a field. A new follow-up is created once its title, deadline and responsible employee are filled in. A corner notification confirms when your changes are saved.</GuidanceNote>
     <div className={styles.saveFeedback}><AutosaveStatus save={{ message: busy ? "Saving…" : blocked ? "Automatic saving paused. Review the message below before saving again." : !dirty ? "" : !reviewed ? "Check the restored draft before saving." : valid ? "Changes waiting to save…" : "Complete the required fields to save." }} /></div>
     <p className={`${styles.muted} ${styles.draftHint}`}>{dirty && !stored ? "Keep this page open until your changes are saved; tab recovery is unavailable." : "Unfinished entries are also kept in this tab until saved. Closing the tab removes these drafts."}</p>
@@ -110,8 +111,8 @@ function TaskForm({ task, projectId, employees, busy, onSave, onCancel, blocked 
       <label>Responsible employee<SearchableSelect required value={assignee} onChange={(e) => setAssignee(e.target.value)}><option value="">Select an employee</option>{task?.assignee && !employees.some((p) => p.id === task.assignee.employeeId) && <option value={task.assignee.employeeId}>{task.assignee.displayName} (retained assignment)</option>}{employees.map((p) => <option key={p.id} value={p.id}>{employeeName(p)}</option>)}</SearchableSelect></label>
     </div>
     {error && <ErrorState>{error}</ErrorState>}
-    <div data-action-group="section" className={styles.actions}><ActionButton disabled={busy || blocked || !reviewed} type="submit">{busy ? "Saving follow-up…" : "Save follow-up"}</ActionButton><ActionButton disabled={busy} type="button" onClick={onCancel}><RecordIcon type="close" />Close</ActionButton><ActionButton disabled={busy} type="button" onClick={() => { if (window.confirm("Discard these unfinished follow-up entries?")) { clearDraft(key); onCancel(); } }}>Discard unfinished entries</ActionButton></div>
-  </form>;
+
+  </StepEditor>;
 }
 function Queue({ mode, projectId, authFetch, scopeControls }) {
   const [filters, setFilters] = useState({ status: "ALL", due: "", deleted: false, dueFrom: "", dueTo: "", assigneeEmployeeId: "" });

@@ -151,7 +151,7 @@ test("new draft survives closing and reopening without creating a task", async (
   const reads = fetch.mock.calls.length;
   fireEvent.focus(window);
   expect(fetch.mock.calls).toHaveLength(reads);
-  fireEvent.click(screen.getByText("Close"));
+  fireEvent.click(screen.getByText("Close editor"));
   fireEvent.click(screen.getByText("New follow-up"));
   await screen.findByRole("option", { name: "Alex" });
   expect(screen.getByLabelText("Title")).toHaveValue("Keep this unfinished task");
@@ -166,7 +166,7 @@ test("automatically saves valid edits and shows the project saving indicator", a
   fireEvent.change(screen.getByLabelText("Title"), {target:{value:"Automatically saved title"}});
   await waitFor(() => expect(writes()).toHaveLength(1), {timeout:2500});
   expect(JSON.parse(writes()[0][1].body)).toMatchObject({title:"Automatically saved title",expectedRevision:4});
-  await waitFor(() => expect(screen.getByText("Close")).toBeEnabled());
+  await waitFor(() => expect(screen.getByText("Close editor")).toBeEnabled());
   expect(screen.queryByText("Saved", {exact:true})).not.toBeInTheDocument();
   expect(screen.getByLabelText("Title")).toHaveValue("Automatically saved title");
 });
@@ -189,7 +189,7 @@ test("creates once and queues edits made during the save using the returned revi
   expect(writes().map(([,o])=>o.method)).toEqual(["POST","PUT"]);
   expect(writes()[1][0]).toMatch(/follow-ups\/9$/);
   expect(JSON.parse(writes()[1][1].body)).toMatchObject({expectedRevision:5,description:"Typed while saving"});
-  await waitFor(() => expect(screen.getByText("Close")).toBeEnabled());
+  await waitFor(() => expect(screen.getByText("Close editor")).toBeEnabled());
   expect(screen.queryByText("Saved", {exact:true})).not.toBeInTheDocument();
 });
 
@@ -216,7 +216,7 @@ test("leaving a field saves immediately without waiting for the typing pause", a
   expect(writes()).toHaveLength(0);
   fireEvent.blur(screen.getByLabelText("Description (optional)"), {relatedTarget:screen.getByLabelText("Deadline")});
   expect(writes()).toHaveLength(1);
-  await waitFor(() => expect(screen.getByText("Close")).toBeEnabled());
+  await waitFor(() => expect(screen.getByText("Close editor")).toBeEnabled());
   expect(screen.queryByText("Saved", {exact:true})).not.toBeInTheDocument();
 });
 
@@ -233,7 +233,7 @@ test("an earlier save cannot erase recovery of newer incomplete edits", async ()
   fireEvent.change(screen.getByLabelText("Title"), {target:{value:""}});
   fireEvent.change(screen.getByLabelText("Description (optional)"), {target:{value:"Keep later text"}});
   await act(async () => finish(response({...task,title:"Sent title",revision:5})));
-  fireEvent.click(screen.getByText("Close"));
+  fireEvent.click(screen.getByText("Close editor"));
   fireEvent.click(screen.getByText("Edit follow-up"));
   await screen.findByRole("option", {name:"Alex"});
   expect(screen.getByLabelText("Title")).toHaveValue("");
@@ -255,7 +255,7 @@ test("opening an editor focuses its title and scrolls the form into view only on
     expect(scroll).toHaveBeenCalledWith({behavior:"smooth", block:"start"});
     fireEvent.change(screen.getByLabelText("Description (optional)"), {target:{value:"Keep editing here"}});
     fireEvent.click(screen.getByText("Save follow-up"));
-    await waitFor(() => expect(screen.getByText("Close")).toBeEnabled());
+    await waitFor(() => expect(screen.getByText("Close editor")).toBeEnabled());
     expect(scroll).toHaveBeenCalledTimes(1);
   } finally {
     if (previous) HTMLElement.prototype.scrollIntoView = previous;

@@ -9,7 +9,7 @@ import ActionButton from "../../components/ActionButton/ActionButton";
 import DocumentLabel from "../../components/DocumentLabel/DocumentLabel";
 import useArchivedProject from "../../hooks/useArchivedProject";
 import SearchableSelect from "../../components/SearchableSelect/SearchableSelect";
-import ScrollToForm from "../../components/ScrollToForm/ScrollToForm";
+import StepEditor from "../../components/StepEditor/StepEditor";
 import useRecordAutosave from "../../utils/useRecordAutosave";
 import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
 import AutosaveStatus from "../../components/ProjectClassification/AutosaveStatus";
@@ -463,8 +463,8 @@ const Documents = () => {
               <label>Filter by category<SearchableSelect value={categoryFilter} disabled={!!editing || !categories.length} onChange={(e) => { setCategoryFilter(e.target.value); setEditing(null); }}><option value="">All categories</option>{categoryOptions}</SearchableSelect></label>
               {listError && <ActionButton type="button" onClick={() => setListRevision(value => value + 1)} disabled={loading}>Retry loading documents</ActionButton>}
             </FilterPanel>
-            {editing && <ScrollToForm className={styles.metadataEditor} onSubmit={event => event.preventDefault()} onBlur={metadataSave.flush}>
-              <h4>Edit details · {editing.original.documentName}</h4>
+            {editing && <StepEditor title={<>Edit details · {editing.original.documentName}</>} description="Update the document metadata. The file and its version history remain unchanged; Final is a descriptive label, not approval." heading={<h4>Edit details · {editing.original.documentName}</h4>} saveMode="automatic" footer={<><ActionButton className={styles.downloadLink} type="button" disabled={saving} onClick={closeEditor}>Close editor</ActionButton></>} className={styles.metadataEditor} onSubmit={event => event.preventDefault()} onBlur={metadataSave.flush}>
+
               <AutosaveStatus save={metadataSave} />
               <p>Details save automatically. Final is a descriptive label, not approval.</p>
               <div className={styles.metadataControls}>
@@ -473,8 +473,8 @@ const Documents = () => {
                 <label>Document date<input type="date" min="1000-01-01" max="9999-12-31" value={editing.documentDate} disabled={saving} onChange={(e) => editMetadata("documentDate", e.target.value, false)} /></label>
               </div>
               <GuidanceNote className={styles.infoText}>Leave the date empty to clear it. Choose Uncategorized to remove a classification.</GuidanceNote>
-              <ActionButton className={styles.downloadLink} type="button" disabled={saving} onClick={closeEditor}>Done editing</ActionButton>
-            </ScrollToForm>}
+
+            </StepEditor>}
             {historyDocument && <DocumentVersions key={`${selectedProjectId}-${historyDocument.id}`} document={historyDocument} authFetch={authFetch} categories={categories} canEdit={canUploadDocuments} canDelete={canDeleteDocuments} onDownload={handleDownload} downloading={downloading} revision={listRevision} onChanged={() => { setListRevision((value) => value + 1); }} onClose={() => setHistoryDocument(null)} validateFile={validateDocumentFile} />}
 
             {loading && !listLoaded && (

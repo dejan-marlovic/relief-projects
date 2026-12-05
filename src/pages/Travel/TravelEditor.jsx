@@ -3,7 +3,7 @@ import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import SearchableSelect from "../../components/SearchableSelect/SearchableSelect";
-import ScrollToForm from "../../components/ScrollToForm/ScrollToForm";
+import StepEditor from "../../components/StepEditor/StepEditor";
 import React, { useRef, useState } from "react";
 import TravelActionIcon, { approvalStyle } from "./TravelActionIcon";
 import { BASE_URL } from "../../config/api";
@@ -27,8 +27,8 @@ export default function TravelEditor({ form, setForm, projectId, authFetch, refr
   const update = (key, value) => setForm(f => ({ ...f, draft: { ...f.draft, [key]: value } }));
   const reasonRequired = ["return", "withdraw-approval", "cancel", "delete", "restore", "actions-remove", "evidence-remove"].includes(action) || (action === "edit" && !!record.currentSubmission);
   const text = (key, name, required = true) => <label>{name}<textarea rows={3} required={required} value={draft[key] || ""} onChange={e => update(key, e.target.value)} /></label>;
-  return <ScrollToForm autosave={["create", "edit"].includes(action) ? { value: JSON.stringify(draft), saved: form.savedDraft, blocked: busy || blocked || form.reviewRequired, busy, paused: form.reviewRequired } : undefined} scrollKey={action} className={styles.panel} aria-label={titles[action]} onSubmit={e => { e.preventDefault(); if (busy || blocked || form.reviewRequired) return; setError(""); try { onSave(travelPayload(form)); } catch (err) { setError(err.message); } }}>
-    <h3>{titles[action]}</h3><fieldset disabled={busy}>
+  return <StepEditor title={titles[action]} description="Record the trip plan or the selected travel decision. Saving trip details does not submit or approve travel." heading={<h3>{titles[action]}</h3>} footer={<><fieldset disabled={busy}>{!["create", "edit"].includes(action) && <ActionButton type="submit" className={approvalStyle(action, styles)} disabled={busy || blocked || form.reviewRequired}><TravelActionIcon action={action} />Save {titles[action].toLowerCase()}</ActionButton>}<ActionButton type="button" onClick={close}><RecordIcon type="close" />Close editor</ActionButton></fieldset></>} autosave={["create", "edit"].includes(action) ? { value: JSON.stringify(draft), saved: form.savedDraft, blocked: busy || blocked || form.reviewRequired, busy, paused: form.reviewRequired } : undefined} scrollKey={action} className={styles.panel} aria-label={titles[action]} onSubmit={e => { e.preventDefault(); if (busy || blocked || form.reviewRequired) return; setError(""); try { onSave(travelPayload(form)); } catch (err) { setError(err.message); } }}>
+    <fieldset disabled={busy}>
       {reasonRequired && text("reason", "Reason")}
       {editing && <><ReadState state={employees} /><label>Traveller<SearchableSelect required value={draft.travellerEmployeeId} onChange={e => update("travellerEmployeeId", e.target.value)}><option value="">Select an employee</option>{record?.traveller && !people.some(p => p.id === record.travellerEmployeeId) && <option value={record.travellerEmployeeId}>{record.traveller.displayName} (retained traveller)</option>}{people.map(p => <option key={p.id} value={p.id}>{employeeName(p)}</option>)}</SearchableSelect></label>
         {text("purpose", "Purpose")}<label>Destination<input required value={draft.destination} onChange={e => update("destination", e.target.value)} /></label>
@@ -47,7 +47,7 @@ export default function TravelEditor({ form, setForm, projectId, authFetch, refr
 
       {error && <ErrorState>{error}</ErrorState>}{form.error && <ErrorState>{form.error}</ErrorState>}
       {form.reviewRequired && <ErrorState as="div" ><p>Draft retained. Review the refreshed request, decision basis, links and history before retrying. A failed response may follow a successful save.{action === "create" ? " Check the list before creating again to avoid duplicates." : ""}</p><ActionButton type="button" disabled={blocked} onClick={onReview}>I reviewed the refreshed state; enable retry</ActionButton></ErrorState>}
-      <div data-action-group="section" className={styles.actions}>{!["create", "edit"].includes(action) && <ActionButton type="submit" className={approvalStyle(action, styles)} disabled={busy || blocked || form.reviewRequired}><TravelActionIcon action={action} />Save {titles[action].toLowerCase()}</ActionButton>}<ActionButton type="button" onClick={close}><RecordIcon type="close" />Close editor</ActionButton></div>
+
     </fieldset>
-  </ScrollToForm>;
+  </StepEditor>;
 }

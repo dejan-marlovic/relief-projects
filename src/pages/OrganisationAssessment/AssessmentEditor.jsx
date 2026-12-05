@@ -1,7 +1,7 @@
 import { ErrorState } from "../../components/ReadState/ReadState";
 import ActionButton from "../../components/ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
-import ScrollToForm from "../../components/ScrollToForm/ScrollToForm";
+import StepEditor from "../../components/StepEditor/StepEditor";
 import React, { useState } from "react";
 import { EvidencePicker } from "../Management/ManagementViews";
 import { assessmentPayload, commands, fields } from "./assessmentApi";
@@ -18,8 +18,8 @@ export default function AssessmentEditor({ form, setForm, projectId, authFetch, 
   const update = (key, value) => setForm(f => ({ ...f, draft: { ...f.draft, [key]: value } }));
   const textarea = (key, title, required = false) => <label>{title}<textarea rows={3} required={required} value={draft[key] || ""} onChange={e => update(key, e.target.value)} /></label>;
   // First autosave changes the action, not the user's editing session.
-  return <ScrollToForm scrollKey={["create", "edit"].includes(action) ? "assessment-draft" : action} className={styles.panel} aria-label={commands[action][0]} onSubmit={e => { e.preventDefault(); if (busy || blocked || form.reviewRequired) return; try { setError(""); onSave(assessmentPayload(action, draft, record)); } catch (failure) { setError(failure.message); } }}>
-    <h3>{commands[action][0]}</h3>
+  return <StepEditor title={commands[action][0]} description="Assess this organisation for its role in the selected project. A saved draft is separate from an independent review." heading={<h3>{commands[action][0]}</h3>} saveMode={["create", "edit"].includes(action) ? "automatic" : "manual"} footer={<><fieldset disabled={busy}><ActionButton type="submit" className={approvalStyle(action, styles)} disabled={busy || blocked || form.reviewRequired}><TravelActionIcon action={action} />{["create", "edit"].includes(action) ? "Save draft now" : commands[action][0]}</ActionButton><ActionButton type="button" onClick={() => { if (window.confirm("Discard the unfinished entries in this tab? Any draft already saved to the project will remain.")) onDiscard(); }}>Discard unfinished entries</ActionButton><ActionButton type="button" onClick={onCancel}><RecordIcon type="close" />Close editor</ActionButton></fieldset></>} scrollKey={["create", "edit"].includes(action) ? "assessment-draft" : action} className={styles.panel} aria-label={commands[action][0]} onSubmit={e => { e.preventDefault(); if (busy || blocked || form.reviewRequired) return; try { setError(""); onSave(assessmentPayload(action, draft, record)); } catch (failure) { setError(failure.message); } }}>
+
     {(busy || !(["create", "edit"].includes(action) && form.savedDraft === JSON.stringify(draft) && action === "edit")) && <p role="status">{busy ? "Saving…" : localSaved ? "Unfinished work saved in this browser tab." : "Changes are not yet saved. Keep this page open."}</p>}
     <p>{["create", "edit"].includes(action) ? "Assessment text saves automatically after a short pause. Saving a draft does not submit it for review." : "Your unfinished entries are kept in this tab. Use the action button below to record the change; nothing is submitted automatically."} Tab drafts are not shared with other devices and are lost when this tab is closed.</p>
     <fieldset disabled={busy}>
@@ -33,7 +33,7 @@ export default function AssessmentEditor({ form, setForm, projectId, authFetch, 
       {draftValidation && <ErrorState>Automatic saving is waiting: {draftValidation}</ErrorState>}
       {error && <ErrorState>{error}</ErrorState>}{form.error && <ErrorState>{form.error}</ErrorState>}
       {form.reviewRequired && <ErrorState as="div" ><p>Your draft is retained. Review the refreshed assessment, evidence and history before retrying. The earlier request may have succeeded; do not repeat it if the intended result is already recorded.</p><ActionButton type="button" disabled={reviewBlocked} onClick={onReview}>I reviewed the refreshed state; enable retry</ActionButton></ErrorState>}
-      <div data-action-group="section" className={styles.actions}><ActionButton type="submit" className={approvalStyle(action, styles)} disabled={busy || blocked || form.reviewRequired}><TravelActionIcon action={action} />{["create", "edit"].includes(action) ? "Save draft now" : commands[action][0]}</ActionButton><ActionButton type="button" onClick={onCancel}><RecordIcon type="close" />Close</ActionButton><ActionButton type="button" onClick={() => { if (window.confirm("Discard the unfinished entries in this tab? Any draft already saved to the project will remain.")) onDiscard(); }}>Discard unfinished entries</ActionButton></div>
+
     </fieldset>
-  </ScrollToForm>;
+  </StepEditor>;
 }

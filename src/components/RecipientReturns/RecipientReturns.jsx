@@ -11,7 +11,7 @@ import DocumentLabel from "../DocumentLabel/DocumentLabel";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
 import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
 import SearchableSelect from "../SearchableSelect/SearchableSelect";
-import ScrollToForm from "../ScrollToForm/ScrollToForm";
+import StepEditor from "../StepEditor/StepEditor";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -158,8 +158,8 @@ export function RecipientReturnsPanel({ payment, refreshKey, editingLocked, onCh
     {pending && <ErrorState as="div" ><p>A return command needs confirmation. Retry sends the identical request ID and body; do not enter the movement again.</p><ActionButton disabled={busy} onClick={() => send(pending)}>Retry same return request</ActionButton></ErrorState>}
     {data && <><RecipientReturnSummary summary={data.summary} /><p>Original amount not yet recorded as returned: <strong>{paymentMoney(data.remainingReturnable)} {paymentCurrency(payment.currency)}</strong>. This is a recording limit, not available spending.</p>{summaryIssues(data.eligibility).filter(issue => issue.code !== "SELECT_RETURN").map(issue => <AttentionNotice key={issue.code}>{issue.message}</AttentionNotice>)}</>}
     {can("create") && !form && !pending && <ActionButton onClick={() => open("create")}>Record money returned by recipient</ActionButton>}
-    {form && !pending && <ScrollToForm scrollKey={form.kind} className={styles.form} onSubmit={submit}>
-      <h4>{{ create: "Record money returned by recipient", correct: "Correct erroneous return", void: "Void erroneous return", add: "Add exact return evidence", remove: "Remove return evidence" }[kind]}</h4>
+    {form && !pending && <StepEditor title={<>{{ create: "Record money returned by recipient", correct: "Correct erroneous return", void: "Void erroneous return", add: "Add exact return evidence", remove: "Remove return evidence" }[kind]}</>} description="Record money returned by the recipient or correct the retained record. Review the source payment and amount before confirming." heading={<h4>{{ create: "Record money returned by recipient", correct: "Correct erroneous return", void: "Void erroneous return", add: "Add exact return evidence", remove: "Remove return evidence" }[kind]}</h4>} footer={<><fieldset disabled={busy || editingLocked}><ActionButton disabled={reviewRequired || !can(kind, currentRow) || (kind === "add" && !!documentError)} type="submit">Confirm return action</ActionButton></fieldset><ActionButton type="button" disabled={busy} onClick={() => setForm(null)}>Close editor</ActionButton></>} scrollKey={form.kind} className={styles.form} onSubmit={submit}>
+
       <fieldset disabled={busy || editingLocked}>
         {financial && <><p>Captured payment currency: {paymentCurrency(payment.currency)}. No conversion is performed.</p><div className={styles.grid}><label>Amount returned<input required inputMode="decimal" value={form.amount} onChange={e => change("amount", e.target.value)} /></label><label>Date returned<input required type="date" min={payment.paidDate || "1000-01-01"} max={stockholmToday()} value={form.returnedDate} onChange={e => change("returnedDate", e.target.value)} /></label></div><label>Reference (optional)<input maxLength={150} value={form.externalReference} onChange={e => change("externalReference", e.target.value)} /></label><label>Note (optional)<textarea maxLength={1000} value={form.note} onChange={e => change("note", e.target.value)} /></label></>}
         {kind !== "add" && <label>{financial ? "Reason for actual return" : "Reason for correction of records"}<textarea required maxLength={1000} value={form.reason} onChange={e => change("reason", e.target.value)} /></label>}
@@ -167,12 +167,12 @@ export function RecipientReturnsPanel({ payment, refreshKey, editingLocked, onCh
         {kind === "void" && <p>Only invalidate an entry that was wrong. Do not void genuine returned money to unlock a payment correction.</p>}
         {kind === "remove" && <p>Remove the association to {form.document.documentName || `document #${form.document.documentId} · Name unavailable`}? The file and audit history remain.</p>}
         {evidence && <>{documentError && <ErrorState>{documentError}</ErrorState>}<label>{kind === "add" ? "Exact document version" : "Evidence versions (optional)"}<SearchableSelect documentOptions required={kind === "add"} multiple={kind !== "add"} value={kind === "add" ? form.documentId : form.documentIds} onChange={e => kind === "add" ? change("documentId", e.target.value) : change("documentIds", Array.from(e.target.selectedOptions, option => option.value))}>{kind === "add" && <option value="">Select a version</option>}{documents.filter(doc => kind !== "add" || !form.row.documents?.some(link => link.documentId === doc.id)).map(doc => <option key={doc.id} value={doc.id}>{doc.documentName || "Name unavailable"} · #{doc.id} · v{doc.versionNumber} · {doc.status || "Unknown status"} · {doc.isCurrent ? "Current" : "Historical"}</option>)}</SearchableSelect></label><GuidanceNote className={styles.hint}>Optional evidence links retain exact versions; they do not certify bank movement, signatures or completeness. Upload files through Documents separately.</GuidanceNote></>}
-        <ActionButton disabled={reviewRequired || !can(kind, currentRow) || (kind === "add" && !!documentError)} type="submit">Confirm return action</ActionButton>
+
       </fieldset>
       {reviewRequired && <AttentionNotice>Review refreshed entries before preparing another command. No retry has been sent.</AttentionNotice>}
       {data && (reviewRequired || form.expectedReturnsRevision !== data.returnsRevision || form.expectedSourceRevision !== data.sourceRevision) && <ActionButton type="button" disabled={busy || loading || !!loadError} onClick={() => { setForm(current => ({ ...current, expectedReturnsRevision: data.returnsRevision, expectedSourceRevision: data.sourceRevision })); setReviewRequired(false); }}>Use refreshed revisions after review (keep input)</ActionButton>}
-      <span data-action-group="section"><ActionButton type="button" disabled={busy} onClick={() => setForm(null)}>Cancel return action</ActionButton></span>
-    </ScrollToForm>}
+
+    </StepEditor>}
     {related && <aside ref={relatedRef} style={{ scrollMarginTop: 16 }}><h4>Related return detail</h4>{entry(related, true)}<span data-action-group="section"><ActionButton onClick={() => setRelated(null)}><RecordIcon type="close" />Close related return</ActionButton></span></aside>}
     {!initialLoading && data?.content.length === 0 && <EmptyState>No returns on this page.</EmptyState>}
     {data?.content.map(row => entry(row))}

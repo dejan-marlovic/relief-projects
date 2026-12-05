@@ -5,7 +5,7 @@ import ActionButton from "../ActionButton/ActionButton";
 import { budgetOptionLabel } from "../../utils/budgetDisplay";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
 import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
-import ScrollToForm from "../ScrollToForm/ScrollToForm";
+import StepEditor from "../StepEditor/StepEditor";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { BASE_URL } from "../../config/api";
@@ -75,14 +75,14 @@ export default function BudgetExecution({ familyId, budgetId, budgets = [], disa
       <details><summary>Shared cost ceilings</summary><CapacityBasis rows={data.buckets} /></details>
       {data.eligibility.mayManageActivation && <ActionButton disabled={disabled || busy || loading || !data.eligibility.canRequestActivation} onClick={getPreview}>{preview ? "Request fresh activation preview" : "Preview activation of this budget"}</ActionButton>}
     </>}
-    {preview && <ScrollToForm className={styles.form} onSubmit={confirm}>
-      <h4>Activation preview · {budgetReference(budgetId)}</h4><p>This observation is not a reservation. Saving revalidates all obligations.</p>
+    {preview && <StepEditor title={<>Activation preview · {budgetReference(budgetId)}</>} description="Review the current capacity and obligations before confirming budget activation. The preview does not reserve capacity." heading={<h4>Activation preview · {budgetReference(budgetId)}</h4>} footer={<><ActionButton disabled={disabled || busy || loading || !data || blocked || stale || !preview.eligibility.canActivate}>Confirm activation / reaffirmation</ActionButton><ActionButton type="button" disabled={busy} onClick={() => { setPreview(null); setReason(""); setBlocked(false); }}>Close editor</ActionButton></>} className={styles.form} onSubmit={confirm}>
+      <p>This observation is not a reservation. Saving revalidates all obligations.</p>
       <p>Budget limit: {exactAmount(preview.limit)} · Planned costs: {exactAmount(preview.plannedCosts)} · Governing donor decision #{preview.donorDecisionId ?? "unavailable"} · {preview.donorName || "Name unavailable"}</p>
       {preview.blockingIssues.map((issue, i) => <ErrorState  key={i}>{issue.message}</ErrorState>)}
       <CapacityBasis rows={preview.basis} />
       {(stale || blocked) && <ErrorState>This preview cannot be submitted. Review refreshed state/history and request a fresh preview.</ErrorState>}
       <label>Activation reason<textarea required maxLength={1000} value={reason} disabled={busy} onChange={e => setReason(e.target.value)} /></label>
-      <div data-action-group="section" className={styles.actions}><ActionButton disabled={disabled || busy || loading || !data || blocked || stale || !preview.eligibility.canActivate}>Confirm activation / reaffirmation</ActionButton><ActionButton type="button" disabled={busy} onClick={() => { setPreview(null); setReason(""); setBlocked(false); }}>Cancel activation</ActionButton></div>
-    </ScrollToForm>}
+
+    </StepEditor>}
   </section>;
 }

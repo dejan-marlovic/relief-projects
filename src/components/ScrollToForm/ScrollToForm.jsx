@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from "react";
 import { revealEditor } from "../../hooks/useScrollToEditor";
 
 // For action-opened editors, not permanently visible forms or filters.
-export default function ScrollToForm({ scrollKey, children, autosave, ...props }) {
+export default function ScrollToForm({ scrollKey, children, autosave, header, ...props }) {
   const ref = useRef(null);
   useOpenEditor(ref, true, props["aria-label"]);
   const baseline = useRef({ key: scrollKey, value: autosave?.value });
@@ -29,5 +29,5 @@ export default function ScrollToForm({ scrollKey, children, autosave, ...props }
     previousScrollKey.current = { initialized: true, key: scrollKey };
     return cancel;
   }, [scrollKey]);
-  return <form ref={ref} tabIndex={-1} {...props}>{autosave && (autosave.busy || autosave.paused || dirty || !autosave.saved) && <p role="status">{autosave.busy ? "Saving changes…" : autosave.paused ? "Automatic saving paused. Review the message below." : dirty ? "Valid details save automatically after a short pause. Complete any required fields. Keep this page open until saved." : "Changes save automatically after a short pause. Saving does not submit or approve this record."}</p>}{children}</form>;
+  return <form ref={ref} tabIndex={-1} {...props}>{header}{autosave && (autosave.busy || autosave.paused || dirty || !autosave.saved) && <p role="status">{autosave.busy ? "Saving changes…" : autosave.paused ? "Automatic saving paused. Review the message below." : dirty ? "Valid details save automatically after a short pause. Complete any required fields. Keep this page open until saved." : "Changes save automatically after a short pause. Saving does not submit or approve this record."}</p>}{children}</form>;
 }

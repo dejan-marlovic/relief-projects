@@ -5,7 +5,7 @@ import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import DocumentLabel from "../DocumentLabel/DocumentLabel";
 import SearchableSelect from "../SearchableSelect/SearchableSelect";
 import { HistoryTimeline, HistoryEntry } from "../ActivityHistory/ActivityHistory";
-import ScrollToForm from "../ScrollToForm/ScrollToForm";
+import StepEditor from "../StepEditor/StepEditor";
 import { FiUploadCloud } from "react-icons/fi";
 import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
 import { useUnsavedChange, useUnsavedChanges } from "../../context/UnsavedChangesContext";
@@ -124,8 +124,8 @@ export default function DocumentVersions({ document, authFetch, categories, canE
         {canDelete && typeof version.isDeleted === "boolean" && <ActionButton type="button" className={styles.downloadLink} disabled={busy} onClick={() => changeDeletion(version)}>{version.isDeleted ? "Restore" : "Delete"} version {version.versionNumber}</ActionButton>}
       </div>
     </HistoryEntry>)}</HistoryTimeline>}
-    {replacement && <ScrollToForm onSubmit={replace} className={styles.metadataEditor}>
-      <h4>Replace {replacement.name}</h4>
+    {replacement && <StepEditor title={<>Replace {replacement.name}</>} description="Upload a replacement as a new document version. The earlier version remains in the retained history." heading={<h4>Replace {replacement.name}</h4>} footer={<><ActionButton type="submit" className={styles.downloadLink} disabled={busy}>{busy ? "Uploading…" : "Save replacement"}</ActionButton><ActionButton type="button" className={styles.downloadLink} disabled={busy} onClick={() => setReplacement(null)}>Close editor</ActionButton></>} onSubmit={replace} className={styles.metadataEditor}>
+
       <GuidanceNote className={styles.infoText}>This creates a new version. Category is inherited unless changed; document date starts empty and status starts as Draft.</GuidanceNote>
       <div className={styles.metadataControls}>
         <label>Replacement category<SearchableSelect disabled={busy} value={replacement.category} onChange={(e) => setReplacement({ ...replacement, category: e.target.value })}><option value="">Inherit current category</option>{categories.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</SearchableSelect></label>
@@ -144,7 +144,7 @@ export default function DocumentVersions({ document, authFetch, categories, canE
       </UploadDropzone>
       <input ref={replacementInput} className={styles.hiddenFileInput} type="file" aria-label="Replacement file" disabled={busy}
         onChange={event => { chooseReplacement(event.target.files); event.target.value = ""; }} />
-      <div data-action-group="section" className={styles.docActions}><ActionButton type="submit" className={styles.downloadLink} disabled={busy}>{busy ? "Uploading…" : "Save replacement"}</ActionButton><ActionButton type="button" className={styles.downloadLink} disabled={busy} onClick={() => setReplacement(null)}>Cancel replacement</ActionButton></div>
-    </ScrollToForm>}
+
+    </StepEditor>}
   </section>;
 }

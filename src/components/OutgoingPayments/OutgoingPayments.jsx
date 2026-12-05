@@ -11,7 +11,7 @@ import DocumentLabel from "../DocumentLabel/DocumentLabel";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
 import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
 import SearchableSelect from "../SearchableSelect/SearchableSelect";
-import ScrollToForm from "../ScrollToForm/ScrollToForm";
+import StepEditor from "../StepEditor/StepEditor";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import RecipientReturns from "../RecipientReturns/RecipientReturns";
 import RecipientReturnSummary from "../RecipientReturns/RecipientReturnSummary";
@@ -185,8 +185,8 @@ export function PaymentsPanel({ paymentOrderId, refreshKey, editingLocked, onCha
       {editingLocked && <AttentionNotice>Finish editing the payment order before changing payments.</AttentionNotice>}
       {binding && <p className={styles.hint}>Currency interpretation adopted: {binding.capturedName} (#{binding.currencyId}), recipient commitments {paymentMoney(binding.recipientCommitment)}; order commitments {paymentMoney(binding.orderCommitment)}, by {actor(binding.confirmedBy)} on {stamp(binding.confirmedAt)}. This is not historical verification.{binding.labelChanged && ` Current label: ${binding.currentName}.`}</p>}
     </>}
-    {form && !pending && <ScrollToForm scrollKey={form.kind} className={styles.form} onSubmit={submit}>
-      <h4>{{ create: "Record outgoing payment", correct: `Correct payment #${form.payment?.id} · ${form.payment?.organization?.name || "Name unavailable"}`, void: `Void payment #${form.payment?.id} · ${form.payment?.organization?.name || "Name unavailable"}`, add: `Add evidence to payment #${form.payment?.id} · ${form.payment?.organization?.name || "Name unavailable"}`, remove: `Remove evidence from payment #${form.payment?.id} · ${form.payment?.organization?.name || "Name unavailable"}` }[form.kind]}</h4>
+    {form && !pending && <StepEditor title={<>{{ create: "Record outgoing payment", correct: `Correct payment #${form.payment?.id} · ${form.payment?.organization?.name || "Name unavailable"}`, void: `Void payment #${form.payment?.id} · ${form.payment?.organization?.name || "Name unavailable"}`, add: `Add evidence to payment #${form.payment?.id} · ${form.payment?.organization?.name || "Name unavailable"}`, remove: `Remove evidence from payment #${form.payment?.id} · ${form.payment?.organization?.name || "Name unavailable"}` }[form.kind]}</>} description="Record an outgoing payment or correct its recorded details and evidence. This does not replace payment-order approval." heading={<h4>{{ create: "Record outgoing payment", correct: `Correct payment #${form.payment?.id} · ${form.payment?.organization?.name || "Name unavailable"}`, void: `Void payment #${form.payment?.id} · ${form.payment?.organization?.name || "Name unavailable"}`, add: `Add evidence to payment #${form.payment?.id} · ${form.payment?.organization?.name || "Name unavailable"}`, remove: `Remove evidence from payment #${form.payment?.id} · ${form.payment?.organization?.name || "Name unavailable"}` }[form.kind]}</h4>} footer={<><fieldset disabled={busy || !can(form.kind, data?.content.find(row => row.id === form.payment?.id))}><ActionButton type="submit">{busy ? "Saving…" : "Confirm"}</ActionButton></fieldset><ActionButton type="button" disabled={busy || loading} onClick={refresh}>Reload for review (keep input)</ActionButton><ActionButton type="button" disabled={busy} onClick={() => { setForm(null); setError(""); }}>Close editor</ActionButton></>} scrollKey={form.kind} className={styles.form} onSubmit={submit}>
+
       <fieldset disabled={busy || !can(form.kind, data?.content.find(row => row.id === form.payment?.id))}>
         {financialForm && <>
           <p>Recipient: <strong>{form.recipient?.organizationName || "Unavailable"} (#{form.recipient?.id})</strong></p>
@@ -208,11 +208,11 @@ export function PaymentsPanel({ paymentOrderId, refreshKey, editingLocked, onCha
           </SearchableSelect></label>
           <GuidanceNote className={styles.hint}>Links retain the exact selected version. Upload new files in Documents. Draft/Final does not mean evidence has been verified.</GuidanceNote>
         </>}
-        <ActionButton type="submit">{busy ? "Saving…" : "Confirm"}</ActionButton>
+
       </fieldset>
-      <div data-action-group="section" className={styles.actions}><ActionButton type="button" disabled={busy} onClick={() => { setForm(null); setError(""); }}>Cancel</ActionButton><ActionButton type="button" disabled={busy || loading} onClick={refresh}>Reload for review (keep input)</ActionButton></div>
-      {form.payment && data && !data.content.some(row => row.id === form.payment.id && row.revision === form.payment.revision) && <p role="status">This draft keeps the original revision. Cancel and reopen the action after reviewing current payments to use a new revision.</p>}
-    </ScrollToForm>}
+
+      {form.payment && data && !data.content.some(row => row.id === form.payment.id && row.revision === form.payment.revision) && <p role="status">This draft keeps the original revision. Close the editor and reopen the action after reviewing current payments to use a new revision.</p>}
+    </StepEditor>}
     {!initialLoading && data?.content.length === 0 && <EmptyState>No payments on this page.</EmptyState>}
     {data?.content.map(payment => <RecordCard as="article" type="payment" label={<> Payment </>}  key={payment.id} className={`${styles.entry} ${payment.status === "VOIDED" ? styles.voided : ""}`} aria-label={`Payment ${payment.id}`}>
       <h4>Payment #{payment.id} · {payment.organization?.name || "Name unavailable"} · {payment.status === "VOIDED" ? "Voided" : "Recorded"}</h4>

@@ -148,7 +148,7 @@ test("autosaves valid edits and uses the returned revision for the next save", a
   await waitFor(() => expect(writes()).toHaveLength(2), { timeout: 2500 });
   expect(JSON.parse(writes()[1][1].body).expectedRevision).toBe(5);
   expect(scroll).toHaveBeenCalledTimes(1);
-  expect(scroll).toHaveBeenCalledWith({ behavior: "smooth", block: "start" });
+  expect(scroll).toHaveBeenCalledWith({ behavior: "auto", block: "start" });
   Element.prototype.scrollIntoView = originalScroll;
 });
 

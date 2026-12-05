@@ -5,7 +5,7 @@ import ActionButton from "../ActionButton/ActionButton";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
 import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
 import SearchableSelect from "../SearchableSelect/SearchableSelect";
-import ScrollToForm from "../ScrollToForm/ScrollToForm";
+import StepEditor from "../StepEditor/StepEditor";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { BASE_URL } from "../../config/api";
@@ -84,15 +84,15 @@ export function AssignmentPanel({ transactionId, originBudgetId, disabled = fals
         {!form && <div data-action-group="section" className={styles.actions}>{(row.eligibility.canIncrease || row.eligibility.canReduce) && <ActionButton disabled={disabled || busy || loading} onClick={() => open(row)}>Change amount #{row.id} · {row.targetCostDescription || "Name unavailable"}</ActionButton>}{row.eligibility.canRelease && <ActionButton disabled={disabled || busy || loading} onClick={() => open(row, true)}>Release assignment #{row.id} · {row.targetCostDescription || "Name unavailable"}</ActionButton>}</div>}
       </article>)}
     </>}
-    {form && <ScrollToForm className={styles.form} onSubmit={submit}><h4>{form.id ? `Change assignment #${form.id} · ${assignment?.targetCostDescription || "Name unavailable"}` : "Assign unused approved funding"}</h4><fieldset disabled={busy || disabled}>
+    {form && <StepEditor title={<>{form.id ? `Change assignment #${form.id} · ${assignment?.targetCostDescription || "Name unavailable"}` : "Assign unused approved funding"}</>} description="Assign unused approved funding to a revised cost row. This changes funding allocation, not cash receipts or payments." heading={<h4>{form.id ? `Change assignment #${form.id} · ${assignment?.targetCostDescription || "Name unavailable"}` : "Assign unused approved funding"}</h4>} footer={<><fieldset disabled={busy || disabled}><ActionButton disabled={busy || blocked || stale || loading || !data}>Save assignment</ActionButton><ActionButton type="button" onClick={() => { setForm(null); setBlocked(false); setError(""); }}>Close editor</ActionButton></fieldset></>} className={styles.form} onSubmit={submit}><fieldset disabled={busy || disabled}>
       {!form.id ? <label>Revised cost row<SearchableSelect required value={form.targetCostDetailId} onChange={e => change("targetCostDetailId", e.target.value)}><option value="">Select revised cost</option>{(data?.targets || []).filter(row => row.canAssign).map(row => <option key={row.targetCostDetailId} value={row.targetCostDetailId}>Budget #{row.targetBudgetId} · {row.targetBudgetName || "Name unavailable"} · Cost detail #{row.targetCostDetailId} · {row.targetCostDescription || "Name unavailable"} · Additional maximum {exactAmount(row.maximumAdditionalAmount)}</option>)}</SearchableSelect></label> : <p>Target cost #{form.targetCostDetailId} · {target?.targetCostDescription || assignment?.targetCostDescription || "Name unavailable"} is fixed. Reduce and separately assign elsewhere if permitted; no capacity is reserved between commands.</p>}
       {target && <p>Additional maximum: {exactAmount(target.maximumAdditionalAmount)} — limited by unused award funding, the concrete row and the shared family ceiling.</p>}
       <label>Assignment amount<input required type="text" inputMode="decimal" value={form.amount} onChange={e => change("amount", e.target.value)} /></label>
       <label>Assignment reason<textarea required maxLength={1000} value={form.reason} onChange={e => change("reason", e.target.value)} /></label>
       <label><input type="checkbox" required checked={form.acknowledged} onChange={e => change("acknowledged", e.target.checked)} /> I understand this uses unused approved funding, not cash, and cannot release original approved allocations. Zero releases only this managed assignment subject to commitment coverage.</label>
-      {(blocked || stale) && <><ErrorState>Review refreshed assignments and transaction history. If creation already succeeded, cancel this draft and use the existing assignment's amount control.</ErrorState><ActionButton type="button" disabled={loading || !data || Boolean(form.id && !assignment)} onClick={() => { setForm(old => ({ ...old, expectedFamilyRevision: data.familyRevision, expectedExecutionRevision: data.executionRevision, expectedAssignmentRevision: assignment?.revision })); setBlocked(false); setError(""); }}>I reviewed state and history; use current revisions</ActionButton></>}
-      <div data-action-group="section" className={styles.actions}><ActionButton disabled={busy || blocked || stale || loading || !data}>Save assignment</ActionButton><ActionButton type="button" onClick={() => { setForm(null); setBlocked(false); setError(""); }}>Cancel assignment</ActionButton></div>
-    </fieldset></ScrollToForm>}
+      {(blocked || stale) && <><ErrorState>Review refreshed assignments and transaction history. If creation already succeeded, close this editor and use the existing assignment's amount control.</ErrorState><ActionButton type="button" disabled={loading || !data || Boolean(form.id && !assignment)} onClick={() => { setForm(old => ({ ...old, expectedFamilyRevision: data.familyRevision, expectedExecutionRevision: data.executionRevision, expectedAssignmentRevision: assignment?.revision })); setBlocked(false); setError(""); }}>I reviewed state and history; use current revisions</ActionButton></>}
+
+    </fieldset></StepEditor>}
   </div>;
 }
 

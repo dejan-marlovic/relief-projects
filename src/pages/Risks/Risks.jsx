@@ -10,7 +10,7 @@ import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
 import SearchableSelect from "../../components/SearchableSelect/SearchableSelect";
 import { HistoryPagination, HistoryTimeline, SnapshotHistoryEntry } from "../../components/ActivityHistory/ActivityHistory";
-import ScrollToForm from "../../components/ScrollToForm/ScrollToForm";
+import StepEditor from "../../components/StepEditor/StepEditor";
 import { WorkflowIntro, WorkflowStep, HistoryIntro } from "../../components/Workflow/Workflow";
 import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -80,7 +80,7 @@ function Editor({ editor, employees, busy, blocked, onDraft, onSave, onCancel, l
   const { risk, action, draft } = editor;
   const [error, setError] = useState("");
   const editing = action === "save";
-  return <ScrollToForm className={styles.panel} aria-label="Risk editor" onSubmit={event => {
+  return <StepEditor saveMode={editing ? "automatic" : "manual"} title="Risk editor" description="Record the risk assessment, mitigation or selected risk decision. Review dates alone do not prove a review occurred." heading={<h3>{editing ? risk ? "Edit risk" : "New risk" : `${action[0].toUpperCase() + action.slice(1)} risk: ${risk.title}`}</h3>} footer={<><fieldset disabled={busy}><ActionButton type="submit" disabled={blocked}>{editing ? "Save risk" : "Confirm " + action}</ActionButton><ActionButton type="button" onClick={onDiscard}>Discard unfinished entries</ActionButton><ActionButton type="button" onClick={onCancel}><RecordIcon type="close" />Close editor</ActionButton></fieldset></>} className={styles.panel} aria-label="Risk editor" onSubmit={event => {
     event.preventDefault(); setError("");
     if (editing) {
       if (!draft.title.trim() || [...draft.title.trim()].length > 200 || [...draft.description.trim()].length > 4000 || [...draft.mitigationPlan.trim()].length > 4000 || !draft.ownerEmployeeId || !/^[1-9][0-9]{3}-[0-9]{2}-[0-9]{2}$/.test(draft.reviewDate)) {
@@ -92,7 +92,7 @@ function Editor({ editor, employees, busy, blocked, onDraft, onSave, onCancel, l
       onSave(["close", "reopen"].includes(action) ? { reason: draft.reason.trim() } : {});
     }
   }}>
-    <h3>{editing ? risk ? "Edit risk" : "New risk" : `${action[0].toUpperCase() + action.slice(1)} risk: ${risk.title}`}</h3>
+
     {(busy || !(editing && editor.savedDraft === JSON.stringify(draft) && risk)) && <p role="status">{busy ? "Saving…" : localSaved ? "Unfinished work saved in this browser tab." : "Changes are not yet saved. Keep this page open."}</p>}
     <p>{editing ? "Valid risk details save automatically after a short pause. A title, owner and review date are required. Saving does not close the risk." : "Use the confirmation button to record this action; it is never automatic."} Unfinished entries are kept only in this tab, not on other devices, and are lost when the tab closes.</p>
     {editing && !riskPayload(draft) && <p>Automatic saving is waiting for a valid title, owner and review date, with description and mitigation no longer than 4,000 characters each.</p>}
@@ -112,9 +112,9 @@ function Editor({ editor, employees, busy, blocked, onDraft, onSave, onCancel, l
         <label>Mitigation plan (optional)<textarea rows={4} value={draft.mitigationPlan} onChange={e => onDraft("mitigationPlan", e.target.value)} /></label>
       </> : ["close", "reopen"].includes(action) ? <label>Reason<textarea required rows={3} value={draft.reason || ""} onChange={e => onDraft("reason", e.target.value)} /></label> : <p>{action === "delete" ? "Delete this risk? Its history is retained. An administrator can restore it." : "Restore this risk with its previous open or closed status?"}</p>}
       {error && <ErrorState>{error}</ErrorState>}
-      <div data-action-group="section" className={styles.actions}><ActionButton type="submit" disabled={blocked}>{editing ? "Save risk" : "Confirm " + action}</ActionButton><ActionButton type="button" onClick={onCancel}><RecordIcon type="close" />Close editor</ActionButton><ActionButton type="button" onClick={onDiscard}>Discard unfinished entries</ActionButton></div>
+
     </fieldset>
-  </ScrollToForm>;
+  </StepEditor>;
 }
 function Register({ projectId, authFetch }) {
   const endpoint = `${BASE_URL}/api/projects/${projectId}/risks`;

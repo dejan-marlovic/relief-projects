@@ -1,13 +1,29 @@
 import { ErrorState } from "../../components/ReadState/ReadState";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
-import ScrollToForm from "../../components/ScrollToForm/ScrollToForm";
+import StepEditor from "../../components/StepEditor/StepEditor";
 import React, { useRef, useState } from "react";
 import { EvidencePicker, TaskPicker } from "../Management/ManagementViews";
 import { ApprovalBasisPicker, ReportDecisions } from "./TravelReportViews";
 import TravelActionIcon, { approvalStyle } from "./TravelActionIcon";
 import { reportPayload, reportTitles } from "./travelReportApi";
 import styles from "./Travel.module.scss";
+
+const reportDescriptions = {
+  create: "Choose the plan this report refers to, then record what happened, including actual dates and outcomes. Saving a draft does not submit it for review.",
+  edit: "Record what happened during the trip, including actual dates, outcomes and differences from the selected plan. You can also correct the approval used by this report. Saving does not submit it for review.",
+  basis: "Correct the plan this report refers to. Choose a retained approval or an unapproved plan and explain why it should replace the saved basis.",
+  submit: "Send the saved report and its linked material for independent review. Submission freezes this account; it does not change travel approval or complete follow-ups.",
+  accept: "Record your independent review of the submitted account. Acceptance does not verify outcomes or authorize travel or expenses.",
+  return: "Explain what needs changing before the author resubmits the report. Returning it does not grant acceptance.",
+  reopen: "Withdraw the current report acceptance so the account can be corrected and reviewed again. Earlier decisions remain in history.",
+  delete: "Remove this report from active use while retaining its history. This does not delete the travel request.",
+  restore: "Restore the retained report so work can continue. Previous acceptance is not reinstated.",
+  evidence: "Choose an exact document version to support this report. Travel-request attachments are not copied automatically.",
+  actions: "Link an existing follow-up relevant to this report. Linking does not complete the task.",
+  "evidence-remove": "Remove a supporting-document link from this report and record the reason. The document and history remain available.",
+  "actions-remove": "Remove a follow-up link from this report and record the reason. The task and history remain available.",
+};
 
 export default function TravelReportEditor({ form, setForm, endpoint, projectId, authFetch, refresh, today, busy, blocked, reviewRequired, reviewBlocked, onReview, onSave, onSaveBasis, canChangeBasis, onCancel }) {
   const [error, setError] = useState("");
@@ -21,11 +37,10 @@ export default function TravelReportEditor({ form, setForm, endpoint, projectId,
   const update = (key, value) => setForm(f => ({ ...f, draft: { ...f.draft, [key]: value } }));
   const text = (key, title, required = false) => <label>{title}<textarea rows={3} required={required} value={draft[key] || ""} onChange={e => update(key, e.target.value)} /></label>;
   const styleAction = action === "accept" ? "approve" : action === "reopen" ? "return" : action;
-  return <ScrollToForm autosave={["create", "edit"].includes(action) ? { value: JSON.stringify(draft), saved: form.savedDraft, blocked: busy || blocked || reviewRequired || form.basisEditing, busy, paused: reviewRequired } : undefined} scrollKey={action} aria-label={reportTitles[action]} className={styles.panel} onSubmit={e => {
+  return <StepEditor title={reportTitles[action]} description={reportDescriptions[action]} onClose={close} busy={busy} actions={!["create", "edit"].includes(action) && <ActionButton type="submit" disabled={busy || blocked || reviewRequired} className={approvalStyle(styleAction, styles)}><TravelActionIcon action={styleAction} />Save {reportTitles[action].toLowerCase()}</ActionButton>} autosave={["create", "edit"].includes(action) ? { value: JSON.stringify(draft), saved: form.savedDraft, blocked: busy || blocked || reviewRequired || form.basisEditing, busy, paused: reviewRequired } : undefined} scrollKey={action} aria-label={reportTitles[action]} onSubmit={e => {
     e.preventDefault(); if (busy || blocked || reviewRequired || form.basisEditing) return;
     setError(""); try { onSave(reportPayload(form)); } catch (err) { setError(err.message); }
   }}>
-    <h3>{reportTitles[action]}</h3><fieldset disabled={busy}>
       {action === "edit" && <section className={styles.reportActionGroup} aria-label="Approval used by this report">
         <div><h4>Approval used by this report</h4><p>{record?.planBasis?.kind === "RECORDED_APPROVAL" ? `Recorded approval #${record.planBasis.approvalId}` : "Unapproved plan observation"}</p><p>Selected the wrong approval? Change it here without closing the report editor. Your outcome and dates stay in this form.</p></div>
         {canChangeBasis && !form.basisEditing && <ActionButton type="button" disabled={blocked || reviewRequired} onClick={() => setForm(f => ({ ...f, basisEditing: true, basisDraft: { basisApprovalId: "", reason: "" } }))}>Change approval for this report</ActionButton>}
@@ -66,7 +81,5 @@ export default function TravelReportEditor({ form, setForm, endpoint, projectId,
       {error && <ErrorState>{error}</ErrorState>}{form.error && <ErrorState>{form.error}</ErrorState>}
       {reviewRequired && <ErrorState as="div" ><p>Draft retained. Review the refreshed report, travel request, links and report history. Check whether the intended change already succeeded before enabling an explicit retry. Nothing is retried automatically.</p><ActionButton type="button" disabled={reviewBlocked} onClick={onReview}>I reviewed report and travel state; use current revisions</ActionButton></ErrorState>}
       <p className={styles.muted}>Selected travel revision: {form.expectedTravelRevision}{form.expectedRevision != null ? ` · Report revision: ${form.expectedRevision}` : " · New report"}. Refreshing retains this draft and its original revisions until you explicitly review.</p>
-      <div data-action-group="section" className={styles.actions}>{!["create", "edit"].includes(action) && <ActionButton type="submit" disabled={busy || blocked || reviewRequired} className={approvalStyle(styleAction, styles)}><TravelActionIcon action={styleAction} />Save {reportTitles[action].toLowerCase()}</ActionButton>}<ActionButton type="button" onClick={close}>Close editor</ActionButton></div>
-    </fieldset>
-  </ScrollToForm>;
+  </StepEditor>;
 }

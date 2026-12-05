@@ -8,7 +8,7 @@ import useRefreshLoading from "../../hooks/useRefreshLoading";
 import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
 import SearchableSelect from "../SearchableSelect/SearchableSelect";
 import { HistoryPagination, HistoryTimeline, HistoryEntry } from "../ActivityHistory/ActivityHistory";
-import ScrollToForm from "../ScrollToForm/ScrollToForm";
+import StepEditor from "../StepEditor/StepEditor";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -121,8 +121,8 @@ export function FinalEvidencePanel({ paymentOrderId, refreshKey, editingLocked }
       </div></AttachmentItem>)}</ul>
       {data.permissions?.canAttach && !form && <ActionButton editorBlocked={Boolean(editingLocked)} disabled={busy || editingLocked} onClick={() => start("attach")}>Attach late evidence</ActionButton>}
     </>}
-    {form && <ScrollToForm className={styles.picker} onSubmit={save}>
-      <h4>{form.action === "attach" ? "Attach late evidence" : `${form.action === "remove" ? "Remove" : "Replace"} attachment #${form.entryId}`}</h4>
+    {form && <StepEditor title={<>{form.action === "attach" ? "Attach late evidence" : `${form.action === "remove" ? "Remove" : "Replace"} attachment #${form.entryId}`}</>} description="Record an evidence association after payment-order approval. The earlier approval and its evidence basis remain unchanged." heading={<h4>{form.action === "attach" ? "Attach late evidence" : `${form.action === "remove" ? "Remove" : "Replace"} attachment #${form.entryId}`}</h4>} footer={<><ActionButton editorBlocked={Boolean(editingLocked)} type="submit" disabled={!allowed || busy || loading || editingLocked || reviewRequired || !form.reason.trim() || (selecting && (candidateLoading || !!candidateError || !selected))}>Save {form.action}</ActionButton><ActionButton type="button" disabled={busy} onClick={() => setForm(null)}>Close editor</ActionButton></>} className={styles.picker} onSubmit={save}>
+
       {selecting && <>
         <p>All active exact versions from the header transaction’s project are listed, including historical versions. FINANCE classification is suggested, not required.</p>
         {candidateError && <ErrorState>{candidateError}</ErrorState>}
@@ -134,8 +134,8 @@ export function FinalEvidencePanel({ paymentOrderId, refreshKey, editingLocked }
       {form.action === "remove" && <p>The file remains available in Documents. The removed association and its reason remain in history.</p>}
       {form.action === "replace" && <p>The old association is removed only if the new attachment succeeds. Both entries remain in history.</p>}
       {reviewRequired && <label><input type="checkbox" disabled={loading || !!error} onChange={e => { if (e.target.checked) setReviewRequired(false); }} /> I compared the refreshed collection and history and want to issue this command.</label>}
-      <div data-action-group="section" className={styles.actions}><ActionButton editorBlocked={Boolean(editingLocked)} type="submit" disabled={!allowed || busy || loading || editingLocked || reviewRequired || !form.reason.trim() || (selecting && (candidateLoading || !!candidateError || !selected))}>Save {form.action}</ActionButton><ActionButton type="button" disabled={busy} onClick={() => setForm(null)}>Cancel</ActionButton></div>
-    </ScrollToForm>}
+
+    </StepEditor>}
     <p className={styles.hint}>{hasAnyRole("ADMIN", "PROJECT_MANAGER") ? <a href="/documents" target="_blank" rel="noopener noreferrer"><RecordIcon type="external" />Open Documents to upload to the order’s project</a> : "Select a file already uploaded by an authorised uploader."} Uploading and attaching are separate actions; a failed attachment never deletes the uploaded file.</p>
     <h4>Late evidence decision history</h4>
     {history && <><HistoryTimeline>{history.content.map(decision => <HistoryEntry key={decision.id} title={decision.action.replaceAll("_", " ").toLowerCase().replace(/^./, c => c.toUpperCase())} at={decision.occurredAt} actor={actor(decision.actor)} metadata={<>Decision #{decision.id} · Revision {decision.revision}</>} references={<>{decision.entries.map(entry => <p key={entry.id}>Attachment #{entry.id} · {entry.state} · {evidenceRole(entry.role)} · {entry.capturedDocumentName || "Name unavailable"} · Document #{entry.documentId} · Version {entry.versionNumber ?? "Unknown"}{entry.replacesEntryId && ` · Replaces #${entry.replacesEntryId}`}{entry.replacementEntryId && ` · Replaced by #${entry.replacementEntryId}`}</p>)}</>}><p>Reason: {decision.reason}</p></HistoryEntry>)}</HistoryTimeline><HistoryPagination page={page} totalPages={Math.ceil(history.totalElements / 20)} totalElements={history?.totalElements} onPage={setPage} disabled={loading || busy} /></>}

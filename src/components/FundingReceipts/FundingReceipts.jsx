@@ -11,7 +11,7 @@ import DocumentLabel from "../DocumentLabel/DocumentLabel";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
 import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
 import SearchableSelect from "../SearchableSelect/SearchableSelect";
-import ScrollToForm from "../ScrollToForm/ScrollToForm";
+import StepEditor from "../StepEditor/StepEditor";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import FundingReturns from "../FundingReturns/FundingReturns";
 import FundingReturnSummary from "../FundingReturns/FundingReturnSummary";
@@ -183,8 +183,8 @@ export function ReceiptsPanel({ transactionId, projectId, refreshKey, editingLoc
       {editingLocked && <AttentionNotice>Finish editing the transaction before changing receipts.</AttentionNotice>}
       {binding && <p className={styles.hint}>Currency interpretation adopted: {binding.capturedName} (#{binding.currencyId}), approved amount {receiptMoney(binding.approvedAmountAtConfirmation)}, by {actor(binding.confirmedBy)} on {stamp(binding.confirmedAt)}. This is not historical verification.{binding.labelChanged && ` Current label: ${binding.currentName}.`}</p>}
     </>}
-    {form && !pending && <ScrollToForm scrollKey={form.kind} className={styles.form} onSubmit={submit}>
-      <h4>{{ create: "Record funding receipt", correct: `Correct receipt #${form.receipt?.id} · ${form.receipt?.financier?.name || "Name unavailable"}`, void: `Void receipt #${form.receipt?.id} · ${form.receipt?.financier?.name || "Name unavailable"}`, add: `Add evidence to receipt #${form.receipt?.id} · ${form.receipt?.financier?.name || "Name unavailable"}`, remove: `Remove evidence from receipt #${form.receipt?.id} · ${form.receipt?.financier?.name || "Name unavailable"}` }[form.kind]}</h4>
+    {form && !pending && <StepEditor title={<>{{ create: "Record funding receipt", correct: `Correct receipt #${form.receipt?.id} · ${form.receipt?.financier?.name || "Name unavailable"}`, void: `Void receipt #${form.receipt?.id} · ${form.receipt?.financier?.name || "Name unavailable"}`, add: `Add evidence to receipt #${form.receipt?.id} · ${form.receipt?.financier?.name || "Name unavailable"}`, remove: `Remove evidence from receipt #${form.receipt?.id} · ${form.receipt?.financier?.name || "Name unavailable"}` }[form.kind]}</>} description="Record received funding or a correction to its evidence and history. Review the amount, source and exact document versions before confirming." heading={<h4>{{ create: "Record funding receipt", correct: `Correct receipt #${form.receipt?.id} · ${form.receipt?.financier?.name || "Name unavailable"}`, void: `Void receipt #${form.receipt?.id} · ${form.receipt?.financier?.name || "Name unavailable"}`, add: `Add evidence to receipt #${form.receipt?.id} · ${form.receipt?.financier?.name || "Name unavailable"}`, remove: `Remove evidence from receipt #${form.receipt?.id} · ${form.receipt?.financier?.name || "Name unavailable"}` }[form.kind]}</h4>} footer={<><fieldset disabled={busy || !can(form.kind)}><ActionButton type="submit">{busy ? "Saving…" : "Confirm"}</ActionButton></fieldset><ActionButton type="button" disabled={busy || loading} onClick={refresh}>Reload for review (keep input)</ActionButton><ActionButton type="button" disabled={busy} onClick={() => { setForm(null); setError(""); }}>Close editor</ActionButton></>} scrollKey={form.kind} className={styles.form} onSubmit={submit}>
+
       <fieldset disabled={busy || !can(form.kind)}>
         {financialForm && <>
           <p>Receipt currency: <strong>{receiptCurrency(form.currency)}</strong></p>
@@ -205,11 +205,11 @@ export function ReceiptsPanel({ transactionId, projectId, refreshKey, editingLoc
           </SearchableSelect></label>
           <GuidanceNote className={styles.hint}>Links retain the exact selected version. Upload new files in Documents. Draft/Final does not mean evidence has been verified.</GuidanceNote>
         </>}
-        <ActionButton type="submit">{busy ? "Saving…" : "Confirm"}</ActionButton>
+
       </fieldset>
-      <div data-action-group="section" className={styles.actions}><ActionButton type="button" disabled={busy} onClick={() => { setForm(null); setError(""); }}>Cancel</ActionButton><ActionButton type="button" disabled={busy || loading} onClick={refresh}>Reload for review (keep input)</ActionButton></div>
-      {form.receipt && data && !data.content.some(row => row.id === form.receipt.id && row.revision === form.receipt.revision) && <p role="status">This draft keeps the original revision. Cancel and reopen the action after reviewing current receipts to use a new revision.</p>}
-    </ScrollToForm>}
+
+      {form.receipt && data && !data.content.some(row => row.id === form.receipt.id && row.revision === form.receipt.revision) && <p role="status">This draft keeps the original revision. Close the editor and reopen the action after reviewing current receipts to use a new revision.</p>}
+    </StepEditor>}
     {!initialLoading && data?.content.length === 0 && <EmptyState>No receipts on this page.</EmptyState>}
     {data?.content.map(receipt => <RecordCard as="article" type="transaction" label={<> Receipt </>}  key={receipt.id} className={`${styles.entry} ${receipt.status === "VOIDED" ? styles.voided : ""}`} aria-label={`Receipt ${receipt.id}`}>
       <h4>Receipt #{receipt.id} · {receipt.financier?.name || "Name unavailable"} · {receipt.status === "VOIDED" ? "Voided" : "Recorded"}</h4>

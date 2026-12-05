@@ -4,7 +4,7 @@ import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import DocumentLabel from "../../components/DocumentLabel/DocumentLabel";
-import ScrollToForm from "../../components/ScrollToForm/ScrollToForm";
+import StepEditor from "../../components/StepEditor/StepEditor";
 import React, { useEffect, useRef, useState } from "react";
 import { BASE_URL } from "../../config/api";
 import { indicatorPayload, measurementError, useIndicatorRead } from "./indicatorApi";
@@ -53,7 +53,7 @@ export default function ResultsEditor({ form, setForm, indicator, authFetch, pro
   const change = (key, value) => setForm(f => ({ ...f, draft: { ...f.draft, [key]: value } }));
   const input = (key, label, props = {}) => <label>{label}<input value={draft[key] ?? ""} onChange={e => change(key, e.target.value)} {...props} /></label>;
   const title = { create: "Create indicator", edit: "Edit indicator", report: "Record result", correct: "Correct report", reuse: "Report again for voided date", void: "Void report", delete: "Delete indicator", restore: "Restore indicator", evidence: "Add supporting document", remove: "Remove evidence association" }[action];
-  return <ScrollToForm scrollKey={isIndicator ? "indicator-draft" : action} className={styles.panel} aria-label={title} onSubmit={event => {
+  return <StepEditor title={title} description="Define the measurement or record the selected result action. Reports are period-to-date snapshots and are never added together." heading={<h3 ref={editor}>{title}{result ? ` · ${result.basis?.name || indicator?.name || "Name unavailable"} · Report #${result.id}` : ""}</h3>} saveMode={["create", "edit"].includes(action) ? "automatic" : "manual"} footer={<><fieldset disabled={busy}>{!isIndicator && <ActionButton type="submit" disabled={blocked || form.reviewRequired || (action === "evidence" && !draft.documentId)}>Save {title.toLowerCase()}</ActionButton>}<ActionButton type="button" onClick={onCancel}><RecordIcon type="close" />Close editor</ActionButton></fieldset></>} scrollKey={isIndicator ? "indicator-draft" : action} className={styles.panel} aria-label={title} onSubmit={event => {
     event.preventDefault(); setError("");
     if (isIndicator && !dirty) return;
     if (isIndicator || isReport) {
@@ -73,7 +73,7 @@ export default function ResultsEditor({ form, setForm, indicator, authFetch, pro
     if (needsReason || reason.trim()) body.reason = reason.trim();
     onSave(body);
   }}>
-    <h3 ref={editor}>{title}{result ? ` · ${result.basis?.name || indicator?.name || "Name unavailable"} · Report #${result.id}` : ""}</h3>
+
     {missingReason && <AttentionNotice title="Reason required before saving" role="status"><p>Your changes have not been saved. Enter a reason below so this change can be recorded in history.</p></AttentionNotice>}
     {needsReason && <label className={missingReason ? styles.reasonRequired : undefined}>Reason<textarea disabled={busy} required maxLength={1000} value={reason} placeholder="Explain why you are making this change" onChange={e => setForm(f => ({ ...f, reason: e.target.value }))} /></label>}
     {isIndicator && <><p>Indicator details save automatically after a short pause once required fields are valid. Changes to an existing indicator require a reason. The editor stays open after saving.</p>{(busy || form.reviewRequired || dirty) && <p role="status">{busy ? "Saving…" : form.reviewRequired ? "Automatic saving paused. Review the refreshed records below." : "Changes not yet saved. Complete the required fields and keep this page open."}</p>}</>}
@@ -111,7 +111,7 @@ export default function ResultsEditor({ form, setForm, indicator, authFetch, pro
       {error && <ErrorState>{error}</ErrorState>}
       {form.error && <ErrorState>{form.error}</ErrorState>}
       {form.reviewRequired && <p>Draft retained. Inspect the refreshed records and history before retrying. A failed response may follow a successful save. {action === "create" && "Check every relevant list page before creating again; retrying can create a duplicate indicator."} <ActionButton type="button" disabled={blocked} onClick={onReview}>I reviewed the refreshed records; enable retry</ActionButton></p>}
-      <div data-action-group="section" className={styles.actions}>{!isIndicator && <ActionButton type="submit" disabled={blocked || form.reviewRequired || (action === "evidence" && !draft.documentId)}>Save {title.toLowerCase()}</ActionButton>}<ActionButton type="button" onClick={onCancel}><RecordIcon type="close" />{isIndicator ? dirty ? "Discard unfinished entries" : "Close editor" : "Cancel"}</ActionButton></div>
+
     </fieldset>
-  </ScrollToForm>;
+  </StepEditor>;
 }

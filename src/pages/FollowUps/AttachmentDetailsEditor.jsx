@@ -3,7 +3,7 @@ import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import SearchableSelect from "../../components/SearchableSelect/SearchableSelect";
-import ScrollToForm from "../../components/ScrollToForm/ScrollToForm";
+import StepEditor from "../../components/StepEditor/StepEditor";
 import React, { useEffect, useState } from "react";
 import { BASE_URL } from "../../config/api";
 import useRecordAutosave from "../../utils/useRecordAutosave";
@@ -55,12 +55,11 @@ export default function AttachmentDetailsEditor({ item, projectId, authFetch, ca
   useEffect(() => { if (!disabled && save.dirty && !save.busy && !save.error) save.flush(); }, [disabled]); // eslint-disable-line react-hooks/exhaustive-deps
   const edit = (field, value) => { setForm(current => ({ ...current, [field]: value })); save.edit({ [field]: value }, original); };
   const close = () => { if (!save.dirty || window.confirm("Discard unsaved document details? Previously saved changes will remain.")) onClose(); };
-  return <ScrollToForm className={styles.attachmentEditor} aria-label={`Edit details for ${item.documentName}`} onSubmit={event => {
+  return <StepEditor saveMode="automatic" title={`Edit details for ${item.documentName}`} description="Update the details of this attachment. Saved metadata does not change the document content or complete the follow-up." footer={<>{form && <ActionButton type="submit" disabled={disabled || save.busy || !!save.error}>{save.busy ? "Saving details…" : "Save details"}</ActionButton>}<ActionButton type="button" disabled={save.busy} onClick={close}><RecordIcon type="close" />Close editor</ActionButton></>} className={styles.attachmentEditor} aria-label={`Edit details for ${item.documentName}`} onSubmit={event => {
     event.preventDefault();
     if (!save.dirty) notifySuccess("All document details are already saved.");
     else save.flush();
   }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) save.flush(); }}>
-    <h5>Edit details · {item.documentName}</h5>
     <GuidanceNote className={styles.muted}>These document details are shared everywhere this version is linked. Changes save after a short pause or when you leave the form. Final is a label, not approval or proof of signing.</GuidanceNote>
     {error && <ErrorState>{error} <ActionButton type="button" onClick={() => setAttempt(n => n + 1)}>Retry document details</ActionButton></ErrorState>}
     {!form && !error && <LoadingState>Loading document details…</LoadingState>}
@@ -69,7 +68,7 @@ export default function AttachmentDetailsEditor({ item, projectId, authFetch, ca
       <label>Category<SearchableSelect autoFocus value={form.category} disabled={disabled || save.busy} onChange={e => edit("category", e.target.value)}>{categories.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}</SearchableSelect></label>
       <label>Status<SearchableSelect value={form.status} disabled={disabled || save.busy} onChange={e => edit("status", e.target.value)}>{!original.status && <option value="">Not recorded</option>}<option value="DRAFT">Draft</option><option value="FINAL">Final</option></SearchableSelect></label>
       <label>Document date<input type="date" min="1000-01-01" max="9999-12-31" value={form.documentDate} disabled={disabled || save.busy} onChange={e => edit("documentDate", e.target.value)} /></label>
-    </div><div data-action-group="section" className={styles.actions}><ActionButton type="submit" disabled={disabled || save.busy || !!save.error}>{save.busy ? "Saving details…" : "Save details"}</ActionButton></div></>}
-    <span data-action-group="section"><ActionButton type="button" disabled={save.busy} onClick={close}><RecordIcon type="close" />Close details</ActionButton></span>
-  </ScrollToForm>;
+    </div></>}
+
+  </StepEditor>;
 }

@@ -107,7 +107,7 @@ test("automatic refresh waits while editing, then cancellation reloads the lates
   await act(async () => { await new Promise(resolve => setTimeout(resolve, 150)); });
   expect(fetcher).not.toHaveBeenCalled();
   expect(screen.getByLabelText("Capacity")).toHaveValue("My unsaved assessment");
-  fireEvent.click(screen.getByRole("button", { name: "Close" }));
+  fireEvent.click(screen.getByRole("button", { name: "Close editor" }));
   await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(3));
 });
 

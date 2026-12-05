@@ -3,7 +3,7 @@ import { ErrorState } from "../../components/ReadState/ReadState";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
-import ScrollToForm from "../../components/ScrollToForm/ScrollToForm";
+import StepEditor from "../../components/StepEditor/StepEditor";
 import React, { useRef, useState } from "react";
 import { DecisionSummary, EvidencePicker, TaskPicker } from "./ManagementViews";
 import { observationPayload } from "./managementApi";
@@ -24,7 +24,7 @@ export default function ManagementEditor({ form, setForm, projectId, authFetch, 
   const missingReason = requiredReason && !draft.reason?.trim() && (action !== "edit" || dirty);
   const dateInput = (key, name, min = "1000-01-01") => <label>{name}<input type="date" required min={min} max={today || "9999-12-31"} value={draft[key] || ""} onChange={e => update(key, e.target.value)} /></label>;
   const textArea = (key, name, required = true) => <label>{name}<textarea rows={3} required={required} value={draft[key] || ""} onChange={e => update(key, e.target.value)} /></label>;
-  return <ScrollToForm autosave={["create", "edit"].includes(action) ? { value: JSON.stringify(draft), saved: form.savedDraft, blocked: busy || blocked || form.reviewRequired, busy, paused: form.reviewRequired } : undefined} scrollKey={action} className={styles.panel} aria-label={titles[action]} onSubmit={e => {
+  return <StepEditor title={titles[action]} description="Record the observation, response or decision for this finding or lesson. Linked tasks and documents retain their own status." heading={<h3>{titles[action]}</h3>} footer={<><fieldset disabled={busy}>{!["create", "edit"].includes(action) && <ActionButton type="submit" disabled={busy || blocked || form.reviewRequired}>Save {titles[action].toLowerCase()}</ActionButton>}<ActionButton type="button" onClick={close}><RecordIcon type="close" />Close editor</ActionButton></fieldset></>} autosave={["create", "edit"].includes(action) ? { value: JSON.stringify(draft), saved: form.savedDraft, blocked: busy || blocked || form.reviewRequired, busy, paused: form.reviewRequired } : undefined} scrollKey={action} className={styles.panel} aria-label={titles[action]} onSubmit={e => {
     e.preventDefault(); if (busy || blocked || form.reviewRequired) return;
     setError("");
     if (requiredReason && (!draft.reason?.trim() || [...draft.reason.trim()].length > 1000)) { setError("Enter a reason of 1–1,000 characters."); return; }
@@ -57,7 +57,7 @@ export default function ManagementEditor({ form, setForm, projectId, authFetch, 
     if (requiredReason) body.reason = draft.reason.trim();
     onSave(body);
   }}>
-    <h3>{titles[action]}</h3>
+
     {missingReason && <AttentionNotice title="Reason required before saving" role="status"><p>Your changes have not been saved. Enter a reason below so this change can be recorded in history.</p></AttentionNotice>}
     <fieldset disabled={busy}>
       {requiredReason && <label className={missingReason ? styles.reasonRequired : undefined}>Reason<textarea aria-label="Reason" rows={3} required maxLength={1000} value={draft.reason || ""} placeholder="Explain why you are making this change" onChange={e => update("reason", e.target.value)} /><span className={styles.muted}>Required to save changes. The reason is retained in history.</span></label>}
@@ -78,7 +78,7 @@ export default function ManagementEditor({ form, setForm, projectId, authFetch, 
       {action.endsWith("-remove") && <p>Remove association #{form.link.id} · {form.link.capturedTitle || form.link.capturedName || "Name unavailable"}. Its history is retained; the linked task or document is not deleted.</p>}
       {error && <ErrorState>{error}</ErrorState>}{form.error && <ErrorState>{form.error}</ErrorState>}
       {form.reviewRequired && <ErrorState as="div" ><p>Draft retained. Review the refreshed record, links and history before trying again. A failed response may follow a successful save.{action === "create" ? " Check the list before creating again to avoid duplicates." : ""}</p><ActionButton type="button" disabled={blocked} onClick={onReview}>I reviewed the refreshed state; enable retry</ActionButton></ErrorState>}
-      <div data-action-group="section" className={styles.actions}>{!["create", "edit"].includes(action) && <ActionButton type="submit" disabled={busy || blocked || form.reviewRequired}>Save {titles[action].toLowerCase()}</ActionButton>}<ActionButton type="button" onClick={close}><RecordIcon type="close" />Close editor</ActionButton></div>
+
     </fieldset>
-  </ScrollToForm>;
+  </StepEditor>;
 }
