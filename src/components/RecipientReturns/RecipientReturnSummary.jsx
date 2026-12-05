@@ -1,3 +1,4 @@
+import AttentionNotice from "../AttentionNotice/AttentionNotice";
 import GuidanceNote from "../GuidanceNote/GuidanceNote";
 import React from "react";
 import { paymentMoney } from "../../utils/outgoingPayments";
@@ -11,7 +12,7 @@ export default function RecipientReturnSummary({ summary }) {
     <p>{summary.status?.replaceAll("_", " ")} · {summary.recordedCount ?? "Unknown"} recorded returns · {summary.voidedCount ?? "Unknown"} voided</p>
     <dl className={styles.totals}>{[["Gross paid", summary.grossPaid], ["Returned from recipient", summary.returnedFromRecipient], ["Net paid — not spending capacity", summary.netPaid]].map(([label, amount]) => <div key={label}><dt>{label}</dt><dd>{paymentMoney(amount)}</dd></div>)}</dl>
     {summary.totalsByCurrency?.map(group => <p key={group.currencyId}>{group.recordedLabel || "Currency"} (#{group.currencyId}): Gross {paymentMoney(group.grossPaid)} · Returned {paymentMoney(group.returnedFromRecipient)} · Net {paymentMoney(group.netPaid)}</p>)}
-    {summary.issues?.map((issue, index) => <p key={index}>{issue.message || issue.code}</p>)}
+    {summary.issues?.map((issue, index) => <AttentionNotice key={index}>{issue.message || issue.code}</AttentionNotice>)}
     <GuidanceNote className={styles.hint}>Zero means no recorded amount; it does not confirm that no bank movement occurred. Net paid does not authorise another payment.</GuidanceNote>
   </section>;
 }

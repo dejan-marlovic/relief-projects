@@ -1,3 +1,4 @@
+import AttentionNotice from "../AttentionNotice/AttentionNotice";
 import { LoadingState, ErrorState } from "../ReadState/ReadState";
 import GuidanceNote from "../GuidanceNote/GuidanceNote";
 import ActionButton from "../ActionButton/ActionButton";
@@ -71,7 +72,7 @@ export function AssignmentPanel({ transactionId, originBudgetId, disabled = fals
     {initialLoading && <LoadingState>Loading assignments…</LoadingState>}{error && <ErrorState>{error}</ErrorState>}
     {data && <><dl className={styles.fields}><dt>Original award budget</dt><dd>#{originBudgetId ?? "unavailable"} · Name unavailable</dd><dt>Executable use plan</dt><dd>{data.eligibility.targetBudgetId == null ? "Not activated" : `Budget #${data.eligibility.targetBudgetId} · Name unavailable`}</dd><dt>Currency</dt><dd>{data.funding.currency ? `${data.funding.currency.name || "Currency"} (#${data.funding.currency.id})` : "Unavailable"}</dd><dt>Approved funding</dt><dd>{exactAmount(data.funding.approved)}</dd><dt>Obligations counted once</dt><dd>{exactAmount(data.funding.obligations)}</dd><dt>Unused approved funding</dt><dd>{exactAmount(data.funding.unassignedApprovedFunding)}</dd></dl>
       <GuidanceNote className={styles.hint}>Unused approved funding is not cash. Target-row and shared family ceilings also apply. Currency is the current configured denomination, not verified historical meaning.</GuidanceNote>
-      {(data.issues || []).map((issue, i) => <p key={i}>{issue.message}</p>)}
+      {(data.issues || []).map((issue, i) => <AttentionNotice key={i}>{issue.message}</AttentionNotice>)}
       {!form && data.eligibility.canCreateAssignment && <ActionButton disabled={disabled || busy || loading} onClick={() => open()}>Assign unused funding to revised costs</ActionButton>}
       {!data.assignments.length && <p>No revision funding assignments.</p>}
       {data.assignments.map(row => <article className={styles.card} key={row.id}>

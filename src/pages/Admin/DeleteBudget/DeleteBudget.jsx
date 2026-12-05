@@ -1,3 +1,4 @@
+import AttentionNotice from "../../../components/AttentionNotice/AttentionNotice";
 import GuidanceNote from "../../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../../components/ActionButton/ActionButton";
 import useRefreshLoading from "../../../hooks/useRefreshLoading";
@@ -356,7 +357,7 @@ const DeleteBudget = () => {
                       </span>
                     </div>
 
-                    <div className={styles.warningBox}>
+                    <AttentionNotice>
                       This calls the backend DELETE endpoint. In your current
                       backend setup, the budget is soft deleted by setting
                       <code> is_deleted = true </code>
@@ -364,7 +365,7 @@ const DeleteBudget = () => {
                       <code> deleted_at = NOW()</code>. Related active
                       <code> CostDetail </code>
                       rows for that budget are also soft deleted.
-                    </div>
+                    </AttentionNotice>
                   </div>
                 ) : (
                   <div className={styles.emptyState}>

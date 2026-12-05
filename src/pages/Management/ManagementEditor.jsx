@@ -1,3 +1,4 @@
+import AttentionNotice from "../../components/AttentionNotice/AttentionNotice";
 import { ErrorState } from "../../components/ReadState/ReadState";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
@@ -57,7 +58,7 @@ export default function ManagementEditor({ form, setForm, projectId, authFetch, 
     onSave(body);
   }}>
     <h3>{titles[action]}</h3>
-    {missingReason && <div className={styles.attention} role="status"><strong>Reason required before saving</strong><p>Your changes have not been saved. Enter a reason below so this change can be recorded in history.</p></div>}
+    {missingReason && <AttentionNotice title="Reason required before saving" role="status"><p>Your changes have not been saved. Enter a reason below so this change can be recorded in history.</p></AttentionNotice>}
     <fieldset disabled={busy}>
       {requiredReason && <label className={missingReason ? styles.reasonRequired : undefined}>Reason<textarea aria-label="Reason" rows={3} required maxLength={1000} value={draft.reason || ""} placeholder="Explain why you are making this change" onChange={e => update("reason", e.target.value)} /><span className={styles.muted}>Required to save changes. The reason is retained in history.</span></label>}
       {["create", "edit"].includes(action) && <>

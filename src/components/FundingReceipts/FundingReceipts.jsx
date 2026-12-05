@@ -1,3 +1,4 @@
+import AttentionNotice from "../AttentionNotice/AttentionNotice";
 import { LoadingState, ErrorState, EmptyState } from "../ReadState/ReadState";
 import RecordExcerpt from "../RecordCard/RecordExcerpt";
 import AttachmentItem from "../AttachmentItem/AttachmentItem";
@@ -176,10 +177,10 @@ export function ReceiptsPanel({ transactionId, projectId, refreshKey, editingLoc
       <dl className={styles.totals}>{[["Approved funding", summary.approvedFunding], ["Received", summary.receivedTotal], ["Remaining to receive", summary.remainingToReceive], ["Excess received", summary.excessReceived]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{receiptMoney(value)}</dd></div>)}</dl>
       <GuidanceNote className={styles.hint}>These are gross receipts versus approved funding; recorded returns do not change remaining-to-receive or excess comparisons.</GuidanceNote>
       <FundingReturnSummary summary={summary.returns} />
-      {summary.status === "OVER_RECEIVED" && <p role="status">Receipts exceed approved funding. The excess does not increase spending capacity.</p>}
+      {summary.status === "OVER_RECEIVED" && <AttentionNotice role="status">Receipts exceed approved funding. The excess does not increase spending capacity.</AttentionNotice>}
       {summary.totalsByCurrency?.map(total => <p key={total.currencyId}>Recorded {total.recordedLabel} (#{total.currencyId}): {receiptMoney(total.amount)}</p>)}
-      {[...(summary.issues || []), ...(eligibility.issues || [])].filter((issue, index, all) => all.findIndex(item => item.code === issue.code) === index).map(issue => <p key={issue.code} role="status">{issue.message}</p>)}
-      {editingLocked && <p>Finish editing the transaction before changing receipts.</p>}
+      {[...(summary.issues || []), ...(eligibility.issues || [])].filter((issue, index, all) => all.findIndex(item => item.code === issue.code) === index).map(issue => <AttentionNotice key={issue.code} role="status">{issue.message}</AttentionNotice>)}
+      {editingLocked && <AttentionNotice>Finish editing the transaction before changing receipts.</AttentionNotice>}
       {binding && <p className={styles.hint}>Currency interpretation adopted: {binding.capturedName} (#{binding.currencyId}), approved amount {receiptMoney(binding.approvedAmountAtConfirmation)}, by {actor(binding.confirmedBy)} on {stamp(binding.confirmedAt)}. This is not historical verification.{binding.labelChanged && ` Current label: ${binding.currentName}.`}</p>}
     </>}
     {form && !pending && <ScrollToForm scrollKey={form.kind} className={styles.form} onSubmit={submit}>
@@ -221,8 +222,8 @@ export function ReceiptsPanel({ transactionId, projectId, refreshKey, editingLoc
       {receipt.replacementReceiptId && <p>Replaced by <ActionButton type="button" onClick={() => showRelated(receipt.replacementReceiptId)}>receipt #{receipt.replacementReceiptId}</ActionButton>.</p>}
       <ul className={styles.evidence}>{receipt.documents?.map(doc => <AttachmentItem key={doc.documentId}><DocumentLabel>{doc.documentName}</DocumentLabel> · v{doc.versionNumber} · {doc.status || "Unknown status"}{doc.hasNewerVersion && " · Newer version exists; this evidence retains its version"}{!doc.downloadEligible && " · Unavailable for download"}<RecordCardActions as="div" placement="section" className={styles.actions}><ActionButton type="button" disabled={!doc.downloadEligible || downloading != null} onClick={() => download(doc.documentId)}>Download evidence #{doc.documentId} · {doc.documentName || "Name unavailable"}</ActionButton>{receipt.status === "RECORDED" && can("remove") && <ActionButton editorBlocked={Boolean(form)} type="button" disabled={busy || !!form || !!pending} onClick={() => open("remove", receipt, doc)}>Remove evidence #{doc.documentId} · {doc.documentName || "Name unavailable"}</ActionButton>}</RecordCardActions></AttachmentItem>)}</ul>
       {!receipt.documents?.length && <EmptyState className={styles.hint}>No evidence linked.</EmptyState>}
-      {receipt.returns?.blocksSourceChanges && <p>Recorded returns prevent correcting or voiding this receipt. Do not void genuine returned money to bypass this guard.</p>}
-      {receipt.returns?.sourceChangeIssues?.map(issue => <p key={issue.code}>{issue.message}</p>)}
+      {receipt.returns?.blocksSourceChanges && <AttentionNotice>Recorded returns prevent correcting or voiding this receipt. Do not void genuine returned money to bypass this guard.</AttentionNotice>}
+      {receipt.returns?.sourceChangeIssues?.map(issue => <AttentionNotice key={issue.code}>{issue.message}</AttentionNotice>)}
       {receipt.status === "RECORDED" && <RecordCardActions as="div" placement="section" className={styles.actions}>{[["add", "Add evidence"], ["correct", "Correct receipt"], ["void", "Void receipt"]].map(([kind, label]) => can(kind) && <ActionButton editorBlocked={Boolean(form)} key={kind} type="button" disabled={busy || !!form || !!pending || (["correct", "void"].includes(kind) && receipt.returns?.blocksSourceChanges)} onClick={() => open(kind, receipt)}>{label} #{receipt.id} · {receipt.financier?.name || "Name unavailable"}</ActionButton>)}</RecordCardActions>}
       {receipt.returns ? <FundingReturns receipt={receipt} refreshKey={`${revision}:${refreshKey}`} editingLocked={editingLocked || busy || !!form || !!pending} onChanged={() => { refresh(); onChanged?.(); }} /> : <GuidanceNote className={styles.hint}>Returns feature unavailable for this receipt. Refresh after backend deployment; absence does not mean zero returns.</GuidanceNote>}
     </RecordCard>)}

@@ -1,3 +1,4 @@
+import AttentionNotice from "../../../components/AttentionNotice/AttentionNotice";
 import GuidanceNote from "../../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../../components/ActionButton/ActionButton";
 import useRefreshLoading from "../../../hooks/useRefreshLoading";
@@ -240,13 +241,13 @@ const DeleteProjectType = () => {
                       </span>
                     </div>
 
-                    <div className={styles.warningBox}>
+                    <AttentionNotice>
                       This calls the backend DELETE endpoint. In your current
                       backend setup, the project type is soft deleted by setting
                       <code> is_deleted = true </code>
                       and
                       <code> deleted_at = NOW()</code>.
-                    </div>
+                    </AttentionNotice>
                   </div>
                 ) : (
                   <div className={styles.emptyState}>

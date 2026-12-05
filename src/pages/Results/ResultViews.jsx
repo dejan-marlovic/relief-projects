@@ -1,3 +1,4 @@
+import AttentionNotice from "../../components/AttentionNotice/AttentionNotice";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
 import RecordReference, { isRecordReference } from "../../components/RecordReference/RecordReference";
@@ -7,7 +8,7 @@ import { showValue, targetDirection, words } from "./indicatorApi";
 import { uploadTimeLabel } from "../../utils/documentMetadata";
 import styles from "./Results.module.scss";
 
-export function Issues({ issues = [] }) { return issues.map((issue, i) => <div className={styles.attention} key={i} role="note"><strong>Needs attention</strong><p>{issue.message}</p></div>); }
+export function Issues({ issues = [] }) { return issues.map((issue, i) => <AttentionNotice key={i}><p>{issue.message}</p></AttentionNotice>); }
 export { default as ReadState } from "../../components/ReadState/ReadState";
 export function Pagination({ data, page, setPage, label, disabled, history = false }) {
   if (history) return <HistoryPagination page={page} totalPages={data?.totalPages} totalElements={data?.totalElements} onPage={setPage} disabled={disabled} />;

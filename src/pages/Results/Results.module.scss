@@ -32,14 +32,4 @@
 
 @include workspace.layout;
 
-.attention {
-  margin: 1rem 0;
-  padding: .85rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--color-warning-border) 55%, var(--color-surface));
-  border-radius: 8px;
-  background: var(--color-warning-soft);
-  color: var(--color-text);
-  strong { display: block; }
-  p { margin: .35rem 0 0; }
-}
 .page .reasonRequired textarea { border: 2px solid var(--color-warning-border); }

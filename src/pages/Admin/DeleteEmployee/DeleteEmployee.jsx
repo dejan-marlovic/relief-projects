@@ -1,3 +1,4 @@
+import AttentionNotice from "../../../components/AttentionNotice/AttentionNotice";
 import GuidanceNote from "../../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../../components/ActionButton/ActionButton";
 import useRefreshLoading from "../../../hooks/useRefreshLoading";
@@ -249,13 +250,13 @@ const DeleteEmployee = () => {
                       </span>
                     </div>
 
-                    <div className={styles.warningBox}>
+                    <AttentionNotice>
                       This calls the backend DELETE endpoint. In your current
                       backend setup, deleting an employee performs a soft delete
                       on the employee and may also soft delete linked users
                       because the employee entity uses cascade remove together
                       with <code>@SQLDelete</code>.
-                    </div>
+                    </AttentionNotice>
                   </div>
                 ) : (
                   <div className={styles.emptyState}>

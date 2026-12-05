@@ -1,3 +1,4 @@
+import AttentionNotice from "../../components/AttentionNotice/AttentionNotice";
 import { LoadingState, ErrorState, EmptyState } from "../../components/ReadState/ReadState";
 import AttachmentItem from "../../components/AttachmentItem/AttachmentItem";
 import UploadAndAttach, { UploadDropzone } from "../../components/UploadAndAttach/UploadAndAttach";
@@ -198,7 +199,7 @@ export default function FollowUpAttachments({ task, authFetch, disabled = false,
         <div data-action-group="section" className={styles.actions}><ActionButton type="button" disabled={!item.downloadEligible || downloading !== null} onClick={() => download(item.documentId)}><FiDownload aria-hidden="true" /> {downloading === item.documentId ? "Downloading…" : "Download linked version"}</ActionButton>{item.canUnlink && <ActionButton editorBlocked={Boolean(editingId)} type="button" disabled={!!editingId || blocked || !data.permissions?.canUnlink} onClick={() => { if (window.confirm(`Remove the link to ${item.documentName}? The document will remain in Project Documents.`)) run(() => command(item.documentId, true), "Attachment link removed. The file remains in Project Documents."); }}>Remove link</ActionButton>}</div>
       </AttachmentItem>)}</ul>
       {data.totalPages > 1 && <div data-action-group="section" className={styles.actions}><ActionButton editorBlocked={Boolean(editingId)} type="button" disabled={!!editingId || busy || loading || page === 0} onClick={() => setPage(value => value - 1)}>Previous attachments</ActionButton><span>{data.totalElements} attachments · Page {data.totalPages ? data.page + 1 : 0} of {data.totalPages}</span><ActionButton editorBlocked={Boolean(editingId)} type="button" disabled={!!editingId || busy || loading || page + 1 >= data.totalPages} onClick={() => setPage(value => value + 1)}>Next attachments</ActionButton></div>}
-      {(data.permissions?.issues || []).map(issue => <p className={styles.muted} key={issue}>{issues[issue] || "Attachment actions are currently unavailable."}</p>)}
+      {(data.permissions?.issues || []).map(issue => <AttentionNotice key={issue}>{issues[issue] || "Attachment actions are currently unavailable."}</AttentionNotice>)}
       {data.permissions?.canLink && <>
         <ActionButton type="button" disabled={busy} onClick={() => setShowExisting(value => !value)}><RecordIcon type="link" />{showExisting ? "Hide document selector" : "Link existing project document"}</ActionButton>
         {showExisting && <div className={styles.attachmentEditor}>

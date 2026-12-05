@@ -1,3 +1,4 @@
+import AttentionNotice from "../../../components/AttentionNotice/AttentionNotice";
 import GuidanceNote from "../../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../../components/ActionButton/ActionButton";
 import useRefreshLoading from "../../../hooks/useRefreshLoading";
@@ -273,7 +274,7 @@ const DeleteProject = () => {
                       </span>
                     </div>
 
-                    <div className={styles.warningBox}>
+                    <AttentionNotice>
                       This calls the backend DELETE endpoint. In your current
                       backend setup, the project is soft deleted by setting
                       <code> is_deleted = true </code>
@@ -281,7 +282,7 @@ const DeleteProject = () => {
                       <code> deleted_at = NOW() </code>. It also soft deletes
                       related rows linked to that project according to the
                       backend cascade rules.
-                    </div>
+                    </AttentionNotice>
                   </div>
                 ) : (
                   <div className={styles.emptyState}>

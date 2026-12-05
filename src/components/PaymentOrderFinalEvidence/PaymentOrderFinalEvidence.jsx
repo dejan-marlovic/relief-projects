@@ -1,3 +1,4 @@
+import AttentionNotice from "../AttentionNotice/AttentionNotice";
 import { LoadingState, ErrorState } from "../ReadState/ReadState";
 import AttachmentItem from "../AttachmentItem/AttachmentItem";
 import ActionButton from "../ActionButton/ActionButton";
@@ -103,16 +104,16 @@ export function FinalEvidencePanel({ paymentOrderId, refreshKey, editingLocked }
     <p className={styles.hint}><strong>Not part of the approval decision.</strong> Select an externally prepared signed order or combined evidence file. These descriptions do not verify signatures, settlement or completeness. No payment entry is required.</p>
     {(error || actionError || candidateError || reviewRequired) && <ActionButton disabled={busy || loading} onClick={() => setTick(n => n + 1)}>Retry late evidence and history</ActionButton>}
     {initialLoading && <LoadingState>Loading late evidence…</LoadingState>}{error && <ErrorState>{error}</ErrorState>}{actionError && <ErrorState>{actionError}</ErrorState>}{message && <p role="status">{message}</p>}
-    {editingLocked && <p>Finish editing the order before changing evidence.</p>}
+    {editingLocked && <AttentionNotice>Finish editing the order before changing evidence.</AttentionNotice>}
     {data && <>
-      <ul>{data.issues?.map(issue => <li key={issue.code}>{issue.message}</li>)}</ul>
+      <ul>{data.issues?.map(issue => <AttentionNotice as="li" key={issue.code}>{issue.message}</AttentionNotice>)}</ul>
       {!data.entries.length && <p>No late payment evidence attached.</p>}
       <ul className={styles.list}>{data.entries.map(entry => <AttachmentItem key={entry.id}><div className={styles.info}>
         <strong><DocumentLabel>{entry.capturedDocumentName || "Name unavailable"} · Attachment #{entry.id}</DocumentLabel></strong>
         <span>{evidenceRole(entry.role)} · Document #{entry.documentId} · Version {entry.versionNumber ?? "Unknown"} · {entry.document?.status || "Status unknown"}</span>
         <span>Attached {uploadTimeLabel(entry.attachedAt)} by {actor(entry.attachedBy)}</span><span>Reason: {entry.reason}</span>
         {entry.replacesEntryId && <span>Replaces attachment #{entry.replacesEntryId}</span>}
-        {entry.warnings?.map(item => <span key={item}>{warning(item)}</span>)}
+        {entry.warnings?.map(item => <AttentionNotice key={item}>{warning(item)}</AttentionNotice>)}
       </div><div data-action-group="section" className={styles.actions}>
         <ActionButton disabled={entry.document?.downloadEligible !== true || downloading !== null} onClick={() => download(entry.documentId)}>Download exact version #{entry.documentId} · {entry.capturedDocumentName || "Name unavailable"}</ActionButton>
         {entry.permissions?.canReplace && <ActionButton editorBlocked={Boolean(editingLocked)} disabled={busy || editingLocked} onClick={() => start("replace", entry)}>Replace attachment #{entry.id} · {entry.capturedDocumentName || "Name unavailable"}</ActionButton>}

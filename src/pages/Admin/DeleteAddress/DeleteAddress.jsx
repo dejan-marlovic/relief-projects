@@ -1,3 +1,4 @@
+import AttentionNotice from "../../../components/AttentionNotice/AttentionNotice";
 import GuidanceNote from "../../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../../components/ActionButton/ActionButton";
 import useRefreshLoading from "../../../hooks/useRefreshLoading";
@@ -274,7 +275,7 @@ const DeleteAddress = () => {
                       </span>
                     </div>
 
-                    <div className={styles.warningBox}>
+                    <AttentionNotice>
                       This calls the backend DELETE endpoint. In your current
                       backend setup, deleting an address first reassigns linked
                       organizations and projects to the default address
@@ -283,7 +284,7 @@ const DeleteAddress = () => {
                       <code> is_deleted = true </code>
                       and
                       <code> deleted_at = NOW()</code>.
-                    </div>
+                    </AttentionNotice>
                   </div>
                 ) : (
                   <div className={styles.emptyState}>

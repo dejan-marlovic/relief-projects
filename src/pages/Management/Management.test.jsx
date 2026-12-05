@@ -41,7 +41,7 @@ test.each(["FINDING", "LESSON"])("autosaving %s preserves the editor and focus w
     fireEvent.change(screen.getByLabelText("Record type"), { target: { value: type } });
     const field = screen.getByLabelText("Observation");
     const formNode = field.closest("form");
-    await act(async () => { await new Promise(resolve => setTimeout(resolve, 80)); });
+    await waitFor(() => expect(targets).toContain(formNode));
     field.focus();
     targets.length = 0;
     await save("Create finding or lesson");

@@ -1,3 +1,4 @@
+import AttentionNotice from "../../components/AttentionNotice/AttentionNotice";
 import { ErrorState, EmptyState } from "../../components/ReadState/ReadState";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
@@ -96,7 +97,7 @@ export function Schedule({ authFetch }) {
         <p>Planned: {row.departureDate} through {row.returnDate}</p>
         <p>{row.hasCurrentAuthorization ? "Current travel approval recorded" : "No current travel approval"} · Overlapping plans: {row.overlapCount}</p>
         <p>Post-trip report: <span className={styles.statusBadge}>{row.reportSummary ? row.reportSummary.isDeleted ? "Report deleted (retained history)" : label(row.reportSummary.state) : "No report recorded"}</span>{row.reportSummary && !row.reportSummary.isDeleted && row.reportSummary.outcome && ` · ${label(row.reportSummary.outcome)}`}</p>
-        {row.issues?.map(issue => <p key={issue.code} className={styles.muted}>{issue.message}</p>)}
+        {row.issues?.map(issue => <AttentionNotice key={issue.code}>{issue.message}</AttentionNotice>)}
       </li>)}</ul>
       {!data.content.length && <p>{data.totalElements ? "No plans on this page. Return to the first page to see matching plans." : "No matching planned travel in this window"}</p>}
       {!data.allMatchesIncluded && data.totalElements > 0 && <p className={styles.muted}>This page does not contain the complete matching schedule.</p>}

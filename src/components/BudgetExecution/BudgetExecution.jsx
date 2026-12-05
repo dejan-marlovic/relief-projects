@@ -1,3 +1,4 @@
+import AttentionNotice from "../AttentionNotice/AttentionNotice";
 import { LoadingState, ErrorState } from "../ReadState/ReadState";
 import GuidanceNote from "../GuidanceNote/GuidanceNote";
 import ActionButton from "../ActionButton/ActionButton";
@@ -70,7 +71,7 @@ export default function BudgetExecution({ familyId, budgetId, budgets = [], disa
     {data && <><dl className={styles.fields}><dt>Status</dt><dd>{data.executionStatus.replaceAll("_", " ")}</dd><dt>Origin budget</dt><dd>{budgetReference(data.originBudgetId)}</dd><dt>Current plan</dt><dd>{data.currentPlanBudgetId == null ? "Not selected" : budgetReference(data.currentPlanBudgetId)}</dd><dt>Executable budget</dt><dd>{data.executableBudgetId == null ? "Not activated; original-budget rules apply" : budgetReference(data.executableBudgetId)}</dd><dt>Currency</dt><dd>{data.currency?.name || "Unknown"} {data.currency?.id != null && `(#${data.currency.id})`}</dd><dt>Coverage</dt><dd>{data.coverage?.capacity?.replaceAll("_", " ") || "Unavailable"}</dd><dt>Retained obligations</dt><dd>{exactAmount(data.obligations)}</dd><dt>Uncommitted planned capacity</dt><dd>{exactAmount(data.uncommittedPlannedCapacity)}</dd></dl>
       {data.executionStatus === "SUSPENDED" && <ErrorState>Execution suspended. New or increased commitments need explicit reaffirmation with valid donor approval. Retained history and otherwise permitted reductions remain available.</ErrorState>}
       {data.executableBudgetId != null && data.executableBudgetId !== data.currentPlanBudgetId && <p>Current planning and financial execution use different revisions.</p>}
-      {(data.issues || []).map((issue, i) => <p key={i}>{issue.message}</p>)}
+      {(data.issues || []).map((issue, i) => <AttentionNotice key={i}>{issue.message}</AttentionNotice>)}
       <details><summary>Shared cost ceilings</summary><CapacityBasis rows={data.buckets} /></details>
       {data.eligibility.mayManageActivation && <ActionButton disabled={disabled || busy || loading || !data.eligibility.canRequestActivation} onClick={getPreview}>{preview ? "Request fresh activation preview" : "Preview activation of this budget"}</ActionButton>}
     </>}

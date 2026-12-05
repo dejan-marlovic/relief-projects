@@ -1,3 +1,4 @@
+import AttentionNotice from "../AttentionNotice/AttentionNotice";
 import { ErrorState, LoadingState } from "../ReadState/ReadState";
 import AttachmentItem from "../AttachmentItem/AttachmentItem";
 import GuidanceNote from "../GuidanceNote/GuidanceNote";
@@ -120,7 +121,7 @@ export function CloseoutPanel({ projectId, refreshKey }) {
       {data.archive?.reviewRequired && <ErrorState>Archive review required. Unarchive before changing project data or reaffirming closeout and filing. Unarchiving does not move files.</ErrorState>}
       <WorkflowIntro>Record final-report acceptance, review outstanding work and decide on administrative closeout. Then record where the project has been filed. These are separate human decisions; project work remains accessible.</WorkflowIntro><WorkflowStep number={1} title="Record final-report acceptance" description="Record acceptance by the relevant party, or explain why it is not applicable. Select exact supporting document versions if available."><DecisionSnapshot value={data} section="acceptance" />{decisionButtons(["acceptance"])}</WorkflowStep><WorkflowStep number={2} title="Review and close administratively" description="Consider the current checklist, risks, follow-ups and financial warnings. Explain outstanding items when closing; a closeout decision does not certify financial completion."><DecisionSnapshot value={data} section="closeout" />
       <h4>Current attention and coverage</h4><Observation value={data.readiness} />
-      {data.issues?.map((issue,index) => <p key={index}>{issue.message}</p>)}
+      {data.issues?.map((issue,index) => <AttentionNotice key={index}>{issue.message}</AttentionNotice>)}
       {decisionButtons(["close", "reopen"])}</WorkflowStep><WorkflowStep number={3} title="Record archive filing" description="After closeout, record the physical and digital archive references. Archiving locks project data without moving files. Archived projects can be shown in the project selector. Unarchive explicitly before making changes."><DecisionSnapshot value={data} section="archive" />{decisionButtons(["archive", "revoke"])}</WorkflowStep>
       <WorkflowStep number={4} title="Review the digital storage date" description="Confirm which donor final-report approval establishes the ten-year storage review date, or explain why the basis remains unresolved. This does not authorise destruction or determine paper-storage timing.">
         {data.capabilities?.archiveReviewVersion === 1 ? <><ArchiveReview value={data} />{decisionButtons(["confirmReview", "unresolvedReview"])}</> : <p>Storage review is unavailable with this backend version.</p>}

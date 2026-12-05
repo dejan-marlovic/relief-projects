@@ -1,0 +1,15 @@
+.notice {
+  margin: 1rem 0;
+  padding: .85rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-warning-border) 55%, var(--color-surface));
+  border-radius: 8px;
+  background: var(--color-warning-soft);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.title { display: block; }
+.content {
+  margin-top: .35rem;
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+}

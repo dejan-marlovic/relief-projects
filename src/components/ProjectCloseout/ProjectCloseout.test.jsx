@@ -80,7 +80,9 @@ test("restricted diagnostics expose no identity and exact authorized values are 
   const {rerender}=render(<FinancialRow row={{recordType:"PAYMENT",recordId:999,coverage:"RESTRICTED_OR_UNAVAILABLE",summary:{paidTotal:"SECRET"}}}/>);
   expect(screen.queryByText(/999|SECRET/)).not.toBeInTheDocument();
   rerender(<FinancialRow row={{recordType:"PAYMENT",recordId:12,coverage:"COMPLETE",status:"OVER_PAID",summary:{paidTotal:"9999999999999999999.999999",recipientRemaining:null,orderRemaining:"12.000001",currentOrderConfiguration:{currency:{id:3,name:"USD"}}}}}/>);
-  expect(screen.getByText("9999999999999999999.999999")).toBeInTheDocument();expect(screen.getByText(/Order remaining is not authorization/)).toBeInTheDocument();
+  expect(screen.getByText("9999999999999999999.999999")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Show guidance" }));
+  expect(screen.getByText(/Order remaining is not authorization/)).toBeInTheDocument();
 });
 test("read-only project exposes decisions without mutation controls",async()=>{
   const data=base();data.permissions={};setup(data);mount();await screen.findByText("No closeout decision recorded");expect(screen.queryByRole("button",{name:"Record / update final-report acceptance"})).not.toBeInTheDocument();

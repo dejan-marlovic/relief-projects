@@ -1,3 +1,4 @@
+import AttentionNotice from "../../components/AttentionNotice/AttentionNotice";
 import { EmptyState, ErrorState } from "../../components/ReadState/ReadState";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
@@ -73,7 +74,7 @@ export default function ResultsEditor({ form, setForm, indicator, authFetch, pro
     onSave(body);
   }}>
     <h3 ref={editor}>{title}{result ? ` · ${result.basis?.name || indicator?.name || "Name unavailable"} · Report #${result.id}` : ""}</h3>
-    {missingReason && <div className={styles.attention} role="status"><strong>Reason required before saving</strong><p>Your changes have not been saved. Enter a reason below so this change can be recorded in history.</p></div>}
+    {missingReason && <AttentionNotice title="Reason required before saving" role="status"><p>Your changes have not been saved. Enter a reason below so this change can be recorded in history.</p></AttentionNotice>}
     {needsReason && <label className={missingReason ? styles.reasonRequired : undefined}>Reason<textarea disabled={busy} required maxLength={1000} value={reason} placeholder="Explain why you are making this change" onChange={e => setForm(f => ({ ...f, reason: e.target.value }))} /></label>}
     {isIndicator && <><p>Indicator details save automatically after a short pause once required fields are valid. Changes to an existing indicator require a reason. The editor stays open after saving.</p>{(busy || form.reviewRequired || dirty) && <p role="status">{busy ? "Saving…" : form.reviewRequired ? "Automatic saving paused. Review the refreshed records below." : "Changes not yet saved. Complete the required fields and keep this page open."}</p>}</>}
     <fieldset disabled={busy}>
