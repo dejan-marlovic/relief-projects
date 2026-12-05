@@ -118,9 +118,9 @@ test("opening an indicator does not save; edits wait for a reason and remain ope
   await new Promise(resolve => setTimeout(resolve, 1100)); expect(writes()).toHaveLength(0);
   fireEvent.change(screen.getByLabelText("Reason"), { target: { value: "Revised plan" } });
   await waitFor(() => expect(writes()).toHaveLength(1), { timeout: 2500 });
-  await waitFor(() => expect(screen.getByLabelText("Reason")).toHaveValue(""));
+  await waitFor(() => expect(screen.getByLabelText("Reason")).toHaveValue("Revised plan"));
   expect(screen.getByLabelText("Target value")).toHaveValue("600");
-  expect(screen.getByLabelText("Reason")).toHaveValue("");
+  expect(screen.getByLabelText("Reason")).toHaveValue("Revised plan");
   expect(screen.getByText("Close editor")).toBeEnabled();
 });
 test("new indicator switches to updating the saved ID instead of creating again", async () => {

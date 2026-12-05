@@ -139,3 +139,28 @@ test("shared record styling appears only for a saved assessment", async () => {
   expect(card.children[1]).toHaveTextContent("Project assessment");
   expect(screen.getByRole("button", {name:"Edit assessment"}).parentElement).toHaveAttribute("data-action-group", "section");
 });
+
+
+test("reason precedes fields and survives consecutive autosaves without a discard warning", async () => {
+  existing("RETURNED"); envelope.assessment.currentSubmission = { id: 4 };
+  writer = () => {
+    envelope.assessment = { ...envelope.assessment, ...writes[writes.length - 1].body, revision: envelope.assessment.revision + 1 };
+    return response(envelope);
+  };
+  const confirm = jest.spyOn(window, "confirm").mockReturnValue(false);
+  mount(); await start("Edit assessment");
+  const reason = screen.getByLabelText("Reason for changes (required)");
+  expect(reason.compareDocumentPosition(screen.getByLabelText("Rationale and need")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  fireEvent.change(reason, { target: { value: "Clarify the review" } });
+  fireEvent.change(screen.getByLabelText("Rationale and need"), { target: { value: "Updated need" } });
+  await save("Edit assessment");
+  await waitFor(() => expect(writes).toHaveLength(1));
+  expect(reason).toHaveValue("Clarify the review");
+  fireEvent.change(screen.getByLabelText("Feasibility and capacity"), { target: { value: "Updated capacity" } });
+  await save("Edit assessment");
+  await waitFor(() => expect(writes).toHaveLength(2));
+  expect(writes[1].body).toMatchObject({ reason: "Clarify the review", expectedRevision: 4, feasibilitySummary: "Updated capacity" });
+  fireEvent.click(screen.getByRole("button", { name: "Close editor", exact: true }));
+  expect(confirm).not.toHaveBeenCalled();
+  confirm.mockRestore();
+});

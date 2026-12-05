@@ -113,7 +113,7 @@ function IndicatorDetail({ openSequence = 0, id, endpoint: base, authFetch, refr
       const saved = await authFetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, expectedRevision: form.expectedRevision }) }).then(readIndicator);
       if (action === "edit" && (!saved.id || !Number.isInteger(saved.revision))) throw new Error("Save response incomplete. Review the refreshed records before retrying.");
       if (alive.current) {
-        if (action === "edit") setForm(f => ({ ...f, expectedRevision: saved.revision, savedSignature: indicatorSignature(form), reason: "", error: "" }));
+        if (action === "edit") setForm(f => ({ ...f, expectedRevision: saved.revision, savedSignature: indicatorSignature(form), error: "" }));
         else setForm(null);
         notifySuccess(action === "edit" ? "Indicator changes saved." : "Result action saved.");
       }
@@ -160,7 +160,7 @@ export function ResultsRegister({ projectId, authFetch }) {
       const editing = form.action === "edit";
       const data = await authFetch(editing ? `${endpoint}/${form.indicator.id}` : endpoint, { method: editing ? "PUT" : "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, ...(editing ? { expectedRevision: form.expectedRevision } : {}) }) }).then(readIndicator);
       if (!data.id || !Number.isInteger(data.revision)) throw new Error("Save response incomplete. Review the refreshed list before retrying.");
-      if (alive.current) { setForm(f => ({ ...f, action: "edit", indicator: data, expectedRevision: data.revision, savedSignature: indicatorSignature(form), reason: "", error: "" })); setDeleted(false); setPage(0); notifySuccess("Indicator saved."); }
+      if (alive.current) { setForm(f => ({ ...f, action: "edit", indicator: data, expectedRevision: data.revision, savedSignature: indicatorSignature(form), error: "" })); setDeleted(false); setPage(0); notifySuccess("Indicator saved."); }
     }
     catch (e) { if (alive.current) setForm(f => ({ ...f, error: e.message, reviewRequired: true })); }
     finally { pending.current = false; if (alive.current) { setBusy(false); reload(); } }

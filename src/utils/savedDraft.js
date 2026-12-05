@@ -1,7 +1,8 @@
 // Accept a confirmed server revision before continuing automatic edits.
 export function savedDraft(form, record, extra = {}) {
   if (!record || !Number.isSafeInteger(record.revision)) throw new Error("The save response was incomplete. Review the refreshed record before retrying.");
-  const draft = { ...form.draft, reason: "" };
+  // Keep the reason for subsequent saves in this editing session.
+  const draft = { ...form.draft };
   return { ...form, ...extra, action: "edit", record, expectedRevision: record.revision, draft, savedDraft: JSON.stringify(draft), error: "", reviewRequired: false };
 }
 

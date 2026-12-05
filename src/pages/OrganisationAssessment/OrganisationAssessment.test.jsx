@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { OrganisationAssessmentPanel } from "./OrganisationAssessment";
 import OrganisationReviews from "./OrganisationReviews";
@@ -72,7 +72,9 @@ test("unavailable scope retains decision and history without controls", async ()
   existing("REVIEWED", {}); envelope.scopeAvailable = false; envelope.assessment.reviewRequired = true;
   envelope.assessment.currentDecision = { historyId: 20, decision: "SUITABLE_FOR_STATED_ROLE" };
   mount(); await screen.findByText(/Retained assessment information is read-only/); await screen.findByText("Created");
-  expect(screen.queryByText("Edit assessment")).not.toBeInTheDocument(); expect(screen.getByText(/Review required. The retained outcome/)).toBeInTheDocument();
+  expect(screen.queryByText("Edit assessment")).not.toBeInTheDocument();
+  fireEvent.click(within(screen.getByRole("region", { name: "Organisation assessment scope" })).getByRole("button", { name: "Show guidance" }));
+  expect(screen.getByText(/Review required. The retained outcome/)).toBeInTheDocument();
 });
 test("organisation summary is bounded, names each relationship and includes deleted on request", async () => {
   fetcher = jest.fn(async () => response(page([{ scope: envelope.scope, scopeAvailable: true, state: "REVIEWED", currentDecision: { decision: "SUITABLE_FOR_STATED_ROLE" }, reviewRequired: true }])));
