@@ -1,3 +1,4 @@
+import useHistoryReveal from "../../hooks/useHistoryReveal";
 import DecisionPanel from "../../components/DecisionPanel/DecisionPanel";
 import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
 import AttentionNotice from "../../components/AttentionNotice/AttentionNotice";
@@ -40,6 +41,8 @@ function Decision({ title, value }) {
   </DecisionPanel>;
 }
 export function OrganisationAssessmentPanel({ relationshipId, authFetch }) {
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const historyRef = useHistoryReveal(historyOpen);
   const base = `${BASE_URL}/api/project-organizations/${relationshipId}/assessment`;
   const [refresh, setRefresh] = useState(0), [form, setForm] = useState(null), [busy, setBusy] = useState(false);
   const [evidencePage, setEvidencePage] = useState(0), [historyPage, setHistoryPage] = useState(0), [removed, setRemoved] = useState(false), [downloadError, setDownloadError] = useState("");
@@ -151,7 +154,7 @@ export function OrganisationAssessmentPanel({ relationshipId, authFetch }) {
     <WorkflowStep number={4} title="Review and correct explicitly" description="Withdraw the recorded review before corrections, then resubmit for a new independent decision. Late evidence stays outside the reviewed basis. Deletion and restoration retain history and never reinstate a withdrawn review." keepOpen={editorStep === 4}>
       {buttons(["withdraw-review", "delete", "restore"])}{editorStep === 4 && editor}<RecordCardActions as="div" placement="section" className={styles.actions}>{[["/project", "Project details"], ["/documents", "Document checklist"], ["/risks", "Risks"], ["/results", "Results"], ["/follow-ups", "Follow-ups"]].map(([to, title]) => <Link key={to} to={to} onClick={e => { if (!confirmDiscardUnsavedChanges()) e.preventDefault(); }}>{title}</Link>)}</RecordCardActions>
     </WorkflowStep>
-    <section className={layout.history} aria-label="Assessment history"><h3>Assessment history</h3><HistoryIntro>Newest first. Submissions, decisions, corrections and evidence changes remain attributed to their recorded actors.</HistoryIntro><ReadState state={history} onRetry={reload} retryLabel="Retry history" retryDisabled={busy} /><details className={layout.disclosure}><summary>Show assessment history</summary><HistoryTimeline>{history.data?.content.map(event => <SnapshotHistoryEntry key={event.id} event={event} title={label(event.action)} Snapshot={AssessmentSnapshot} />)}</HistoryTimeline><Pagination history data={history.data} page={historyPage} setPage={setHistoryPage} label="assessment history" disabled={history.loading || busy} /></details></section>
+    <section className={layout.history} aria-label="Assessment history"><h3>Assessment history</h3><HistoryIntro>Newest first. Submissions, decisions, corrections and evidence changes remain attributed to their recorded actors.</HistoryIntro><ReadState state={history} onRetry={reload} retryLabel="Retry history" retryDisabled={busy} /><details ref={historyRef} tabIndex={-1} className={layout.disclosure} onToggle={event => { if (event.target === event.currentTarget) setHistoryOpen(event.currentTarget.open); }}><summary>Show assessment history</summary><HistoryTimeline>{history.data?.content.map(event => <SnapshotHistoryEntry key={event.id} event={event} title={label(event.action)} Snapshot={AssessmentSnapshot} />)}</HistoryTimeline><Pagination history data={history.data} page={historyPage} setPage={setHistoryPage} label="assessment history" disabled={history.loading || busy} /></details></section>
   </RecordCard>;
 }
 export default function OrganisationAssessment() {

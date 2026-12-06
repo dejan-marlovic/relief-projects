@@ -1,3 +1,4 @@
+import useHistoryReveal from "../../hooks/useHistoryReveal";
 import PaginationControls from "../../components/PaginationControls/PaginationControls";
 import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
 import RecordMeta from "../../components/RecordMeta/RecordMeta";
@@ -52,6 +53,7 @@ function Snapshot({ value }) {
   </DetailsGrid>;
 }
 function History({ risk, endpoint, authFetch, onClose }) {
+  const historyRef = useHistoryReveal(risk);
   const [page, setPage] = useState(0);
   const [attempt, setAttempt] = useState(0);
   const [data, setData] = useState(null);
@@ -69,7 +71,7 @@ function History({ risk, endpoint, authFetch, onClose }) {
     })();
     return () => controller.abort();
   }, [endpoint, authFetch, risk.id, page, attempt]);
-  return <section className={styles.panel} aria-label="Risk history"><h3>History: {risk.title}</h3><HistoryIntro>Review changes to the risk assessment, mitigation and closure decision. A scheduled review date alone does not prove a review occurred.</HistoryIntro>
+  return <section ref={historyRef} tabIndex={-1} className={styles.panel} aria-label="Risk history"><h3>History: {risk.title}</h3><HistoryIntro>Review changes to the risk assessment, mitigation and closure decision. A scheduled review date alone does not prove a review occurred.</HistoryIntro>
     <span data-action-group="section"><ActionButton onClick={onClose}><RecordIcon type="close" />Close history</ActionButton></span>
     {error ? <ErrorState>{error} <ActionButton onClick={() => setAttempt(v => v + 1)}>Retry history</ActionButton></ErrorState> : !data && <LoadingState>Loading history…</LoadingState>}
     {data && <><HistoryTimeline>{data.content.map(event => <SnapshotHistoryEntry key={event.id} event={event} title={({ CREATE: "Created", UPDATE: "Details changed", CLOSE: "Closed", REOPEN: "Reopened", DELETE: "Deleted", RESTORE: "Restored" })[event.action] || event.action} Snapshot={Snapshot} />)}</HistoryTimeline>
@@ -292,7 +294,7 @@ function Register({ projectId, authFetch }) {
         </details>
         <RecordCardActions as="div" placement="section" className={styles.actions}>
           {[["canEdit", "save", "Edit risk"], ["canClose", "close", "Close risk"], ["canReopen", "reopen", "Reopen risk"], ["canDelete", "delete", "Delete risk"], ["canRestore", "restore", "Restore risk"]].map(([permission, action, label]) => risk.permissions?.[permission] && <ActionButton editorBlocked={Boolean(editor)} key={action} disabled={locked || loading} onClick={() => openEditor(risk, action)}>{label}</ActionButton>)}
-          <ActionButton disabled={busy} onClick={() => setHistory(risk)}>View history</ActionButton>
+          <ActionButton disabled={busy} onClick={() => setHistory({ ...risk })}>View history</ActionButton>
         </RecordCardActions>
       </RecordCard>)}</ul>
       <PaginationControls page={page} totalPages={data.totalPages} totalElements={data.totalElements} onPage={setPage} countLabel="risks" editorBlocked={Boolean(editor)} disabled={locked || loading} />

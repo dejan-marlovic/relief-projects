@@ -1,3 +1,4 @@
+import useHistoryReveal from "../../hooks/useHistoryReveal";
 import { UploadDropzone } from "../UploadAndAttach/UploadAndAttach";
 import GuidanceNote from "../GuidanceNote/GuidanceNote";
 import ActionButton from "../ActionButton/ActionButton";
@@ -18,6 +19,7 @@ import ErrorBanner from "../ErrorBanner/ErrorBanner";
 import styles from "../../pages/Documents/Documents.module.scss";
 
 export default function DocumentVersions({ document, authFetch, categories, canEdit, canDelete, onDownload, downloading, revision, onChanged, onClose, validateFile }) {
+  const historyRef = useHistoryReveal(document);
   const [chain, setChain] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -106,7 +108,7 @@ export default function DocumentVersions({ document, authFetch, categories, canE
     finally { mutation.current = false; if (alive.current) setBusy(false); }
   };
 
-  return <section className={styles.metadataEditor} aria-label="Document version history">
+  return <section ref={historyRef} tabIndex={-1} className={styles.metadataEditor} aria-label="Document version history">
     <div data-action-group="section" className={styles.docActions}><h3>Version history · {document.documentName}</h3><ActionButton type="button" className={styles.downloadLink} disabled={busy} onClick={() => { if (confirmDiscardUnsavedChanges()) onClose(); }}><RecordIcon type="close" />Close history</ActionButton>{error && <ActionButton type="button" className={styles.downloadLink} disabled={busy || loading} onClick={() => setRefresh(value => value + 1)}>Retry loading history</ActionButton>}</div>
     <GuidanceNote className={styles.infoText}>Follow this document’s replacement chain. Each entry is an exact version with its own upload attribution and download. Upload a replacement from the current version; existing evidence links continue to reference the version originally selected. Final is a document label, not approval or proof of signing. Earlier versions are read-only.</GuidanceNote>
     {error && <ErrorBanner message={error} onDismiss={() => setError("")} />}

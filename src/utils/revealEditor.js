@@ -1,6 +1,6 @@
 const pendingReveals = new WeakMap();
 
-export function revealEditor(element) {
+export function revealEditor(element, { focusContainer = false } = {}) {
   if (!element) return;
   const document = element.ownerDocument;
   const pending = pendingReveals.get(document);
@@ -14,7 +14,7 @@ export function revealEditor(element) {
   // the actual note field. Prefer editable fields over those supporting controls.
   const field = Array.from(element.querySelectorAll("input, textarea, select")).find(available) ||
     Array.from(element.querySelectorAll("button")).find(available);
-  (field || element).focus({ preventScroll: true });
+  (focusContainer ? element : field || element).focus({ preventScroll: true });
   // Registration adds the editor notice in a separate React commit. Wait for
   // that layout to paint before measuring it and starting smooth scrolling.
   let frame;

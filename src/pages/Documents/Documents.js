@@ -500,7 +500,7 @@ const Documents = () => {
                     </div>
 
                     <RecordCardActions as="div" placement="section" className={styles.docActions}>
-                      <ActionButton type="button" className={styles.downloadLink} disabled={saving} onClick={() => { if (!confirmDiscardUnsavedChanges()) return; setEditing(null); setHistoryDocument(doc); }}>Version history</ActionButton>
+                      <ActionButton type="button" className={styles.downloadLink} disabled={saving} onClick={() => { if (!confirmDiscardUnsavedChanges()) return; setEditing(null); setHistoryDocument({ ...doc }); }}>Version history</ActionButton>
                       {canUploadDocuments && doc.isCurrent === true && <ActionButton editorBlocked={Boolean(editing)} type="button" className={styles.downloadLink} disabled={saving || !categories.length || !!editing} onClick={() => { setEditing({ original: doc, category: doc.category || "UNCATEGORIZED", documentDate: doc.documentDate || "", status: doc.status || "" }); }}>Edit details</ActionButton>}
                       <ActionButton
                         type="button"
