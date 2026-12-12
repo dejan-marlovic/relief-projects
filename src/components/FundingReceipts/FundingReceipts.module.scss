@@ -4,6 +4,12 @@
 .section { margin: .75rem 0; border: 1px solid colors.$border; border-radius: 12px; background: colors.$surface; color: colors.$text; min-width: 0; }
 .section summary { padding: .9rem 1rem; cursor: pointer; font-weight: 600; color: colors.$primary; }
 .panel { padding: 0 1rem 1rem; min-width: 0; }
+.panel > section, .panel > details { margin-block: 1.25rem; padding: 1rem; border: 1px solid colors.$border-subtle; border-radius: 10px; background: colors.$primary-a04; }
+.panel > section > h4 { margin-top: 0; }
+.panel > details > summary { padding: .25rem 0; }
+.secondaryDetails { margin: .75rem 0; padding: .65rem .85rem; border: 1px solid colors.$border-subtle; border-radius: 8px; background: colors.$primary-a04; }
+.secondaryDetails > summary { padding: .2rem 0; font-size: .9rem; }
+.secondaryDetails[open] > summary { margin-bottom: .65rem; }
 .hint { color: colors.$text-muted; font-size: .85rem; line-height: 1.5; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .75rem 0; }
 .panel button { padding: .6rem .8rem; border: 1px solid colors.$primary-border; border-radius: 8px; background: colors.$primary-a04; color: colors.$primary; font: inherit; cursor: pointer; }

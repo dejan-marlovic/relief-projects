@@ -1,3 +1,4 @@
+import DetailsGrid from "../DetailsGrid/DetailsGrid";
 import PaginationControls from "../PaginationControls/PaginationControls";
 import DocumentVersionSelect from "../DocumentVersionSelect/DocumentVersionSelect";
 import AttentionNotice from "../AttentionNotice/AttentionNotice";
@@ -138,8 +139,8 @@ export function RecipientReturnsPanel({ payment, refreshKey, editingLocked, onCh
       <p><strong>{paymentMoney(row.amount)} {paymentCurrency(row.currency)}</strong> · Returned {row.returnedDate}</p>
       <p>Recipient organisation: {row.organization?.name || "Unknown"} · Original payment #{row.originalPaymentId}</p>
       {row.currency?.labelChanged && <p>Current currency label: {row.currency.currentName}; the recorded label is retained above.</p>}
-      <p>Entered {stamp(row.createdAt)} by {actor(row.createdBy)} · Reason: {row.reason}</p>
-      {row.externalReference && <p>Reference: {row.externalReference}</p>}<RecordExcerpt text={row.note} label="Note" />
+      <p>Reason: {row.reason}</p>
+      <details className={styles.secondaryDetails}><summary>Reference and recording details</summary><DetailsGrid aria-label="Record reference and attribution"><div><dt>Reference</dt><dd>{row.externalReference || "Not provided"}</dd></div><div><dt>Recorded by</dt><dd>{actor(row.createdBy)}</dd></div><div><dt>Recorded on</dt><dd>{stamp(row.createdAt)}</dd></div></DetailsGrid></details><RecordExcerpt text={row.note} label="Note" />
       {row.voidedAt && <p>Voided {stamp(row.voidedAt)} by {actor(row.voidedBy)} · {row.voidReason}</p>}
       {row.replacesReturnId && <ActionButton type="button" onClick={() => showRelated(row.replacesReturnId)}>View original return #{row.replacesReturnId}</ActionButton>}
       {row.replacementReturnId && <ActionButton type="button" onClick={() => showRelated(row.replacementReturnId)}>View replacement return #{row.replacementReturnId}</ActionButton>}
