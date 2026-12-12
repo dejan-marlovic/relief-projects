@@ -8,6 +8,8 @@
 .gridRow {
   @include tables.table-grid-row;
   grid-template-columns: var(--po-grid-cols);
+  width: max-content;
+  min-width: 100%;
 }
 
 /* Zebra + hover */

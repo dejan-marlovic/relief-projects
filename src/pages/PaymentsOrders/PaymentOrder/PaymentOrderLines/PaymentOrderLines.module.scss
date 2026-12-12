@@ -11,6 +11,16 @@
   box-shadow: 0 6px 16px colors.$neutral-a04;
 }
 
+.manualLines { border: 0; padding: 0; margin: 1rem 0 0; min-width: 0; }
+.previewFields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.previewFields label, .previewLine label { display: grid; gap: .4rem; min-width: 0; font-size: .8rem; font-weight: 700; color: colors.$text-muted; }
+.previewFields .input, .previewLine .input { width: 100%; min-width: 0; box-sizing: border-box; }
+.previewLine { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1rem; padding: 1rem; margin-top: 1rem; border: 1px solid colors.$border-subtle; border-radius: 12px; background: colors.$surface-a70; }
+.previewLine > label:first-child, .previewLine > small { grid-column: 1 / -1; }
+.previewNote { font-size: .85rem; line-height: 1.6; color: colors.$text-muted; margin: .85rem 0; }
+.previewLine label:first-child { display: flex; align-items: center; font-weight: 600; }
+.previewLine small { color: var(--color-text-muted); }
+
 .header {
   display: flex;
   justify-content: space-between;
@@ -218,6 +228,7 @@
   .rowActions { flex-wrap: wrap; justify-content: flex-start; }
 }
 @media (max-width: 700px) {
+  .previewLine { grid-template-columns: minmax(0, 1fr); }
   .wrap, .addRow { padding: 10px; }
   .addRow, .trow { grid-template-columns: minmax(0, 1fr); }
 }

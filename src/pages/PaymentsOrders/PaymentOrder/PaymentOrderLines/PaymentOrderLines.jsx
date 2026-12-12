@@ -3,6 +3,7 @@ import SearchableSelect from "../../../../components/SearchableSelect/Searchable
 import { appFetch as fetch } from "../../../../utils/appFetch";
 import useFinancialRefresh from "../../../../hooks/useFinancialRefresh";
 import RecipientConflicts from "./RecipientConflicts";
+import AllocationLinePreview from "./AllocationLinePreview";
 import PaymentAmount from "../../../../components/PaymentAmount/PaymentAmount";
 import { paymentAmountError, decimalUnits } from "../../../../utils/paymentFunding";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -167,6 +168,7 @@ const PaymentOrderLines = ({
 
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
   const [eligibleCostDetailsByTransaction, setEligibleCostDetailsByTransaction] =
     useState({});
 
@@ -580,7 +582,7 @@ const PaymentOrderLines = ({
         <ActionButton
           className={styles.iconPillBtn}
           onClick={async () => { await onMutationSuccess?.(); await fetchRows(); }}
-          disabled={loading}
+          disabled={loading || previewOpen}
           title="Refresh lines"
         >
           <FiRefreshCw />
@@ -600,6 +602,8 @@ const PaymentOrderLines = ({
         <ErrorBanner message={formError} onDismiss={() => setFormError("")} />
       )}
 
+      {canManage && <AllocationLinePreview order={{ ...order, id: paymentOrderId }} transactions={approvedTransactionOptions(txOptions)} organizations={orgOptions} costDetails={costDetailOptions} headers={authHeaders} disabled={loading || isLocked} onActiveChange={setPreviewOpen} onSaved={async () => { await onMutationSuccess?.(); await fetchRows(); }} />}
+      <fieldset className={styles.manualLines} disabled={previewOpen}>
       {/* Add row */}
       {canManage && (
         <div className={styles.addRow}>
@@ -769,6 +773,7 @@ const PaymentOrderLines = ({
           ))
         )}
       </div>
+      </fieldset>
     </div>
   );
 };
