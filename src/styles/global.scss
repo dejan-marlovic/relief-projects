@@ -352,7 +352,12 @@ details[data-record-disclosure="true"][open] > summary > .expanded-record-label 
 }
 
 /* A wrapped hint must not pull its disabled button away from the action edge. */
-:root [data-action-group] > span:has(> button) { align-items: flex-end; }
+:root [data-action-group] > span:has(> button) { align-items: flex-end; text-align: end; }
+
+// Keep each financial toolbar hint directly beneath its own action.
+:root [data-financial-toolbar] > span:has(> button) {
+  flex: 0 1 14rem;
+}
 
 // Saved list entries share an edge without introducing another nested outline.
 :root [data-record-card="true"][data-record-item="card"] {

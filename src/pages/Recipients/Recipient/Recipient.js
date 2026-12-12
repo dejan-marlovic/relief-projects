@@ -257,7 +257,7 @@ const RecipientRow = ({
       </Cell>
 
       {/* 3: Amount (computed, read-only) */}
-      <Cell label="Amount" className={hc(3)}><PaymentAmount record={row} /></Cell>
+      <Cell label="Amount" className={hc(3)}>{isCreate ? <span>Calculated after saving from this organization's payment-order lines, including their currency.</span> : <PaymentAmount record={row} />}</Cell>
     </div>
   );
 };
