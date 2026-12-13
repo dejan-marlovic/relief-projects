@@ -1,5 +1,16 @@
 const pendingReveals = new WeakMap();
 
+function editorViewport(form) {
+  let height = window.innerHeight;
+  for (let parent = form.parentElement; parent && parent !== form.ownerDocument.body; parent = parent.parentElement) {
+    if (parent.clientHeight && parent.clientHeight < height && parent.scrollHeight > parent.clientHeight &&
+        /^(auto|scroll|overlay)$/.test(getComputedStyle(parent).overflowY)) {
+      height = parent.clientHeight;
+    }
+  }
+  return height;
+}
+
 export function revealEditor(element, { focusContainer = false } = {}) {
   if (!element) return;
   const document = element.ownerDocument;
@@ -32,15 +43,19 @@ export function revealEditor(element, { focusContainer = false } = {}) {
       const inset = Math.ceil(notice?.getBoundingClientRect().height || 0) + 16;
       // Keep short form headings visible, but do not leave the focused field
       // below the viewport when a long captured decision precedes it.
-      const target = element.matches("form") && field &&
-        field.getBoundingClientRect().top - element.getBoundingClientRect().top > Math.max(0, window.innerHeight - inset) / 2 ? field : element;
-      target.style.scrollMarginTop = `${inset}px`;
+      const formField = element.matches("form") && field;
+      const height = formField ? editorViewport(element) : window.innerHeight;
+      const target = formField &&
+        field.getBoundingClientRect().top - element.getBoundingClientRect().top > Math.max(0, height - inset) / 2 ? field : element;
+      // Center the field in short scrolling tables, clear of their sticky headers.
+      const center = target === field && height < window.innerHeight;
+      target.style.scrollMarginTop = `${center ? 0 : inset}px`;
       target.scrollIntoView?.({
         // Newly opened forms also insert notices and disabled-action hints.
         // Avoid an animated scroll that browser anchoring can interrupt as
         // those controls settle. Record navigation can still scroll smoothly.
         behavior: element.matches("form") || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ? "auto" : "smooth",
-        block: "start",
+        block: center ? "center" : "start",
       });
     });
   });

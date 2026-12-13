@@ -1,5 +1,25 @@
 import { revealEditor } from "./revealEditor";
 
+test("centers the first field when the table is shorter than the window", () => {
+  const frames = [];
+  jest.spyOn(window, "requestAnimationFrame").mockImplementation(cb => frames.push(cb));
+  const table = document.createElement("div");
+  table.style.overflowY = "auto";
+  Object.defineProperties(table, { clientHeight: { value: 300 }, scrollHeight: { value: 1500 } });
+  table.innerHTML = '<form><input aria-label="Amount returned" /></form>';
+  const form = table.querySelector("form");
+  const input = form.querySelector("input");
+  input.getBoundingClientRect = () => ({ top: 250 });
+  input.scrollIntoView = jest.fn();
+  document.body.append(table);
+  try {
+    revealEditor(form);
+    frames.shift()(); frames.shift()();
+    expect(input).toHaveFocus();
+    expect(input.scrollIntoView).toHaveBeenCalledWith({ behavior: "auto", block: "center" });
+  } finally { table.remove(); jest.restoreAllMocks(); }
+});
+
 test("focuses the editable review note and reveals it below a long decision summary", () => {
   const frames = [];
   jest.spyOn(window, "requestAnimationFrame").mockImplementation(callback => { frames.push(callback); return frames.length; });
