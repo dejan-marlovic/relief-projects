@@ -1,3 +1,4 @@
+import PaymentSection from "../RecordActivity/PaymentSection";
 import PaginationControls from "../PaginationControls/PaginationControls";
 import DocumentVersionSelect from "../DocumentVersionSelect/DocumentVersionSelect";
 import DetailsGrid from "../DetailsGrid/DetailsGrid";
@@ -231,7 +232,12 @@ export function PaymentsPanel({ paymentOrderId, refreshKey, editingLocked, onCha
 }
 
 export default function OutgoingPayments(props) {
-  const [opened, setOpened] = useState(false);
   if (!Number.isSafeInteger(Number(props.paymentOrderId)) || Number(props.paymentOrderId) <= 0) return null;
-  return <details className={styles.section} data-record-disclosure="true" onToggle={event => { if (event.currentTarget === event.target && event.currentTarget.open) setOpened(true); }}><summary>Outgoing payments · Payment order #{props.paymentOrderId} · {props.recordName || "Name unavailable"}<span className="expanded-record-label">Expanded</span></summary>{opened && <PaymentsPanel key={props.paymentOrderId} {...props} />}</details>;
+  return (
+    <PaymentSection className={styles.section} number={2} title="Outgoing payments"
+      context={<>Payment order #{props.paymentOrderId} · {props.recordName || "Name unavailable"}</>}
+      description="Check what was paid and when. Open a payment’s return section to see what came back.">
+      <PaymentsPanel key={props.paymentOrderId} {...props} />
+    </PaymentSection>
+  );
 }

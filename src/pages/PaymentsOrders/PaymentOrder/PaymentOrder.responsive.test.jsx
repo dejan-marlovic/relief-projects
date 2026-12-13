@@ -7,6 +7,14 @@ const props = {
   transactions: [{ id: 47 }], visibleCols: Array(8).fill(true),
   onSave: jest.fn(), onChange: jest.fn(), onCancel: jest.fn(), canEdit: true, canDelete: true,
 };
+test.each([true, false])("order activity groups authorization, payments and evidence (compact %s)", compact => {
+  render(<PaymentOrder {...props} compact={compact} />);
+  fireEvent.click(screen.getByText(/Details & activity/));
+  expect(screen.getByRole("region", { name: "Payment order" })).toHaveTextContent("View / print payment-order report");
+  expect(screen.getByText("Outgoing payments")).toHaveTextContent("Payment order #106");
+  expect(screen.getByRole("region", { name: "Supporting evidence and history" })).toHaveTextContent("Late payment evidence");
+});
+
 test("compact edit requires Save and preserves values when resizing", () => {
   const onSave = jest.fn();
   const { rerender } = render(<PaymentOrder {...props} compact isEditing onSave={onSave} />);
