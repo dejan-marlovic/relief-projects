@@ -1,3 +1,4 @@
+import FundingTimeline from "../RecordActivity/FundingTimeline";
 import PaginationControls from "../PaginationControls/PaginationControls";
 import DocumentVersionSelect from "../DocumentVersionSelect/DocumentVersionSelect";
 import DetailsGrid from "../DetailsGrid/DetailsGrid";
@@ -28,7 +29,7 @@ import styles from "./FundingReceipts.module.scss";
 const stamp = value => value ? new Date(value).toLocaleString() : "Unknown";
 const actor = value => value?.username || (value?.userId ? `User #${value.userId} · Name unavailable` : "Unknown");
 
-export function ReceiptsPanel({ transactionId, projectId, refreshKey, editingLocked, onChanged }) {
+export function ReceiptsPanel({ transactionId, projectId, refreshKey, editingLocked, onChanged, transaction, financier, budget, assignments, children }) {
   const navigate = useNavigate();
   const authFetch = useMemo(() => createAuthFetch(navigate), [navigate]);
   const { user } = useAuth();
@@ -152,7 +153,8 @@ export function ReceiptsPanel({ transactionId, projectId, refreshKey, editingLoc
   const binding = data?.denominationConfirmation;
   const financialForm = form && ["create", "correct"].includes(form.kind);
   const evidenceForm = form && ["create", "correct", "add"].includes(form.kind);
-  return <div className={styles.panel}>
+  const pagination = data && <PaginationControls page={page} totalPages={Math.ceil(data.totalElements / 20)} totalElements={data.totalElements} onPage={setPage} label="receipts" countLabel="receipts" editorBlocked={Boolean(form)} disabled={busy || loading || !!form || !!pending} />;
+  const receipts = <div className={styles.panel}>
     <GuidanceNote className={styles.hint}>Record incoming money against approved funding. These entries do not increase spending capacity and are not bank reconciliation. Voiding corrects an entry; it does not record a refund.</GuidanceNote>
     <div data-action-group="section" className={styles.actions}>{(loadError || error || documentError || !!pending) && <ActionButton type="button" disabled={busy || loading} onClick={refresh}>Retry receipts</ActionButton>}{can("create") && !form && !pending && <ActionButton type="button" onClick={() => open("create")}>Record funding receipt</ActionButton>}</div>
     {initialLoading && <LoadingState>Loading receipts…</LoadingState>}
@@ -173,7 +175,7 @@ export function ReceiptsPanel({ transactionId, projectId, refreshKey, editingLoc
       <p className={styles.hint}>Current funding currency: {receiptCurrency(currency)}. Totals include all pages and exclude voided entries.</p>
       <DetailsGrid className={styles.totals}>{[["Approved funding", summary.approvedFunding], ["Received", summary.receivedTotal], ["Remaining to receive", summary.remainingToReceive], ["Excess received", summary.excessReceived]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{receiptMoney(value)}</dd></div>)}</DetailsGrid>
       <GuidanceNote className={styles.hint}>These are gross receipts versus approved funding; recorded returns do not change remaining-to-receive or excess comparisons.</GuidanceNote>
-      <FundingReturnSummary summary={summary.returns} />
+      {!transaction && <FundingReturnSummary summary={summary.returns} />}
       {summary.status === "OVER_RECEIVED" && <AttentionNotice role="status">Receipts exceed approved funding. The excess does not increase spending capacity.</AttentionNotice>}
       {summary.totalsByCurrency?.map(total => <p key={total.currencyId}>Recorded {total.recordedLabel} (#{total.currencyId}): {receiptMoney(total.amount)}</p>)}
       {[...(summary.issues || []), ...(eligibility.issues || [])].filter((issue, index, all) => all.findIndex(item => item.code === issue.code) === index).map(issue => <AttentionNotice key={issue.code} role="status">{issue.message}</AttentionNotice>)}
@@ -222,14 +224,25 @@ export function ReceiptsPanel({ transactionId, projectId, refreshKey, editingLoc
       {receipt.returns?.blocksSourceChanges && <AttentionNotice>Recorded returns prevent correcting or voiding this receipt. Do not void genuine returned money to bypass this guard.</AttentionNotice>}
       {receipt.returns?.sourceChangeIssues?.map(issue => <AttentionNotice key={issue.code}>{issue.message}</AttentionNotice>)}
       {receipt.status === "RECORDED" && <RecordCardActions as="div" placement="section" className={styles.actions}>{[["add", "Add evidence"], ["correct", "Correct receipt"], ["void", "Void receipt"]].map(([kind, label]) => can(kind) && <ActionButton editorBlocked={Boolean(form)} key={kind} type="button" disabled={busy || !!form || !!pending || (["correct", "void"].includes(kind) && receipt.returns?.blocksSourceChanges)} onClick={() => open(kind, receipt)}>{label} #{receipt.id} · {receipt.financier?.name || "Name unavailable"}</ActionButton>)}</RecordCardActions>}
-      {receipt.returns ? <FundingReturns receipt={receipt} refreshKey={`${revision}:${refreshKey}`} editingLocked={editingLocked || busy || !!form || !!pending} onChanged={() => { refresh(); onChanged?.(); }} /> : <GuidanceNote className={styles.hint}>Returns feature unavailable for this receipt. Refresh after backend deployment; absence does not mean zero returns.</GuidanceNote>}
     </RecordCard>)}
-    {data && <PaginationControls page={page} totalPages={Math.ceil(data.totalElements / 20)} totalElements={data.totalElements} onPage={setPage} label="receipts" countLabel="receipts" editorBlocked={Boolean(form)} disabled={busy || loading || !!form || !!pending} />}
+    {pagination}
   </div>;
+  if (!transaction) return receipts;
+  const returns = <div className={styles.panel}>
+    {summary && <FundingReturnSummary summary={summary.returns} />}
+    {data && !data.content.length && <EmptyState>No receipts on this page. A return must refer to a recorded receipt.</EmptyState>}
+    {data?.content.map(receipt => <React.Fragment key={receipt.id}>
+      {receipt.returns ? <FundingReturns receipt={receipt} refreshKey={`${revision}:${refreshKey}`} editingLocked={editingLocked || busy || !!form || !!pending} onChanged={() => { refresh(); onChanged?.(); }} /> : <GuidanceNote className={styles.hint}>Returns feature unavailable for this receipt. Refresh after backend deployment; absence does not mean zero returns.</GuidanceNote>}
+    </React.Fragment>)}
+    {pagination}
+  </div>;
+  return <FundingTimeline transaction={transaction} financier={financier} budget={budget} assignments={assignments}
+    summary={summary} loading={initialLoading} error={loadError} retry={refresh} receipts={receipts} returns={returns}>
+    {children}
+  </FundingTimeline>;
 }
 
 export default function FundingReceipts(props) {
-  const [opened, setOpened] = useState(false);
   if (!Number.isSafeInteger(Number(props.transactionId)) || Number(props.transactionId) <= 0) return null;
-  return <details className={styles.section} data-record-disclosure="true" onToggle={event => { if (event.currentTarget === event.target && event.currentTarget.open) setOpened(true); }}><summary>Funding receipts · Transaction #{props.transactionId} · {props.recordName || "Name unavailable"}<span className="expanded-record-label">Expanded</span></summary>{opened && <ReceiptsPanel key={props.transactionId} {...props} />}</details>;
+  return <ReceiptsPanel key={props.transactionId} {...props} />;
 }

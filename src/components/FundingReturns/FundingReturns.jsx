@@ -178,5 +178,5 @@ export function FundingReturnsPanel({ receipt, refreshKey, editingLocked, onChan
 
 export default function FundingReturns(props) {
   const [opened, setOpened] = useState(false);
-  return <details className={styles.section} data-record-disclosure="true" onToggle={e => { if (e.currentTarget === e.target && e.currentTarget.open) setOpened(true); }}><summary>Returns to financier · Receipt #{props.receipt.id} · {props.receipt.financier?.name || "Name unavailable"}<span className="expanded-record-label">Expanded</span></summary>{opened && <FundingReturnsPanel key={props.receipt.id} {...props} />}</details>;
+  return <details className={styles.section} data-record-disclosure="true" onToggle={e => { if (e.currentTarget === e.target && e.currentTarget.open) setOpened(true); }}><summary>Receipt #{props.receipt.id} · {props.receipt.financier?.name || "Name unavailable"} · {receiptMoney(props.receipt.amount)} {receiptCurrency(props.receipt.currency)} · {props.receipt.receivedDate}{props.receipt.status === "VOIDED" && " · Voided"}<span className="expanded-record-label">Expanded</span></summary>{opened && <FundingReturnsPanel key={props.receipt.id} {...props} />}</details>;
 }

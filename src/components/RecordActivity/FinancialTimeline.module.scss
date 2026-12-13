@@ -1,0 +1,63 @@
+.timeline { min-width: 0; overflow-wrap: anywhere; padding-block: .5rem; }
+.overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .5rem;
+  margin: 0 0 1rem;
+  > div { background: var(--color-primary-a04); padding: .7rem 1rem; border-radius: .65rem; }
+  dt { color: var(--color-text-muted); font-size: .85rem; }
+  dd { margin: .2rem 0 0; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+  > div:last-child dd { color: var(--color-primary); }
+}
+.step {
+  position: relative;
+  margin: 0;
+  padding: 0 0 .75rem 2.6rem;
+  &:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset: 1.6rem auto -1.6rem .95rem;
+    width: 2px;
+    background: var(--color-primary-border);
+  }
+  > summary {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .3rem;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: .7rem;
+    padding: .75rem 1rem;
+    color: var(--color-primary);
+    strong { font-size: 1rem; }
+    &:hover { background: var(--color-primary-a04); }
+  }
+  &[open] > summary { background: var(--color-primary-a04); border-color: var(--color-primary-border); }
+}
+.marker {
+  position: absolute;
+  left: 0;
+  top: .7rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  font-weight: 700;
+}
+.status { margin-inline-start: auto; font-size: .85rem; color: var(--color-text); }
+.description { flex-basis: 100%; color: var(--color-text-muted); font-size: .875rem; font-weight: 400; }
+.body { margin-block: .65rem; min-width: 0; }
+.body > :first-child { margin-top: 0; }
+.body > :last-child { margin-bottom: 0; }
+@media (max-width: 600px) {
+  .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .overview > div { padding: .5rem; }
+  .step > summary { padding: .65rem; }
+  .step > summary strong { flex: 1; }
+  .status { flex-basis: 100%; }
+  .body { margin-inline-start: -2.6rem; position: relative; background: var(--color-surface); }
+}

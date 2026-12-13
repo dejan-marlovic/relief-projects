@@ -1,3 +1,4 @@
+import { FinancialStep, FinancialOverview } from "../RecordActivity/FinancialTimeline";
 import DetailsGrid from "../DetailsGrid/DetailsGrid";
 import { LoadingState, ErrorState } from "../ReadState/ReadState";
 import GuidanceNote from "../GuidanceNote/GuidanceNote";
@@ -14,7 +15,7 @@ import { readDocumentError } from "../../utils/documentMetadata";
 import { budgetLimitError } from "../../utils/budgetLimit";
 import styles from "./BudgetPlanning.module.scss";
 const labels = { WITHIN_LIMIT: "Within limit", AT_LIMIT: "At limit", OVER_LIMIT: "Over limit — correction needed", UNCONFIRMED: "Local-currency meaning not confirmed", UNAVAILABLE: "Planning total unavailable" };
-export default function BudgetPlanning({ budget, refreshKey = 0, disabled = false, onUpdated }) {
+export default function BudgetPlanning({ budget, refreshKey = 0, disabled = false, onUpdated, timeline = false }) {
   const archivedProject = useArchivedProject(budget.projectId);
   const { hasAnyRole } = useAuth();
   const [summary, setSummary] = useState(null);
@@ -49,23 +50,46 @@ export default function BudgetPlanning({ budget, refreshKey = 0, disabled = fals
     } catch (err) { if (alive.current) setError(err.message); }
     finally { pending.current = false; if (alive.current) setBusy(false); }
   };
-  return <section className={styles.panel} aria-label="Budget planning">
-    <h3>Budget planning</h3>
-    <GuidanceNote className={styles.muted}>Remaining to allocate is room for planned costs, not cash or a payment balance.</GuidanceNote>
+  const feedback = <>
     {(error) && <ActionButton type="button" disabled={busy || loading} onClick={() => setRefresh((v) => v + 1)}>Retry planning summary</ActionButton>}
     {initialLoading && <LoadingState>Loading planning summary…</LoadingState>}{error && <ErrorState>{error}</ErrorState>}{message && <p role="status">{message}</p>}
     {summary && <>
-      <p><strong>{labels[summary.status] || summary.status}</strong></p>
-      <DetailsGrid className={styles.totals}><div><dt>Budget limit ({summary.localCurrency?.name || "currency unavailable"}){!summary.limitCurrencyConfirmed ? " — meaning unconfirmed" : ""}</dt><dd>{summary.budgetLimit ?? "Unavailable"}</dd></div><div><dt>Planned costs</dt><dd>{summary.plannedCosts ?? "Unavailable"}</dd></div><div><dt>Remaining to allocate</dt><dd>{summary.remainingToAllocate ?? "Unavailable"}</dd></div></DetailsGrid>
       {!summary.limitCurrencyConfirmed && <p>Confirm or correct the limit in the local currency before cost edits, recalculation or submission. Confirmation declares its meaning now; it does not convert the value. Approved budgets remain read-only; submitted budgets must first be returned.</p>}
       {summary.status === "OVER_LIMIT" && <p>Reduce planned costs or increase the limit. Additions and restorations are blocked during repair; existing commitments may prevent reductions.</p>}
       {summary.status === "UNAVAILABLE" && <p>Check the limit, currency and saved cost amounts. Known valid subtotal: {summary.knownPlannedCosts ?? "Unavailable"} (partial, not total). Invalid cost-detail IDs: {summary.invalidCostDetailIds?.join(", ") || "None reported"}. Unknown amounts do not create capacity.</p>}
+    </>}
+  </>;
+  const controls = summary && <>
+    <GuidanceNote className={styles.muted}>Remaining to allocate is room for planned costs, not cash or a payment balance.</GuidanceNote>
       {editable && <form onSubmit={save}>
         <label>Set or confirm budget limit<input type="number" min="0.001" step="any" value={amount} disabled={busy || disabled || loading} onChange={(e) => { setAmount(e.target.value); setConfirmed(false); }} /></label>
         <label><input type="checkbox" checked={confirmed} disabled={busy || disabled || loading} onChange={(e) => setConfirmed(e.target.checked)} /> I confirm this amount is in {summary.localCurrency?.name || "the configured local currency"}. No currency conversion will be performed.</label>
         <span data-action-group="section"><ActionButton type="submit" disabled={busy || disabled || loading || !confirmed || !summary.localCurrency?.id}>Save budget limit</ActionButton></span>
         <GuidanceNote className={styles.muted}>Saves only the limit and its currency confirmation; cost details are not recalculated. Finish other edits first.</GuidanceNote>
       </form>}
+  </>;
+  if (timeline) return <>
+    {summary && <FinancialOverview label="Budget overview" metrics={[
+      ["Budget limit (" + (summary.localCurrency?.name || "currency unavailable") + ")" + (summary.limitCurrencyConfirmed ? "" : " — meaning unconfirmed"), summary.budgetLimit ?? "Unavailable"],
+      ["Planned costs", summary.plannedCosts ?? "Unavailable"],
+      ["Remaining to allocate", summary.remainingToAllocate ?? "Unavailable"],
+    ]} />}
+    {feedback}
+    <FinancialStep number={1} title="Budget planning" summary={labels[summary?.status] || summary?.status || (loading ? "Loading…" : "Unavailable")}
+      description="Compare planned costs with the budget limit. Remaining room for costs is separate from cash available.">
+      <div className={styles.panel}>
+        <p>Budget status · <strong>{budget.lifecycleStatus || "DRAFT"}</strong></p>
+        {controls}
+      </div>
+    </FinancialStep>
+  </>;
+  return <section className={styles.panel} aria-label="Budget planning">
+    <h3>Budget planning</h3>
+    {feedback}
+    {summary && <>
+      <p><strong>{labels[summary.status] || summary.status}</strong></p>
+      <DetailsGrid className={styles.totals}><div><dt>Budget limit ({summary.localCurrency?.name || "currency unavailable"}){!summary.limitCurrencyConfirmed ? " — meaning unconfirmed" : ""}</dt><dd>{summary.budgetLimit ?? "Unavailable"}</dd></div><div><dt>Planned costs</dt><dd>{summary.plannedCosts ?? "Unavailable"}</dd></div><div><dt>Remaining to allocate</dt><dd>{summary.remainingToAllocate ?? "Unavailable"}</dd></div></DetailsGrid>
     </>}
+    {controls}
   </section>;
 }

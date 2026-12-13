@@ -1,4 +1,3 @@
-import PaymentSection from "../../../components/RecordActivity/PaymentSection";
 import ActionButton from "../../../components/ActionButton/ActionButton";
 import RecordIcon from "../../../components/RecordIcon/RecordIcon";
 import { namedReference, transactionReference } from "../../../utils/recordLabels";
@@ -406,18 +405,12 @@ const PaymentOrder = ({
         {isEditing ? inputText("pinCode") : (po.pinCode ?? "-")}
       </Cell>
     </div>
-      {Boolean(po.id) && <RecordActivity recordLabel={namedReference("Payment order", po.id, po.paymentOrderDescription)}>
-        <PaymentSection number={1} title="Payment order"
-          description="Check the intended recipient and amount in the order report. Approval authorizes payment. The outgoing payments below show what was paid.">
-          <p><a href={`/payment-orders/${po.id}/report`} target="_blank" rel="noopener noreferrer">View / print payment-order report</a></p>
-        </PaymentSection>
-        <OutgoingPayments recordName={po.paymentOrderDescription} paymentOrderId={po.id} refreshKey={`${historyRefreshKey}:${lifecycleStatus}`} editingLocked={isEditing || saving || editingLocked} onChanged={onPaymentChanged} />
-        <PaymentSection number={4} title="Supporting evidence and history"
-          description="Review documents for the order, evidence added after approval and the history of decisions and corrections.">
+      {Boolean(po.id) && <RecordActivity lazy recordLabel={namedReference("Payment order", po.id, po.paymentOrderDescription)}>
+        <OutgoingPayments order={po} paymentOrderId={po.id} refreshKey={`${historyRefreshKey}:${lifecycleStatus}`} editingLocked={isEditing || saving || editingLocked} onChanged={onPaymentChanged}>
           <FinancialDocuments recordName={po.paymentOrderDescription} entityType="PAYMENT_ORDER" entityId={po.id} lifecycleStatus={lifecycleStatus} locked={locked} refreshKey={historyRefreshKey} editingLocked={isEditing || saving || editingLocked} />
           <PaymentOrderFinalEvidence paymentOrderId={po.id} refreshKey={`${historyRefreshKey}:${lifecycleStatus}`} editingLocked={isEditing || saving || editingLocked} />
           <RecordHistory recordName={po.paymentOrderDescription} entityType="PAYMENT_ORDER" entityId={po.id} lifecycleStatus={lifecycleStatus} refreshKey={historyRefreshKey} />
-        </PaymentSection>
+        </OutgoingPayments>
       </RecordActivity>}
     </>
   );

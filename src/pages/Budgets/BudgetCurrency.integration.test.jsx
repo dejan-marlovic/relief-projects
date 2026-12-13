@@ -47,6 +47,8 @@ test.each([false, true])("admin=%s: conversion updates exact saved values and re
 });
 test("main budget propagates the conversion to its parent and mounted children", async () => {
   const onUpdate = await mount(false);
+  fireEvent.click(screen.getByText("Supporting evidence and history"));
+  expect(await screen.findByLabelText("History refresh")).toHaveTextContent("0");
   fireEvent.click(screen.getByText("Change budget currency"));
   fireEvent.click(screen.getByText("Complete conversion"));
   expect(onUpdate).toHaveBeenCalledWith(expect.objectContaining({ totalAmount: "9007199254740993.001", localCurrencyId: 2 }));

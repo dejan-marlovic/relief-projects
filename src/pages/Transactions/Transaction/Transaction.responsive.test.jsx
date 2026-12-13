@@ -1,6 +1,8 @@
 jest.mock("../../../components/ReviewAttribution/ReviewAttribution", () => ({ FinancialReviewAttribution: () => null }));
 import { fireEvent, render, screen } from "@testing-library/react";
 import Transaction from "./Transaction";
+import { BrowserRouter } from "react-router-dom";
+jest.mock("../../../context/AuthContext", () => ({ useAuth: () => ({ user: { id: 1 } }) }));
 jest.mock("../../../components/RecordHistory/RecordHistory", () => () => null);
 jest.mock("./TransactionAllocations/TransactionAllocations", () => () => <div>Allocation panel</div>);
 const props = {
@@ -8,6 +10,26 @@ const props = {
   organizations: [{ id: 2, name: "Relief partner" }], visibleCols: Array(14).fill(true),
   onSave: jest.fn(), onCancel: jest.fn(), onChange: jest.fn(), canEdit: true,
 };
+test.each([true, false])("financier returns are independent of receipts (compact %s)", async compact => {
+  const original = global.fetch;
+  const totals = { status: "AVAILABLE", recordedCount: 1, totalsByCurrency: [
+    { recordedLabel: "SEK", grossReceived: "100.000000", returnedToFinancier: "15.000000", netRetained: "85.000000" },
+  ] };
+  global.fetch = jest.fn(async () => ({ ok: true, status: 200, text: async () => JSON.stringify({
+    content: [{ id: 8, financier: { name: "Northlight" }, returns: totals, amount: "100", receivedDate: "2026-12-12" }],
+    totalElements: 1, summary: { returns: totals }, eligibility: {},
+  }) }));
+  try {
+    render(<BrowserRouter><Transaction {...props} compact={compact} /></BrowserRouter>);
+    fireEvent.click(screen.getByText(/Details & activity/));
+    expect(await screen.findByText("85 SEK")).toBeVisible();
+    expect(screen.getByText("Funding receipts")).toBeVisible();
+    fireEvent.click(screen.getByText("Returns to financier"));
+    expect(await screen.findByText(/Receipt #8 · Northlight/)).toBeVisible();
+    expect(screen.queryByText("Record funding receipt")).not.toBeInTheDocument();
+  } finally { global.fetch = original; }
+});
+
 test("compact editor requires Save and keeps values when resizing", () => {
   const onSave = jest.fn();
   const { rerender } = render(<Transaction {...props} onSave={onSave} compact isEditing />);

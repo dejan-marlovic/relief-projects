@@ -1,3 +1,5 @@
+import { BrowserRouter } from "react-router-dom";
+jest.mock("../../../context/AuthContext", () => ({ useAuth: () => ({ user: { id: 1 } }) }));
 jest.mock("../../../components/ReviewAttribution/ReviewAttribution", () => ({ FinancialReviewAttribution: () => null }));
 import { fireEvent, render, screen } from "@testing-library/react";
 import PaymentOrder from "./PaymentOrder";
@@ -7,12 +9,26 @@ const props = {
   transactions: [{ id: 47 }], visibleCols: Array(8).fill(true),
   onSave: jest.fn(), onChange: jest.fn(), onCancel: jest.fn(), canEdit: true, canDelete: true,
 };
-test.each([true, false])("order activity groups authorization, payments and evidence (compact %s)", compact => {
-  render(<PaymentOrder {...props} compact={compact} />);
-  fireEvent.click(screen.getByText(/Details & activity/));
-  expect(screen.getByRole("region", { name: "Payment order" })).toHaveTextContent("View / print payment-order report");
-  expect(screen.getByText("Outgoing payments")).toHaveTextContent("Payment order #106");
-  expect(screen.getByRole("region", { name: "Supporting evidence and history" })).toHaveTextContent("Late payment evidence");
+test.each([true, false])("returns open independently of outgoing payments (compact %s)", async compact => {
+  const original = global.fetch;
+  const totals = { status: "AVAILABLE", recordedCount: 1, totalsByCurrency: [
+    { recordedLabel: "SEK", grossPaid: "100.000000", returnedFromRecipient: "25.000000", netPaid: "75.000000" },
+  ] };
+  global.fetch = jest.fn(async () => ({ ok: true, status: 200, text: async () => JSON.stringify({
+    content: [{ id: 8, organization: { name: "Clearwell" }, returns: totals, amount: "100", paidDate: "2026-12-12" }],
+    totalElements: 1, summary: { returns: totals }, eligibility: {},
+  }) }));
+  try {
+    render(<BrowserRouter><PaymentOrder {...props} compact={compact} /></BrowserRouter>);
+    expect(global.fetch).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText(/Details & activity/));
+    expect(await screen.findByText("75 SEK")).toBeInTheDocument();
+    expect(screen.getByText("Outgoing payments")).toBeInTheDocument();
+    expect(screen.getByText("Supporting evidence and history")).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Recipient returns"));
+    expect(await screen.findByText(/Payment #8 · Clearwell/)).toBeVisible();
+    expect(screen.queryByText("Payment action availability")).not.toBeInTheDocument();
+  } finally { global.fetch = original; }
 });
 
 test("compact edit requires Save and preserves values when resizing", () => {

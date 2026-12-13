@@ -1,8 +1,9 @@
 import React, { useId } from "react";
 import styles from "./RecordActivity.module.scss";
 
-export default function RecordActivity({ recordLabel, children, expanded, onExpandedChange }) {
+export default function RecordActivity({ recordLabel, children, expanded, onExpandedChange, lazy = false }) {
   const id = useId();
+  const [visited, setVisited] = React.useState(false);
   const heading = <>Details &amp; activity {recordLabel && <span>· {recordLabel}</span>}<span className="expanded-record-label" aria-hidden="true">Expanded</span></>;
   if (onExpandedChange) return (
     <div className={styles.activity} data-open-record={expanded ? "true" : undefined}>
@@ -11,9 +12,11 @@ export default function RecordActivity({ recordLabel, children, expanded, onExpa
     </div>
   );
   return (
-    <details className={styles.activity} data-record-disclosure="true">
+    <details className={styles.activity} data-record-disclosure="true" onToggle={lazy ? event => {
+      if (event.target === event.currentTarget && event.currentTarget.open) setVisited(true);
+    } : undefined}>
       <summary>{heading}</summary>
-      <div className={styles.content}>{children}</div>
+      <div className={styles.content}>{(!lazy || visited) && children}</div>
     </details>
   );
 }

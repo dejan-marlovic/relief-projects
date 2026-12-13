@@ -1,4 +1,3 @@
-import PaymentSection from "../RecordActivity/PaymentSection";
 import DetailsGrid from "../DetailsGrid/DetailsGrid";
 import PaginationControls from "../PaginationControls/PaginationControls";
 import DocumentVersionSelect from "../DocumentVersionSelect/DocumentVersionSelect";
@@ -181,11 +180,17 @@ export function RecipientReturnsPanel({ payment, refreshKey, editingLocked, onCh
 }
 
 export default function RecipientReturns(props) {
+  const [opened, setOpened] = useState(false);
+  const { payment } = props;
   return (
-    <PaymentSection className={styles.section} number={3} title="Returned by recipient"
-      context={<>Payment #{props.payment.id} · {props.payment.organization?.name || "Name unavailable"}</>}
-      description="Record or correct money returned against this payment. Returns reduce the net paid and leave the original payment amount unchanged.">
-      <RecipientReturnsPanel key={props.payment.id} {...props} />
-    </PaymentSection>
+    <details className={styles.section} data-record-disclosure="true" onToggle={event => {
+      if (event.target === event.currentTarget && event.currentTarget.open) setOpened(true);
+    }}>
+      <summary>Payment #{payment.id} · {payment.organization?.name || "Name unavailable"} · {paymentMoney(payment.amount)} {paymentCurrency(payment.currency)} · {payment.paidDate}
+        {payment.status === "VOIDED" && " · Voided"}
+        <span className="expanded-record-label" aria-hidden="true">Expanded</span>
+      </summary>
+      {opened && <RecipientReturnsPanel key={payment.id} {...props} />}
+    </details>
   );
 }

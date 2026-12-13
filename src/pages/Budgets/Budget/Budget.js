@@ -11,7 +11,8 @@ import SearchableSelect from "../../../components/SearchableSelect/SearchableSel
 import ApprovalDialog from "../../../components/ApprovalDialog/ApprovalDialog";
 import { notifySuccess } from "../../../utils/successNotifications";
 import { budgetFinancialRole, financialReferenceEligible } from "../../../utils/budgetRevisions";
-import BudgetRevisions from "../../../components/BudgetRevisions/BudgetRevisions";
+import { FinancialTimeline, FinancialStep } from "../../../components/RecordActivity/FinancialTimeline";
+import { RevisionPanel } from "../../../components/BudgetRevisions/BudgetRevisions";
 import { appFetch as fetch } from "../../../utils/appFetch";
 import BudgetPlanning from "../../../components/BudgetPlanning/BudgetPlanning";
 import BudgetCurrencyDialog from "../../../components/BudgetCurrencyDialog/BudgetCurrencyDialog";
@@ -1831,10 +1832,19 @@ const Budget = ({ budget: initialBudget, onUpdate, onDelete, onRevisionsChanged 
         }} />}
       {savedBudget.revisionFamilyId && <p>Revision {savedBudget.revisionNumber} · Family #{savedBudget.revisionFamilyId} · {budgetFinancialRole(savedBudget)}</p>}
       {savedBudget.revisionFamilyId && <p role="note">{financialReferenceEligible(savedBudget) ? "Existing financial references remain valid. New funding follows the executable revision and shared family ceilings." : "Planning-only revision · Select it as the current plan and activate financial execution before using it for new funding."}</p>}
-      <BudgetRevisions budget={savedBudget} disabled={hasUnsavedChanges || childEditing || loading || submitting || Boolean(reviewAction)} onChanged={(result) => { const updated = result.members.find(member => member.id === savedBudget.id); if (updated) { setBudget(updated); setSavedBudget(updated); } setHistoryRefreshKey(n => n + 1); onRevisionsChanged?.(result); }} />
-      <BudgetPlanning key={`planning-${savedBudget.id}`} budget={savedBudget} refreshKey={historyRefreshKey} disabled={hasUnsavedChanges || childEditing || loading || submitting || Boolean(reviewAction)} onUpdated={(updated) => { setBudget(updated); setSavedBudget(updated); setHasUnsavedChanges(false); setHistoryRefreshKey((value) => value + 1); onUpdate?.(updated); }} />
-      <RecordHistory recordName={budget.budgetName} entityType="BUDGET" entityId={budget.id} lifecycleStatus={lifecycleStatus} refreshKey={historyRefreshKey} />
-      <FinancialDocuments recordName={budget.budgetName} entityType="BUDGET" entityId={savedBudget.id} lifecycleStatus={lifecycleStatus} refreshKey={historyRefreshKey} editingLocked={hasUnsavedChanges || loading || submitting || Boolean(reviewAction)} />
+      <FinancialTimeline>
+        <BudgetPlanning timeline key={`planning-${savedBudget.id}`} budget={savedBudget} refreshKey={historyRefreshKey} disabled={hasUnsavedChanges || childEditing || loading || submitting || Boolean(reviewAction)} onUpdated={(updated) => { setBudget(updated); setSavedBudget(updated); setHasUnsavedChanges(false); setHistoryRefreshKey((value) => value + 1); onUpdate?.(updated); }} />
+        <FinancialStep number={2} title="Revisions & donor decisions"
+          summary={savedBudget.revisionFamilyId ? "Revision " + savedBudget.revisionNumber : "Standalone budget"}
+          description="Prepare a revised plan, record donor decisions and check which plan governs spending.">
+          <RevisionPanel budget={savedBudget} disabled={hasUnsavedChanges || childEditing || loading || submitting || Boolean(reviewAction)} onChanged={(result) => { const updated = result.members.find(member => member.id === savedBudget.id); if (updated) { setBudget(updated); setSavedBudget(updated); } setHistoryRefreshKey(n => n + 1); onRevisionsChanged?.(result); }} />
+        </FinancialStep>
+        <FinancialStep number={3} title="Supporting evidence and history" summary="Budget records"
+          description="Review documents, approval decisions and changes to this budget.">
+          <FinancialDocuments recordName={budget.budgetName} entityType="BUDGET" entityId={savedBudget.id} lifecycleStatus={lifecycleStatus} refreshKey={historyRefreshKey} editingLocked={hasUnsavedChanges || loading || submitting || Boolean(reviewAction)} />
+          <RecordHistory recordName={budget.budgetName} entityType="BUDGET" entityId={budget.id} lifecycleStatus={lifecycleStatus} refreshKey={historyRefreshKey} />
+        </FinancialStep>
+      </FinancialTimeline>
       {returnOpen && canReviewBudget && <ReturnReasonDialog key={budget.id}
         endpoint={`/api/budgets/${budget.id}/return`} recordLabel={namedReference("budget", budget.id, budget?.budgetName)}
         onCancel={() => setReturnOpen(false)} onSuccess={(updated) => {

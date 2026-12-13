@@ -1,4 +1,4 @@
-import PaymentSection from "../RecordActivity/PaymentSection";
+import PaymentTimeline from "../RecordActivity/PaymentTimeline";
 import PaginationControls from "../PaginationControls/PaginationControls";
 import DocumentVersionSelect from "../DocumentVersionSelect/DocumentVersionSelect";
 import DetailsGrid from "../DetailsGrid/DetailsGrid";
@@ -29,7 +29,7 @@ import styles from "../FundingReceipts/FundingReceipts.module.scss";
 const stamp = value => value ? new Date(value).toLocaleString() : "Unknown";
 const actor = value => value?.username || (value?.userId ? `User #${value.userId} · Name unavailable` : "Unknown");
 
-export function PaymentsPanel({ paymentOrderId, refreshKey, editingLocked, onChanged }) {
+export function PaymentsPanel({ paymentOrderId, refreshKey, editingLocked, onChanged, order, children }) {
   const navigate = useNavigate();
   const authFetch = useMemo(() => createAuthFetch(navigate), [navigate]);
   const { user } = useAuth();
@@ -152,7 +152,8 @@ export function PaymentsPanel({ paymentOrderId, refreshKey, editingLocked, onCha
   const binding = data?.denominationConfirmation;
   const financialForm = form && ["create", "correct"].includes(form.kind);
   const evidenceForm = form && ["create", "correct", "add"].includes(form.kind);
-  return <div className={styles.panel}>
+  const pagination = data && <PaginationControls page={page} totalPages={Math.ceil(data.totalElements / 20)} totalElements={data.totalElements} onPage={setPage} label="payments" countLabel="payments" editorBlocked={Boolean(form)} disabled={busy || loading || !!form || !!pending} />;
+  const payments = <div className={styles.panel}>
     <GuidanceNote className={styles.hint}>Record money paid to the recipient. This records a user-entered fact; it does not execute a bank payment or change commitments, signatures or Booked status. These entries do not increase spending capacity and are not bank reconciliation. Voiding corrects an entry; it does not record a refund.</GuidanceNote>
     <div data-action-group="section" className={styles.actions}>{(loadError || error || documentError || !!pending) && <ActionButton type="button" disabled={busy || loading} onClick={refresh}>Retry payments</ActionButton>}{can("create") && !form && !pending && <ActionButton type="button" onClick={() => open("create")}>Record outgoing payment</ActionButton>}</div>
     {initialLoading && <LoadingState>Loading payments…</LoadingState>}
@@ -175,7 +176,6 @@ export function PaymentsPanel({ paymentOrderId, refreshKey, editingLocked, onCha
       <DetailsGrid className={styles.totals}>{[["Paid", summary.paidTotal], ["Recipient commitments", summary.recipientCommitment], ["Recipient remaining", summary.recipientRemaining], ["Recipient excess", summary.recipientExcess]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{paymentMoney(value)}</dd></div>)}</DetailsGrid>
       {summary.status === "OVER_PAID" && <p role="status">Payments exceed this recipient’s commitments. The excess does not increase spending capacity.</p>}
       <GuidanceNote className={styles.hint}>Commitment comparisons use gross paid. Recipient returns do not change these statuses, remaining amounts or spending capacity.</GuidanceNote>
-      <RecipientReturnSummary summary={summary.returns} />
       <details><summary>Whole-order comparison</summary><GuidanceNote className={styles.hint}>Order remaining is not authorization to pay that amount to this recipient. The order can include other organizations’ commitments. These totals describe the same payments; do not add them to recipient totals.</GuidanceNote><DetailsGrid className={styles.totals}>{[["Order commitments", summary.orderCommitment], ["Order remaining", summary.orderRemaining], ["Order excess", summary.orderExcess]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{paymentMoney(value)}</dd></div>)}</DetailsGrid></details>
       <p className={styles.hint}>Comparison: {summary.comparisonStatus === "AVAILABLE" ? "Available" : summary.comparisonStatus === "UNCONFIRMED" ? "Awaiting explicit denomination confirmation" : "Unavailable; unknown amounts are not zero"}.</p>
       {summary.totalsByCurrency?.map(total => <p key={total.currencyId}>Recorded {total.recordedLabel} (#{total.currencyId}): {paymentMoney(total.amount)}</p>)}
@@ -225,19 +225,26 @@ export function PaymentsPanel({ paymentOrderId, refreshKey, editingLocked, onCha
       <details><summary>Payment action availability</summary>{[...(payment.eligibility?.voidIssues || []), ...(payment.eligibility?.correctionIssues || []), ...(payment.eligibility?.evidenceIssues || [])].filter((issue, index, all) => all.findIndex(item => item.code === issue.code && item.message === issue.message) === index).map((issue, index) => <AttentionNotice key={index}>{issue.message}</AttentionNotice>)}</details>
       {!payment.documents?.length && <EmptyState className={styles.hint}>No evidence linked.</EmptyState>}
       {payment.status === "RECORDED" && <RecordCardActions as="div" placement="section" className={styles.actions}>{[["add", "Add evidence"], ["correct", "Correct payment"], ["void", "Void payment"]].map(([kind, label]) => can(kind, payment) && <ActionButton editorBlocked={Boolean(form)} key={kind} type="button" disabled={busy || !!form || !!pending} onClick={() => open(kind, payment)}>{label} #{payment.id} · {payment.organization?.name || "Name unavailable"}</ActionButton>)}</RecordCardActions>}
-      {payment.returns ? <RecipientReturns payment={{ ...payment, paymentOrderId }} refreshKey={`${revision}:${refreshKey}`} editingLocked={editingLocked || busy || !!form || !!pending} onChanged={() => { refresh(); onChanged?.(); }} /> : <p className={styles.hint}>Recipient-return information unavailable. Refresh after backend deployment; missing information does not mean zero returns.</p>}
     </RecordCard>)}
-    {data && <PaginationControls page={page} totalPages={Math.ceil(data.totalElements / 20)} totalElements={data.totalElements} onPage={setPage} label="payments" countLabel="payments" editorBlocked={Boolean(form)} disabled={busy || loading || !!form || !!pending} />}
+    {pagination}
   </div>;
+  if (!order) return payments;
+  const returns = <div className={styles.panel}>
+    {summary && <RecipientReturnSummary summary={summary.returns} />}
+    {data && !data.content.length && <EmptyState>No payments on this page. A return must refer to a recorded payment.</EmptyState>}
+    {data?.content.map(payment => <React.Fragment key={payment.id}>
+      {payment.returns ? <RecipientReturns payment={{ ...payment, paymentOrderId }} refreshKey={`${revision}:${refreshKey}`} editingLocked={editingLocked || busy || !!form || !!pending} onChanged={() => { refresh(); onChanged?.(); }} /> : <p className={styles.hint}>Recipient-return information unavailable. Refresh after backend deployment; missing information does not mean zero returns.</p>}
+    </React.Fragment>)}
+    {pagination}
+  </div>;
+  return <PaymentTimeline order={order} summary={summary} loading={initialLoading}
+    recipient={eligibility.recipient?.organizationName || binding?.organization?.name}
+    error={loadError} retry={refresh} payments={payments} returns={returns}>
+    {children}
+  </PaymentTimeline>;
 }
 
 export default function OutgoingPayments(props) {
   if (!Number.isSafeInteger(Number(props.paymentOrderId)) || Number(props.paymentOrderId) <= 0) return null;
-  return (
-    <PaymentSection className={styles.section} number={2} title="Outgoing payments"
-      context={<>Payment order #{props.paymentOrderId} · {props.recordName || "Name unavailable"}</>}
-      description="Check what was paid and when. Open a payment’s return section to see what came back.">
-      <PaymentsPanel key={props.paymentOrderId} {...props} />
-    </PaymentSection>
-  );
+  return <PaymentsPanel key={props.paymentOrderId} {...props} />;
 }

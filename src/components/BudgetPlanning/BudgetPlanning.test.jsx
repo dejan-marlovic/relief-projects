@@ -6,6 +6,18 @@ const budget = { id: 2, lifecycleStatus: "DRAFT", totalAmount: "100.000", localC
 const summary = { budgetId: 2, budgetLimit: "100.000", plannedCosts: "120.000", remainingToAllocate: null, limitCurrencyConfirmed: false, localCurrency: { id: 3, name: "USD" }, status: "UNCONFIRMED", invalidCostDetailIds: [] };
 const response = (body, status = 200) => ({ ok: status < 400, status, json: async () => body });
 beforeEach(() => { global.fetch = jest.fn(async (url, options) => response(options?.method === "PUT" ? { ...budget, budgetLimitCurrencyId: 3 } : summary)); });
+test("timeline shows the limit warning before planning is opened and retains edits", async () => {
+  render(<BudgetPlanning budget={budget} timeline />);
+  expect(await screen.findByText(/Confirm or correct the limit/)).toBeVisible();
+  expect(screen.getByText("120.000")).toBeVisible();
+  const toggle = screen.getByText("Budget planning");
+  fireEvent.click(toggle);
+  const field = await screen.findByLabelText("Set or confirm budget limit");
+  fireEvent.change(field, { target: { value: "155" } });
+  fireEvent.click(toggle);
+  fireEvent.click(toggle);
+  expect(field).toHaveValue(155);
+});
 test("requires explicit confirmation and saves only exact limit and currency", async () => {
   const updated = jest.fn();
   render(<BudgetPlanning budget={budget} onUpdated={updated} />);
