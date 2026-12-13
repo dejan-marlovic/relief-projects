@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
 import { PaymentsPanel } from "./OutgoingPayments";
 import OutgoingPaymentAuditDetails from "./OutgoingPaymentAuditDetails";
@@ -8,6 +8,23 @@ const reply = (body, status = 200) => ({ ok: status < 400, status, text: async (
 const row = () => ({ id: 41, revision: 3, recipientId: 17, status: "RECORDED", amount: "7000.000001", paidDate: "2026-09-25", currency: { id: 3, name: "USD" }, organization: { id: 8, name: "Recipient organization" }, documents: [{ documentId: 81, documentName: "Original evidence", versionNumber: 1, downloadEligible: false }], eligibility: { canVoid: false, canCorrect: false, canManageEvidence: true, voidIssues: [{ code: "INSUFFICIENT_PERMISSION", message: "ADMIN is required to void payments." }] } });
 const envelope = () => ({ content: [row()], page: 0, size: 20, totalElements: 41, summary: { status: "OVER_PAID", comparisonStatus: "AVAILABLE", paidTotal: "7000.000001", recipientCommitment: "6000.000000", recipientRemaining: "0.000000", recipientExcess: "1000.000001", orderCommitment: "10000.000000", orderRemaining: "2999.999999", orderExcess: "0.000000", currentOrderConfiguration: { projectId: 7, currency: { id: 3, name: "USD" } }, issues: [] }, eligibility: { canRecord: true, canVoid: false, canCorrect: false, canManageEvidence: false, requiresDenominationConfirmation: true, recipient: { id: 17, organizationName: "Recipient organization", contributingSubtotal: "6000.000000" }, recordingIssues: [] } });
 const mount = () => render(<BrowserRouter><PaymentsPanel paymentOrderId={12} /></BrowserRouter>);
+
+test("background reads keep payment actions mounted until updated permissions arrive", async () => {
+  setup(envelope()); mount();
+  const button = await screen.findByRole("button", { name: "Record outgoing payment" });
+  let finish;
+  const pending = new Promise(resolve => { finish = resolve; });
+  const fetchCount = global.fetch.mock.calls.length;
+  global.fetch.mockReturnValueOnce(pending);
+  fireEvent(window, new Event("online"));
+  await waitFor(() => expect(global.fetch.mock.calls.length).toBeGreaterThan(fetchCount));
+  expect(button).toBeInTheDocument();
+  expect(button).toBeEnabled();
+  const updated = envelope();
+  updated.eligibility.canRecord = false;
+  await act(async () => { finish(reply(updated)); });
+  await waitFor(() => expect(button).not.toBeInTheDocument());
+});
 test("server return guards hide original-payment correction and void actions", async () => {
   const data = envelope();
   data.content[0].eligibility = { canManageEvidence: true, canCorrect: false, canVoid: false, correctionIssues: [{ code: "SOURCE_HAS_RECORDED_RETURNS", message: "Recorded recipient returns prevent correcting this payment." }] };

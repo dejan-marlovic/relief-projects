@@ -10,7 +10,7 @@ import RecordCard, { RecordCardActions } from "../../components/RecordCard/Recor
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
-import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
+import useAutomaticRead from "../../hooks/useAutomaticRead";
 import SearchableSelect from "../../components/SearchableSelect/SearchableSelect";
 import { HistoryPagination, HistoryTimeline, SnapshotHistoryEntry } from "../../components/ActivityHistory/ActivityHistory";
 import StepEditor from "../../components/StepEditor/StepEditor";
@@ -144,28 +144,24 @@ function Register({ projectId, authFetch }) {
     if (!blocked && editor.savedDraft === JSON.stringify(editor.draft)) { clearAssessmentDraft(editor.storageKey); setLocalSaved(false); }
     else setLocalSaved(storeAssessmentDraft(editor.storageKey, { ...editor, reviewRequired: blocked }));
   }, [editor, blocked]);
-  useAutomaticRefresh(() => setAttempt(v => v + 1), !!editor || busy || loading);
   const alive = useRef(true), pending = useRef(false), readController = useRef(null);
   useEffect(() => { alive.current = true; return () => { alive.current = false; readController.current?.abort(); }; }, []);
-  useEffect(() => {
-    const controller = new AbortController(); setLoading(true); setError("");
+  useAutomaticRead(React.useCallback(async (controller, background) => {
+    if (!background) { setLoading(true); setError(""); }
     const query = new URLSearchParams({ status: filters.status, deleted: String(filters.deleted), overdue: String(filters.overdue), page: String(page), size: "20" });
     ["ownerEmployeeId", "likelihood", "impact", "reviewFrom", "reviewTo"].forEach(key => { if (filters[key]) query.set(key, filters[key]); });
-    (async () => {
-      try {
-        const res = await authFetch(`${endpoint}?${query}`, { signal: controller.signal });
-        if (!res.ok) throw new Error(await readDocumentError(res, "Could not load risks."));
-        const result = await res.json();
-        if (!Array.isArray(result.content)) throw new Error("Could not load risks.");
-        if (!controller.signal.aborted) {
-          setData(result);
-          if (page > 0 && !result.content.length) setPage(Math.max(0, result.totalPages - 1));
-        }
-      } catch (err) { if (!controller.signal.aborted) { setData(null); setError(err.message); } }
-      finally { if (!controller.signal.aborted) setLoading(false); }
-    })();
-    return () => controller.abort();
-  }, [authFetch, endpoint, filters, page, attempt]);
+    try {
+      const res = await authFetch(`${endpoint}?${query}`, { signal: controller.signal });
+      if (!res.ok) throw new Error(await readDocumentError(res, "Could not load risks."));
+      const result = await res.json();
+      if (!Array.isArray(result.content)) throw new Error("Could not load risks.");
+      if (!controller.signal.aborted) {
+        setError(""); setData(result);
+        if (page > 0 && !result.content.length) setPage(Math.max(0, result.totalPages - 1));
+      }
+    } catch (err) { if (!controller.signal.aborted) { setData(null); setError(err.message); } }
+    finally { if (!background && !controller.signal.aborted) setLoading(false); }
+  }, [authFetch, endpoint, filters, page, attempt]), !!editor || busy || loading);
   useEffect(() => {
     const controller = new AbortController(); setEmployeeError("");
     (async () => {

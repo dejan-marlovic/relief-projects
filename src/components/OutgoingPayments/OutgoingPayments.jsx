@@ -12,7 +12,7 @@ import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import useScrollToEditor from "../../hooks/useScrollToEditor";
 import DocumentLabel from "../DocumentLabel/DocumentLabel";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
-import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
+import useAutomaticRead from "../../hooks/useAutomaticRead";
 import StepEditor from "../StepEditor/StepEditor";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import RecipientReturns from "../RecipientReturns/RecipientReturns";
@@ -52,21 +52,17 @@ export function PaymentsPanel({ paymentOrderId, refreshKey, editingLocked, onCha
   const alive = useRef(true);
   const submitting = useRef(false);
   const refresh = () => setRevision(value => value + 1);
-  useEffect(() => { alive.current = true; const onFocus = () => setRevision(value => value + 1); window.addEventListener("focus", onFocus); return () => { alive.current = false; window.removeEventListener("focus", onFocus); }; }, []);
-  useEffect(() => {
-    const controller = new AbortController();
-    setLoading(true); setLoadError(""); setRelated(null);
-    (async () => {
-      try {
-        const response = await authFetch(`${BASE_URL}/api/payment-orders/${paymentOrderId}/payments?page=${page}&size=20`, { signal: controller.signal, cache: "no-store" });
-        const result = await safeReadJson(response);
-        if (!response.ok || !Array.isArray(result?.content) || !result.summary || !result.eligibility) throw new Error(result?.message || "Could not load outgoing payments.");
-        if (!controller.signal.aborted) setData(result);
-      } catch (err) { if (!controller.signal.aborted) { setData(null); setLoadError(err.message); } }
-      finally { if (!controller.signal.aborted) setLoading(false); }
-    })();
-    return () => controller.abort();
-  }, [authFetch, paymentOrderId, page, revision, refreshKey, setLoading]);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  useAutomaticRead(React.useCallback(async (controller, background) => {
+    if (!background) { setLoading(true); setLoadError(""); setRelated(null); }
+    try {
+      const response = await authFetch(`${BASE_URL}/api/payment-orders/${paymentOrderId}/payments?page=${page}&size=20`, { signal: controller.signal, cache: "no-store" });
+      const result = await safeReadJson(response);
+      if (!response.ok || !Array.isArray(result?.content) || !result.summary || !result.eligibility) throw new Error(result?.message || "Could not load outgoing payments.");
+      if (!controller.signal.aborted) { setData(result); setLoadError(""); }
+    } catch (err) { if (!controller.signal.aborted) { setData(null); setLoadError(err.message); } }
+    finally { if (!background && !controller.signal.aborted) setLoading(false); }
+  }, [authFetch, paymentOrderId, page, revision, refreshKey, setLoading]), loading || busy || !!form || !!pending || !!related || !!downloading);
 
   const projectId = data?.summary?.currentOrderConfiguration?.projectId;
   const formKind = form?.kind;
@@ -155,7 +151,6 @@ export function PaymentsPanel({ paymentOrderId, refreshKey, editingLocked, onCha
   const binding = data?.denominationConfirmation;
   const financialForm = form && ["create", "correct"].includes(form.kind);
   const evidenceForm = form && ["create", "correct", "add"].includes(form.kind);
-  useAutomaticRefresh(refresh, loading || busy || !!form || !!pending || !!related || !!downloading);
   return <div className={styles.panel}>
     <GuidanceNote className={styles.hint}>Record money paid to the recipient. This records a user-entered fact; it does not execute a bank payment or change commitments, signatures or Booked status. These entries do not increase spending capacity and are not bank reconciliation. Voiding corrects an entry; it does not record a refund.</GuidanceNote>
     <div data-action-group="section" className={styles.actions}>{(loadError || error || documentError || !!pending) && <ActionButton type="button" disabled={busy || loading} onClick={refresh}>Retry payments</ActionButton>}{can("create") && !form && !pending && <ActionButton type="button" onClick={() => open("create")}>Record outgoing payment</ActionButton>}</div>

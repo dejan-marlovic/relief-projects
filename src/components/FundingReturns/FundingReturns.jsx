@@ -12,7 +12,7 @@ import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import useScrollToEditor from "../../hooks/useScrollToEditor";
 import DocumentLabel from "../DocumentLabel/DocumentLabel";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
-import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
+import useAutomaticRead from "../../hooks/useAutomaticRead";
 import StepEditor from "../StepEditor/StepEditor";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -43,19 +43,16 @@ export function FundingReturnsPanel({ receipt, refreshKey, editingLocked, onChan
   const alive = useRef(true), submitting = useRef(false);
   const refresh = () => setTick(n => n + 1);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
-  useEffect(() => {
-    const controller = new AbortController(); setLoading(true); setLoadError("");
-    (async () => {
-      try {
-        const response = await authFetch(`${BASE_URL}/api/funding-receipts/${receipt.id}/returns?page=${page}&size=20`, { cache: "no-store", signal: controller.signal });
-        const body = await safeReadJson(response);
-        if (!response.ok || !Array.isArray(body?.content) || !Number.isSafeInteger(body.returnsRevision) || !Number.isSafeInteger(body.sourceRevision) || !body.summary || !body.eligibility) throw new Error(body?.message || "Return information unavailable. Check the deployed backend; this does not mean zero returns.");
-        if (!controller.signal.aborted) setData(body);
-      } catch (e) { if (!controller.signal.aborted) { setData(null); setLoadError(e.message); } }
-      finally { if (!controller.signal.aborted) setLoading(false); }
-    })();
-    return () => controller.abort();
-  }, [authFetch, receipt.id, page, tick, refreshKey, setLoading]);
+  useAutomaticRead(React.useCallback(async (controller, background) => {
+    if (!background) { setLoading(true); setLoadError(""); }
+    try {
+      const response = await authFetch(`${BASE_URL}/api/funding-receipts/${receipt.id}/returns?page=${page}&size=20`, { cache: "no-store", signal: controller.signal });
+      const body = await safeReadJson(response);
+      if (!response.ok || !Array.isArray(body?.content) || !Number.isSafeInteger(body.returnsRevision) || !Number.isSafeInteger(body.sourceRevision) || !body.summary || !body.eligibility) throw new Error(body?.message || "Return information unavailable. Check the deployed backend; this does not mean zero returns.");
+      if (!controller.signal.aborted) { setData(body); setLoadError(""); }
+    } catch (e) { if (!controller.signal.aborted) { setData(null); setLoadError(e.message); } }
+    finally { if (!background && !controller.signal.aborted) setLoading(false); }
+  }, [authFetch, receipt.id, page, tick, refreshKey, setLoading]), loading || busy || !!form || !!pending || !!related || !!downloading);
   const kind = form?.kind;
   useEffect(() => {
     const controller = new AbortController(); setDocuments([]); setDocumentError("");
@@ -149,7 +146,6 @@ export function FundingReturnsPanel({ receipt, refreshKey, editingLocked, onChan
     </RecordCard>;
   }
   const financial = ["create", "correct"].includes(kind), evidence = ["create", "correct", "add"].includes(kind);
-  useAutomaticRefresh(refresh, loading || busy || !!form || !!pending || !!related || !!downloading);
   return <div className={styles.panel}>
     <GuidanceNote className={styles.hint}>Record principal actually sent back to this receipt’s financier. This keeps the original receipt recorded and does not execute a transfer or increase spending capacity. Voiding is only for erroneous entries.</GuidanceNote>
     {(loadError || error || documentError || !!pending) && <ActionButton disabled={busy || loading} onClick={refresh}>Retry returns</ActionButton>}

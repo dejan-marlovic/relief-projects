@@ -5,7 +5,7 @@ import GuidanceNote from "../GuidanceNote/GuidanceNote";
 import ActionButton from "../ActionButton/ActionButton";
 import DocumentLabel from "../DocumentLabel/DocumentLabel";
 import SearchableSelect from "../SearchableSelect/SearchableSelect";
-import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
+import useAutomaticRead from "../../hooks/useAutomaticRead";
 import { useUnsavedChange, useUnsavedChanges } from "../../context/UnsavedChangesContext";
 import { WorkflowIntro, WorkflowStep } from "../Workflow/Workflow";
 import useTransientMessage from "../../hooks/useTransientMessage";
@@ -111,7 +111,6 @@ function Panel({ projectId, authFetch, categories, refreshKey }) {
   const [history, setHistory] = useState(null);
   const [downloading, setDownloading] = useState([]);
   const { hasUnsavedChanges, confirmDiscardUnsavedChanges } = useUnsavedChanges();
-  useAutomaticRefresh(() => setRevision(value => value + 1), loading || busy || hasUnsavedChanges);
   const alive = useRef(true);
   const pending = useRef(false);
   const checklistRequest = useRef(null);
@@ -122,22 +121,18 @@ function Panel({ projectId, authFetch, categories, refreshKey }) {
     const requests = downloads.current;
     return () => { alive.current = false; requests.forEach((c) => c.abort()); };
   }, []);
-  useEffect(() => {
-    const controller = new AbortController();
+  useAutomaticRead(React.useCallback(async (controller, background) => {
     checklistRequest.current = controller;
-    setLoading(true); setError("");
-    (async () => {
-      try {
-        const res = await authFetch(endpoint, { signal: controller.signal });
-        if (!res.ok) throw new Error(await readDocumentError(res, "Could not load checklist."));
-        const result = await res.json();
-        if (!Array.isArray(result.items) || !result.summary) throw new Error("Could not load checklist.");
-        if (!controller.signal.aborted) { setData(result); setGeneration((v) => v + 1); }
-      } catch (err) { if (!controller.signal.aborted) { setError(err.message); } }
-      finally { if (!controller.signal.aborted) setLoading(false); }
-    })();
-    return () => controller.abort();
-  }, [authFetch, endpoint, revision, refreshKey]);
+    if (!background) { setLoading(true); setError(""); }
+    try {
+      const res = await authFetch(endpoint, { signal: controller.signal });
+      if (!res.ok) throw new Error(await readDocumentError(res, "Could not load checklist."));
+      const result = await res.json();
+      if (!Array.isArray(result.items) || !result.summary) throw new Error("Could not load checklist.");
+      if (!controller.signal.aborted) { setError(""); setData(result); setGeneration((v) => v + 1); }
+    } catch (err) { if (!controller.signal.aborted) { setError(err.message); } }
+    finally { if (!background && !controller.signal.aborted) setLoading(false); }
+  }, [authFetch, endpoint, revision, refreshKey]), loading || busy || hasUnsavedChanges);
   useEffect(() => {
     const controller = new AbortController();
     setDocumentError("");

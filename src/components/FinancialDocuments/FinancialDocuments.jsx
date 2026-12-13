@@ -6,7 +6,7 @@ import ActionButton from "../ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import DocumentLabel from "../DocumentLabel/DocumentLabel";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
-import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
+import useAutomaticRead from "../../hooks/useAutomaticRead";
 import useArchivedProject from "../../hooks/useArchivedProject";
 import useTransientMessage from "../../hooks/useTransientMessage";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -61,63 +61,55 @@ function DocumentsPanel({ entityType, entityId, locked, lifecycleStatus, refresh
     return () => { alive.current = false; requests.forEach((request) => request.abort()); };
   }, []);
 
-  useEffect(() => {
-    const controller = new AbortController();
+  useAutomaticRead(React.useCallback(async (controller, background) => {
     const json = async (url) => {
       const res = await authFetch(url, { signal: controller.signal });
       if (!res.ok) throw new Error(await readDocumentError(res, "Could not load record documents."));
       return res.json();
     };
-    setLoading(true); setListError(""); setSelectedId(""); setOwnershipMessage("");
-    (async () => {
-      const results = await Promise.allSettled([json(`${endpoint}/documents`), json(endpoint)]);
-      if (controller.signal.aborted) return;
-      const [associations, record] = results;
-      if (associations.status === "fulfilled" && Array.isArray(associations.value)) setLinks(associations.value);
-      else { setLinks([]); setListError(associations.reason?.message || "Could not load supporting documents."); }
-      if (record.status === "fulfilled") {
-        setTarget(record.value);
-        try {
-          let owner = record.value.projectId;
-          if (entityType === "PAYMENT_ORDER") {
-            if (!record.value.transactionId) throw new Error("This payment order needs an active header transaction before documents can be linked. Payment-order lines do not establish the document project.");
-            const transaction = await json(`${BASE_URL}/api/transactions/${record.value.transactionId}`);
-            owner = transaction.projectId;
-          }
-          if (!owner) throw new Error("An active owning project is required to link documents.");
-          await json(`${BASE_URL}/api/projects/${owner}`);
-          if (!controller.signal.aborted) setProjectId(owner);
-        } catch (err) {
-          if (!controller.signal.aborted) { setProjectId(null); setOwnershipMessage(entityType === "PAYMENT_ORDER" ? `An active header transaction and project are required to add links. ${err.message}` : "The owning project is unavailable; new documents cannot be linked."); }
+    if (!background) { setLoading(true); setListError(""); setSelectedId(""); setOwnershipMessage(""); }
+    const results = await Promise.allSettled([json(`${endpoint}/documents`), json(endpoint)]);
+    if (controller.signal.aborted) return;
+    const [associations, record] = results;
+    setListError(""); setOwnershipMessage("");
+    if (associations.status === "fulfilled" && Array.isArray(associations.value)) setLinks(associations.value);
+    else { setLinks([]); setListError(associations.reason?.message || "Could not load supporting documents."); }
+    if (record.status === "fulfilled") {
+      setTarget(record.value);
+      try {
+        let owner = record.value.projectId;
+        if (entityType === "PAYMENT_ORDER") {
+          if (!record.value.transactionId) throw new Error("This payment order needs an active header transaction before documents can be linked. Payment-order lines do not establish the document project.");
+          const transaction = await json(`${BASE_URL}/api/transactions/${record.value.transactionId}`);
+          owner = transaction.projectId;
         }
-      } else { setTarget(null); setProjectId(null); setOwnershipMessage("This financial record is unavailable for changes. Retained document links are shown where permitted."); }
-      if (!controller.signal.aborted) setLoading(false);
-    })();
-    return () => controller.abort();
-  }, [authFetch, endpoint, entityType, revision, lifecycleStatus, locked, refreshKey, setLoading]);
+        if (!owner) throw new Error("An active owning project is required to link documents.");
+        await json(`${BASE_URL}/api/projects/${owner}`);
+        if (!controller.signal.aborted) setProjectId(owner);
+      } catch (err) {
+        if (!controller.signal.aborted) { setProjectId(null); setOwnershipMessage(entityType === "PAYMENT_ORDER" ? `An active header transaction and project are required to add links. ${err.message}` : "The owning project is unavailable; new documents cannot be linked."); }
+      }
+    } else { setTarget(null); setProjectId(null); setOwnershipMessage("This financial record is unavailable for changes. Retained document links are shown where permitted."); }
+    if (!background && !controller.signal.aborted) setLoading(false);
+  }, [authFetch, endpoint, entityType, revision, lifecycleStatus, locked, refreshKey, setLoading]), loading || busy || candidateLoading || !!selectedId || downloading.length > 0);
 
   const canManage = roleCanManage && !loading && !listError && target && target.isDeleted !== true
     && ["DRAFT", "RETURNED"].includes(target.lifecycleStatus)
     && !(entityType === "PAYMENT_ORDER" && (locked || target.locked)) && !editingLocked;
   const canLink = Boolean(canManage && projectId);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    setCandidates([]); setSelectedId(""); setCandidateError(""); setCandidateLoading(false);
+  useAutomaticRead(React.useCallback(async (controller, background) => {
+    if (!background) { setCandidates([]); setSelectedId(""); setCandidateError(""); setCandidateLoading(canLink); }
     if (!canLink) return;
-    setCandidateLoading(true);
-    (async () => {
-      try {
-        const res = await authFetch(`${BASE_URL}/api/documents/project/${projectId}${includeHistorical ? "" : "?currentOnly=true"}`, { signal: controller.signal });
-        if (!res.ok) throw new Error(await readDocumentError(res, "Could not load eligible documents."));
-        const data = await res.json();
-        if (!Array.isArray(data)) throw new Error("Could not load eligible documents.");
-        if (!controller.signal.aborted) setCandidates(data.filter((doc) => doc.isDeleted === false && String(doc.projectId) === String(projectId)));
-      } catch (err) { if (!controller.signal.aborted) setCandidateError(err.message); }
-      finally { if (!controller.signal.aborted) setCandidateLoading(false); }
-    })();
-    return () => controller.abort();
-  }, [authFetch, projectId, includeHistorical, revision, canLink]);
+    try {
+      const res = await authFetch(`${BASE_URL}/api/documents/project/${projectId}${includeHistorical ? "" : "?currentOnly=true"}`, { signal: controller.signal });
+      if (!res.ok) throw new Error(await readDocumentError(res, "Could not load eligible documents."));
+      const data = await res.json();
+      if (!Array.isArray(data)) throw new Error("Could not load eligible documents.");
+      if (!controller.signal.aborted) { setCandidateError(""); setCandidates(data.filter((doc) => doc.isDeleted === false && String(doc.projectId) === String(projectId))); }
+    } catch (err) { if (!controller.signal.aborted) setCandidateError(err.message); }
+    finally { if (!background && !controller.signal.aborted) setCandidateLoading(false); }
+  }, [authFetch, projectId, includeHistorical, revision, canLink]), !canLink || busy || candidateLoading || !!selectedId);
 
   const mutate = async (documentId, unlink = false) => {
     if (pending.current || !canManage || (!unlink && !canLink)) return;
@@ -140,7 +132,6 @@ function DocumentsPanel({ entityType, entityId, locked, lifecycleStatus, refresh
   };
   const categoryLabel = (value) => categories.find((item) => item.id === value)?.label || value || "Uncategorized";
   const selectable = candidates.filter((doc) => !links.some((link) => link.documentId === doc.id));
-  useAutomaticRefresh(refresh, loading || busy || candidateLoading || !!selectedId || downloading.length > 0);
   return <div className={styles.panel}>
     {entityType === "PAYMENT_ORDER" && <GuidanceNote className={styles.hint}>Ordinary supporting documents — approval-time inclusion not recorded. Late payment evidence is managed separately.</GuidanceNote>}
     <GuidanceNote className={styles.hint}>Links keep the exact file version you select. A replacement never changes existing supporting evidence. Draft and Final are descriptive labels.</GuidanceNote>

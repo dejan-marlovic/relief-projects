@@ -1,3 +1,4 @@
+import useReadRefresh from "../../hooks/useReadRefresh";
 import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
 import { EmptyState, ErrorState } from "../../components/ReadState/ReadState";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
@@ -26,7 +27,7 @@ import TravelSteps from "./TravelSteps";
 import TravelActionIcon, { approvalStyle } from "./TravelActionIcon";
 import styles from "./Travel.module.scss";
 
-function TravelDetail({ openSequence = 0, id, base, projectId, authFetch, refresh, reload, onClose, initialForm }) {
+function TravelDetail({ openSequence = 0, id, base, projectId, authFetch, refresh, reload, poll, onClose, initialForm }) {
   const endpoint = `${base}/${id}`;
   const initialOpenSequence = useRef(openSequence).current;
   const detail = useTravelRead(authFetch, endpoint, refresh);
@@ -45,7 +46,7 @@ function TravelDetail({ openSequence = 0, id, base, projectId, authFetch, refres
   const permitted = !!record && (kind ? removalPage.data?.content.some(link => link.id === form.link.id && link.permissions?.canRemove) : record.permissions?.[commands[form?.action]?.[1]]);
   const blocked = !record || detail.loading || removalPage.loading || !permitted || (form?.reviewRequired && (reviewHistory.loading || !reviewHistory.data));
   const locked = busy || !!form || detail.loading || reportActive;
-  useAutomaticRefresh(reload, locked);
+  useAutomaticRefresh(poll, locked);
   function open(action, link) {
     const draft = action === "edit" ? { ...tripDraft(record), reason: "" } : { reason: "", note: "", actionPurpose: "PREPARATION" };
     setForm({ action, link, draft, record, expectedRevision: record.revision });
@@ -98,13 +99,12 @@ export function TravelRegister({ projectId, authFetch, initialRequestId = null }
   const base = `${BASE_URL}/api/projects/${projectId}/travel-requests`;
   const [filters, setFilters] = useState(initialFilters), [page, setPage] = useState(0);
   const [openSequence, setOpenSequence] = useState(0);
-  const [refresh, setRefresh] = useState(0), [selected, setSelected] = useState(initialRequestId), [form, setForm] = useState(null), [busy, setBusy] = useState(false);
+  const [refresh, reload, poll] = useReadRefresh(), [selected, setSelected] = useState(initialRequestId), [form, setForm] = useState(null), [busy, setBusy] = useState(false);
   const pending = useRef(false), alive = useRef(true);
-  const reload = () => setRefresh(n => n + 1);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const query = new URLSearchParams({ ...Object.fromEntries(Object.entries(filters).filter(([, value]) => value !== "")), page, size: 20 });
   const list = useTravelRead(authFetch, `${base}?${query}`, refresh);
-  useAutomaticRefresh(reload, !!form || busy || !!selected || list.loading);
+  useAutomaticRefresh(poll, !!form || busy || !!selected || list.loading);
   const savedRecord = useTravelRead(authFetch, form?.record?.id ? `${base}/${form.record.id}` : null, refresh);
   const editorBlocked = form?.action === "edit"
     ? savedRecord.loading || !savedRecord.data?.permissions?.canEdit
@@ -133,7 +133,7 @@ export function TravelRegister({ projectId, authFetch, initialRequestId = null }
     <ul className={styles.list}>{list.data?.content.map(record => <RecordCard as="li" type="travel" label={<> Travel request </>}  key={record.id}><RecordHeader as="div" className={styles.heading}><h3><RecordIcon type="travel" />{record.purpose}</h3><RecordCardActions placement="header"><ActionButton recordBlocked={selected != null && selected !== record.id} editorBlocked={Boolean(form)} disabled={!!form || busy || (selected != null && selected !== record.id)} onClick={() => { setSelected(record.id); setOpenSequence(n => n + 1); }}><RecordIcon type="open" />Open request #{record.id} · {record.purpose || "Name unavailable"}</ActionButton></RecordCardActions></RecordHeader><RecordExcerpt text={record.notes} label="Notes" /><TravelSummary record={record} /></RecordCard>)}</ul>
     {list.data && !list.data.content.length && <EmptyState>No travel requests match these filters.</EmptyState>}<Pagination data={list.data} page={page} setPage={setPage} label="travel requests" disabled={list.loading || busy} />
     {form && <TravelEditor form={form} setForm={setForm} projectId={projectId} authFetch={authFetch} refresh={refresh} busy={busy} blocked={editorBlocked} onSave={create} onCancel={() => { setForm(null); reload(); }} onReview={() => setForm(f => ({ ...f, ...(f.action === "edit" ? { record: savedRecord.data, expectedRevision: savedRecord.data.revision } : {}), error: "", reviewRequired: false }))} />}
-    {selected && <TravelDetail openSequence={openSequence} key={selected} id={selected} base={base} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} onClose={() => { setSelected(null); }} />}
+    {selected && <TravelDetail openSequence={openSequence} key={selected} id={selected} base={base} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} poll={poll} onClose={() => { setSelected(null); }} />}
   </>;
 }
 export default function Travel() {

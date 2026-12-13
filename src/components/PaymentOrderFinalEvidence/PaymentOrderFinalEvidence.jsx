@@ -6,7 +6,7 @@ import ActionButton from "../ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import DocumentLabel from "../DocumentLabel/DocumentLabel";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
-import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
+import useAutomaticRead from "../../hooks/useAutomaticRead";
 import SearchableSelect from "../SearchableSelect/SearchableSelect";
 import { HistoryPagination, HistoryTimeline, HistoryEntry } from "../ActivityHistory/ActivityHistory";
 import StepEditor from "../StepEditor/StepEditor";
@@ -36,19 +36,18 @@ export function FinalEvidencePanel({ paymentOrderId, refreshKey, editingLocked }
   const [reviewRequired, setReviewRequired] = useState(false), [downloading, setDownloading] = useState(null);
   const pending = useRef(false), alive = useRef(true);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
-  useEffect(() => {
-    const controller = new AbortController(); setLoading(true); setError("");
+  useAutomaticRead(React.useCallback(async (controller, background) => {
+    if (!background) { setLoading(true); setError(""); }
     async function json(url) {
       const response = await authFetch(url, { signal: controller.signal, cache: "no-store" });
       if (!response.ok) throw new Error(await readDocumentError(response, "Unable to load late evidence. Check that the updated backend is running."));
       return response.json();
     }
-    Promise.all([json(endpoint), json(`${endpoint}/history?page=${page}&size=20`)]).then(([collection, decisions]) => {
+    await Promise.all([json(endpoint), json(`${endpoint}/history?page=${page}&size=20`)]).then(([collection, decisions]) => {
       if (!Array.isArray(collection.entries) || !Number.isSafeInteger(collection.revision) || !Array.isArray(decisions.content)) throw new Error("Unsupported evidence response.");
-      if (!controller.signal.aborted) { setData(collection); setHistory(decisions); }
-    }).catch(e => { if (!controller.signal.aborted) { setData(null); setHistory(null); setError(e.message); } }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
-    return () => controller.abort();
-  }, [authFetch, endpoint, page, tick, refreshKey, setLoading]);
+      if (!controller.signal.aborted) { setError(""); setData(collection); setHistory(decisions); }
+    }).catch(e => { if (!controller.signal.aborted) { setData(null); setHistory(null); setError(e.message); } }).finally(() => { if (!background && !controller.signal.aborted) setLoading(false); });
+  }, [authFetch, endpoint, page, tick, refreshKey, setLoading]), loading || busy || !!form || candidateLoading || !!downloading || editingLocked);
 
   const selecting = form && form.action !== "remove";
   useEffect(() => {
@@ -100,7 +99,6 @@ export function FinalEvidencePanel({ paymentOrderId, refreshKey, editingLocked }
     try { await downloadDocument(id, authFetch); } catch (e) { if (alive.current) setActionError(e.message); } finally { if (alive.current) setDownloading(null); }
   }
   const selected = docs.find(doc => String(doc.id) === form?.documentId);
-  useAutomaticRefresh(() => setTick(n => n + 1), loading || busy || !!form || candidateLoading || !!downloading || editingLocked);
   return <div className={styles.panel}>
     <p className={styles.hint}><strong>Not part of the approval decision.</strong> Select an externally prepared signed order or combined evidence file. These descriptions do not verify signatures, settlement or completeness. No payment entry is required.</p>
     {(error || actionError || candidateError || reviewRequired) && <ActionButton disabled={busy || loading} onClick={() => setTick(n => n + 1)}>Retry late evidence and history</ActionButton>}

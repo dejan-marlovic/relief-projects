@@ -12,7 +12,7 @@ import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import useScrollToEditor from "../../hooks/useScrollToEditor";
 import DocumentLabel from "../DocumentLabel/DocumentLabel";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
-import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
+import useAutomaticRead from "../../hooks/useAutomaticRead";
 import StepEditor from "../StepEditor/StepEditor";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import FundingReturns from "../FundingReturns/FundingReturns";
@@ -53,20 +53,16 @@ export function ReceiptsPanel({ transactionId, projectId, refreshKey, editingLoc
   const submitting = useRef(false);
   const refresh = () => setRevision(value => value + 1);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
-  useEffect(() => {
-    const controller = new AbortController();
-    setLoading(true); setLoadError("");
-    (async () => {
-      try {
-        const response = await authFetch(`${BASE_URL}/api/transactions/${transactionId}/funding-receipts?page=${page}&size=20`, { signal: controller.signal, cache: "no-store" });
-        const result = await safeReadJson(response);
-        if (!response.ok || !Array.isArray(result?.content) || !result.summary || !result.eligibility) throw new Error(result?.message || "Could not load funding receipts.");
-        if (!controller.signal.aborted) setData(result);
-      } catch (err) { if (!controller.signal.aborted) { setData(null); setLoadError(err.message); } }
-      finally { if (!controller.signal.aborted) setLoading(false); }
-    })();
-    return () => controller.abort();
-  }, [authFetch, transactionId, page, revision, refreshKey, setLoading]);
+  useAutomaticRead(React.useCallback(async (controller, background) => {
+    if (!background) { setLoading(true); setLoadError(""); }
+    try {
+      const response = await authFetch(`${BASE_URL}/api/transactions/${transactionId}/funding-receipts?page=${page}&size=20`, { signal: controller.signal, cache: "no-store" });
+      const result = await safeReadJson(response);
+      if (!response.ok || !Array.isArray(result?.content) || !result.summary || !result.eligibility) throw new Error(result?.message || "Could not load funding receipts.");
+      if (!controller.signal.aborted) { setData(result); setLoadError(""); }
+    } catch (err) { if (!controller.signal.aborted) { setData(null); setLoadError(err.message); } }
+    finally { if (!background && !controller.signal.aborted) setLoading(false); }
+  }, [authFetch, transactionId, page, revision, refreshKey, setLoading]), loading || busy || !!form || !!pending || !!related || !!downloading);
 
   const formKind = form?.kind;
   useEffect(() => {
@@ -156,7 +152,6 @@ export function ReceiptsPanel({ transactionId, projectId, refreshKey, editingLoc
   const binding = data?.denominationConfirmation;
   const financialForm = form && ["create", "correct"].includes(form.kind);
   const evidenceForm = form && ["create", "correct", "add"].includes(form.kind);
-  useAutomaticRefresh(refresh, loading || busy || !!form || !!pending || !!related || !!downloading);
   return <div className={styles.panel}>
     <GuidanceNote className={styles.hint}>Record incoming money against approved funding. These entries do not increase spending capacity and are not bank reconciliation. Voiding corrects an entry; it does not record a refund.</GuidanceNote>
     <div data-action-group="section" className={styles.actions}>{(loadError || error || documentError || !!pending) && <ActionButton type="button" disabled={busy || loading} onClick={refresh}>Retry receipts</ActionButton>}{can("create") && !form && !pending && <ActionButton type="button" onClick={() => open("create")}>Record funding receipt</ActionButton>}</div>

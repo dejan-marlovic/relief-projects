@@ -4,10 +4,10 @@ import { LoadingState, ErrorState } from "../ReadState/ReadState";
 import GuidanceNote from "../GuidanceNote/GuidanceNote";
 import ActionButton from "../ActionButton/ActionButton";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
-import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
+import useAutomaticRead from "../../hooks/useAutomaticRead";
 import SearchableSelect from "../SearchableSelect/SearchableSelect";
 import StepEditor from "../StepEditor/StepEditor";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { BASE_URL } from "../../config/api";
 import { createAuthFetch } from "../../utils/http";
@@ -24,14 +24,13 @@ export function AssignmentPanel({ transactionId, originBudgetId, disabled = fals
   const [form, setForm] = useState(null), [busy, setBusy] = useState(false), [blocked, setBlocked] = useState(false);
   const endpoint = `${BASE_URL}/api/transactions/${transactionId}/revision-funding-assignments`;
   useUnsavedChange(`funding-assignment-${transactionId}`, Boolean(form));
-  useEffect(() => {
-    const controller = new AbortController(); setLoading(true);
-    authFetch(endpoint, { signal: controller.signal, cache: "no-store" }).then(readExecution).then(value => {
+  useAutomaticRead(React.useCallback(async (controller, background) => {
+    if (!background) { setLoading(true); }
+    await authFetch(endpoint, { signal: controller.signal, cache: "no-store" }).then(readExecution).then(value => {
       if (!Array.isArray(value.assignments) || !Array.isArray(value.targets) || !value.eligibility) throw new Error("Funding assignments unavailable.");
       if (!controller.signal.aborted) setData(value);
-    }).catch(err => { if (!controller.signal.aborted) { setData(null); setError(err.message); } }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
-    return () => controller.abort();
-  }, [endpoint, authFetch, tick, eventRevision, refreshKey, setLoading]);
+    }).catch(err => { if (!controller.signal.aborted) { setData(null); setError(err.message); } }).finally(() => { if (!background && !controller.signal.aborted) setLoading(false); });
+  }, [endpoint, authFetch, tick, eventRevision, refreshKey, setLoading]), loading || busy || !!form);
   const open = (assignment = null, release = false) => {
     setError(""); setBlocked(false);
     setForm({ id: assignment?.id, expectedAssignmentRevision: assignment?.revision, expectedFamilyRevision: data.familyRevision, expectedExecutionRevision: data.executionRevision,
@@ -65,7 +64,6 @@ export function AssignmentPanel({ transactionId, originBudgetId, disabled = fals
       onChanged?.(); executionChanged();
     } finally { pending.current = false; setBusy(false); setTick(n => n + 1); }
   };
-  useAutomaticRefresh(() => setTick(v => v + 1), loading || busy || !!form);
   return <div className={styles.panel}>
     <GuidanceNote className={styles.hint}>Use unused approved funding from this existing award on revised costs. Each assignment is one allocation, not a new award or another balance. Receipts and actual payments do not change this capacity.</GuidanceNote>
     <GuidanceNote className={styles.hint}>Original allocations on an APPROVED transaction remain reserved even when uncommitted. This workflow cannot release those allocations. Recorded governing approval does not verify every award's donor conditions.</GuidanceNote>

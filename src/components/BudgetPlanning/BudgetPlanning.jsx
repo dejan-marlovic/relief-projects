@@ -3,7 +3,7 @@ import { LoadingState, ErrorState } from "../ReadState/ReadState";
 import GuidanceNote from "../GuidanceNote/GuidanceNote";
 import ActionButton from "../ActionButton/ActionButton";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
-import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
+import useAutomaticRead from "../../hooks/useAutomaticRead";
 import useArchivedProject from "../../hooks/useArchivedProject";
 import useTransientMessage from "../../hooks/useTransientMessage";
 import { appFetch as fetch } from "../../utils/appFetch";
@@ -27,16 +27,14 @@ export default function BudgetPlanning({ budget, refreshKey = 0, disabled = fals
   const [confirmed, setConfirmed] = useState(false);
   const alive = useRef(true), pending = useRef(false);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
-  useEffect(() => {
-    const controller = new AbortController();
-    setLoading(true); setError("");
-    fetch(`${BASE_URL}/api/budgets/${budget.id}/planning-summary`, { headers: { Authorization: `Bearer ${localStorage.getItem("authToken")}` }, signal: controller.signal })
+  useAutomaticRead(React.useCallback(async (controller, background) => {
+    if (!background) { setLoading(true); setError(""); }
+    await fetch(`${BASE_URL}/api/budgets/${budget.id}/planning-summary`, { headers: { Authorization: `Bearer ${localStorage.getItem("authToken")}` }, signal: controller.signal })
       .then(async (res) => { if (!res.ok) throw new Error(await readDocumentError(res, "Could not load planning summary.")); return res.json(); })
-      .then((data) => { if (!data.status || !Object.hasOwn(data, "limitCurrencyConfirmed")) throw new Error("Could not load planning summary."); if (!controller.signal.aborted) { setSummary(data); setAmount(data.budgetLimit ?? ""); setConfirmed(false); } })
+      .then((data) => { if (!data.status || !Object.hasOwn(data, "limitCurrencyConfirmed")) throw new Error("Could not load planning summary."); if (!controller.signal.aborted) { setError(""); setSummary(data); setAmount(data.budgetLimit ?? ""); setConfirmed(false); } })
       .catch((err) => { if (!controller.signal.aborted) { setSummary(null); setError(err.message); } })
-      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
-    return () => controller.abort();
-  }, [budget.id, budget.totalAmount, budget.localCurrencyId, budget.budgetLimitCurrencyId, budget.lifecycleStatus, refreshKey, refresh, setLoading]);
+      .finally(() => { if (!background && !controller.signal.aborted) setLoading(false); });
+  }, [budget.id, budget.totalAmount, budget.localCurrencyId, budget.budgetLimitCurrencyId, budget.lifecycleStatus, refreshKey, refresh, setLoading]), loading || busy || disabled || confirmed || String(amount) !== String(summary?.budgetLimit ?? ""));
   const editable = !archivedProject && hasAnyRole("ADMIN", "FINANCE") && ["DRAFT", "RETURNED"].includes(budget.lifecycleStatus || "DRAFT");
   const save = async (event) => {
     event.preventDefault();
@@ -51,7 +49,6 @@ export default function BudgetPlanning({ budget, refreshKey = 0, disabled = fals
     } catch (err) { if (alive.current) setError(err.message); }
     finally { pending.current = false; if (alive.current) setBusy(false); }
   };
-  useAutomaticRefresh(() => setRefresh(v => v + 1), loading || busy || disabled || confirmed || String(amount) !== String(summary?.budgetLimit ?? ""));
   return <section className={styles.panel} aria-label="Budget planning">
     <h3>Budget planning</h3>
     <GuidanceNote className={styles.muted}>Remaining to allocate is room for planned costs, not cash or a payment balance.</GuidanceNote>

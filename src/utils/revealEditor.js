@@ -12,7 +12,8 @@ export function revealEditor(element, { focusContainer = false } = {}) {
     !Array.from(element.querySelectorAll("details:not([open])")).some(details => details.contains(control));
   // Read-only review panels can contain disclosure and guidance buttons before
   // the actual note field. Prefer editable fields over those supporting controls.
-  const field = Array.from(element.querySelectorAll("input, textarea, select")).find(available) ||
+  const field = Array.from(element.querySelectorAll("[data-reveal-focus]")).find(available) ||
+    Array.from(element.querySelectorAll("input, textarea, select")).find(available) ||
     Array.from(element.querySelectorAll("button")).find(available);
   (focusContainer ? element : field || element).focus({ preventScroll: true });
   // Registration adds the editor notice in a separate React commit. Wait for

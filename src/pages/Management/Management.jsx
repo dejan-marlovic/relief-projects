@@ -1,3 +1,4 @@
+import useReadRefresh from "../../hooks/useReadRefresh";
 import RecordMeta from "../../components/RecordMeta/RecordMeta";
 import { EmptyState } from "../../components/ReadState/ReadState";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
@@ -23,7 +24,7 @@ import { Associations, Decisions, DecisionSummary, ManagementHistory } from "./M
 import ManagementEditor, { titles } from "./ManagementEditor";
 import styles from "./Management.module.scss";
 
-function RecordDetail({ openSequence = 0, id, base, projectId, authFetch, refresh, reload, onClose, initialForm }) {
+function RecordDetail({ openSequence = 0, id, base, projectId, authFetch, refresh, reload, poll, onClose, initialForm }) {
   const endpoint = `${base}/${id}`;
   const initialOpenSequence = useRef(openSequence).current;
   const detail = useManagementRead(authFetch, endpoint, refresh);
@@ -39,7 +40,7 @@ function RecordDetail({ openSequence = 0, id, base, projectId, authFetch, refres
   const permitted = !!record && (kind ? removalPage.data?.content.some(link => link.id === form.link.id && link.permissions?.canRemove) : record.permissions?.[commandPermission[form?.action]]);
   const blocked = !record || detail.loading || removalPage.loading || !permitted || (form?.reviewRequired && (reviewHistory.loading || !reviewHistory.data));
   const locked = busy || !!form || detail.loading;
-  useAutomaticRefresh(reload, locked);
+  useAutomaticRefresh(poll, locked);
   function open(action, link) {
     let draft = { reason: "" };
     if (action === "edit") draft = { ...observationDraft(record), reason: "" };
@@ -60,7 +61,7 @@ function RecordDetail({ openSequence = 0, id, base, projectId, authFetch, refres
     finally { pending.current = false; if (alive.current) { setBusy(false); reload(); } }
   }
   const buttons = names => <div data-action-group="section" className={styles.actions}>{names.map(action => record?.permissions?.[commandPermission[action]] && <ActionButton editorBlocked={Boolean(form)} key={action} disabled={locked} onClick={() => open(action)}>{["actions", "evidence"].includes(action) && <RecordIcon type="link" />}{titles[action]}</ActionButton>)}</div>;
-  return <RecordCard as="section" variant="detail" viewing type={record?.type === "LESSON" ? "lesson" : "finding"} label={<> {record?.type === "LESSON" ? "Lesson" : "Finding"} </>} ref={detailRef}  className={styles.panel} style={{ scrollMarginTop: 16 }} aria-label="Finding or lesson details"><RecordCardActions as="div" placement="section" className={styles.actions}><ActionButton editorBlocked={Boolean(form)} disabled={!!form || busy} onClick={onClose}><RecordIcon type="close" />Close record</ActionButton></RecordCardActions><ReadState state={detail} />
+  return <RecordCard as="section" variant="detail" viewing type={record?.type === "LESSON" ? "lesson" : "finding"} label={<> {record?.type === "LESSON" ? "Lesson" : "Finding"} </>} ref={detailRef}  className={styles.panel} style={{ scrollMarginTop: 16 }} aria-label="Finding or lesson details"><RecordCardActions as="div" placement="section" className={styles.actions}><ActionButton editorBlocked={Boolean(form)} disabled={!!form || busy} data-reveal-focus onClick={onClose}><RecordIcon type="close" />Close record</ActionButton></RecordCardActions><ReadState state={detail} />
     {record && <><h3>{record.title} · #{record.id}</h3><RecordMeta>{label(record.type)} · {label(record.state)}{record.isDeleted ? " · Deleted" : ""}</RecordMeta><WorkflowIntro>Capture an observation, decide how to respond, link any follow-up work and record a reasoned management resolution. Lessons can be retained without a management response.</WorkflowIntro><WorkflowStep number={1} title="Understand the observation" description="Describe the finding or lesson, when it was observed and its source."><p className={styles.text}>{record.observation}</p><RecordMeta>Observed on {record.observedDate} · {label(record.sourceType)}{record.sourceReference ? ` · ${record.sourceReference}` : ""}</RecordMeta><RecordMeta>Created <Attribution at={record.createdAt} actor={record.createdBy} /></RecordMeta>
       {buttons(["edit"])}</WorkflowStep><WorkflowStep number={2} title="Record the response" description="For a finding, record the management response before resolution. A lesson may be retained without a response."><Decisions record={record} section="response" />{buttons(["response"])}</WorkflowStep>
       <WorkflowStep number={3} title="Link actions and evidence" description="Link existing follow-ups and exact document versions. Review progress here; complete tasks in Follow-ups."><Associations kind="actions" endpoint={endpoint} authFetch={authFetch} refresh={refresh} open={open} locked={locked || !record} /><Associations kind="evidence" endpoint={endpoint} authFetch={authFetch} refresh={refresh} open={open} locked={locked || !record} /><Decisions record={record} section="review" />{buttons(["actions", "evidence", "reviews"])}</WorkflowStep>
@@ -78,13 +79,12 @@ export function ManagementRegister({ projectId, authFetch }) {
   const base = `${BASE_URL}/api/projects/${projectId}/management-records`;
   const [filters, setFilters] = useState({ type: "ALL", state: "ALL", deleted: false }), [page, setPage] = useState(0);
   const [openSequence, setOpenSequence] = useState(0);
-  const [refresh, setRefresh] = useState(0), [selected, setSelected] = useState(null), [form, setForm] = useState(null), [busy, setBusy] = useState(false);
+  const [refresh, reload, poll] = useReadRefresh(), [selected, setSelected] = useState(null), [form, setForm] = useState(null), [busy, setBusy] = useState(false);
   const pending = useRef(false), alive = useRef(true);
-  const reload = () => setRefresh(n => n + 1);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   const query = new URLSearchParams({ ...filters, page, size: 20 });
   const list = useManagementRead(authFetch, `${base}?${query}`, refresh);
-  useAutomaticRefresh(reload, !!form || busy || !!selected || list.loading);
+  useAutomaticRefresh(poll, !!form || busy || !!selected || list.loading);
   const savedRecord = useManagementRead(authFetch, form?.record?.id ? `${base}/${form.record.id}` : null, refresh);
   const editorBlocked = form?.action === "edit"
     ? savedRecord.loading || !savedRecord.data?.permissions?.canEdit
@@ -110,7 +110,7 @@ export function ManagementRegister({ projectId, authFetch }) {
     <ul className={styles.list}>{list.data?.content.map(record => <RecordCard as="li" type={record.type === "LESSON" ? "lesson" : "finding"} label={<> {record.type === "LESSON" ? "Lesson" : "Finding"} </>}  key={record.id}><RecordHeader as="div" className={styles.heading}><h3><RecordIcon type={record.type === "LESSON" ? "lesson" : "finding"} />{record.title}</h3><RecordCardActions placement="header"><ActionButton recordBlocked={selected != null && selected !== record.id} editorBlocked={Boolean(form)} disabled={!!form || busy || (selected != null && selected !== record.id)} onClick={() => { setSelected(record.id); setOpenSequence(n => n + 1); }}><RecordIcon type="open" />Open record #{record.id} · {record.title || "Name unavailable"}</ActionButton></RecordCardActions></RecordHeader><RecordMeta>{label(record.type)} · Observed {record.observedDate}</RecordMeta><RecordExcerpt text={record.observation} label="Observation" /><DecisionSummary record={record} /></RecordCard>)}</ul>
     {list.data && !list.data.content.length && <EmptyState>No records match these filters.</EmptyState>}<Pagination data={list.data} page={page} setPage={setPage} label="records" disabled={list.loading || busy} />
     {form && <ManagementEditor form={form} setForm={setForm} projectId={projectId} authFetch={authFetch} refresh={refresh} today={list.data?.today} busy={busy} blocked={editorBlocked} onSave={create} onCancel={() => { setForm(null); reload(); }} onReview={() => setForm(f => ({ ...f, ...(f.action === "edit" ? { record: savedRecord.data, expectedRevision: savedRecord.data.revision } : {}), error: "", reviewRequired: false }))} />}
-    {selected && <RecordDetail openSequence={openSequence} key={selected} id={selected} base={base} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} onClose={() => { setSelected(null); }} />}
+    {selected && <RecordDetail openSequence={openSequence} key={selected} id={selected} base={base} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} poll={poll} onClose={() => { setSelected(null); }} />}
   </>;
 }
 export default function Management() {

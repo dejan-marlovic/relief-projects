@@ -2,7 +2,7 @@ import useHistoryReveal from "../../hooks/useHistoryReveal";
 import { LoadingState, ErrorState, EmptyState } from "../ReadState/ReadState";
 import GuidanceNote from "../GuidanceNote/GuidanceNote";
 import ActionButton from "../ActionButton/ActionButton";
-import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
+import useAutomaticRead from "../../hooks/useAutomaticRead";
 import { HistoryPagination, HistoryTimeline, HistoryEntry } from "../ActivityHistory/ActivityHistory";
 import RecipientReturnAuditDetails from "../RecipientReturns/RecipientReturnAuditDetails";
 import FundingReturnAuditDetails from "../FundingReturns/FundingReturnAuditDetails";
@@ -10,7 +10,7 @@ import OutgoingPaymentAuditDetails from "../OutgoingPayments/OutgoingPaymentAudi
 import FundingReceiptAuditDetails from "../FundingReceipts/FundingReceiptAuditDetails";
 import PaymentCurrencyContext from "../PaymentCurrencyContext/PaymentCurrencyContext";
 import TransactionCurrencyContext from "../TransactionCurrencyContext/TransactionCurrencyContext";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { BASE_URL } from "../../config/api";
 import { createAuthFetch, safeReadJson } from "../../utils/http";
@@ -34,10 +34,9 @@ function HistoryPage({ entityType, entityId, includeChildren }) {
   const [refresh, setRefresh] = useState(0);
   const [state, setState] = useState({ loading: true });
 
-  useEffect(() => {
-    const controller = new AbortController();
+  useAutomaticRead(React.useCallback(async (controller, background) => {
     const key = JSON.stringify([entityType, entityId, includeChildren, page]);
-    setState(previous => ({ key, loading: true, result: previous.key === key ? previous.result : null }));
+    if (!background) setState(previous => ({ key, loading: true, result: previous.key === key ? previous.result : null }));
     const load = async () => {
       try {
         const query = new URLSearchParams({ entityType, entityId: String(entityId), page: String(page), size: "20" });
@@ -56,12 +55,10 @@ function HistoryPage({ entityType, entityId, includeChildren }) {
         if (!controller.signal.aborted) setState({ loading: false, error: error.message });
       }
     };
-    load();
-    return () => controller.abort();
-  }, [authFetch, entityType, entityId, includeChildren, page, refresh]);
+    await load();
+  }, [authFetch, entityType, entityId, includeChildren, page, refresh]), state.loading);
 
   const { loading, error, result } = state;
-  useAutomaticRefresh(() => setRefresh(v => v + 1), loading);
   return <div className={styles.panel}>
     <GuidanceNote>Review the recorded changes to this record. Each entry identifies the action, actor and saved changes; before and after values describe that event, not the current record. History records activity, not completion of a workflow.</GuidanceNote>
     <div className={styles.toolbar}>

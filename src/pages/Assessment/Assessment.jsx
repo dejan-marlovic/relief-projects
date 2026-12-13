@@ -1,3 +1,4 @@
+import useReadRefresh from "../../hooks/useReadRefresh";
 import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
 import DecisionPanel from "../../components/DecisionPanel/DecisionPanel";
 import AttentionNotice from "../../components/AttentionNotice/AttentionNotice";
@@ -32,11 +33,10 @@ function Decision({ title, value }) {
 }
 export function AssessmentPanel({ projectId, authFetch }) {
   const base = `${BASE_URL}/api/projects/${projectId}/assessment`;
-  const [refresh, setRefresh] = useState(0), [form, setForm] = useState(null), [busy, setBusy] = useState(false);
+  const [refresh, reload, poll] = useReadRefresh(), [form, setForm] = useState(null), [busy, setBusy] = useState(false);
   const [evidencePage, setEvidencePage] = useState(0), [historyPage, setHistoryPage] = useState(0), [removed, setRemoved] = useState(false), [downloadError, setDownloadError] = useState("");
   const pending = useRef(false), alive = useRef(true);
   const { confirmDiscardUnsavedChanges } = useUnsavedChanges();
-  const reload = () => setRefresh(n => n + 1);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   useUnsavedChange(`assessment-${projectId}`, busy || draftIsDirty(form));
   const detail = useManagementRead(authFetch, base, refresh);
@@ -49,7 +49,7 @@ export function AssessmentPanel({ projectId, authFetch }) {
   const blocked = !data || detail.loading || !canAct || (form?.action === "evidence-remove" && evidence.loading);
   const reviewBlocked = blocked || project.loading || !project.data || (record && (history.loading || evidence.loading || history.data?.assessmentRevision !== record.revision || evidence.data?.assessmentRevision !== record.revision));
   const locked = busy || !!form || detail.loading;
-  useAutomaticRefresh(reload, locked || evidence.loading || history.loading || project.loading);
+  useAutomaticRefresh(poll, locked || evidence.loading || history.loading || project.loading);
   function open(action, link) { setForm({ action, link, record, expectedRevision: record?.revision, draft: draftFrom(action === "edit" ? record : null) }); }
   async function save(body) {
     if (pending.current || blocked || form.reviewRequired) return;

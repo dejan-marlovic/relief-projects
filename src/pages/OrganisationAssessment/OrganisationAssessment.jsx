@@ -1,3 +1,4 @@
+import useReadRefresh from "../../hooks/useReadRefresh";
 import useHistoryReveal from "../../hooks/useHistoryReveal";
 import DecisionPanel from "../../components/DecisionPanel/DecisionPanel";
 import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
@@ -44,11 +45,10 @@ export function OrganisationAssessmentPanel({ relationshipId, authFetch }) {
   const [historyOpen, setHistoryOpen] = useState(false);
   const historyRef = useHistoryReveal(historyOpen);
   const base = `${BASE_URL}/api/project-organizations/${relationshipId}/assessment`;
-  const [refresh, setRefresh] = useState(0), [form, setForm] = useState(null), [busy, setBusy] = useState(false);
+  const [refresh, reload, poll] = useReadRefresh(), [form, setForm] = useState(null), [busy, setBusy] = useState(false);
   const [evidencePage, setEvidencePage] = useState(0), [historyPage, setHistoryPage] = useState(0), [removed, setRemoved] = useState(false), [downloadError, setDownloadError] = useState("");
   const pending = useRef(false), alive = useRef(true);
   const { confirmDiscardUnsavedChanges } = useUnsavedChanges();
-  const reload = () => setRefresh(n => n + 1);
   useEffect(() => {
     alive.current = true;
     return () => { alive.current = false; };
@@ -66,7 +66,7 @@ export function OrganisationAssessmentPanel({ relationshipId, authFetch }) {
     const update = () => {
       clearTimeout(timer);
       if (document.visibilityState !== "hidden") {
-        timer = setTimeout(() => setRefresh(n => n + 1), 100);
+        timer = setTimeout(poll, 100);
       }
     };
     window.addEventListener("focus", update);
@@ -78,7 +78,7 @@ export function OrganisationAssessmentPanel({ relationshipId, authFetch }) {
       window.removeEventListener("online", update);
       document.removeEventListener("visibilitychange", update);
     };
-  }, [form, busy]);
+  }, [form, busy, poll]);
   const canAct = form && (form.action === "evidence-remove" ? evidence.data?.content.some(link => link.id === form.link.id && link.permissions?.canRemove) : data?.permissions?.[commands[form.action][1]]);
   const blocked = !data || detail.loading || !canAct || (form?.action === "evidence-remove" && evidence.loading);
   const reviewBlocked = blocked || (record && (history.loading || evidence.loading || history.data?.assessmentRevision !== record.revision || evidence.data?.assessmentRevision !== record.revision));

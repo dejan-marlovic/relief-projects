@@ -18,7 +18,10 @@ export function useManagementRead(authFetch, url, refresh) {
   useEffect(() => {
     if (!url) { setState({ url, data: null, loading: false, error: "" }); return undefined; }
     const controller = new AbortController();
-    setState(previous => ({ url, data: previous.url === url ? previous.data : null, loading: true, error: "" }));
+    setState(previous => {
+      if (refresh?.background && previous.url === url && previous.data != null && !previous.loading) return previous;
+      return { url, data: previous.url === url ? previous.data : null, loading: true, error: "" };
+    });
     authFetch(url, { cache: "no-store", signal: controller.signal }).then(readManagement)
       .then(data => { if (!controller.signal.aborted) setState({ url, data, loading: false, error: "" }); })
       .catch(error => { if (!controller.signal.aborted) setState({ url, data: null, loading: false, error: error.message }); });

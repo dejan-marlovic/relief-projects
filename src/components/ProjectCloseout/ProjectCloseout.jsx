@@ -8,7 +8,7 @@ import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import { useOpenEditor } from "../../context/OpenEditorContext";
 import DocumentLabel from "../DocumentLabel/DocumentLabel";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
-import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
+import useAutomaticRead from "../../hooks/useAutomaticRead";
 import { HistoryPagination, HistoryTimeline, SnapshotHistoryEntry } from "../ActivityHistory/ActivityHistory";
 import ArchiveAttribution from "./ArchiveAttribution";
 import { WorkflowIntro, WorkflowStep, HistoryIntro } from "../Workflow/Workflow";
@@ -61,18 +61,16 @@ export function CloseoutPanel({ projectId, refreshKey }) {
   }, [formAction]);
   const refresh = () => setRevision(n => n + 1);
   useUnsavedChange(`closeout-${projectId}`, Boolean(form));
-  useEffect(() => { alive.current = true; window.addEventListener("focus", refresh); return () => { alive.current = false; window.removeEventListener("focus", refresh); }; }, []);
-  useEffect(() => {
-    const controller = new AbortController(); setLoading(true); setLoadError("");
-    authFetch(endpoint, { signal: controller.signal, cache: "no-store" }).then(read).then(value => { if (!Number.isInteger(value.revision) || !value.permissions || !value.readiness) throw new Error("Invalid closeout response."); if (!controller.signal.aborted) setData(value); }).catch(err => { if (!controller.signal.aborted) { setData(null); setLoadError(err.message); } }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
-    return () => controller.abort();
-  }, [endpoint, authFetch, revision, refreshKey, setLoading]);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
+  useAutomaticRead(React.useCallback(async (controller, background) => {
+    if (!background) { setLoading(true); setLoadError(""); }
+    await authFetch(endpoint, { signal: controller.signal, cache: "no-store" }).then(read).then(value => { if (!Number.isInteger(value.revision) || !value.permissions || !value.readiness) throw new Error("Invalid closeout response."); if (!controller.signal.aborted) { setData(value); setLoadError(""); } }).catch(err => { if (!controller.signal.aborted) { setData(null); setLoadError(err.message); } }).finally(() => { if (!background && !controller.signal.aborted) setLoading(false); });
+  }, [endpoint, authFetch, revision, refreshKey, setLoading]), loading || busy || !!form || !!downloading);
   useEffect(() => { setHistory(null); }, [endpoint, historyPage]);
-  useEffect(() => {
-    const controller = new AbortController(); setHistoryError("");
-    authFetch(`${endpoint}/history?page=${historyPage}&size=20`, { signal: controller.signal, cache: "no-store" }).then(read).then(value => { if (!Array.isArray(value.content)) throw new Error("Invalid decision history response."); if (!controller.signal.aborted) setHistory(value); }).catch(err => { if (!controller.signal.aborted) { setHistory(null); setHistoryError(err.message); } });
-    return () => controller.abort();
-  }, [endpoint, authFetch, revision, refreshKey, historyPage]);
+  useAutomaticRead(React.useCallback(async (controller, background) => {
+    if (!background) { setHistoryError(""); }
+    await authFetch(`${endpoint}/history?page=${historyPage}&size=20`, { signal: controller.signal, cache: "no-store" }).then(read).then(value => { if (!Array.isArray(value.content)) throw new Error("Invalid decision history response."); if (!controller.signal.aborted) { setHistory(value); setHistoryError(""); } }).catch(err => { if (!controller.signal.aborted) { setHistory(null); setHistoryError(err.message); } });
+  }, [endpoint, authFetch, revision, refreshKey, historyPage]), loading || busy || !!form || !!downloading);
   const choosingEvidence = form?.action === "acceptance";
   useEffect(() => {
     const controller = new AbortController(); setDocuments([]); setDocumentError("");
@@ -111,7 +109,6 @@ export function CloseoutPanel({ projectId, refreshKey }) {
   const stale = form && data && form.expectedRevision !== data.revision;
   const warnings = data?.readiness?.warnings || [];
   const decisionButtons = names => <div data-action-group="section" className={styles.actions}>{names.map(action => data?.permissions?.[actions[action][0]] && <ActionButton editorBlocked={Boolean(form)} type="button" key={action} disabled={loading || busy || !!form} onClick={() => open(action)}>{actions[action][1]}</ActionButton>)}</div>;
-  useAutomaticRefresh(refresh, loading || busy || !!form || !!downloading);
   return <div className={styles.panel}>
     <ArchiveAttribution value={data} />
     <GuidanceNote className={styles.hint}>Administrative closeout is a recorded decision. It does not certify reconciled accounts, complete evidence or verified filing, and closeout alone does not lock project work. Archiving locks project data until an authorised user explicitly unarchives it. Downloads, history and storage-review decisions remain available.</GuidanceNote>

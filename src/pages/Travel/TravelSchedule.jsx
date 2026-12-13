@@ -1,3 +1,4 @@
+import useReadRefresh from "../../hooks/useReadRefresh";
 import AttentionNotice from "../../components/AttentionNotice/AttentionNotice";
 import { ErrorState, EmptyState } from "../../components/ReadState/ReadState";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
@@ -49,7 +50,7 @@ export function Schedule({ authFetch }) {
   const filters = useMemo(() => filtersFrom(new URLSearchParams(search)), [search]);
   const page = Math.max(0, Number(params.get("page")) || 0);
   const [draft, setDraft] = useState(filters), [error, setError] = useState("");
-  const [refresh, setRefresh] = useState(0), [lookupPage, setLookupPage] = useState(0), [lookupOpen, setLookupOpen] = useState(false);
+  const [refresh, , poll] = useReadRefresh(), [lookupPage, setLookupPage] = useState(0), [lookupOpen, setLookupOpen] = useState(false);
   useEffect(() => { setDraft(filters); setError(""); setLookupPage(0); }, [filters]);
 
   const invalid = windowError(filters);
@@ -57,7 +58,7 @@ export function Schedule({ authFetch }) {
   const projects = useTravelRead(authFetch, `${BASE_URL}/api/projects/ids-names`, refresh);
   const people = useTravelRead(authFetch, lookupOpen && !invalid ? `${BASE_URL}/api/travel-schedule/travellers?${scheduleQuery(filters, lookupPage, true)}` : null, refresh);
   const data = result.data;
-  useAutomaticRefresh(() => setRefresh(n => n + 1), result.loading || people.loading || projects.loading || JSON.stringify(draft) !== JSON.stringify(filters));
+  useAutomaticRefresh(poll, result.loading || people.loading || projects.loading || JSON.stringify(draft) !== JSON.stringify(filters));
   const change = (key, value) => setDraft(f => ({ ...f, [key]: value }));
   const apply = event => { event.preventDefault(); const message = windowError(draft); setError(message); if (!message) setParams(scheduleQuery(draft)); };
   const open = row => {

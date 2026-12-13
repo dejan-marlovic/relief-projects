@@ -5,9 +5,9 @@ import GuidanceNote from "../GuidanceNote/GuidanceNote";
 import ActionButton from "../ActionButton/ActionButton";
 import { budgetOptionLabel } from "../../utils/budgetDisplay";
 import useRefreshLoading from "../../hooks/useRefreshLoading";
-import useAutomaticRefresh from "../../hooks/useAutomaticRefresh";
+import useAutomaticRead from "../../hooks/useAutomaticRead";
 import StepEditor from "../StepEditor/StepEditor";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { BASE_URL } from "../../config/api";
 import { createAuthFetch } from "../../utils/http";
@@ -32,14 +32,13 @@ export default function BudgetExecution({ familyId, budgetId, budgets = [], disa
   const pending = useRef(false);
   const endpoint = `${BASE_URL}/api/budget-revision-families/${familyId}`;
   useUnsavedChange(`execution-${familyId}-${budgetId}`, Boolean(preview));
-  useEffect(() => {
-    const controller = new AbortController(); setLoading(true);
-    authFetch(`${endpoint}/execution`, { signal: controller.signal, cache: "no-store" }).then(readExecution).then(value => {
+  useAutomaticRead(React.useCallback(async (controller, background) => {
+    if (!background) { setLoading(true); }
+    await authFetch(`${endpoint}/execution`, { signal: controller.signal, cache: "no-store" }).then(readExecution).then(value => {
       if (!value.executionStatus || !value.eligibility) throw new Error("Execution status unavailable.");
       if (!controller.signal.aborted) setData(value);
-    }).catch(err => { if (!controller.signal.aborted) { setData(null); setError(err.message); } }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
-    return () => controller.abort();
-  }, [endpoint, authFetch, tick, eventRevision, refreshKey, setLoading]);
+    }).catch(err => { if (!controller.signal.aborted) { setData(null); setError(err.message); } }).finally(() => { if (!background && !controller.signal.aborted) setLoading(false); });
+  }, [endpoint, authFetch, tick, eventRevision, refreshKey, setLoading]), loading || busy || !!preview || !!reason);
   const getPreview = async () => {
     if (pending.current) return;
     pending.current = true; setBusy(true); setError("");
@@ -63,7 +62,6 @@ export default function BudgetExecution({ familyId, budgetId, budgets = [], disa
     } catch (err) { setBlocked(true); setError(`${err.message} Review refreshed execution and retained family history. Your reason is retained; no automatic retry. Request a fresh preview only if you intend to try again.`); executionChanged(); }
     finally { pending.current = false; setBusy(false); setTick(n => n + 1); }
   };
-  useAutomaticRefresh(() => setTick(v => v + 1), loading || busy || !!preview || !!reason);
   return <section className={styles.card} aria-label="Financial execution">
     <h4>Financial execution</h4>
     <GuidanceNote className={styles.hint}>Activation applies one set of shared cost ceilings. Existing funding and commitments keep their original references. Uncommitted planned capacity is not available cash or funding.</GuidanceNote>
