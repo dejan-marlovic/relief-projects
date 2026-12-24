@@ -1,3 +1,4 @@
+import { addFinanceSheets, amountFormat, inBatches, loadFinance } from "./transactionExport";
 import { EmptyState } from "../../components/ReadState/ReadState";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
@@ -1130,53 +1131,17 @@ const Transactions = ({ refreshTrigger }) => {
         return Number(a.id || 0) - Number(b.id || 0);
       });
 
-      /*
-       * Fetch the latest saved allocations for every selected transaction.
-       *
-       * The result is stored in a Map:
-       *
-       * transaction ID -> allocation array
-       *
-       * Example:
-       *
-       * {
-       *   12 => [
-       *     {
-       *       id: 4,
-       *       transactionId: 12,
-       *       costDetailId: 9,
-       *       plannedAmount: 5000,
-       *       note: "First planned payment"
-       *     }
-       *   ]
-       * }
-       */
-      const allocationResponses = await Promise.all(
-        sortedTransactions.map(async (transaction) => {
-          const response = await fetch(
-            `${BASE_URL}/api/cost-allocations/transaction/${transaction.id}`,
-            {
-              headers: authHeaders,
-            },
-          );
-
-          if (!response.ok) {
-            const raw = await response.text().catch(() => "");
-
-            throw new Error(
-              raw ||
-                `Failed to load allocations for transaction ${transaction.id}.`,
-            );
-          }
-
-          const data = await response.json().catch(() => []);
-
-          return [
-            transaction.id,
-            Array.isArray(data) ? data : data ? [data] : [],
-          ];
-        }),
-      );
+      const get = async path => {
+        const response = await fetch(`${BASE_URL}/api/${path}`, { headers: authHeaders, cache: "no-store" });
+        if (!response.ok) throw new Error(`Could not verify ${path.split("?")[0]} for export (${response.status}).`);
+        return response.json();
+      };
+      const finance = await loadFinance(get, selectedProjectId, sortedTransactions);
+      const allocationResponses = await inBatches(sortedTransactions, async transaction => {
+        const rows = await get(`cost-allocations/transaction/${transaction.id}`);
+        if (!Array.isArray(rows)) throw new Error(`Missing allocations for transaction ${transaction.id}.`);
+        return [transaction.id, rows];
+      });
 
       const allocationsByTransactionId = new Map(allocationResponses);
 
@@ -1246,7 +1211,7 @@ const Transactions = ({ refreshTrigger }) => {
         { key: "approved", width: 17 },
         { key: "ownContribution", width: 17 },
         { key: "datePlanned", width: 22 },
-        { key: "okStatus", width: 14 },
+        { key: "review", width: 25 },
       ];
 
       worksheet.mergeCells("A1:K1");
@@ -1258,9 +1223,9 @@ const Transactions = ({ refreshTrigger }) => {
 
       worksheet.mergeCells("A2:K2");
       worksheet.getCell("A2").value =
-        `Project: ${selectedProjectName} | ` +
+        `Project: ${selectedProjectName} | Code: ${sanitizeExcelText(finance.code) || "Unavailable"} | ` +
         `Selected transactions: ${sortedTransactions.length} | ` +
-        `Exported: ${new Date().toLocaleString("sv-SE")}`;
+        `Exported: ${workbook.created.toLocaleString("sv-SE")}`;
 
       worksheet.getCell("A2").font = {
         italic: true,
@@ -1274,8 +1239,8 @@ const Transactions = ({ refreshTrigger }) => {
 
       worksheet.mergeCells("A3:K3");
       worksheet.getCell("A3").value =
-        "Only selected transactions are exported. Allocation groups open collapsed. " +
-        "Use Excel's outline controls to expand or collapse them.";
+        "Expand the grouped rows for allocations. See Funding receipts and Payment orders for cash movements. " +
+        "Funding labels and OK flags are entered separately from approval.";
 
       worksheet.getCell("A3").fill = {
         type: "pattern",
@@ -1304,16 +1269,18 @@ const Transactions = ({ refreshTrigger }) => {
         "Project",
         "Budget",
         "Financier",
-        "Status",
+        "Approval status",
         "Requested funding",
         "Approved funding",
         "Own Contribution",
         "Date Planned",
-        "OK Status",
+        "Approved by",
       ];
 
       styleExcelTableHeader(headerRow);
 
+      const displayAmount = value => value == null ? "Unavailable"
+        : String(value).replace(/(\.\d{3}\d*?)0+$/, "$1");
       sortedTransactions.forEach((transaction, index) => {
         const transactionRow = worksheet.addRow({
           transactionId: transaction.id,
@@ -1321,15 +1288,16 @@ const Transactions = ({ refreshTrigger }) => {
           project: getProjectName(transaction.projectId),
           budget: `${getBudgetLabel(transaction.budgetId)} | Current currency: ${fundingCurrencyLabel(transaction.fundingCurrency)}`,
           financier: getOrganizationName(transaction.financierOrganizationId),
-          status: getTransactionStatusName(transaction.transactionStatusId),
+          status: transaction.lifecycleStatus || "Unavailable",
           applied: fundingExcel(transaction.appliedForAmount),
           approved: fundingExcel(transaction.approvedAmount),
           ownContribution: transaction.ownContribution || "Not specified",
           datePlanned: formatExcelDate(transaction.datePlanned),
-          okStatus: transaction.okStatus || "Not specified",
+          review: sanitizeExcelText(finance.funding[index].approval?.name) || (transaction.lifecycleStatus === "APPROVED" ? "Unavailable" : "-"),
         });
 
         styleExcelDataRow(transactionRow, index);
+        transactionRow.height = 65;
 
         /*
          * Make the main transaction row visually stronger than its allocation
@@ -1343,7 +1311,7 @@ const Transactions = ({ refreshTrigger }) => {
         });
 
         for (let column = 7; column <= 8; column += 1) {
-          transactionRow.getCell(column).numFmt = "#,##0.000";
+          transactionRow.getCell(column).numFmt = amountFormat;
         }
 
         const allocations =
@@ -1461,7 +1429,11 @@ const Transactions = ({ refreshTrigger }) => {
             allocationRow.getCell(9).value =
               sanitizeExcelText(allocation.note) || "Not specified";
 
-            allocationRow.getCell(7).numFmt = "#,##0.000000";
+            worksheet.mergeCells(allocationRow.number, 9, allocationRow.number, 11);
+            allocationRow.height = Math.min(405, 17 * Math.max(3,
+              Math.ceil(allocationRow.getCell(2).value.length / 23),
+              Math.ceil(allocationRow.getCell(9).value.length / 52)));
+            allocationRow.getCell(7).numFmt = amountFormat;
 
             for (let column = 1; column <= 11; column += 1) {
               const cell = allocationRow.getCell(column);
@@ -1488,6 +1460,8 @@ const Transactions = ({ refreshTrigger }) => {
 
           allocationTotalRow.outlineLevel = 1;
           allocationTotalRow.hidden = true;
+          allocationTotalRow.height = 60;
+          worksheet.mergeCells(allocationTotalRow.number, 9, allocationTotalRow.number, 11);
 
           allocationTotalRow.getCell(1).value = "TOTAL";
           allocationTotalRow.getCell(2).value =
@@ -1495,9 +1469,9 @@ const Transactions = ({ refreshTrigger }) => {
 
           allocationTotalRow.getCell(7).value = fundingExcel(transactionAllocatedTotal);
 
-          allocationTotalRow.getCell(7).numFmt = "#,##0.000000";
+          allocationTotalRow.getCell(7).numFmt = amountFormat;
 
-          allocationTotalRow.getCell(9).value = `Approved funding: ${transaction.approvedAmount ?? "Unavailable"} | Remaining for allocation: ${remainingFunding(transaction.approvedAmount, transactionAllocatedTotal) ?? "Unavailable"} | ${fundingCurrencyLabel(transaction.fundingCurrency)}`;
+          allocationTotalRow.getCell(9).value = `Approved funding: ${displayAmount(transaction.approvedAmount)} | Remaining for allocation: ${displayAmount(remainingFunding(transaction.approvedAmount, transactionAllocatedTotal))} | ${fundingCurrencyLabel(transaction.fundingCurrency)}`;
 
           for (let column = 1; column <= 11; column += 1) {
             const cell = allocationTotalRow.getCell(column);
@@ -1531,6 +1505,10 @@ const Transactions = ({ refreshTrigger }) => {
         to: "K4",
       };
 
+      addFinanceSheets(workbook, finance, worksheet.getCell("A2").value, {
+        title: styleExcelTitle, header: styleExcelTableHeader, data: styleExcelDataRow,
+        clean: sanitizeExcelText, status: getTransactionStatusName,
+      });
       const buffer = await workbook.xlsx.writeBuffer();
 
       const blob = new Blob([buffer], {
@@ -1540,11 +1518,11 @@ const Transactions = ({ refreshTrigger }) => {
       const downloadUrl = URL.createObjectURL(blob);
       const downloadLink = document.createElement("a");
 
-      const shortProjectName = sanitizeExcelFilename(selectedProjectName, 35);
+      const code = sanitizeExcelFilename(finance.code || selectedProjectName, 50);
 
       downloadLink.href = downloadUrl;
       downloadLink.download =
-        `Transactions_${shortProjectName}_` +
+        `${workbook.created.toLocaleDateString("sv-SE")}_${code}_Project-transactions_` +
         `${sortedTransactions.length}_selected.xlsx`;
 
       document.body.appendChild(downloadLink);
