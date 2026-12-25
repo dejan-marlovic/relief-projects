@@ -195,7 +195,7 @@ const clearCustomVariables = () => {
   );
 };
 
-const buildCustomVariables = ({
+export const buildCustomVariables = ({
   primary,
   background,
   surface,

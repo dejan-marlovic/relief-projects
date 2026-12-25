@@ -125,22 +125,6 @@
   }
 }
 
-.livePreview {
-  display: flex;
-
-  span {
-    width: 32px;
-    height: 32px;
-    border: 3px solid colors.$surface;
-    border-radius: 50%;
-    box-shadow: 0 0 0 1px colors.$border-soft;
-
-    &:not(:first-child) {
-      margin-left: -8px;
-    }
-  }
-}
-
 .nameField,
 .colorField {
   display: flex;
@@ -222,24 +206,33 @@
   font-size: 0.82rem;
 }
 
-.creatorActions {
+.creatorActions, .textActions {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+}
+
+.creatorActions {
   justify-content: flex-end;
   margin-top: 1rem;
 }
 
 .themeGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
   gap: 0.85rem;
 }
 
-.themeCardWrap {
-  position: relative;
-  min-width: 0;
-}
-
 .themeCard {
+  // The transparent radio covers the card. Keep independent actions above it.
+  position: relative;
+  isolation: isolate;
+  button { position: relative; z-index: 2; }
+  &:has(input[type="radio"]:enabled:hover) {
+    border-color: colors.$primary-border-strong;
+    box-shadow: colors.$shadow-card;
+  }
   display: flex;
   min-width: 0;
   min-height: 180px;
@@ -252,33 +245,11 @@
   color: colors.$text;
   font: inherit;
   text-align: left;
-  cursor: pointer;
-  width: 100%;
-
-  transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.12s ease;
-
-  &:hover {
-    border-color: colors.$primary-border-strong;
-    background: colors.$primary-soft;
-    box-shadow: colors.$shadow-card;
-    transform: translateY(-2px);
-  }
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: colors.$shadow-focus;
-  }
+  gap: 0.8rem;
 }
 
 .editThemeButton,
 .deleteThemeButton {
-  position: absolute;
-  bottom: 0.75rem;
-  z-index: 1;
   display: inline-flex;
   width: 30px;
   height: 30px;
@@ -301,12 +272,7 @@
   }
 }
 
-.editThemeButton {
-  right: 3.1rem;
-}
-
 .deleteThemeButton {
-  right: 0.75rem;
   border-color: colors.$danger-border;
   color: colors.$danger;
 
@@ -327,10 +293,10 @@
 
 .themeCardTop {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 1rem;
 }
 
 .colorPreview {
@@ -350,61 +316,10 @@
   }
 }
 
-.checkmark {
-  display: flex;
-  width: 25px;
-  height: 25px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid colors.$border;
-  border-radius: 50%;
-  background: colors.$surface;
-  color: colors.$text-on-primary;
-}
-
-.checkmarkSelected {
-  border-color: colors.$primary;
-  background: colors.$primary;
-}
-
 .themeName {
   color: colors.$text;
   font-size: 1rem;
   font-weight: 700;
-}
-
-.themeDescription {
-  flex: 1;
-  margin-top: 0.35rem;
-  color: colors.$text-muted;
-  font-size: 0.83rem;
-  line-height: 1.4;
-}
-
-.selectionStatus {
-  margin-top: 0.85rem;
-  color: colors.$primary-dark;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 1rem;
-  padding: 0.9rem;
-  border: 1px solid colors.$primary-border;
-  border-radius: 11px;
-  background: colors.$primary-soft;
-}
-
-.helpText {
-  color: colors.$text-secondary;
-  font-size: 0.82rem;
-  line-height: 1.45;
 }
 
 .restoreButton {
@@ -449,11 +364,6 @@
     grid-template-columns: 1fr;
   }
 
-  .footer {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
   .toolbar,
   .creatorHeader {
     align-items: stretch;
@@ -480,7 +390,7 @@
 
 @media (max-width: 700px) {
   .pageHeader, .content, .creator { padding: 12px; }
-  .toolbar, .creatorHeader, .footer { flex-direction: column; align-items: stretch; }
+  .toolbar, .creatorHeader { flex-direction: column; align-items: stretch; }
   .themeGrid, .colorFields { grid-template-columns: minmax(0, 1fr); }
   .nameField, .colorInputWrap { min-width: 0; }
   .nameField input { width: 100%; min-width: 0; box-sizing: border-box; min-height: 44px; font-size: 16px; }
@@ -495,3 +405,115 @@
 
 // Shared explanatory text matches workflow guidance.
 .helpText { @include presentation.description; }
+
+.editorGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+  label { font-size: 0.9rem; }
+  input[type=text], input:not([type]) { box-sizing: border-box; width: 100%; min-width: 0; }
+}
+.asset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: start;
+  gap: .3rem;
+  padding: .8rem;
+  border: 1px solid colors.$border-soft;
+  background: colors.$surface;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+  font-size: .85rem;
+  [role="status"] { color: colors.$text-muted; }
+  button { box-sizing: border-box; }
+}
+.themeName { overflow-wrap: anywhere; min-width: 0; }
+.cardActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+.cardActions { margin-top: auto; }
+.selectionStatus {
+  margin-right: auto;
+  font-size: .8rem;
+  font-weight: 600;
+  color: colors.$primary-dark;
+}
+.themeCardTop {
+  cursor: pointer;
+  .themeName { flex: 1 1 6rem; }
+}
+.selector {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    &:disabled { cursor: not-allowed; }
+    &:checked + .checkmark {
+      border-color: colors.$primary;
+      background: colors.$primary;
+      color: colors.$text-on-primary;
+    }
+    &:focus-visible + .checkmark { outline: 2px solid colors.$primary; outline-offset: 3px; }
+  }
+}
+.checkmark {
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 1px solid colors.$border;
+  background: colors.$surface;
+  color: transparent;
+}
+.selector input:enabled:hover + .checkmark { border-color: colors.$primary; }
+.sample {
+  border-radius: 10px;
+  border: 1px solid colors.$border-soft;
+  padding: .55rem;
+  background: colors.$background;
+  overflow-wrap: anywhere;
+  color: colors.$text;
+}
+.tabSample {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .75rem;
+  margin-bottom: .5rem;
+  img { width: 16px; height: 16px; object-fit: contain; }
+}
+.sampleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: .75rem;
+  border-radius: 8px;
+  background: colors.$surface;
+  gap: .6rem;
+  div { flex: 1 1 9rem; min-width: 0; }
+  strong { color: colors.$primary; display: block; font-size: 1.15rem; }
+  em { display: block; color: colors.$primary-dark; font-size: .85rem; font-weight: 600; margin-top: .2rem; }
+  img { max-width: 100px; max-height: 54px; object-fit: contain; }
+}
+.creator .sampleHeader {
+  strong { font-size: 1.5rem; }
+  em { font-size: .95rem; }
+  img { max-width: min(100%, 196px); max-height: 94px; }
+}

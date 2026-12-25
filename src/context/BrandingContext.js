@@ -50,6 +50,43 @@ export function BrandingProvider({ children }) {
 
   const [brandingLoading, setBrandingLoading] = useState(true);
 
+  const applyBranding = useCallback((data) => {
+    const logoVersion = data.updatedAt
+      ? encodeURIComponent(data.updatedAt)
+      : Date.now();
+
+    const faviconVersion = data.faviconUpdatedAt
+      ? encodeURIComponent(data.faviconUpdatedAt)
+      : Date.now();
+
+    const logoUrl = data.customLogo
+      ? `${BASE_URL}${data.logoUrl}?v=${logoVersion}`
+      : DEFAULT_LOGO_URL;
+
+    const faviconUrl = data.customFavicon
+      ? `${BASE_URL}${data.faviconUrl}?v=${faviconVersion}`
+      : `${DEFAULT_FAVICON_URL}?v=${faviconVersion}`;
+
+    const themeConfiguration = hydrateServerThemes(
+      data.colorTheme,
+      data.customThemes,
+    );
+
+    setBranding({
+      applicationTitle: data.applicationTitle?.trim() || DEFAULT_TITLE,
+      applicationSubtitle: data.applicationSubtitle ?? DEFAULT_SUBTITLE,
+      customLogo: Boolean(data.customLogo),
+      customFavicon: Boolean(data.customFavicon),
+      logoUrl,
+      faviconUrl,
+      updatedAt: data.updatedAt || null,
+      faviconUpdatedAt: data.faviconUpdatedAt || null,
+      colorTheme: themeConfiguration.colorTheme,
+      customThemes: themeConfiguration.customThemes,
+      themeUpdatedAt: data.themeUpdatedAt || null,
+    });
+  }, []);
+
   const refreshBranding = useCallback(async () => {
     try {
       const response = await fetch(`${BASE_URL}/api/branding`, {
@@ -64,40 +101,7 @@ export function BrandingProvider({ children }) {
 
       const data = await response.json();
 
-      const logoVersion = data.updatedAt
-        ? encodeURIComponent(data.updatedAt)
-        : Date.now();
-
-      const faviconVersion = data.faviconUpdatedAt
-        ? encodeURIComponent(data.faviconUpdatedAt)
-        : Date.now();
-
-      const logoUrl = data.customLogo
-        ? `${BASE_URL}${data.logoUrl}?v=${logoVersion}`
-        : DEFAULT_LOGO_URL;
-
-      const faviconUrl = data.customFavicon
-        ? `${BASE_URL}${data.faviconUrl}?v=${faviconVersion}`
-        : `${DEFAULT_FAVICON_URL}?v=${faviconVersion}`;
-
-      const themeConfiguration = hydrateServerThemes(
-        data.colorTheme,
-        data.customThemes,
-      );
-
-      setBranding({
-        applicationTitle: data.applicationTitle?.trim() || DEFAULT_TITLE,
-        applicationSubtitle: data.applicationSubtitle ?? DEFAULT_SUBTITLE,
-        customLogo: Boolean(data.customLogo),
-        customFavicon: Boolean(data.customFavicon),
-        logoUrl,
-        faviconUrl,
-        updatedAt: data.updatedAt || null,
-        faviconUpdatedAt: data.faviconUpdatedAt || null,
-        colorTheme: themeConfiguration.colorTheme,
-        customThemes: themeConfiguration.customThemes,
-        themeUpdatedAt: data.themeUpdatedAt || null,
-      });
+      applyBranding(data);
     } catch (error) {
       console.error("Failed to load application branding:", error);
 
@@ -113,7 +117,7 @@ export function BrandingProvider({ children }) {
     } finally {
       setBrandingLoading(false);
     }
-  }, []);
+  }, [applyBranding]);
 
   useEffect(() => {
     refreshBranding();
@@ -134,12 +138,11 @@ export function BrandingProvider({ children }) {
   const value = useMemo(
     () => ({
       ...branding,
-      applyHeaderText: ({ applicationTitle, applicationSubtitle }) =>
-        setBranding(current => ({ ...current, applicationTitle, applicationSubtitle })),
+      applyBranding,
       brandingLoading,
       refreshBranding,
     }),
-    [branding, brandingLoading, refreshBranding],
+    [branding, brandingLoading, refreshBranding, applyBranding],
   );
 
   return (

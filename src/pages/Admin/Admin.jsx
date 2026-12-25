@@ -103,7 +103,6 @@ import RestoreEmployee from "../Admin/RestoreEmployee/RestoreEmployee";
 import UserRoleManagement from "./UserRoleManagement/UserRoleManagement";
 
 import RegisterProject from "../RegisterProject/RegisterProject";
-import LogoSettings from "./LogoSettings/LogoSettings";
 import ThemeSettings from "./ThemeSettings/ThemeSettings";
 import AuditHistory from "./AuditHistory/AuditHistory";
 import {
@@ -633,7 +632,6 @@ const Admin = () => {
 
         <ThemeSettings />
 
-        <LogoSettings />
       </section>
 
       <section className={styles.content} aria-labelledby="user-access-heading">
