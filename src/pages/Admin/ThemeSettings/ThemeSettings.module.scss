@@ -188,7 +188,8 @@
   border-radius: 9px;
   background: colors.$surface;
 
-  input {
+  input[type="color"] {
+    flex-shrink: 0;
     width: 34px;
     height: 30px;
     padding: 0;
@@ -199,9 +200,15 @@
     cursor: pointer;
   }
 
-  code {
-    color: colors.$text-secondary;
-    font-size: 0.75rem;
+  input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 0.35rem;
+    font: 600 1rem monospace;
+    color: inherit;
+    border: 0;
+    background: transparent;
   }
 }
 
@@ -477,7 +484,7 @@
   .themeGrid, .colorFields { grid-template-columns: minmax(0, 1fr); }
   .nameField, .colorInputWrap { min-width: 0; }
   .nameField input { width: 100%; min-width: 0; box-sizing: border-box; min-height: 44px; font-size: 16px; }
-  .colorInputWrap input { width: 44px; height: 44px; flex-shrink: 0; }
+  .colorInputWrap input[type="color"] { width: 44px; height: 44px; }
   .createButton, .saveThemeButton, .restoreButton { min-height: 44px; width: 100%; box-sizing: border-box; }
   .themeName, .themeDescription, .helpText, .formError, .pageSubtitle { overflow-wrap: anywhere; }
 }

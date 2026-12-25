@@ -41,6 +41,46 @@ const COLOR_FIELDS = [
   ["danger", "Danger"],
 ];
 
+const parseHex = text => {
+  const digits = text.trim().replace(/^#/, "");
+  return /^[a-f\d]{6}$/i.test(digits) ? "#" + digits.toUpperCase() : null;
+};
+
+function ThemeColorField({ name, label, value, disabled, onChange }) {
+  const [draft, setDraft] = useState(null);
+  const invalid = draft !== null && !parseHex(draft);
+  const update = text => {
+    const hex = parseHex(text);
+    setDraft(text);
+    if (hex) onChange(name, hex);
+  };
+  return (
+    <div className={styles.colorField}>
+      <label htmlFor={`hex-${name}`}>{label}</label>
+      <div className={styles.colorInputWrap}>
+        <input id={`hex-${name}`} type="text" name={name} required
+          value={draft ?? value.toUpperCase()} disabled={disabled}
+          autoComplete="off" spellCheck={false} placeholder="#006CB2"
+          pattern="#?[a-fA-F0-9]{6}" title="Enter six HEX digits, for example #006CB2"
+          aria-invalid={invalid} aria-describedby={invalid ? `error-${name}` : undefined}
+          onFocus={event => event.target.select()}
+          onChange={event => update(event.target.value)}
+          onBlur={() => { if (!invalid) setDraft(null); }}
+          onPaste={event => {
+            const hex = parseHex(event.clipboardData.getData("text/plain"));
+            if (hex) {
+              event.preventDefault();
+              update(hex);
+            }
+          }} />
+        <input type="color" value={value} disabled={disabled} aria-label={`Pick ${label.toLowerCase()}`}
+          onChange={event => { setDraft(null); onChange(name, event.target.value); }} />
+      </div>
+      {invalid && <small id={`error-${name}`}>Use six HEX digits, e.g. #006CB2.</small>}
+    </div>
+  );
+}
+
 function ThemeSettings() {
   const navigate = useNavigate();
   const authFetch = useMemo(() => createAuthFetch(navigate), [navigate]);
@@ -103,11 +143,11 @@ function ThemeSettings() {
     }
   };
 
-  const handleFieldChange = (event) => {
-    const { name, value } = event.target;
+  const updateField = (name, value) => {
     setForm((current) => ({ ...current, [name]: value }));
     setFormError("");
   };
+  const handleFieldChange = event => updateField(event.target.name, event.target.value);
 
   const closeCreator = () => {
     setShowCreator(false);
@@ -235,6 +275,7 @@ function ThemeSettings() {
                   {editingThemeId ? "Edit custom theme" : "Create a custom theme"}
                 </h3>
                 <p>
+                  Type or paste a HEX color with or without #, or click the swatch.
                   Interaction shades and readable supporting colors are generated
                   automatically.
                 </p>
@@ -265,20 +306,8 @@ function ThemeSettings() {
 
             <div className={styles.colorFields}>
               {COLOR_FIELDS.map(([name, label]) => (
-                <label key={name} className={styles.colorField}>
-                  <span>{label}</span>
-                  <span className={styles.colorInputWrap}>
-                    <input
-                      type="color"
-                      name={name}
-                      value={form[name]}
-                      onChange={handleFieldChange}
-                      aria-label={label}
-                      disabled={isBusy}
-                    />
-                    <code>{form[name].toUpperCase()}</code>
-                  </span>
-                </label>
+                <ThemeColorField key={name} name={name} label={label}
+                  value={form[name]} onChange={updateField} disabled={isBusy} />
               ))}
             </div>
 
