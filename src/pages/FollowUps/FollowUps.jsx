@@ -37,6 +37,31 @@ function draftKey(projectId, taskId) {
 }
 function clearDraft(key) { try { if (key) sessionStorage.removeItem(key); } catch { /* Storage can be unavailable. */ } }
 const taskValues = task => ({ title: task?.title?.trim() || "", description: task?.description?.trim() || null, dueDate: task?.dueDate || "", assigneeEmployeeId: Number(task?.assignee?.employeeId || 0) });
+function CompletionForm({ task, busy, blocked, onSave, onCancel }) {
+  const [note, setNote] = useState("");
+  const formRef = useRef(null);
+  const noteRef = useRef(null);
+  useOpenEditor(formRef, true, "Complete follow-up");
+  useUnsavedChange(`follow-up-completion-${task.id}`, !!note.trim());
+  useEffect(() => {
+    noteRef.current?.focus({ preventScroll: true });
+    formRef.current?.scrollIntoView?.({ block: "start" });
+  }, []);
+
+  return <StepEditor nativeFormRef={formRef} className={styles.form} title="Complete follow-up"
+    description={`Record how you resolved “${task.title}”. Your note stays in history if the follow-up is reopened.`}
+    busy={busy} onSubmit={event => {
+      event.preventDefault();
+      if (!busy && !blocked) onSave(note.trim() ? { completionNote: note.trim() } : {});
+    }}
+    actions={<ActionButton type="submit" disabled={busy || blocked}>Confirm completion</ActionButton>}
+    onClose={() => { if (!note.trim() || window.confirm("Discard your unsaved completion note?")) onCancel(); }}>
+    <label>Completion note (optional)
+      <textarea ref={noteRef} rows={3} maxLength={2000} value={note} onChange={event => setNote(event.target.value)} />
+    </label>
+  </StepEditor>;
+}
+
 function TaskForm({ task, projectId, employees, busy, onSave, onCancel, blocked = false }) {
   const formRef = useRef(null);
   useOpenEditor(formRef, true, task ? "Edit follow-up" : "New follow-up");
@@ -238,7 +263,7 @@ function Queue({ mode, projectId, authFetch, scopeControls }) {
     let body = task ? { ...values, expectedRevision: task.revision } : values;
     if (action === "delete") { method = "DELETE"; url += `?expectedRevision=${task.revision}`; }
     else if (action === "progress") { url += "/progress"; method = "POST"; body = { expectedRevision: task.revision, target: values.target }; }
-    else if (["complete", "reopen", "restore"].includes(action)) { url += `/${action}`; method = action === "restore" ? "PUT" : "POST"; body = { expectedRevision: task.revision }; }
+    else if (["complete", "reopen", "restore"].includes(action)) { url += `/${action}`; method = action === "restore" ? "PUT" : "POST"; }
     try {
       const res = await authFetch(url, { method, silentSuccess: action === "save", ...(method === "DELETE" ? {} : { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }) });
       if (!res.ok) throw new Error(await readDocumentError(res, "Could not save follow-up."));
@@ -288,6 +313,7 @@ function Queue({ mode, projectId, authFetch, scopeControls }) {
       return;
     }
     if (command.action === "reopen" && !window.confirm("Reopen this follow-up? Its current completion attribution will be cleared.")) return;
+    if (command.action === "complete") return setForm({ task, completing: true });
     mutate(task, command.action, command.values);
   };
   const renderTask = task => <RecordCard as="li" type="followUp" label={<> Follow-up </>}  data-mobile-tile={task.title} key={task.id} className={dragged?.id === task.id ? styles.dragging : undefined}>
@@ -304,7 +330,7 @@ function Queue({ mode, projectId, authFetch, scopeControls }) {
           {task.permissions?.canEdit && <ActionButton disabled={taskActionsDisabled} onClick={() => setForm({ task })}>Edit follow-up</ActionButton>}
           {supported && task.permissions?.canStartWork && <ActionButton disabled={taskActionsDisabled} onClick={() => mutate(task, "progress", { target: "IN_PROGRESS" })}>Start work</ActionButton>}
           {supported && task.permissions?.canReturnToTodo && <ActionButton disabled={taskActionsDisabled} onClick={() => mutate(task, "progress", { target: "TODO" })}>Return to To do</ActionButton>}
-          {task.permissions?.canComplete && <ActionButton disabled={taskActionsDisabled} onClick={() => mutate(task, "complete")}>Mark completed</ActionButton>}
+          {task.permissions?.canComplete && <ActionButton disabled={taskActionsDisabled} onClick={() => setForm({ task, completing: true })}>Mark completed</ActionButton>}
           {task.permissions?.canReopen && <ActionButton disabled={taskActionsDisabled} onClick={() => { if (window.confirm("Reopen this follow-up? Its current completion attribution will be cleared.")) mutate(task, "reopen"); }}>Reopen</ActionButton>}
           {task.permissions?.canDelete && <ActionButton disabled={taskActionsDisabled} onClick={() => { if (window.confirm("Delete this follow-up? An administrator can restore it.")) mutate(task, "delete"); }}>Delete follow-up</ActionButton>}
           {task.permissions?.canRestore && <ActionButton disabled={taskActionsDisabled} onClick={() => mutate(task, "restore")}>Restore follow-up</ActionButton>}
@@ -334,7 +360,10 @@ function Queue({ mode, projectId, authFetch, scopeControls }) {
     {board && <p className={styles.muted}>Switch to List to filter by status or deadline group.</p>}
     </FilterPanel>
     {loading && !data && <LoadingState>Loading follow-ups…</LoadingState>}{error && <ErrorState>{error}</ErrorState>}{notice && <p role="status">{notice}</p>}
-    {form && <><TaskForm task={form.task} projectId={projectId} employees={employees} busy={busy || loading} blocked={!!retry || !!error || !data || (form.task ? !form.task.permissions?.canEdit : !data?.canCreate)} onCancel={() => { setForm(null); setRetry(null); }} onSave={values => mutate(form.task, "save", values)} />{employeeError && <ErrorState>{employeeError}</ErrorState>}</>}
+    {form?.completing && <CompletionForm task={form.task} busy={busy || loading}
+      blocked={!!retry || !!error || !data || !form.task.permissions?.canComplete}
+      onCancel={() => { setForm(null); setRetry(null); }} onSave={values => mutate(form.task, "complete", values)} />}
+    {form && !form.completing && <><TaskForm task={form.task} projectId={projectId} employees={employees} busy={busy || loading} blocked={!!retry || !!error || !data || (form.task ? !form.task.permissions?.canEdit : !data?.canCreate)} onCancel={() => { setForm(null); setRetry(null); }} onSave={values => mutate(form.task, "save", values)} />{employeeError && <ErrorState>{employeeError}</ErrorState>}</>}
     {retry && <section className={styles.form} aria-label="Review failed follow-up action"><p>Your intended action and any entered text are retained. Review the refreshed task before retrying; an uncertain request may already have succeeded.</p>{freshTask && <p>Current: {freshTask.title} · {workflowLabel(freshTask)} · Revision {freshTask.revision} · Assigned to {freshTask.assignee?.displayName} · Due {freshTask.dueDate}</p>}<ActionButton disabled={busy || loading || !!error || !data || (retry.task ? !freshTask?.permissions?.[retryPermission] : !data?.canCreate)} onClick={() => { if (form) { setForm(f => ({ ...f, task: retry.task ? freshTask : null })); setRetry(null); } else mutate(freshTask, retry.action, retry.values); }}>I reviewed the refreshed state; {form ? "enable save" : "retry action"}</ActionButton><span data-action-group="section"><ActionButton disabled={busy} onClick={() => { setForm(null); setRetry(null); }}>Cancel intended action</ActionButton></span></section>}
     {data && <>
       <p className={styles.muted}>Business date: {data.today} · {data.businessTimezone}. Upcoming means tomorrow through {data.upcomingThrough}.</p>

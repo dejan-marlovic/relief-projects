@@ -136,6 +136,7 @@ test.each([
 ])("drag %s to %s sends a single revision-checked command", async (from, to, action, values) => {
   current = { ...current, workflowState: from, permissions: { canStartWork: true, canReturnToTodo: true, canComplete: true } };
   mount(); await board(); await dragTo(to);
+  if (action === "complete") fireEvent.click(await screen.findByText("Confirm completion"));
   await waitFor(() => expect(writes()).toHaveLength(1));
   expect(writes()[0][0]).toMatch(new RegExp(`/${action}$`));
   expect(JSON.parse(writes()[0][1].body)).toEqual({ expectedRevision: 4, ...values });

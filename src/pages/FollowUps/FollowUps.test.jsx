@@ -55,6 +55,8 @@ test("uses server buckets, date boundaries and permissions", async () => {
 test("assignee completes using anchored project and expected revision only", async () => {
   data.content = [{ ...task, permissions: { canComplete: true } }]; data.canCreate = false;
   mount(); fireEvent.click(await screen.findByText("Mark completed"));
+  expect(writes()).toHaveLength(0);
+  fireEvent.click(await screen.findByText("Confirm completion"));
   await waitFor(() => expect(writes()).toHaveLength(1));
   expect(writes()[0][0]).toMatch(/projects\/2\/follow-ups\/9\/complete$/);
   expect(JSON.parse(writes()[0][1].body)).toEqual({ expectedRevision: 4 });
@@ -81,6 +83,8 @@ test("stale action reloads without retry", async () => {
   const normal = fetch.getMockImplementation();
   fetch.mockImplementation((url, options) => options?.method === "POST" ? Promise.resolve(response({ message: "Follow-up changed." }, 409)) : normal(url, options));
   mount(); fireEvent.click(await screen.findByText("Mark completed"));
+  expect(writes()).toHaveLength(0);
+  fireEvent.click(await screen.findByText("Confirm completion"));
   await screen.findByText(/no change was automatically retried/);
   expect(writes()).toHaveLength(1);
 });
@@ -261,4 +265,17 @@ test("opening an editor focuses its title and scrolls the form into view only on
     if (previous) HTMLElement.prototype.scrollIntoView = previous;
     else delete HTMLElement.prototype.scrollIntoView;
   }
+});
+
+test("completion records an optional note only on confirmation", async () => {
+  data.content = [{ ...task, permissions: { canComplete: true } }];
+  mount();
+  fireEvent.click(await screen.findByText("Mark completed"));
+  const field = screen.getByLabelText("Completion note (optional)");
+  expect(field).toHaveFocus();
+  fireEvent.change(field, { target: { value: "  Roles agreed  " } });
+  expect(writes()).toHaveLength(0);
+  fireEvent.click(screen.getByText("Confirm completion"));
+  await waitFor(() => expect(writes()).toHaveLength(1));
+  expect(JSON.parse(writes()[0][1].body)).toEqual({ expectedRevision: 4, completionNote: "Roles agreed" });
 });

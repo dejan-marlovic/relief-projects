@@ -10,7 +10,7 @@ import { uploadTimeLabel, readDocumentError } from "../../utils/documentMetadata
 import styles from "./FollowUps.module.scss";
 
 const actions = { CREATE: "Created", UPDATE: "Details changed", PROGRESS: "Progress changed", COMPLETE: "Completed", REOPEN: "Reopened", DELETE: "Deleted", RESTORE: "Restored", ATTACHMENT_ADDED: "Attachment added", ATTACHMENT_REMOVED: "Attachment removed" };
-const labels = { attachment: "Attachment", title: "Title", description: "Description", dueDate: "Deadline", assignee: "Responsible employee", status: "Status", workflowState: "Progress", completedAt: "Completed at", completedBy: "Completed by", isDeleted: "Deleted", deletedAt: "Deleted at", id: "Follow-up reference", projectId: "Project reference", revision: "Revision", createdAt: "Created at", createdBy: "Created by", updatedAt: "Changed at", updatedBy: "Changed by" };
+const labels = { completionNote: "Completion note", attachment: "Attachment", title: "Title", description: "Description", dueDate: "Deadline", assignee: "Responsible employee", status: "Status", workflowState: "Progress", completedAt: "Completed at", completedBy: "Completed by", isDeleted: "Deleted", deletedAt: "Deleted at", id: "Follow-up reference", projectId: "Project reference", revision: "Revision", createdAt: "Created at", createdBy: "Created by", updatedAt: "Changed at", updatedBy: "Changed by" };
 const states = { TODO: "To do", IN_PROGRESS: "In progress", DONE: "Done", OPEN: "Open", COMPLETED: "Completed" };
 function actionLabel(entry) {
   if (entry.action === "PROGRESS") {
