@@ -1,3 +1,4 @@
+import HeaderTextSettings from "./HeaderTextSettings";
 import ActionButton from "../../../components/ActionButton/ActionButton";
 import React, { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -300,10 +301,12 @@ function LogoSettings() {
           <h2 className={styles.pageTitle}>Application branding</h2>
 
           <p className={styles.pageSubtitle}>
-            Manage the application logo and browser favicon.
+            Manage the application title, subtitle, logo and browser favicon.
           </p>
         </div>
       </header>
+
+      <HeaderTextSettings authFetch={authFetch} />
 
       <div className={styles.assetSection}>
         <div className={styles.assetSectionHeader}>

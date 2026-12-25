@@ -3,6 +3,7 @@ import ActionButton from "../../components/ActionButton/ActionButton";
 import { OpenEditorProvider } from "../../context/OpenEditorContext";
 import SearchableSelect from "../../components/SearchableSelect/SearchableSelect";
 import { isArchivedProject, visibleProjects } from "../../utils/projectArchive";
+import { DEFAULT_TITLE, DEFAULT_SUBTITLE } from "../../utils/brandingText";
 import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
 import styles from "./Layout.module.scss";
@@ -23,7 +24,8 @@ const Layout = () => {
   const closeGroup = useCallback(() => setOpenGroup(null), []);
   const location = useLocation();
   const navigate = useNavigate();
-  const { logoUrl } = useBranding();
+  const { logoUrl, applicationTitle = DEFAULT_TITLE, applicationSubtitle = DEFAULT_SUBTITLE } = useBranding();
+  React.useEffect(() => { document.title = applicationTitle; }, [applicationTitle]);
   const { clearAuth, hasRole, hasAnyRole } = useAuth();
   const [unsavedChangeKeys, setUnsavedChangeKeys] = useState(() => new Set());
   const hasUnsavedChanges = unsavedChangeKeys.size > 0;
@@ -183,12 +185,12 @@ const Layout = () => {
           <div className={styles.brandRow}>
             <FiLayers className={styles.brandIcon} />
             <h1 className={styles.headerTitle}>
-              <span className={styles.headerTitleAccent}>Relief</span> Projects
+              {applicationTitle === DEFAULT_TITLE
+                ? <><span className={styles.headerTitleAccent}>Relief</span> Projects</>
+                : applicationTitle}
             </h1>
           </div>
-          <p className={styles.headerSubtitle}>
-            Manage budgets, transactions & beneficiaries in one place
-          </p>
+          {applicationSubtitle && <p className={styles.headerSubtitle}>{applicationSubtitle}</p>}
         </div>
 
         <GuidanceNote className={styles.projectContextNote} aria-label="Project context" title={isTravelSchedulePage ? "Across projects" : selectedProject ? "Your selected project" : "Project context"}>
@@ -241,7 +243,7 @@ const Layout = () => {
         <div className={styles.logoWrap}>
           <img
             src={logoUrl}
-            alt="Relief Projects logo"
+            alt={`${applicationTitle} logo`}
             className={styles.logo}
             onError={(event) => {
               event.currentTarget.onerror = null;

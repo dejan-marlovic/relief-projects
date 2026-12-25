@@ -309,13 +309,17 @@ $error: colors.$danger-dark;
 }
 
 .restoreButton {
-  display: inline-flex;
   width: 100%;
+  margin-top: 1rem;
+}
+
+.restoreButton,
+.headerActions button {
+  display: inline-flex;
   min-height: 42px;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  margin-top: 1rem;
   padding: 0.65rem 1rem;
   border: 1px solid colors.$primary-a35;
   border-radius: 10px;
@@ -483,3 +487,44 @@ $error: colors.$danger-dark;
 .pageTitle { @include presentation.page-title; }
 .pageSubtitle { @include presentation.description; }
 .cardTitle { @include presentation.tile-title; }
+
+.headerFields {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  color: $text-dark;
+  font-size: 0.9rem;
+
+  label { display: grid; gap: 0.3rem; font-weight: 600; min-width: 0; }
+  input { box-sizing: border-box; width: 100%; min-width: 0; padding: 0.65rem; border: 1px solid $border-color; border-radius: 8px; }
+  [role="alert"] { color: $error; }
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+
+  button[type="submit"] {
+    color: colors.$text-on-primary;
+    background: colors.$primary;
+    border-color: colors.$primary;
+
+    &:hover:not(:disabled) {
+      background: colors.$primary-hover;
+      border-color: colors.$primary-hover;
+    }
+  }
+
+  @media (max-width: 540px) {
+    button { width: 100%; }
+  }
+}
+
+.headerPreview {
+  overflow-wrap: anywhere;
+  color: $text-muted;
+  font-size: 0.85rem;
+  strong { display: block; color: colors.$primary; font-size: 1.5rem; }
+}

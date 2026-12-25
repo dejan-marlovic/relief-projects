@@ -14,11 +14,14 @@ import {
   getStoredTheme,
   hydrateServerThemes,
 } from "../utils/theme";
+import { DEFAULT_TITLE, DEFAULT_SUBTITLE } from "../utils/brandingText";
 
 const DEFAULT_LOGO_URL = "/logo.png";
 const DEFAULT_FAVICON_URL = "/favicon.ico";
 
 const BrandingContext = createContext({
+  applicationTitle: DEFAULT_TITLE,
+  applicationSubtitle: DEFAULT_SUBTITLE,
   logoUrl: DEFAULT_LOGO_URL,
   faviconUrl: DEFAULT_FAVICON_URL,
   customLogo: false,
@@ -32,6 +35,8 @@ const BrandingContext = createContext({
 
 export function BrandingProvider({ children }) {
   const [branding, setBranding] = useState({
+    applicationTitle: DEFAULT_TITLE,
+    applicationSubtitle: DEFAULT_SUBTITLE,
     logoUrl: DEFAULT_LOGO_URL,
     faviconUrl: DEFAULT_FAVICON_URL,
     customLogo: false,
@@ -81,6 +86,8 @@ export function BrandingProvider({ children }) {
       );
 
       setBranding({
+        applicationTitle: data.applicationTitle?.trim() || DEFAULT_TITLE,
+        applicationSubtitle: data.applicationSubtitle ?? DEFAULT_SUBTITLE,
         customLogo: Boolean(data.customLogo),
         customFavicon: Boolean(data.customFavicon),
         logoUrl,
@@ -127,6 +134,8 @@ export function BrandingProvider({ children }) {
   const value = useMemo(
     () => ({
       ...branding,
+      applyHeaderText: ({ applicationTitle, applicationSubtitle }) =>
+        setBranding(current => ({ ...current, applicationTitle, applicationSubtitle })),
       brandingLoading,
       refreshBranding,
     }),

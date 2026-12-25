@@ -1,6 +1,7 @@
 import ActionButton from "../../components/ActionButton/ActionButton";
 import { notifySuccess } from "../../utils/successNotifications";
 import { appFetch as fetch } from "../../utils/appFetch";
+import { DEFAULT_TITLE } from "../../utils/brandingText";
 import React, { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import styles from "./Login.module.scss";
@@ -16,7 +17,8 @@ function Login() {
 
   const navigate = useNavigate();
   const { refreshProjects } = useContext(ProjectContext);
-  const { logoUrl } = useBranding();
+  const { logoUrl, applicationTitle = DEFAULT_TITLE } = useBranding();
+  React.useEffect(() => { document.title = applicationTitle; }, [applicationTitle]);
   const { refreshUser, clearAuth } = useAuth();
 
   const loginUser = async (credentials) => {
@@ -62,7 +64,7 @@ function Login() {
       <div className={styles.logoWrapper}>
         <img
           src={logoUrl}
-          alt="Relief Projects logo"
+          alt={`${applicationTitle} logo`}
           className={styles.logo}
           onError={(event) => {
             event.currentTarget.onerror = null;
