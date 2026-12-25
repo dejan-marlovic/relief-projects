@@ -1,3 +1,4 @@
+import FileTypeIcon from "../FileTypeIcon/FileTypeIcon";
 import useHistoryReveal from "../../hooks/useHistoryReveal";
 import { UploadDropzone } from "../UploadAndAttach/UploadAndAttach";
 import GuidanceNote from "../GuidanceNote/GuidanceNote";
@@ -115,7 +116,7 @@ export default function DocumentVersions({ document, authFetch, categories, canE
     {message && <p role="status">{message}</p>}
     {loading && !chain && <p>Loading version history…</p>}
     {chain?.currentDocumentDeleted && <p role="status">The current version is deleted. There is no active current version; older versions have not been promoted.</p>}
-    {chain && <HistoryTimeline>{chain.versions.map((version) => <HistoryEntry key={version.id} title={<DocumentLabel>{`Version ${version.versionNumber} · ${version.documentName}`}</DocumentLabel>} at={version.uploadedAt} actor={uploaderLabel(version)}>
+    {chain && <HistoryTimeline>{chain.versions.map((version) => <HistoryEntry key={version.id} title={<DocumentLabel fileName={version.documentName}>{`Version ${version.versionNumber} · ${version.documentName}`}</DocumentLabel>} at={version.uploadedAt} actor={uploaderLabel(version)}>
       <div className={styles.docInfo}>
         <span>{statusLabel(version.status)} · {version.isCurrent ? "Current version" : "Historical version"} · {version.isDeleted === true ? "Deleted" : version.isDeleted === false ? "Active" : "Availability unknown"}</span>
         <span className={styles.uploadedBy}>{categories.find((item) => item.id === version.category)?.label || version.category} · Document date: {version.documentDate || "Unknown"}</span>
@@ -140,7 +141,7 @@ export default function DocumentVersions({ document, authFetch, categories, canE
         onDragOver={event => { event.preventDefault(); if (!busy) setDragging(true); }}
         onDragLeave={event => { if (!event.currentTarget.contains(event.relatedTarget)) setDragging(false); }}
         onDrop={event => { event.preventDefault(); setDragging(false); chooseReplacement(event.dataTransfer.files); }}>
-        <FiUploadCloud size={24} className={styles.uploadIcon} />
+        {replacement.file ? <FileTypeIcon fileName={replacement.file.name} mimeType={replacement.file.type} /> : <FiUploadCloud size={24} className={styles.uploadIcon} />}
         <span>{busy ? "Uploading…" : replacement.file ? replacement.file.name : "Choose a file, or drag and drop it here"}</span>
         <span className={styles.uploadFormats}>{replacement.file ? "Choose or drop another file to change your selection." : "Select one replacement file."} Upload starts when you choose Save replacement.</span>
       </UploadDropzone>

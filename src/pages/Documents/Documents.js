@@ -6,7 +6,7 @@ import RecordCard, { RecordCardActions } from "../../components/RecordCard/Recor
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import RecordListLabel from "../../components/RecordListLabel/RecordListLabel";
 import ActionButton from "../../components/ActionButton/ActionButton";
-import DocumentLabel from "../../components/DocumentLabel/DocumentLabel";
+import FileTypeIcon from "../../components/FileTypeIcon/FileTypeIcon";
 import useArchivedProject from "../../hooks/useArchivedProject";
 import SearchableSelect from "../../components/SearchableSelect/SearchableSelect";
 import StepEditor from "../../components/StepEditor/StepEditor";
@@ -103,7 +103,8 @@ const Documents = () => {
   const [listLoaded, setListLoaded] = useState(false);
   const [listError, setListError] = useState("");
 
-  const [uploading, setUploading] = useState(false);
+  const [uploadFile, setUploadFile] = useState(null);
+  const uploading = !!uploadFile;
   const [uploadError, setUploadError] = useState("");
 
   const [deletingId, setDeletingId] = useState(null);
@@ -227,7 +228,7 @@ const Documents = () => {
       return;
     }
 
-    setUploading(true);
+    setUploadFile(file);
     setUploadInfo(`Uploading ${file.name} (${formatMB(file.size)})...`);
 
     try {
@@ -271,7 +272,7 @@ const Documents = () => {
       setUploadError(err.message || "Upload failed");
       setUploadInfo("");
     } finally {
-      setUploading(false);
+      setUploadFile(null);
     }
   };
 
@@ -434,7 +435,7 @@ const Documents = () => {
                   aria-label="Upload document"
                   disabled={uploading || !categories.length}
                 >
-                  <FiUploadCloud size={24} className={styles.uploadIcon} />
+                  {uploadFile ? <FileTypeIcon fileName={uploadFile.name} mimeType={uploadFile.type} /> : <FiUploadCloud size={24} className={styles.uploadIcon} />}
                   <span>
                     {uploading
                       ? "Uploading..."
@@ -489,7 +490,7 @@ const Documents = () => {
               <ul className={styles.documentsList}>
                 {documents.map((doc) => (
                   <RecordCard as="li"  data-mobile-tile={doc.documentName} key={doc.id} className={styles.documentItem}>
-                    <div className={styles.docInfo}><RecordListLabel type="document">Document</RecordListLabel>
+                    <div className={styles.docInfo}><RecordListLabel type="document" icon={<FileTypeIcon fileName={doc.documentName} mimeType={doc.mimeType || doc.contentType} compact />}>Document</RecordListLabel>
                       <span data-record-title="true" className={styles.docName}>{doc.documentName}</span>
                       <RecordMeta as="span">{statusLabel(doc.status)} · Version {doc.versionNumber || 1} · {doc.isCurrent === true ? "Current" : doc.isCurrent === false ? "Historical · read-only" : "Version state unknown"}</RecordMeta>
                       <RecordMeta as="span">

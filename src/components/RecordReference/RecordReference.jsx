@@ -19,7 +19,7 @@ const names = {
 };
 const text = value => typeof value === "string" && value.trim() ? value : null;
 const types = { projectId: "project", followUpId: "followUp", employeeId: "person", ownerEmployeeId: "person", userId: "person", organizationId: "organization", donorOrganizationId: "organization", budgetId: "budget", originBudgetId: "budget", targetBudgetId: "budget", executableBudgetId: "budget", indicatorId: "indicator", transactionId: "transaction", paymentOrderId: "payment", recipientId: "person" };
-const decorate = (field, label) => field === "documentId" ? <DocumentLabel>{label}</DocumentLabel> : <>{types[field] && <RecordIcon type={types[field]} />}{label}</>;
+const decorate = (field, label, fileName) => field === "documentId" ? <DocumentLabel fileName={fileName}>{label}</DocumentLabel> : <>{types[field] && <RecordIcon type={types[field]} />}{label}</>;
 export const isRecordReference = key => Object.prototype.hasOwnProperty.call(names, key);
 export default function RecordReference({ field, value, record = {}, currentProject }) {
   const context = useContext(ProjectContext);
@@ -29,7 +29,7 @@ export default function RecordReference({ field, value, record = {}, currentProj
     || (field === "projectId" && String(record.context?.projectId) === String(value) && text(record.context?.projectName));
   if (captured) {
     const label = <>{captured} · Reference {String(value)}</>;
-    return decorate(field, label);
+    return decorate(field, label, captured);
   }
   if (field === "projectId") {
     const matches = item => item && String(item.id ?? item.projectId) === String(value);

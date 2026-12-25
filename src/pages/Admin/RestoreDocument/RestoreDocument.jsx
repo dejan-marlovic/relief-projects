@@ -1,3 +1,4 @@
+import DocumentLabel from "../../../components/DocumentLabel/DocumentLabel";
 import GuidanceNote from "../../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../../components/ActionButton/ActionButton";
 import useRefreshLoading from "../../../hooks/useRefreshLoading";
@@ -272,7 +273,7 @@ const RestoreDocument = () => {
                   </label>
 
                   <SearchableSelect
-                    id="restoreDocumentSelect"
+                    documentOptions id="restoreDocumentSelect"
                     className={styles.textInput}
                     value={selectedDocumentId}
                     onChange={(e) => {
@@ -285,7 +286,7 @@ const RestoreDocument = () => {
                     <option value="">Select deleted document</option>
 
                     {deletedDocuments.map((document) => (
-                      <option key={document.id} value={document.id}>
+                      <option key={document.id} value={document.id} data-file-name={document.documentName}>
                         {getDocumentLabel(document)}
                       </option>
                     ))}
@@ -322,7 +323,7 @@ const RestoreDocument = () => {
                     <div className={styles.detailRow}>
                       <span className={styles.detailLabel}>Document name</span>
                       <span className={styles.detailValue}>
-                        {selectedDocument.documentName || "N/A"}
+                        <DocumentLabel>{selectedDocument.documentName || "N/A"}</DocumentLabel>
                       </span>
                     </div>
 

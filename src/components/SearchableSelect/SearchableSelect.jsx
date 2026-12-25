@@ -21,6 +21,7 @@ const SearchableSelect = forwardRef(function SearchableSelect({ children, onMous
     const select = selectRef.current;
     const next = Array.from(select.options, (option, index) => ({
       index, value: option.value, label: option.label,
+      fileName: option.dataset.fileName, mimeType: option.dataset.mimeType,
       group: option.parentElement.tagName === "OPTGROUP" ? option.parentElement.label : "",
       disabled: option.disabled || (option.parentElement.tagName === "OPTGROUP" && option.parentElement.disabled),
       selected: option.selected,
@@ -100,10 +101,10 @@ const SearchableSelect = forwardRef(function SearchableSelect({ children, onMous
             className={[available[active]?.index === option.index ? styles.active : "", option.muted ? styles.muted : ""].filter(Boolean).join(" ")}
             ref={element => { if (available[active]?.index === option.index) element?.scrollIntoView?.({ block: "nearest" }); }}
             onMouseDown={event => event.preventDefault()} onClick={() => choose(option)}>
-            {option.selected && <span aria-hidden="true">✓ </span>}{option.group && `${option.group} — `}{documentOptions && option.value ? <DocumentLabel>{option.label}</DocumentLabel> : option.label}
+            {option.selected && <span aria-hidden="true">✓ </span>}{option.group && `${option.group} — `}{documentOptions && option.value ? <DocumentLabel fileName={option.fileName} mimeType={option.mimeType}>{option.label}</DocumentLabel> : option.label}
           </li>)}
         </ul>
-        {!matches.length && <EmptyState>No matching options</EmptyState>}
+        {!matches.length && <EmptyState role="status">No matching options</EmptyState>}
         <span data-action-group="section"><ActionButton type="button" onClick={close}><RecordIcon type="close" />Close</ActionButton></span>
       </div>
     </div>, document.body)}

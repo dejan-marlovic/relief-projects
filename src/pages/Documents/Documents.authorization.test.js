@@ -77,7 +77,8 @@ describe("Documents permissions", () => {
 
   test("falls back to the employee ID when the employee is unavailable", async () => {
     renderDocuments(["VIEWER"], []);
-    expect(await screen.findByText("Employee attribution: Employee #2")).toBeInTheDocument();
+    expect(await screen.findByText("Employee attribution: Employee #2 · Name unavailable")).toBeInTheDocument();
+    expect(screen.getByText("Document").querySelector('[data-file-type="pdf"]')).toBeInTheDocument();
     expect(screen.getByText("Uploaded by Unknown · Uploaded: Unknown")).toBeInTheDocument();
   });
 

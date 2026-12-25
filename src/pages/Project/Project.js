@@ -1,3 +1,4 @@
+import DocumentLabel from "../../components/DocumentLabel/DocumentLabel";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
@@ -2786,7 +2787,7 @@ Approximately:
                               onClick={() => openZoomByName(name)}
                               title="Click to open"
                             >
-                              {name}
+                              <DocumentLabel>{name}</DocumentLabel>
                             </span>
                             {canEditProject && <ActionButton
                               type="button"

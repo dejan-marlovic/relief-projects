@@ -1,3 +1,4 @@
+import DocumentLabel from "../../../components/DocumentLabel/DocumentLabel";
 import GuidanceNote from "../../../components/GuidanceNote/GuidanceNote";
 import useRefreshLoading from "../../../hooks/useRefreshLoading";
 import { selectedPlanningBudgets } from "../../../utils/budgetRevisions";
@@ -175,7 +176,7 @@ const ActivityTooltip = ({ active, payload }) => {
       <div className={styles.tooltipCount}>{item.value} record{item.value === 1 ? "" : "s"}</div>
       {visibleDetails.length > 0 && (
         <ul className={styles.tooltipList}>
-          {visibleDetails.map((detail, index) => <li key={`${detail}-${index}`}>{detail}</li>)}
+          {visibleDetails.map((detail, index) => <li key={`${detail}-${index}`}>{item.documents ? <DocumentLabel>{detail}</DocumentLabel> : detail}</li>)}
         </ul>
       )}
       {remaining > 0 && <div className={styles.tooltipMore}>+{remaining} more…</div>}
@@ -282,7 +283,7 @@ const ProjectSnapshot = ({
     { name: "Transactions", value: snapshot.transactions },
     { name: "Payments", value: snapshot.paymentOrders },
     { name: "Signatures", value: snapshot.signatures },
-    { name: "Documents", value: snapshot.documents, details: snapshot.documentNames },
+    { name: "Documents", value: snapshot.documents, documents: true, details: snapshot.documentNames },
   ].map((item, index) => ({
     ...item,
     color: CHART_COLORS[index % CHART_COLORS.length],

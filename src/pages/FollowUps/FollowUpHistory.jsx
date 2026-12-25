@@ -1,3 +1,4 @@
+import DocumentLabel from "../../components/DocumentLabel/DocumentLabel";
 import { HistoryChange, HistorySnapshots } from "../../components/ActivityHistory/HistoryComparison";
 import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
 import { LoadingState, ErrorState, EmptyState } from "../../components/ReadState/ReadState";
@@ -21,7 +22,7 @@ function actionLabel(entry) {
 }
 function valueLabel(key, value) {
   if (value == null || value === "") return "Not recorded";
-  if (key === "attachment") return `${value.documentName || "Document"} · Version ${value.versionNumber ?? "unknown"} · Document #${value.documentId} · ${value.linked ? "Linked" : "Not linked"}`;
+  if (key === "attachment") return <DocumentLabel fileName={value.documentName}>{`${value.documentName || "Document"} · Version ${value.versionNumber ?? "unknown"} · Document #${value.documentId} · ${value.linked ? "Linked" : "Not linked"}`}</DocumentLabel>;
   if (key === "assignee") return value.displayName || `Employee #${value.employeeId} · Name unavailable`;
   if (key.endsWith("By")) return value.username || `User #${value.userId} · Name unavailable`;
   if (key.endsWith("At")) return uploadTimeLabel(value);

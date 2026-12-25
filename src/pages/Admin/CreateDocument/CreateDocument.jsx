@@ -1,3 +1,4 @@
+import DocumentLabel from "../../../components/DocumentLabel/DocumentLabel";
 import { ErrorState } from "../../../components/ReadState/ReadState";
 import GuidanceNote from "../../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../../components/ActionButton/ActionButton";
@@ -222,7 +223,7 @@ const CreateDocument = () => {
               />
               {form.file && (
                 <GuidanceNote className={styles.mutedHint}>
-                  Selected: {form.file.name}
+                  <DocumentLabel fileName={form.file.name} mimeType={form.file.type}>Selected: {form.file.name}</DocumentLabel>
                 </GuidanceNote>
               )}
             </div>

@@ -1,0 +1,31 @@
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  flex: none;
+  box-sizing: border-box;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: .4rem;
+  color: #536274;
+  background: #f1f5f9;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  svg { width: 1rem; height: 1rem; }
+  &[data-file-type="pdf"] { color: #bf2536; background: #fff1f2; }
+  &[data-file-type="word"] { color: #2458b5; background: #eff6ff; }
+  &[data-file-type="spreadsheet"] { color: #147047; background: #ebfaf2; }
+  &[data-file-type="presentation"] { color: #bb4612; background: #fff3ea; }
+  &[data-file-type="image"] { color: #7642b2; background: #f6f1ff; }
+  &[data-file-type="archive"] { color: #946000; background: #fff8df; }
+  &[data-file-type="video"] { color: #b12269; background: #fff0f8; }
+  &[data-file-type="audio"] { color: #08738b; background: #e9faff; }
+}
+.compact {
+  width: 1.4rem;
+  height: 1.4rem;
+  svg { width: .85rem; height: .85rem; }
+}
+@media print {
+  .icon[data-file-type] { background: none; }
+}

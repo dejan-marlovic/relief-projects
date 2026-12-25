@@ -1,3 +1,4 @@
+import DocumentLabel from "../../../components/DocumentLabel/DocumentLabel";
 import DocumentVersionSelect from "../../../components/DocumentVersionSelect/DocumentVersionSelect";
 import AttentionNotice from "../../../components/AttentionNotice/AttentionNotice";
 import GuidanceNote from "../../../components/GuidanceNote/GuidanceNote";
@@ -297,7 +298,7 @@ const DeleteDocument = () => {
                     <div className={styles.detailRow}>
                       <span className={styles.detailLabel}>Document name</span>
                       <span className={styles.detailValue}>
-                        {selectedDocument.documentName || "N/A"}
+                        <DocumentLabel>{selectedDocument.documentName || "N/A"}</DocumentLabel>
                       </span>
                     </div>
 

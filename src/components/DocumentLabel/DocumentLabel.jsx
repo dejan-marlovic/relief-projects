@@ -1,8 +1,12 @@
 import React from "react";
-import { FiFileText } from "react-icons/fi";
+import FileTypeIcon from "../FileTypeIcon/FileTypeIcon";
 import styles from "./DocumentLabel.module.scss";
 
 // Decorative file identity, separate from link state, approval and download actions.
-export default function DocumentLabel({ children }) {
-  return <span className={styles.document}><span className={styles.icon} aria-hidden="true"><FiFileText focusable="false" /></span><span className={styles.name}>{children}</span></span>;
+export default function DocumentLabel({ children, fileName, mimeType }) {
+  const name = fileName ?? React.Children.toArray(children).find(child => typeof child === "string");
+  return <span className={styles.document}>
+    <FileTypeIcon fileName={name} mimeType={mimeType} />
+    <span className={styles.name}>{children}</span>
+  </span>;
 }

@@ -7,5 +7,5 @@ export function documentVersionLabel(document) {
 
 // Callers own eligibility, project scope and saved selections. Never pick a replacement automatically.
 export default function DocumentVersionSelect({ documents, children, getContext, ...props }) {
-  return <SearchableSelect {...props} documentOptions>{children}{documents.map(document => <option key={document.id} value={document.id}>{documentVersionLabel(document)}{getContext ? ` · ${getContext(document)}` : ""}</option>)}</SearchableSelect>;
+  return <SearchableSelect {...props} documentOptions>{children}{documents.map(document => <option key={document.id} value={document.id} data-file-name={document.documentName} data-mime-type={document.mimeType || document.contentType}>{documentVersionLabel(document)}{getContext ? ` · ${getContext(document)}` : ""}</option>)}</SearchableSelect>;
 }

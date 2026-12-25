@@ -1,3 +1,4 @@
+import DocumentLabel from "../../components/DocumentLabel/DocumentLabel";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
 import SearchableSelect from "../../components/SearchableSelect/SearchableSelect";
@@ -789,7 +790,7 @@ const RegisterProject = () => {
                         <strong>Uploading…</strong>
                       ) : coverFile ? (
                         <>
-                          <strong>{coverFile.name}</strong>
+                          <strong><DocumentLabel mimeType={coverFile.type}>{coverFile.name}</DocumentLabel></strong>
                           <div className={styles.dropzoneHint}>
                             Click to replace • or drag a new one here
                           </div>
