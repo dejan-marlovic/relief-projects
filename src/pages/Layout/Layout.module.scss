@@ -158,15 +158,12 @@ $secondary-color: colors.$danger;
 .logoWrap {
   grid-area: logo;
   justify-self: end;
-  align-self: start;
-  padding: 0.5rem 0.75rem;
-  background: colors.$surface;
-  border-radius: 12px;
-  border: 1px solid colors.$border-muted;
+  align-self: center;
 }
 
 .logo {
   display: block;
+  border-radius: 8px;
   width: auto;
   height: 80px;
   max-width: 180px;
@@ -455,7 +452,6 @@ $secondary-color: colors.$danger;
     .selectorInline { display: flex; grid-area: controls; align-self: center; min-width: 0; }
     .selectorInline .selectorLabel { grid-area: selectorLabel; }
     .selectInput { min-height: 44px; padding: 0.5rem; }
-    .logoWrap { align-self: center; padding: 0.25rem; box-sizing: border-box; margin-top: 0; }
     .logo { height: auto; max-height: 94px; max-width: clamp(148px, 16vw, 196px); }
     .logoutIcon { grid-area: logout; justify-self: end; margin-top: 0; }
     .nav { padding: 10px; margin-bottom: 0.75rem; }
@@ -477,14 +473,6 @@ $secondary-color: colors.$danger;
     }
     .headerRight { display: contents; }
     .selectorInline { display: flex; grid-area: controls; }
-    .logoWrap {
-      align-self: center;
-      box-sizing: border-box;
-      padding: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
     .logo { width: auto; height: auto; max-width: clamp(100px, 30vw, 150px); max-height: 90px; }
     .logoutIcon, .logoutIcon:only-child { grid-area: logout; align-self: center; }
     .brandIcon { flex-shrink: 0; }
