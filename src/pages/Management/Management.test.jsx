@@ -187,9 +187,12 @@ test("opening a finding reveals its loaded details and focuses the close control
     const details = screen.getByRole("region", { name: "Finding or lesson details" });
     await waitFor(() => expect(scroll.mock.instances).toContain(details));
     expect(screen.getByRole("button", { name: "Close record" })).toHaveFocus();
-    const count = scroll.mock.calls.length;
-    fireEvent.click(screen.getByText("Open record #51 · Missing distribution checks"));
-    await waitFor(() => expect(scroll.mock.calls.length).toBe(count + 1));
+    expect(screen.queryByRole("button", { name: /Open record #51/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close record" }));
+    const opener = screen.getByRole("button", { name: /Open record #51/ });
+    expect(opener).toHaveFocus();
+    fireEvent.click(opener);
+    await waitFor(() => expect(screen.getByRole("button", { name: "Close record" })).toHaveFocus());
     expect(writes()).toHaveLength(0);
   } finally {
     HTMLElement.prototype.scrollIntoView = originalScroll;

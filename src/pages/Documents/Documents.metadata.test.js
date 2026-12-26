@@ -43,6 +43,21 @@ test("filters file names locally by partial words and restores the list when cle
   expect(fetch.mock.calls.filter(([url]) => url.includes("/documents/project/"))).toHaveLength(1);
 });
 
+test("version history replaces the selected summary and returns focus on close", async () => {
+  const original = fetch.getMockImplementation();
+  fetch.mockImplementation((url, options) => url.endsWith("/7/versions")
+    ? Promise.resolve(jsonResponse({ versions: [row], currentDocumentId: 7 }))
+    : original(url, options));
+  mount();
+  const opener = await screen.findByRole("button", { name: "Version history" });
+  fireEvent.click(opener);
+  await screen.findByText("Version 1 · Report.pdf");
+  expect(opener).not.toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Close history" }));
+  expect(opener).toBeVisible();
+  expect(opener).toHaveFocus();
+});
+
 test("uses backend labels, preserves a date-only value and separates uploader from employee", async () => {
   mount();
   expect(await screen.findByText("Finance · Document date: 2024-02-29")).toBeInTheDocument();

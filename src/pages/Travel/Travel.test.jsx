@@ -27,6 +27,14 @@ beforeEach(() => {
 });
 const mount = () => render(<MemoryRouter><TravelRegister projectId={7} authFetch={fetcher} /></MemoryRouter>);
 async function open() { mount(); fireEvent.click(await screen.findByText(/Open request \#31 ·/)); await screen.findByRole("region", { name: "Travel request details" }); await waitFor(() => expect(screen.getAllByText("Monitor distributions · Travel request #31")).toHaveLength(1)); for (const name of [/Plan the trip/, /Travel approval/]) { const step = screen.getByRole("button", { name }); if (step.getAttribute("aria-expanded") === "false") fireEvent.click(step); } }
+test("opening a request replaces its summary and closing restores keyboard focus", async () => {
+  await open();
+  const opener = /Open request #31 /;
+  expect(screen.queryByRole("button", { name: opener })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Close request" }));
+  expect(await screen.findByRole("button", { name: opener })).toHaveFocus();
+});
+
 async function save(title) {
   const button = screen.queryByRole("button", { name: `Save ${title.toLowerCase()}` });
   if (button) { await waitFor(() => expect(button).toBeEnabled()); fireEvent.click(button); }

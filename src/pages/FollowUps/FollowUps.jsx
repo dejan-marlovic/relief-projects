@@ -329,7 +329,7 @@ function Queue({ mode, projectId, authFetch, scopeControls }) {
         }} onDragEnd={clearDrag}>⠿ {canDrag(task) ? "Drag to move" : "Follow-up"}</span>}
         <RecordHeader as="div" className={styles.heading}><h3><RecordIcon type="followUp" />{task.title}</h3><span className={styles.badge}>{workflowLabel(task)}</span><span className={styles.badge}>{buckets[task.dueBucket] || task.dueBucket}</span></RecordHeader>
         <RecordMeta>{task.projectName} · Due {task.dueDate} · {task.assignee?.displayName}{task.assignee?.isDeleted !== false ? " (inactive employee)" : ""}{task.isDeleted ? " · Deleted" : ""}</RecordMeta>
-        <RecordExcerpt text={task.description} />
+        {task.description && <div data-follow-up-preview=""><RecordExcerpt text={task.description} /></div>}
         <RecordCardActions as="div" placement="section" className={styles.actions}>
           {canExportFollowUp(task) && <ActionButton disabled={busy || loading} onClick={() => { setError(""); setNotice(""); try { downloadFollowUpCalendar(task); setNotice("Calendar file downloaded. Import it into your calendar; later changes must be updated there manually."); } catch (err) { setError(err.message); } }}>Download calendar entry (.ics)</ActionButton>}
           {task.permissions?.canEdit && <ActionButton disabled={taskActionsDisabled} onClick={() => setForm({ task })}>Edit follow-up</ActionButton>}

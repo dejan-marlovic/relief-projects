@@ -1507,7 +1507,7 @@ const Budget = ({ budget: initialBudget, onUpdate, onDelete, onRevisionsChanged 
   const hasBudget = Boolean(budget?.id);
 
   return (
-    <RecordCard as="div" variant="detail" className={styles.budgetContainer} viewing={hasBudget} type="budget" label={hasBudget ? "Budget" : null}>
+    <RecordCard as="div" variant="detail" className={styles.budgetContainer} data-expand-record="" viewing={hasBudget} type="budget" label={hasBudget ? "Budget" : null}>
 
       {approvalTarget && <ApprovalDialog key={approvalTarget} endpoint={`/api/budgets/${approvalTarget}`}
         recordLabel={namedReference("budget", approvalTarget, budget?.budgetName)} onCancel={() => setApprovalTarget(null)}

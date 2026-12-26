@@ -418,6 +418,49 @@ details[data-record-disclosure="true"][open] > summary > .expanded-record-label 
   border-inline-start: 3px solid var(--color-primary);
 }
 
+[data-follow-up-preview]:has(~ [data-open-record="true"]),
+[data-risk-preview]:has(+ [data-risk-workflow][open]) { display: none; }
+
+// Keep the full layout available for focus and scrolling while revealing the card.
+[data-workspace-detail] > section {
+  background-image: linear-gradient(to bottom, var(--color-primary-a08), transparent 6rem);
+  border-inline-start: 3px solid var(--color-primary);
+}
+[data-workspace-detail] .open-record-label::before {
+  width: .44rem;
+  height: .44rem;
+  background: none;
+  border: solid var(--color-primary);
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+  margin: 0 .15rem .2rem;
+  transform: rotate(45deg);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-workspace-detail] > section,
+  :is([data-record-inset], [data-expand-record])[data-open-record="true"],
+  details[data-record-disclosure="true"][open],
+  [data-risk-workflow][open],
+  [data-open-record="true"] > button[aria-expanded="true"] + div {
+    animation: unfold-record 290ms cubic-bezier(.22, .72, .24, 1);
+  }
+  [data-workspace-detail] .open-record-label::before {
+    animation: turn-record-chevron 240ms ease-out;
+  }
+}
+@keyframes unfold-record {
+  from {
+    clip-path: inset(0 0 max(0px, 100% - 5rem) 0 round 14px);
+    box-shadow: inset 0 0 0 2px var(--color-primary);
+  }
+  75% { clip-path: inset(0 0 max(0px, 100% - 95vh) 0 round 14px); }
+  to { clip-path: inset(0 round 14px); box-shadow: inset 0 0 0 0 transparent; }
+}
+@keyframes turn-record-chevron {
+  from { transform: rotate(-45deg); }
+  to { transform: rotate(45deg); }
+}
+
 // A record owns the strongest frame. Ordinary nested sections and records use
 // quiet separators; controls, alerts, status badges and focus rings are untouched.
 :root [data-record-card="true"] :is(

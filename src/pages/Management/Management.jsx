@@ -3,6 +3,7 @@ import RecordMeta from "../../components/RecordMeta/RecordMeta";
 import { EmptyState } from "../../components/ReadState/ReadState";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
 import RecordHeader from "../../components/RecordHeader/RecordHeader";
+import RecordWorkspace from "../../components/RecordCard/RecordWorkspace";
 import RecordExcerpt from "../../components/RecordCard/RecordExcerpt";
 import RecordCard, { RecordCardActions } from "../../components/RecordCard/RecordCard";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
@@ -107,10 +108,20 @@ export function ManagementRegister({ projectId, authFetch }) {
     <div data-action-group="section" className={styles.actions}>{list.data?.canCreate && <ActionButton recordBlocked={Boolean(selected)} editorBlocked={Boolean(form)} disabled={!!form || !!selected || busy} onClick={() => setForm({ action: "create", draft: { ...blankObservation(), observedDate: list.data.today } })}>Create finding or lesson</ActionButton>}</div>
     <FilterPanel as="div" title="Filter findings and lessons" guidance={<>Choose the record type and management state to narrow this list. Show deleted records only switches to retained deleted records. These filters do not edit or resolve a record.</>} className={styles.filters}><label>Record type filter<select value={filters.type} onChange={e => change("type", e.target.value)}><option value="ALL">Findings and lessons</option><option value="FINDING">Findings</option><option value="LESSON">Lessons</option></select></label><label>Management state<select value={filters.state} onChange={e => change("state", e.target.value)}><option value="ALL">All states</option><option value="OPEN">Open</option><option value="RESOLVED">Resolved</option></select></label><label><input type="checkbox" checked={filters.deleted} onChange={e => change("deleted", e.target.checked)} />Show deleted records only</label></FilterPanel>
     <ReadState state={list} />{list.data?.projectDeleted && <p>This project is inactive. Retained records are read-only.</p>}
-    <ul className={styles.list}>{list.data?.content.map(record => <RecordCard as="li" type={record.type === "LESSON" ? "lesson" : "finding"} label={<> {record.type === "LESSON" ? "Lesson" : "Finding"} </>}  key={record.id}><RecordHeader as="div" className={styles.heading}><h3><RecordIcon type={record.type === "LESSON" ? "lesson" : "finding"} />{record.title}</h3><RecordCardActions placement="header"><ActionButton recordBlocked={selected != null && selected !== record.id} editorBlocked={Boolean(form)} disabled={!!form || busy || (selected != null && selected !== record.id)} onClick={() => { setSelected(record.id); setOpenSequence(n => n + 1); }}><RecordIcon type="open" />Open record #{record.id} · {record.title || "Name unavailable"}</ActionButton></RecordCardActions></RecordHeader><RecordMeta>{label(record.type)} · Observed {record.observedDate}</RecordMeta><RecordExcerpt text={record.observation} label="Observation" /><DecisionSummary record={record} /></RecordCard>)}</ul>
+    <RecordWorkspace className={styles.list} records={list.data?.content} selected={selected}
+      onOpen={id => { setSelected(id); setOpenSequence(n => n + 1); }}
+      detail={selected && <RecordDetail openSequence={openSequence} key={selected} id={selected} base={base} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} poll={poll} onClose={() => { setSelected(null); }} />}>
+      {(record, summaryProps, openProps) => (
+        <RecordCard as="li" {...summaryProps} type={record.type === "LESSON" ? "lesson" : "finding"} label={<> {record.type === "LESSON" ? "Lesson" : "Finding"} </>}  key={record.id}>
+          <RecordHeader as="div" className={styles.heading}><h3><RecordIcon type={record.type === "LESSON" ? "lesson" : "finding"} />{record.title}</h3>
+            <RecordCardActions placement="header"><ActionButton recordBlocked={selected != null && selected !== record.id} editorBlocked={Boolean(form)} disabled={!!form || busy || (selected != null && selected !== record.id)} {...openProps}><RecordIcon type="open" />Open record #{record.id} · {record.title || "Name unavailable"}</ActionButton></RecordCardActions>
+          </RecordHeader>
+          <RecordMeta>{label(record.type)} · Observed {record.observedDate}</RecordMeta><RecordExcerpt text={record.observation} label="Observation" /><DecisionSummary record={record} />
+        </RecordCard>
+      )}
+    </RecordWorkspace>
     {list.data && !list.data.content.length && <EmptyState>No records match these filters.</EmptyState>}<Pagination data={list.data} page={page} setPage={setPage} label="records" disabled={list.loading || busy} />
     {form && <ManagementEditor form={form} setForm={setForm} projectId={projectId} authFetch={authFetch} refresh={refresh} today={list.data?.today} busy={busy} blocked={editorBlocked} onSave={create} onCancel={() => { setForm(null); reload(); }} onReview={() => setForm(f => ({ ...f, ...(f.action === "edit" ? { record: savedRecord.data, expectedRevision: savedRecord.data.revision } : {}), error: "", reviewRequired: false }))} />}
-    {selected && <RecordDetail openSequence={openSequence} key={selected} id={selected} base={base} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} poll={poll} onClose={() => { setSelected(null); }} />}
   </>;
 }
 export default function Management() {

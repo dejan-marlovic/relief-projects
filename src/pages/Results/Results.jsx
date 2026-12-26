@@ -2,6 +2,7 @@ import RecordMeta from "../../components/RecordMeta/RecordMeta";
 import { ErrorState, EmptyState } from "../../components/ReadState/ReadState";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
 import RecordHeader from "../../components/RecordHeader/RecordHeader";
+import RecordWorkspace from "../../components/RecordCard/RecordWorkspace";
 import RecordExcerpt from "../../components/RecordCard/RecordExcerpt";
 import AttachmentItem from "../../components/AttachmentItem/AttachmentItem";
 import RecordCard, { RecordCardActions } from "../../components/RecordCard/RecordCard";
@@ -121,7 +122,7 @@ function IndicatorDetail({ openSequence = 0, id, endpoint: base, authFetch, refr
       if (alive.current) { setForm(f => ({ ...f, error: e.message, reviewRequired: true })); if (e.existingResultId) setInspectId(e.existingResultId); }
     } finally { pending.current = false; if (alive.current) { setBusy(false); reload(); } }
   }
-  return <RecordCard as="section" variant="detail" viewing type="indicator" label={<> Indicator </>} ref={detailRef}  className={styles.panel} style={{ scrollMarginTop: 16 }} aria-label="Indicator details"><RecordCardActions as="div" placement="section" className={styles.actions}><ActionButton editorBlocked={Boolean(form)} disabled={busy || !!form} onClick={onClose}><RecordIcon type="close" />Close indicator</ActionButton></RecordCardActions><ReadState state={state} />
+  return <RecordCard as="section" variant="detail" viewing type="indicator" label={<> Indicator </>} ref={detailRef}  className={styles.panel} style={{ scrollMarginTop: 16 }} aria-label="Indicator details"><RecordCardActions as="div" placement="section" className={styles.actions}><ActionButton editorBlocked={Boolean(form)} disabled={busy || !!form} data-reveal-focus="" onClick={onClose}><RecordIcon type="close" />Close indicator</ActionButton></RecordCardActions><ReadState state={state} />
     {indicator && <><h3>{indicator.name} · #{id}{indicator.isDeleted ? " · Deleted" : ""}</h3><WorkflowIntro>Define what you will measure, then record results for the reporting period. Each report is a full period-to-date snapshot; repeated reports are never added together.</WorkflowIntro><WorkflowStep number={1} title="Define the measurement" description="Set the population, unit, reporting dates, baseline and target. Measurement definitions become fixed after reporting; historical targets are retained."><p className={styles.text}>{indicator.definition}</p><RecordMeta>{indicator.periodStart} through {indicator.periodEnd} · {words(indicator.measurementType)} · {indicator.unit}</RecordMeta><p>Baseline: {indicator.baselineKnown ? `${indicator.baselineValue} ${indicator.unit} on ${indicator.baselineDate}` : "Unknown"}</p>{indicator.notes && <p>{indicator.notes}</p>}<Issues issues={indicator.issues} /></WorkflowStep>
       <ResultSummary summary={indicator.summary} unit={indicator.unit} direction={indicator.direction} />
       <RecordCardActions as="div" placement="section" className={styles.actions}>{[["canEdit", "edit", "Edit indicator"], ["canRecordResult", "report", "Record result"], ["canDelete", "delete", "Delete indicator"], ["canRestore", "restore", "Restore indicator"]].map(([p,a,label]) => indicator.permissions?.[p] && <ActionButton editorBlocked={Boolean(form)} key={a} disabled={locked} onClick={() => open(a)}>{label}</ActionButton>)}</RecordCardActions>
@@ -168,12 +169,22 @@ export function ResultsRegister({ projectId, authFetch }) {
   return <><div data-action-group="section" className={styles.actions}>{state.data?.canCreate && <ActionButton recordBlocked={Boolean(selected)} editorBlocked={Boolean(form)} disabled={busy || !!form || !!selected} onClick={() => setForm({ action: "create", draft: blankIndicator() })}>Create indicator</ActionButton>}</div>
     <FilterPanel as="div" title="Filter indicators" guidance={<>Show deleted indicators only switches between active indicators and retained deleted indicators. It does not delete or restore a record.</>} className={styles.filters}><label><input type="checkbox" checked={deleted} disabled={busy} onChange={e => { setDeleted(e.target.checked); setPage(0); }} />Show deleted indicators only</label></FilterPanel><ReadState state={state} />
     {state.data?.projectDeleted && <p>This project is inactive. Retained results are read-only.</p>}
-    <ul className={styles.list}>{state.data?.content.map(i => <RecordCard as="li" type="indicator" label={<> Indicator </>}  key={i.id}><RecordHeader as="div" className={styles.heading}><h3><RecordIcon type="indicator" />{i.name}{i.isDeleted ? " · Deleted" : ""}</h3><RecordCardActions placement="header"><ActionButton recordBlocked={selected != null && selected !== i.id} editorBlocked={Boolean(form)} disabled={!!form || (selected != null && selected !== i.id)} onClick={() => { setSelected(i.id); setOpenSequence(n => n + 1); }}><RecordIcon type="open" />Open indicator #{i.id} · {i.name || "Name unavailable"}</ActionButton></RecordCardActions></RecordHeader><RecordMeta>{i.periodStart} through {i.periodEnd} · Target {i.targetValue} {i.unit}</RecordMeta><RecordExcerpt text={i.definition} label="Measurement" /><ResultSummary summary={i.summary} unit={i.unit} direction={i.direction} /></RecordCard>)}</ul>
+    <RecordWorkspace className={styles.list} records={state.data?.content} selected={selected}
+      onOpen={id => { setSelected(id); setOpenSequence(n => n + 1); }}
+      detail={selected && <IndicatorDetail openSequence={openSequence} editingRef={detailEditing} key={selected} id={selected} endpoint={endpoint} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} onClose={() => setSelected(null)} />}>
+      {(i, summaryProps, openProps) => (
+        <RecordCard as="li" {...summaryProps} type="indicator" label={<> Indicator </>}  key={i.id}>
+          <RecordHeader as="div" className={styles.heading}><h3><RecordIcon type="indicator" />{i.name}{i.isDeleted ? " · Deleted" : ""}</h3>
+            <RecordCardActions placement="header"><ActionButton recordBlocked={selected != null && selected !== i.id} editorBlocked={Boolean(form)} disabled={!!form || (selected != null && selected !== i.id)} {...openProps}><RecordIcon type="open" />Open indicator #{i.id} · {i.name || "Name unavailable"}</ActionButton></RecordCardActions>
+          </RecordHeader>
+          <RecordMeta>{i.periodStart} through {i.periodEnd} · Target {i.targetValue} {i.unit}</RecordMeta><RecordExcerpt text={i.definition} label="Measurement" /><ResultSummary summary={i.summary} unit={i.unit} direction={i.direction} />
+        </RecordCard>
+      )}
+    </RecordWorkspace>
     {state.data && !state.data.content.length && <p>No {deleted ? "deleted" : "active"} indicators on this page.</p>}
     <Pagination data={state.data} page={page} setPage={setPage} label="indicators" disabled={state.loading || busy} />
     {form && <ReadState state={current} />}
     {form && <ResultsEditor form={form} setForm={setForm} indicator={form.indicator} authFetch={authFetch} projectId={projectId} busy={busy} refresh={refresh} blocked={state.loading || current.loading || !(form.action === "edit" ? current.data?.permissions?.canEdit : state.data?.canCreate)} onSave={save} onCancel={() => setForm(null)} onReview={() => setForm(f => ({ ...f, ...(current.data ? { indicator: current.data, expectedRevision: current.data.revision } : {}), reviewRequired: false, error: "" }))} />}
-    {selected && <IndicatorDetail openSequence={openSequence} editingRef={detailEditing} key={selected} id={selected} endpoint={endpoint} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} onClose={() => setSelected(null)} />}
   </>;
 }
 export default function Results() {

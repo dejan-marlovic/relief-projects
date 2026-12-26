@@ -295,7 +295,7 @@ function Register({ projectId, authFetch }) {
         <RecordHeader as="div" className={styles.heading}><h3>{risk.title}</h3><span>{buckets[risk.reviewBucket] || risk.reviewBucket}{risk.isDeleted ? " · Deleted" : ""}</span></RecordHeader>
         <RecordMeta>{risk.ownerName}{risk.ownerInactive ? " (inactive employee)" : ""} · Review {risk.reviewDate} · {risk.status === "CLOSED" ? "Closed" : "Open"}</RecordMeta>
         <p>Likelihood: {rating(risk.likelihood)} · Impact: {rating(risk.impact)}</p>
-        <RecordExcerpt text={risk.description} /><RecordExcerpt text={risk.mitigationPlan} label="Mitigation" />
+        <div data-risk-preview=""><RecordExcerpt text={risk.description} /><RecordExcerpt text={risk.mitigationPlan} label="Mitigation" /></div>
         <details data-risk-workflow=""><summary>Risk details and workflow</summary>
         <WorkflowIntro>Identify the risk, assess its likelihood and impact, and maintain a mitigation plan. Revisit the assessment as circumstances change; close or reopen it with an explicit decision.</WorkflowIntro><WorkflowStep number={1} title="Identify and assess" description="Describe what could go wrong, assign an owner and assess likelihood and impact. Use Edit risk to revise the assessment.">
         {risk.description && <p className={styles.text}>{risk.description}</p>}

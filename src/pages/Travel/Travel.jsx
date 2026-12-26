@@ -3,6 +3,7 @@ import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
 import { EmptyState, ErrorState } from "../../components/ReadState/ReadState";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
 import RecordHeader from "../../components/RecordHeader/RecordHeader";
+import RecordWorkspace from "../../components/RecordCard/RecordWorkspace";
 import RecordExcerpt from "../../components/RecordCard/RecordExcerpt";
 import RecordCard, { RecordCardActions } from "../../components/RecordCard/RecordCard";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
@@ -70,7 +71,7 @@ function TravelDetail({ openSequence = 0, id, base, projectId, authFetch, refres
   })}</div>;
   const editor = form && <><TravelEditor key={form.action} form={form} setForm={setForm} projectId={projectId} authFetch={authFetch} refresh={refresh} busy={busy} blocked={blocked} onSave={save} onCancel={() => setForm(null)} onReview={() => setForm(f => ({ ...f, record, expectedRevision: record.revision, reviewRequired: false, error: "", draft: f.action === "actions" ? { ...f.draft, followUp: null } : f.draft }))} /><ReadState state={reviewHistory} /><ReadState state={removalPage} /></>;
   return <RecordCard as="section" variant="detail" viewing type="travel" label={<> Travel request </>} ref={detailRef}  className={styles.panel} style={{ scrollMarginTop: 16 }} aria-label="Travel request details">
-    <RecordCardActions as="div" placement="section" className={styles.actions}><ActionButton editorBlocked={Boolean(form)} disabled={!!form || busy || reportActive} onClick={onClose}><RecordIcon type="close" />Close request</ActionButton></RecordCardActions><ReadState state={detail} />
+    <RecordCardActions as="div" placement="section" className={styles.actions}><ActionButton editorBlocked={Boolean(form)} disabled={!!form || busy || reportActive} data-reveal-focus="" onClick={onClose}><RecordIcon type="close" />Close request</ActionButton></RecordCardActions><ReadState state={detail} />
     {record && <><h3>{record.purpose} · Travel request #{record.id}</h3>
       <TravelSummary record={record} />
       <TravelSteps record={record} editingStep={formStep} plan={<>
@@ -130,10 +131,20 @@ export function TravelRegister({ projectId, authFetch, initialRequestId = null }
       <label>Departure from<input type="date" value={filters.departureFrom} onChange={e => change("departureFrom", e.target.value)} /></label><label>Departure through<input type="date" value={filters.departureTo} onChange={e => change("departureTo", e.target.value)} /></label>
       <label><input type="checkbox" checked={filters.deleted} onChange={e => change("deleted", e.target.checked)} />Show deleted requests only</label></FilterPanel>
     <ReadState state={list} />{list.data?.projectDeleted && <p>This project is inactive. Retained travel requests are read-only.</p>}
-    <ul className={styles.list}>{list.data?.content.map(record => <RecordCard as="li" type="travel" label={<> Travel request </>}  key={record.id}><RecordHeader as="div" className={styles.heading}><h3><RecordIcon type="travel" />{record.purpose}</h3><RecordCardActions placement="header"><ActionButton recordBlocked={selected != null && selected !== record.id} editorBlocked={Boolean(form)} disabled={!!form || busy || (selected != null && selected !== record.id)} onClick={() => { setSelected(record.id); setOpenSequence(n => n + 1); }}><RecordIcon type="open" />Open request #{record.id} · {record.purpose || "Name unavailable"}</ActionButton></RecordCardActions></RecordHeader><RecordExcerpt text={record.notes} label="Notes" /><TravelSummary record={record} /></RecordCard>)}</ul>
+    <RecordWorkspace className={styles.list} records={list.data?.content} selected={selected}
+      onOpen={id => { setSelected(id); setOpenSequence(n => n + 1); }}
+      detail={selected && <TravelDetail openSequence={openSequence} key={selected} id={selected} base={base} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} poll={poll} onClose={() => { setSelected(null); }} />}>
+      {(record, summaryProps, openProps) => (
+        <RecordCard as="li" {...summaryProps} type="travel" label={<> Travel request </>}  key={record.id}>
+          <RecordHeader as="div" className={styles.heading}><h3><RecordIcon type="travel" />{record.purpose}</h3>
+            <RecordCardActions placement="header"><ActionButton recordBlocked={selected != null && selected !== record.id} editorBlocked={Boolean(form)} disabled={!!form || busy || (selected != null && selected !== record.id)} {...openProps}><RecordIcon type="open" />Open request #{record.id} · {record.purpose || "Name unavailable"}</ActionButton></RecordCardActions>
+          </RecordHeader>
+          <RecordExcerpt text={record.notes} label="Notes" /><TravelSummary record={record} />
+        </RecordCard>
+      )}
+    </RecordWorkspace>
     {list.data && !list.data.content.length && <EmptyState>No travel requests match these filters.</EmptyState>}<Pagination data={list.data} page={page} setPage={setPage} label="travel requests" disabled={list.loading || busy} />
     {form && <TravelEditor form={form} setForm={setForm} projectId={projectId} authFetch={authFetch} refresh={refresh} busy={busy} blocked={editorBlocked} onSave={create} onCancel={() => { setForm(null); reload(); }} onReview={() => setForm(f => ({ ...f, ...(f.action === "edit" ? { record: savedRecord.data, expectedRevision: savedRecord.data.revision } : {}), error: "", reviewRequired: false }))} />}
-    {selected && <TravelDetail openSequence={openSequence} key={selected} id={selected} base={base} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} poll={poll} onClose={() => { setSelected(null); }} />}
   </>;
 }
 export default function Travel() {

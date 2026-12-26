@@ -501,7 +501,7 @@ const Transaction = ({
         </FundingReceipts>
       </RecordActivity>}
       {expanded && !isCreate && (
-        <RecordCard as="div" variant="detail" viewing type="transaction" label={<> Transaction </>} className={styles.expandedPanel} >
+        <RecordCard as="div" variant="detail" data-expand-record="" viewing type="transaction" label={<> Transaction </>} className={styles.expandedPanel} >
           <TransactionAllocations
             onMutationSuccess={onAllocationMutationSuccess}
             txId={tx.id}

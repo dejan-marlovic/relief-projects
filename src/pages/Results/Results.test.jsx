@@ -52,6 +52,14 @@ test("first indicator save keeps the same field focused instead of revealing the
   } finally { Element.prototype.scrollIntoView = original; }
 });
 async function open() { mount(); fireEvent.click(await screen.findByText(/Open indicator \#41 ·/)); await screen.findByText("Record result"); }
+test("opening a indicator replaces its summary and closing restores keyboard focus", async () => {
+  await open();
+  const opener = /Open indicator #41 /;
+  expect(screen.queryByRole("button", { name: opener })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Close indicator" }));
+  expect(await screen.findByRole("button", { name: opener })).toHaveFocus();
+});
+
 test.each([
   ["999999999999999999.999999", "QUANTITY", true], ["0", "COUNT", true], ["1.5", "COUNT", false],
   ["100", "PERCENTAGE", true], ["100.000001", "PERCENTAGE", false], ["1.0000001", "QUANTITY", false],

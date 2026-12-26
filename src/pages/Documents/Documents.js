@@ -2,6 +2,7 @@ import RecordMeta from "../../components/RecordMeta/RecordMeta";
 import { ErrorState } from "../../components/ReadState/ReadState";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
 import UploadAndAttach, { UploadDropzone } from "../../components/UploadAndAttach/UploadAndAttach";
+import RecordWorkspace from "../../components/RecordCard/RecordWorkspace";
 import RecordCard, { RecordCardActions } from "../../components/RecordCard/RecordCard";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import RecordListLabel from "../../components/RecordListLabel/RecordListLabel";
@@ -380,6 +381,10 @@ const Documents = () => {
     const name = (doc.documentName || "").toLowerCase();
     return nameTerms.every(term => name.includes(term));
   }) : documents;
+  // After replacement, the current version gets a new ID but stays in the same family.
+  const historyRow = historyDocument && (visibleDocuments.find(doc => doc.id === historyDocument.id)
+    || visibleDocuments.find(doc => doc.isCurrent && (doc.rootDocumentId ?? doc.id) === (historyDocument.rootDocumentId ?? historyDocument.id))
+    || historyDocument);
   const categoryOptions = categories.map((category) => <option key={category.id} value={category.id}>{category.label}</option>);
 
   return (
@@ -486,7 +491,6 @@ const Documents = () => {
               <GuidanceNote className={styles.infoText}>Leave the date empty to clear it. Choose Uncategorized to remove a classification.</GuidanceNote>
 
             </StepEditor>}
-            {historyDocument && <DocumentVersions key={`${selectedProjectId}-${historyDocument.id}`} document={historyDocument} authFetch={authFetch} categories={categories} canEdit={canUploadDocuments} canDelete={canDeleteDocuments} onDownload={handleDownload} downloading={downloading} revision={listRevision} onChanged={() => { setListRevision((value) => value + 1); }} onClose={() => setHistoryDocument(null)} validateFile={validateDocumentFile} />}
 
             {loading && !listLoaded && (
               <p className={styles.loadingText}>Loading documents...</p>
@@ -499,10 +503,16 @@ const Documents = () => {
               <p className={styles.emptyText}>{categoryFilter ? "No documents match this category." : currentOnly ? "No active current documents. Use All active versions to find retained earlier versions." : "No active documents."}</p>
             )}
 
-            {visibleDocuments.length > 0 && (
-              <ul className={styles.documentsList}>
-                {visibleDocuments.map((doc) => (
-                  <RecordCard as="li"  data-mobile-tile={doc.documentName} key={doc.id} className={styles.documentItem}>
+            {(visibleDocuments.length > 0 || historyDocument) && (
+              <RecordWorkspace className={styles.documentsList} records={visibleDocuments} selected={historyRow?.id}
+                onOpen={id => {
+                  if (!confirmDiscardUnsavedChanges()) return;
+                  setEditing(null);
+                  setHistoryDocument(visibleDocuments.find(doc => doc.id === id));
+                }}
+                detail={historyDocument && <DocumentVersions key={`${selectedProjectId}-${historyDocument.id}`} document={historyDocument} authFetch={authFetch} categories={categories} canEdit={canUploadDocuments} canDelete={canDeleteDocuments} onDownload={handleDownload} downloading={downloading} revision={listRevision} onChanged={() => { setListRevision((value) => value + 1); }} onClose={() => setHistoryDocument(null)} validateFile={validateDocumentFile} />}>
+                {(doc, summaryProps, openProps) => (
+                  <RecordCard as="li" {...summaryProps} data-mobile-tile={doc.documentName} key={doc.id} className={styles.documentItem}>
                     <div className={styles.docInfo}><RecordListLabel type="document" icon={<FileTypeIcon fileName={doc.documentName} mimeType={doc.mimeType || doc.contentType} compact />}>Document</RecordListLabel>
                       <span data-record-title="true" className={styles.docName}>{doc.documentName}</span>
                       <RecordMeta as="span">{statusLabel(doc.status)} · Version {doc.versionNumber || 1} · {doc.isCurrent === true ? "Current" : doc.isCurrent === false ? "Historical · read-only" : "Version state unknown"}</RecordMeta>
@@ -514,7 +524,7 @@ const Documents = () => {
                     </div>
 
                     <RecordCardActions as="div" placement="section" className={styles.docActions}>
-                      <ActionButton type="button" className={styles.downloadLink} disabled={saving} onClick={() => { if (!confirmDiscardUnsavedChanges()) return; setEditing(null); setHistoryDocument({ ...doc }); }}>Version history</ActionButton>
+                      <ActionButton type="button" className={styles.downloadLink} disabled={saving} {...openProps}>Version history</ActionButton>
                       {canUploadDocuments && doc.isCurrent === true && <ActionButton editorBlocked={Boolean(editing)} type="button" className={styles.downloadLink} disabled={saving || !categories.length || !!editing} onClick={() => { setEditing({ original: doc, category: doc.category || "UNCATEGORIZED", documentDate: doc.documentDate || "", status: doc.status || "" }); }}>Edit details</ActionButton>}
                       <ActionButton
                         type="button"
@@ -541,8 +551,8 @@ const Documents = () => {
                       </ActionButton>}
                     </RecordCardActions>
                   </RecordCard>
-                ))}
-              </ul>
+                )}
+              </RecordWorkspace>
             )}
           </>
         )}

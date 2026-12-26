@@ -189,6 +189,7 @@
 
 /* List styles */
 .documentsList {
+  &:has(> [data-workspace-detail]) { max-height: none; overflow: visible; }
   display: grid;
   gap: 1rem;
   padding: .5rem;
