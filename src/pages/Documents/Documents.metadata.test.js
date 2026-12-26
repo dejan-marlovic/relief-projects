@@ -24,6 +24,25 @@ beforeEach(() => {
 });
 afterEach(() => { localStorage.clear(); jest.restoreAllMocks(); });
 
+test("filters file names locally by partial words and restores the list when cleared", async () => {
+  const original = fetch.getMockImplementation();
+  const report = { ...row, id: 8, documentName: "Riverbend-Final-Report-v1.pdf" };
+  fetch.mockImplementation((url, options) => url.includes("/documents/project/")
+    ? Promise.resolve(jsonResponse([row, report])) : original(url, options));
+  mount();
+  await screen.findByText(row.documentName);
+  const input = screen.getByLabelText("Filter by document name");
+  fireEvent.change(input, { target: { value: "  REPORT   fin " } });
+  expect(screen.queryByText(row.documentName)).not.toBeInTheDocument();
+  expect(screen.getByText(report.documentName)).toBeInTheDocument();
+  expect(screen.getByText(/1 of 2 documents/)).toBeInTheDocument();
+  fireEvent.change(input, { target: { value: "missing" } });
+  expect(screen.getByText(/No matching document names/)).toBeInTheDocument();
+  fireEvent.change(input, { target: { value: "" } });
+  expect(screen.getByText(row.documentName)).toBeInTheDocument();
+  expect(fetch.mock.calls.filter(([url]) => url.includes("/documents/project/"))).toHaveLength(1);
+});
+
 test("uses backend labels, preserves a date-only value and separates uploader from employee", async () => {
   mount();
   expect(await screen.findByText("Finance · Document date: 2024-02-29")).toBeInTheDocument();

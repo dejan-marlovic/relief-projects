@@ -43,6 +43,7 @@ const Documents = () => {
   const authFetch = useMemo(() => createAuthFetch(navigate), [navigate]);
   const { categories, categoryError, retryCategories } = useDocumentCategories(authFetch);
   const [categoryFilter, setCategoryFilter] = useState("");
+  const [nameFilter, setNameFilter] = useState("");
   const [currentOnly, setCurrentOnly] = useState(true);
   const [historyDocument, setHistoryDocument] = useState(null);
   const [uploadStatus, setUploadStatus] = useState("DRAFT");
@@ -63,6 +64,7 @@ const Documents = () => {
 
   const [uploadInfo, setUploadInfo] = useTransientMessage("", value => value.startsWith("Upload complete."));
   useEffect(() => {
+    setNameFilter("");
     setEditing(null);
     setHistoryDocument(null);
     setUploadStatus("DRAFT");
@@ -264,7 +266,7 @@ const Documents = () => {
       await res.json();
       if (currentProject.current === uploadProject) {
         setListRevision((value) => value + 1);
-        setUploadInfo("Upload complete. The list shows documents matching the selected category filter.");
+        setUploadInfo("Upload complete. The list shows documents matching the active filters.");
       }
     } catch (err) {
       if (currentProject.current !== uploadProject) return;
@@ -373,6 +375,11 @@ const Documents = () => {
     setEditing(null);
   };
 
+  const nameTerms = nameFilter.toLowerCase().split(/\s+/).filter(Boolean);
+  const visibleDocuments = nameTerms.length ? documents.filter((doc) => {
+    const name = (doc.documentName || "").toLowerCase();
+    return nameTerms.every(term => name.includes(term));
+  }) : documents;
   const categoryOptions = categories.map((category) => <option key={category.id} value={category.id}>{category.label}</option>);
 
   return (
@@ -384,7 +391,7 @@ const Documents = () => {
             <h2 className={styles.pageTitle}>Documents</h2>
             <p className={styles.pageSubtitle}>
               {selectedProjectId
-                ? `${getSelectedProjectName(projects, selectedProjectId)} • ${documents.length} document${documents.length === 1 ? "" : "s"}`
+                ? `${getSelectedProjectName(projects, selectedProjectId)} • ${nameTerms.length ? visibleDocuments.length + " of " : ""}${documents.length} document${documents.length === 1 ? "" : "s"}`
                 : "Select a project to see documents"}
             </p>
           </div>
@@ -459,7 +466,10 @@ const Documents = () => {
             {/* Section heading */}
             <h3 className={styles.sectionTitle}>Files for this project</h3>
 
-            <FilterPanel title="Filter documents" guidance={<> Choose current versions or all active versions, then narrow by category if needed. All active versions includes retained earlier versions. These controls only change this list; they do not change a document’s category, status or version. </>} className={styles.metadataControls}>
+            <FilterPanel title="Filter documents" guidance={<>Enter part of a file name or several words in any order. Narrow the results by category or choose All active versions to include retained earlier versions. Filters only change this list.</>} className={styles.metadataControls}>
+              <label>Filter by document name
+                <input type="search" placeholder="Search file names" value={nameFilter} disabled={!!editing} onChange={event => setNameFilter(event.target.value)} />
+              </label>
               <label>Versions shown<select value={currentOnly ? "current" : "all"} disabled={!!editing} onChange={(e) => { setCurrentOnly(e.target.value === "current"); setEditing(null); }}><option value="current">Current versions</option><option value="all">All active versions</option></select></label>
               <label>Filter by category<SearchableSelect value={categoryFilter} disabled={!!editing || !categories.length} onChange={(e) => { setCategoryFilter(e.target.value); setEditing(null); }}><option value="">All categories</option>{categoryOptions}</SearchableSelect></label>
               {listError && <ActionButton type="button" onClick={() => setListRevision(value => value + 1)} disabled={loading}>Retry loading documents</ActionButton>}
@@ -482,13 +492,16 @@ const Documents = () => {
               <p className={styles.loadingText}>Loading documents...</p>
             )}
 
+            {listLoaded && documents.length > 0 && !visibleDocuments.length && !listError && (
+              <p role="status" className={styles.emptyText}>No matching document names. Try fewer words or change the filters.</p>
+            )}
             {listLoaded && documents.length === 0 && !listError && (
               <p className={styles.emptyText}>{categoryFilter ? "No documents match this category." : currentOnly ? "No active current documents. Use All active versions to find retained earlier versions." : "No active documents."}</p>
             )}
 
-            {documents.length > 0 && (
+            {visibleDocuments.length > 0 && (
               <ul className={styles.documentsList}>
-                {documents.map((doc) => (
+                {visibleDocuments.map((doc) => (
                   <RecordCard as="li"  data-mobile-tile={doc.documentName} key={doc.id} className={styles.documentItem}>
                     <div className={styles.docInfo}><RecordListLabel type="document" icon={<FileTypeIcon fileName={doc.documentName} mimeType={doc.mimeType || doc.contentType} compact />}>Document</RecordListLabel>
                       <span data-record-title="true" className={styles.docName}>{doc.documentName}</span>
