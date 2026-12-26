@@ -1,3 +1,4 @@
+import { isDateField, queuedDateEvents } from "../hooks/useDateEditing";
 import { notifySuccess } from "./successNotifications";
 import { useEffect, useRef, useState } from "react";
 import { BASE_URL } from "../config/api";
@@ -38,8 +39,9 @@ export default function useProjectAutosave({ projectId, authFetch, enabled, onSa
     return () => { current.active = false; clearTimeout(current.timer); };
   }, [projectId]);
 
-  async function flush() {
+  async function flush(event) {
     const current = session.current;
+    if (isDateField(event?.relatedTarget) || current?.dateFocused) return;
     if (!current?.active || current.running || current.stopped || !options.current.enabled || !Object.keys(current.edits).length) return;
     clearTimeout(current.timer);
     current.running = true;
@@ -113,5 +115,5 @@ export default function useProjectAutosave({ projectId, authFetch, enabled, onSa
     for (const [key, value] of Object.entries(state.conflicts || {})) if (session.current.edits[key]) session.current.edits[key].before = value;
     retry();
   }
-  return { ...state, edit, flush, retry, acceptConflicts };
+  return { ...state, edit, flush, retry, acceptConflicts, dateEvents: queuedDateEvents(session, flush) };
 }

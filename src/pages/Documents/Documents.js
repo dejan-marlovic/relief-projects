@@ -471,7 +471,7 @@ const Documents = () => {
               <div className={styles.metadataControls}>
                 <DocumentStatus value={editing.status} allowUnknown={!editing.original.status} disabled={saving} onChange={(e) => editMetadata("status", e.target.value)} />
                 <label>Category<SearchableSelect value={editing.category} disabled={saving || !categories.length} onChange={(e) => editMetadata("category", e.target.value)}>{categoryOptions}</SearchableSelect></label>
-                <label>Document date<input type="date" min="1000-01-01" max="9999-12-31" value={editing.documentDate} disabled={saving} onChange={(e) => editMetadata("documentDate", e.target.value, false)} /></label>
+                <label>Document date<input {...metadataSave.dateEvents} type="date" min="1000-01-01" max="9999-12-31" value={editing.documentDate} disabled={saving} onChange={(e) => editMetadata("documentDate", e.target.value, false)} /></label>
               </div>
               <GuidanceNote className={styles.infoText}>Leave the date empty to clear it. Choose Uncategorized to remove a classification.</GuidanceNote>
 

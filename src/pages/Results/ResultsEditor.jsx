@@ -1,3 +1,4 @@
+import useDateEditing from "../../hooks/useDateEditing";
 import AttentionNotice from "../../components/AttentionNotice/AttentionNotice";
 import { EmptyState, ErrorState } from "../../components/ReadState/ReadState";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
@@ -33,13 +34,14 @@ export default function ResultsEditor({ form, setForm, indicator, authFetch, pro
   const frozen = action === "edit" && indicator?.measurementBasisFrozen;
   const needsReason = !["create", "report", "evidence"].includes(action);
   const editor = useRef(null);
+  const { dateFocused, dateEvents } = useDateEditing();
   const latestSave = useRef(onSave);
   latestSave.current = onSave;
   const signature = indicatorSignature(form);
   const dirty = indicatorDirty(form);
   const missingReason = needsReason && !reason.trim() && (!isIndicator || dirty);
   useEffect(() => {
-    if (!isIndicator || !dirty || busy || blocked || form.reviewRequired) return;
+    if (dateFocused || !isIndicator || !dirty || busy || blocked || form.reviewRequired) return;
     const timer = setTimeout(() => {
       const node = editor.current?.closest('form');
       if (node?.checkValidity() && draft.name.trim() && (frozen || (draft.definition.trim() && (draft.measurementType === "PERCENTAGE" || draft.unit.trim()))) && !measurementError(draft.targetValue, draft.measurementType) &&
@@ -49,11 +51,11 @@ export default function ResultsEditor({ form, setForm, indicator, authFetch, pro
       }
     }, 1000);
     return () => clearTimeout(timer);
-  }, [signature, reason, dirty, busy, blocked, form.reviewRequired, isIndicator, draft, frozen, needsReason]);
+  }, [dateFocused, signature, reason, dirty, busy, blocked, form.reviewRequired, isIndicator, draft, frozen, needsReason]);
   const change = (key, value) => setForm(f => ({ ...f, draft: { ...f.draft, [key]: value } }));
   const input = (key, label, props = {}) => <label>{label}<input value={draft[key] ?? ""} onChange={e => change(key, e.target.value)} {...props} /></label>;
   const title = { create: "Create indicator", edit: "Edit indicator", report: "Record result", correct: "Correct report", reuse: "Report again for voided date", void: "Void report", delete: "Delete indicator", restore: "Restore indicator", evidence: "Add supporting document", remove: "Remove evidence association" }[action];
-  return <StepEditor title={title} description="Define the measurement or record the selected result action. Reports are period-to-date snapshots and are never added together." heading={<h3 ref={editor}>{title}{result ? ` · ${result.basis?.name || indicator?.name || "Name unavailable"} · Report #${result.id}` : ""}</h3>} saveMode={["create", "edit"].includes(action) ? "automatic" : "manual"} footer={<><fieldset disabled={busy}>{!isIndicator && <ActionButton type="submit" disabled={blocked || form.reviewRequired || (action === "evidence" && !draft.documentId)}>Save {title.toLowerCase()}</ActionButton>}<ActionButton type="button" onClick={onCancel}><RecordIcon type="close" />Close editor</ActionButton></fieldset></>} scrollKey={isIndicator ? "indicator-draft" : action} className={styles.panel} aria-label={title} onSubmit={event => {
+  return <StepEditor {...(isIndicator ? dateEvents : {})} title={title} description="Define the measurement or record the selected result action. Reports are period-to-date snapshots and are never added together." heading={<h3 ref={editor}>{title}{result ? ` · ${result.basis?.name || indicator?.name || "Name unavailable"} · Report #${result.id}` : ""}</h3>} saveMode={["create", "edit"].includes(action) ? "automatic" : "manual"} footer={<><fieldset disabled={busy}>{!isIndicator && <ActionButton type="submit" disabled={blocked || form.reviewRequired || (action === "evidence" && !draft.documentId)}>Save {title.toLowerCase()}</ActionButton>}<ActionButton type="button" onClick={onCancel}><RecordIcon type="close" />Close editor</ActionButton></fieldset></>} scrollKey={isIndicator ? "indicator-draft" : action} className={styles.panel} aria-label={title} onSubmit={event => {
     event.preventDefault(); setError("");
     if (isIndicator && !dirty) return;
     if (isIndicator || isReport) {

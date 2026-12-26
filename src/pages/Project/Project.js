@@ -3042,7 +3042,7 @@ Approximately:
                         <div className={styles.formGroup}>
                           <label>Project Date:</label>
                           <input
-                            type="datetime-local"
+                            {...coreSave.dateEvents} type="datetime-local"
                             name="projectDate"
                             value={
                               projectDetails.projectDate
@@ -3062,7 +3062,7 @@ Approximately:
                         <div className={styles.formGroup}>
                           <label>Project Start:</label>
                           <input
-                            type="datetime-local"
+                            {...coreSave.dateEvents} type="datetime-local"
                             name="projectStart"
                             value={
                               projectDetails.projectStart
@@ -3084,7 +3084,7 @@ Approximately:
                         <div className={styles.formGroup}>
                           <label>Project End:</label>
                           <input
-                            type="datetime-local"
+                            {...coreSave.dateEvents} type="datetime-local"
                             name="projectEnd"
                             value={
                               projectDetails.projectEnd
@@ -3104,7 +3104,7 @@ Approximately:
                         <div className={styles.formGroup}>
                           <label>Project Start (Revised):</label>
                           <input
-                            type="datetime-local"
+                            {...coreSave.dateEvents} type="datetime-local"
                             name="projectStartRev"
                             value={
                               projectDetails.projectStartRev
@@ -3120,7 +3120,7 @@ Approximately:
                       <div className={styles.formGroup}>
                         <label>Project End (Revised):</label>
                         <input
-                          type="datetime-local"
+                          {...coreSave.dateEvents} type="datetime-local"
                           name="projectEndRev"
                           value={
                             projectDetails.projectEndRev

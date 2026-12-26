@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { ProjectContext } from "../../context/ProjectContext";
 import Risks from "./Risks";
@@ -131,6 +131,30 @@ test("project switch discards anchored editor and ignores late write results", a
 });
 
 
+test("month navigation pauses pending autosave until the final review date loses focus", async () => {
+  mount();
+  fireEvent.click(await screen.findByText("Edit risk"));
+  const date = screen.getByLabelText("Next review date");
+  jest.useFakeTimers();
+  try {
+    fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Updated risk" } });
+    act(() => date.focus());
+    for (const value of ["2026-12-09", "2027-01-09", "2027-01-26"]) {
+      fireEvent.change(date, { target: { value } });
+      act(() => jest.advanceTimersByTime(1500));
+      expect(writes()).toHaveLength(0);
+      expect(date).toHaveFocus();
+    }
+    expect(screen.queryByText("Saved")).not.toBeInTheDocument();
+    act(() => date.blur());
+    await act(async () => { jest.advanceTimersByTime(1100); });
+    expect(screen.getByText("Saved")).toBeInTheDocument();
+    expect(writes()).toHaveLength(1);
+    expect(JSON.parse(writes()[0][1].body)).toMatchObject({ title: "Updated risk", reviewDate: "2027-01-26" });
+  } finally {
+    jest.useRealTimers();
+  }
+});
 test("autosaves valid edits and uses the returned revision for the next save", async () => {
   const scroll = jest.fn();
   const originalScroll = Element.prototype.scrollIntoView;

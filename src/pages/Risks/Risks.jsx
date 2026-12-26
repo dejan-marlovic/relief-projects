@@ -1,3 +1,5 @@
+import useDateEditing from "../../hooks/useDateEditing";
+import InlineStatus from "../../components/InlineStatus/InlineStatus";
 import useHistoryReveal from "../../hooks/useHistoryReveal";
 import PaginationControls from "../../components/PaginationControls/PaginationControls";
 import DetailsGrid from "../../components/DetailsGrid/DetailsGrid";
@@ -80,7 +82,7 @@ function History({ risk, endpoint, authFetch, onClose }) {
     </>}
   </section>;
 }
-function Editor({ editor, employees, busy, blocked, onDraft, onSave, onCancel, localSaved, onDiscard }) {
+function Editor({ editor, employees, busy, blocked, onDraft, onSave, onCancel, localSaved, onDiscard, dateEvents }) {
   const { risk, action, draft } = editor;
   const [error, setError] = useState("");
   const editing = action === "save";
@@ -100,6 +102,7 @@ function Editor({ editor, employees, busy, blocked, onDraft, onSave, onCancel, l
     {(busy || !(editing && editor.savedDraft === JSON.stringify(draft) && risk)) && <p role="status">{busy ? "Saving…" : localSaved ? "Unfinished work saved in this browser tab." : "Changes are not yet saved. Keep this page open."}</p>}
     <p>{editing ? "Valid risk details save automatically after a short pause. A title, owner and review date are required. Saving does not close the risk." : "Use the confirmation button to record this action; it is never automatic."} Unfinished entries are kept only in this tab, not on other devices, and are lost when the tab closes.</p>
     {editing && !riskPayload(draft) && <p>Automatic saving is waiting for a valid title, owner and review date, with description and mitigation no longer than 4,000 characters each.</p>}
+    {editing && risk && !busy && !blocked && !editor.autoPaused && editor.confirmedRevision === risk.revision && editor.savedDraft === JSON.stringify(draft) && <InlineStatus tone="success">Saved</InlineStatus>}
     {risk && <p>Editing revision {risk.revision}.</p>}
     <fieldset disabled={busy}><legend className={styles.srOnly}>Risk details</legend>
       {editing ? <>
@@ -110,7 +113,14 @@ function Editor({ editor, employees, busy, blocked, onDraft, onSave, onCancel, l
             {risk && !employees.some(person => String(person.id) === String(risk.ownerEmployeeId)) && <option value={risk.ownerEmployeeId}>{risk.ownerName} (retained owner)</option>}
             {employees.map(person => <option key={person.id} value={person.id}>{employeeName(person)}</option>)}
           </SearchableSelect></label>
-          <label>Next review date<input required type="date" min="1000-01-01" max="9999-12-31" value={draft.reviewDate} onChange={e => onDraft("reviewDate", e.target.value)} /></label>
+          <div>
+            <label>Next review date
+              <input required type="date" min="1000-01-01" max="9999-12-31" value={draft.reviewDate}
+                {...dateEvents}
+                onChange={e => onDraft("reviewDate", e.target.value)} aria-describedby="risk-date-help" />
+            </label>
+            <small id="risk-date-help">Leave this field to resume autosave, or choose Save risk.</small>
+          </div>
           {["likelihood", "impact"].map(key => <label key={key}>{key === "likelihood" ? "Likelihood" : "Impact"}<SearchableSelect value={draft[key]} onChange={e => onDraft(key, e.target.value)}><RatingOptions /></SearchableSelect></label>)}
         </div>
         <label>Mitigation plan (optional)<textarea rows={4} value={draft.mitigationPlan} onChange={e => onDraft("mitigationPlan", e.target.value)} /></label>
@@ -132,6 +142,7 @@ function Register({ projectId, authFetch }) {
   const [employees, setEmployees] = useState([]);
   const [employeeError, setEmployeeError] = useState("");
   const [editor, setEditor] = useState(null);
+  const { dateFocused, dateEvents, resetDateFocus } = useDateEditing();
   const [history, setHistory] = useState(null);
   const [busy, setBusy] = useState(false);
   const [blocked, setBlocked] = useState(false);
@@ -179,6 +190,7 @@ function Register({ projectId, authFetch }) {
     setPage(0); setFilters(old => ({ ...old, [key]: value, ...((key === "status" && value !== "OPEN") || (key === "deleted" && value) ? { overdue: false } : {}) }));
   };
   const openEditor = (risk, action, recover = true) => {
+    resetDateFocus();
     const storageKey = recoveryKey(projectId, risk, action);
     const saved = recover && readAssessmentDraft(storageKey);
     const draft = action === "save" ? draftFrom(risk) : { reason: "" };
@@ -208,7 +220,7 @@ function Register({ projectId, authFetch }) {
         const saved = await res.json();
         if (!saved?.id || !Number.isInteger(saved.revision) || (risk && saved.id !== risk.id)) throw new Error("Save response could not be verified.");
         clearAssessmentDraft(editor.storageKey);
-        if (alive.current) setEditor({ ...editor, risk: saved, storageKey: recoveryKey(projectId, saved, action), savedDraft: JSON.stringify(editor.draft), autoPaused: false });
+        if (alive.current) setEditor({ ...editor, risk: saved, storageKey: recoveryKey(projectId, saved, action), savedDraft: JSON.stringify(editor.draft), confirmedRevision: saved.revision, autoPaused: false });
       } else {
         clearAssessmentDraft(editor.storageKey);
         if (alive.current) setEditor(null);
@@ -225,14 +237,14 @@ function Register({ projectId, authFetch }) {
     } finally { pending.current = false; if (alive.current) setBusy(false); }
   };
   useEffect(() => {
-    if (!editor || editor.action !== "save" || editor.autoPaused || blocked || busy || editor.savedDraft === JSON.stringify(editor.draft)) return undefined;
+    if (dateFocused || !editor || editor.action !== "save" || editor.autoPaused || blocked || busy || editor.savedDraft === JSON.stringify(editor.draft)) return undefined;
     const values = riskPayload(editor.draft);
     if (!values) return undefined;
     const timer = setTimeout(() => mutate(values), 1000);
     return () => clearTimeout(timer);
     // The timer uses the draft and revision represented by editor.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [editor, blocked, busy]);
+  }, [editor, blocked, busy, dateFocused]);
   const loadLatest = async () => {
     if (pending.current) return;
     const controller = new AbortController(); readController.current?.abort(); readController.current = controller; setBusy(true);
@@ -262,7 +274,7 @@ function Register({ projectId, authFetch }) {
     {loading && !data && <LoadingState>Loading risks…</LoadingState>}{error && <ErrorState>{error}</ErrorState>}{employeeError && <ErrorState>{employeeError} Use Retry register to retry.</ErrorState>}
     {notice && <p role={blocked ? "alert" : "status"}>{notice}</p>}
     {editor && <>
-      <Editor key={editor.action} editor={editor} employees={employees} busy={busy} blocked={blocked} onDraft={(key, value) => setEditor(old => ({ ...old, autoPaused: false, draft: { ...old.draft, [key]: value } }))} onSave={mutate} onCancel={cancelEditor} localSaved={localSaved} onDiscard={() => { if (window.confirm("Discard unfinished entries? Changes already saved to the project will remain.")) { clearAssessmentDraft(editor.storageKey); setEditor(null); setBlocked(false); setLatest(null); setNotice(""); setAttempt(v => v + 1); } }} />
+      <Editor dateEvents={dateEvents} key={editor.action} editor={editor} employees={employees} busy={busy} blocked={blocked} onDraft={(key, value) => setEditor(old => ({ ...old, autoPaused: false, draft: { ...old.draft, [key]: value } }))} onSave={mutate} onCancel={cancelEditor} localSaved={localSaved} onDiscard={() => { if (window.confirm("Discard unfinished entries? Changes already saved to the project will remain.")) { clearAssessmentDraft(editor.storageKey); setEditor(null); setBlocked(false); setLatest(null); setNotice(""); setAttempt(v => v + 1); } }} />
       {blocked && editor.risk && <ActionButton disabled={busy} onClick={loadLatest}>Load latest risk for comparison</ActionButton>}
       {blocked && !editor.risk && <p>Refresh the register and check all statuses and filters for an existing record before creating again. Close the editor to change filters; your unfinished entries stay in this tab.</p>}
       {blocked && !editor.risk && <ActionButton disabled={busy || loading} onClick={() => { if (window.confirm("Have you checked the register and confirmed this risk was not already created?")) { setBlocked(false); setEditor(old => ({ ...old, autoPaused: true })); setNotice("Draft retained. Choose Save risk to create it after checking for duplicates."); } }}>I checked the register; enable manual save</ActionButton>}

@@ -5,6 +5,24 @@ import ScrollToForm from "./ScrollToForm";
 beforeEach(() => jest.useFakeTimers());
 afterEach(() => jest.useRealTimers());
 const tick = () => act(() => jest.advanceTimersByTime(1100));
+test("date navigation holds the whole draft until leaving the date fields", () => {
+  const save = jest.fn();
+  const form = value => <ScrollToForm autosave={{ value }} onSubmit={save}>
+    <input type="date" aria-label="Start" /><input type="date" aria-label="End" />
+  </ScrollToForm>;
+  const view = render(form("original"));
+  act(() => screen.getByLabelText("Start").focus());
+  view.rerender(form("intermediate"));
+  tick();
+  const end = screen.getByLabelText("End");
+  act(() => end.focus());
+  view.rerender(form("final"));
+  tick();
+  expect(save).not.toHaveBeenCalled();
+  act(() => end.blur());
+  tick();
+  expect(save).toHaveBeenCalledTimes(1);
+});
 function editor(value, onSubmit, options = {}) {
   return <ScrollToForm scrollKey="edit" autosave={{ value, ...options }} onSubmit={onSubmit}><input aria-label="Title" required defaultValue="Valid" /></ScrollToForm>;
 }

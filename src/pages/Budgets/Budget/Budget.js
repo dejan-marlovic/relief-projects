@@ -1,3 +1,4 @@
+import useDateEditing from "../../../hooks/useDateEditing";
 import InlineStatus from "../../../components/InlineStatus/InlineStatus";
 import RecordHeader from "../../../components/RecordHeader/RecordHeader";
 import RecordCard, { RecordCardActions } from "../../../components/RecordCard/RecordCard";
@@ -1490,12 +1491,13 @@ const Budget = ({ budget: initialBudget, onUpdate, onDelete, onRevisionsChanged 
     setHasUnsavedChanges(true);
   };
 
+  const { dateFocused, dateEvents } = useDateEditing();
   saveLatest.current = () => handleSave(undefined, true);
   useEffect(() => {
-    if (!hasUnsavedChanges || !canEditBudget || loading || childEditing || submitting || reviewAction || currencyOpen || formError || String(savedBudget.localCurrencyId) !== String(budget.localCurrencyId)) return;
+    if (dateFocused || !hasUnsavedChanges || !canEditBudget || loading || childEditing || submitting || reviewAction || currencyOpen || formError || String(savedBudget.localCurrencyId) !== String(budget.localCurrencyId)) return;
     const timer = setTimeout(() => saveLatest.current(), 900);
     return () => clearTimeout(timer);
-  }, [budget, hasUnsavedChanges, canEditBudget, loading, childEditing, submitting, reviewAction, currencyOpen, formError, savedBudget.localCurrencyId]);
+  }, [dateFocused, budget, hasUnsavedChanges, canEditBudget, loading, childEditing, submitting, reviewAction, currencyOpen, formError, savedBudget.localCurrencyId]);
   useEffect(() => {
     if (!hasUnsavedChanges && !loading && !childEditing && !submitting && !reviewAction && !currencyOpen) {
       setBudget(initialBudget); setSavedBudget(initialBudget);
@@ -1592,6 +1594,7 @@ const Budget = ({ budget: initialBudget, onUpdate, onDelete, onRevisionsChanged 
                     <div className={styles.formGroup}>
                       <label>Preparation Date:</label>
                       <input
+                        {...dateEvents}
                         type="datetime-local"
                         name="budgetPreparationDate"
                         className={styles.textInput}

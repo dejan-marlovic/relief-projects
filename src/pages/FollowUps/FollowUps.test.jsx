@@ -214,16 +214,31 @@ test("uncertain creation pauses autosave and keeps the entered text", async () =
 });
 
 
-test("leaving a field saves immediately without waiting for the typing pause", async () => {
+test("moving between text fields saves immediately without waiting for the typing pause", async () => {
   mount(); fireEvent.click(await screen.findByText("Edit follow-up"));
   fireEvent.change(screen.getByLabelText("Description (optional)"), {target:{value:"Save on leaving"}});
   expect(writes()).toHaveLength(0);
-  fireEvent.blur(screen.getByLabelText("Description (optional)"), {relatedTarget:screen.getByLabelText("Deadline")});
+  fireEvent.blur(screen.getByLabelText("Description (optional)"), {relatedTarget:screen.getByLabelText("Title")});
   expect(writes()).toHaveLength(1);
   await waitFor(() => expect(screen.getByText("Close editor")).toBeEnabled());
   expect(screen.queryByText("Saved", {exact:true})).not.toBeInTheDocument();
 });
 
+
+test("moving into Deadline defers the pending edit until the date is chosen", async () => {
+  mount(); fireEvent.click(await screen.findByText("Edit follow-up"));
+  const description = screen.getByLabelText("Description (optional)");
+  const deadline = screen.getByLabelText("Deadline");
+  fireEvent.change(description, { target: { value: "Updated task details" } });
+  fireEvent.blur(description, { relatedTarget: deadline });
+  fireEvent.focus(deadline);
+  expect(writes()).toHaveLength(0);
+  fireEvent.change(deadline, { target: { value: "2027-01-26" } });
+  fireEvent.blur(deadline, { relatedTarget: description });
+  expect(writes()).toHaveLength(1);
+  expect(JSON.parse(writes()[0][1].body)).toMatchObject({ description: "Updated task details", dueDate: "2027-01-26" });
+  await waitFor(() => expect(screen.getByText("Close editor")).toBeEnabled());
+});
 
 test("an earlier save cannot erase recovery of newer incomplete edits", async () => {
   localStorage.setItem("authToken", `x.${btoa(JSON.stringify({sub:"queued-draft-user"}))}.x`);

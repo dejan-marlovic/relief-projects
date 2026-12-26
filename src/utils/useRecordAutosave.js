@@ -1,3 +1,4 @@
+import { isDateField, queuedDateEvents } from "../hooks/useDateEditing";
 import { notifySuccess } from "./successNotifications";
 import { useEffect, useRef, useState } from "react";
 import { withProjectSave } from "./useProjectAutosave";
@@ -15,8 +16,9 @@ export default function useRecordAutosave({ recordKey, read, write, enabled, onS
     return () => { current.active = false; clearTimeout(current.timer); };
   }, [recordKey]);
 
-  async function flush() {
+  async function flush(event) {
     const current = session.current;
+    if (isDateField(event?.relatedTarget) || current?.dateFocused) return;
     if (!current?.active || current.running || current.stopped || !options.current.enabled || !Object.keys(current.edits).length) return;
     clearTimeout(current.timer);
     current.running = true;
@@ -77,5 +79,5 @@ export default function useRecordAutosave({ recordKey, read, write, enabled, onS
     for (const [key, value] of Object.entries(state.conflicts || {})) if (session.current.edits[key]) session.current.edits[key].before = value;
     retry();
   }
-  return { ...state, edit, flush, retry, acceptConflicts };
+  return { ...state, edit, flush, retry, acceptConflicts, dateEvents: queuedDateEvents(session, flush) };
 }

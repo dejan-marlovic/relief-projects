@@ -14,6 +14,26 @@ function setup(overrides = {}) {
   return { ...view, read, write, onSaved, props, setStored: value => { stored = value; } };
 }
 
+test("document dates only write the final selection after leaving the picker", async () => {
+  const h = setup();
+  jest.useFakeTimers();
+  try {
+    act(() => h.result.current.dateEvents.onFocus());
+    for (const documentDate of ["2026-12-01", "2027-01-26"]) {
+      act(() => h.result.current.edit({ documentDate }, {}));
+      act(() => jest.advanceTimersByTime(1500));
+      expect(h.read).not.toHaveBeenCalled();
+      expect(notifySuccess).not.toHaveBeenCalled();
+    }
+    await act(async () => h.result.current.dateEvents.onBlur({ relatedTarget: null }));
+    expect(h.write).toHaveBeenCalledTimes(1);
+    expect(h.write).toHaveBeenCalledWith(expect.anything(), { documentDate: "2027-01-26" });
+    expect(h.result.current.message).toBe("Saved");
+  } finally {
+    jest.useRealTimers();
+  }
+});
+
 test("merges only edited fields over fresh values and confirms persistence", async () => {
   const h = setup();
   h.setStored({ name: "Original", city: "Changed elsewhere" });

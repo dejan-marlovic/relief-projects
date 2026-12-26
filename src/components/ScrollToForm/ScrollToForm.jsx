@@ -1,3 +1,4 @@
+import useDateEditing from "../../hooks/useDateEditing";
 import { useOpenEditor } from "../../context/OpenEditorContext";
 import React, { useEffect, useRef } from "react";
 import { revealEditor } from "../../hooks/useScrollToEditor";
@@ -6,6 +7,7 @@ import { revealEditor } from "../../hooks/useScrollToEditor";
 export default function ScrollToForm({ scrollKey, children, autosave, header, ...props }) {
   const ref = useRef(null);
   useOpenEditor(ref, true, props["aria-label"]);
+  const { dateFocused, dateEvents } = useDateEditing();
   const baseline = useRef({ key: scrollKey, value: autosave?.value });
   if (baseline.current.key !== scrollKey) baseline.current = { key: scrollKey, value: autosave?.value };
   const saved = autosave?.saved ?? baseline.current.value;
@@ -13,12 +15,12 @@ export default function ScrollToForm({ scrollKey, children, autosave, header, ..
   const latest = useRef(props.onSubmit);
   latest.current = props.onSubmit;
   useEffect(() => {
-    if (!dirty || autosave?.blocked) return undefined;
+    if (dateFocused || !dirty || autosave?.blocked) return undefined;
     const timer = setTimeout(() => {
       if (ref.current?.checkValidity()) latest.current?.({ preventDefault() {} });
     }, 1000);
     return () => clearTimeout(timer);
-  }, [dirty, autosave?.value, autosave?.blocked, saved]);
+  }, [dateFocused, dirty, autosave?.value, autosave?.blocked, saved]);
   const previousScrollKey = useRef({ initialized: false, key: undefined });
   const confirmedAutosave = useRef(false);
   confirmedAutosave.current = !!autosave?.saved;
@@ -29,5 +31,5 @@ export default function ScrollToForm({ scrollKey, children, autosave, header, ..
     previousScrollKey.current = { initialized: true, key: scrollKey };
     return cancel;
   }, [scrollKey]);
-  return <form ref={ref} tabIndex={-1} {...props}>{header}{autosave && (autosave.busy || autosave.paused || dirty || !autosave.saved) && <p role="status">{autosave.busy ? "Saving changes…" : autosave.paused ? "Automatic saving paused. Review the message below." : dirty ? "Valid details save automatically after a short pause. Complete any required fields. Keep this page open until saved." : "Changes save automatically after a short pause. Saving does not submit or approve this record."}</p>}{children}</form>;
+  return <form ref={ref} tabIndex={-1} {...props} {...(autosave ? dateEvents : {})}>{header}{autosave && (autosave.busy || autosave.paused || dirty || !autosave.saved) && <p role="status">{autosave.busy ? "Saving changes…" : autosave.paused ? "Automatic saving paused. Review the message below." : dirty ? "Valid details save automatically after a short pause. Complete any required fields. Keep this page open until saved." : "Changes save automatically after a short pause. Saving does not submit or approve this record."}</p>}{children}</form>;
 }

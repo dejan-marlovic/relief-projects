@@ -1,6 +1,28 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import useProjectAutosave, { validateProjectDates } from "./useProjectAutosave";
 
+test("date-time edits wait for the final field blur before writing", async () => {
+  const h = setup();
+  const date = { type: "datetime-local" };
+  act(() => {
+    h.result.current.dateEvents.onFocus();
+    h.result.current.edit({ projectStart: "2026-12-01T09:00" }, initial);
+    h.result.current.dateEvents.onBlur({ relatedTarget: date });
+    h.result.current.flush({ relatedTarget: date });
+    h.result.current.dateEvents.onFocus();
+    h.result.current.flush();
+  });
+  expect(h.fetch).not.toHaveBeenCalled();
+  act(() => {
+    h.result.current.edit({ projectStart: "2027-01-26T09:00" }, initial);
+    h.result.current.dateEvents.onBlur({ relatedTarget: null });
+  });
+  await waitFor(() => expect(h.onSaved).toHaveBeenCalledTimes(1));
+  const writes = h.fetch.mock.calls.filter(([, options]) => options?.method === "PUT");
+  expect(writes).toHaveLength(1);
+  expect(JSON.parse(writes[0][1].body).projectStart).toBe("2027-01-26T09:00");
+});
+
 const initial = { id: 1, projectName: "Water", projectCode: "W1", projectDescription: "Original", projectNameSv: null, approved: "Yes", projectStart: "2026-11-01T09:00", projectEnd: "2027-04-30T17:00" };
 function setup(extra = {}) {
   let saved = { ...initial };

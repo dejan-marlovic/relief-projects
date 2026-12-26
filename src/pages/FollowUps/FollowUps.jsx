@@ -1,3 +1,4 @@
+import useDateEditing, { isDateField } from "../../hooks/useDateEditing";
 import PaginationControls from "../../components/PaginationControls/PaginationControls";
 import StepEditor from "../../components/StepEditor/StepEditor";
 import RecordMeta from "../../components/RecordMeta/RecordMeta";
@@ -93,6 +94,7 @@ function TaskForm({ task, projectId, employees, busy, onSave, onCancel, blocked 
   const active = useRef(true);
   useEffect(() => { active.current = true; return () => { active.current = false; }; }, []);
   useUnsavedChange(`follow-up-editor-${projectId}`, dirty || busy);
+  const { dateFocused, dateEvents } = useDateEditing();
   const flush = useCallback(async (manual = false) => {
     const current = latest.current;
     if (running.current || current.busy || current.blocked || !current.reviewed || !current.valid) return;
@@ -108,10 +110,10 @@ function TaskForm({ task, projectId, employees, busy, onSave, onCancel, blocked 
     } finally { running.current = false; }
   }, []);
   useEffect(() => {
-    if (!dirty || !valid || busy || blocked || !reviewed) return;
+    if (dateFocused || !dirty || !valid || busy || blocked || !reviewed) return;
     const timer = setTimeout(flush, 1000);
     return () => clearTimeout(timer);
-  }, [signature, dirty, valid, busy, blocked, reviewed, flush]);
+  }, [dateFocused, signature, dirty, valid, busy, blocked, reviewed, flush]);
   useEffect(() => {
     try {
       if (!key) { setStored(false); return; }
@@ -120,7 +122,7 @@ function TaskForm({ task, projectId, employees, busy, onSave, onCancel, blocked 
       setStored(true);
     } catch { setStored(false); }
   }, [key, title, description, date, assignee, dirty, saved]);
-  return <StepEditor nativeFormRef={formRef} title={<>{task ? "Edit follow-up" : "New follow-up"}</>} description="Record the task, deadline and responsible employee. Saving these details does not complete the task or approve linked records." heading={<h3>{task ? "Edit follow-up" : "New follow-up"}</h3>} saveMode="automatic" footer={<><ActionButton disabled={busy || blocked || !reviewed} type="submit">{busy ? "Saving follow-up…" : "Save follow-up"}</ActionButton><ActionButton disabled={busy} type="button" onClick={() => { if (window.confirm("Discard these unfinished follow-up entries?")) { clearDraft(key); onCancel(); } }}>Discard unfinished entries</ActionButton><ActionButton disabled={busy} type="button" onClick={onCancel}><RecordIcon type="close" />Close editor</ActionButton></>}  className={styles.form} onBlur={event => { if (event.target.matches("input, textarea, select") && event.relatedTarget?.tagName !== "BUTTON") flush(); }} onSubmit={(event) => {
+  return <StepEditor nativeFormRef={formRef} title={<>{task ? "Edit follow-up" : "New follow-up"}</>} description="Record the task, deadline and responsible employee. Saving these details does not complete the task or approve linked records." heading={<h3>{task ? "Edit follow-up" : "New follow-up"}</h3>} saveMode="automatic" footer={<><ActionButton disabled={busy || blocked || !reviewed} type="submit">{busy ? "Saving follow-up…" : "Save follow-up"}</ActionButton><ActionButton disabled={busy} type="button" onClick={() => { if (window.confirm("Discard these unfinished follow-up entries?")) { clearDraft(key); onCancel(); } }}>Discard unfinished entries</ActionButton><ActionButton disabled={busy} type="button" onClick={onCancel}><RecordIcon type="close" />Close editor</ActionButton></>}  className={styles.form} onBlur={event => { if (!isDateField(event.relatedTarget) && event.target.matches("input, textarea, select") && event.relatedTarget?.tagName !== "BUTTON") flush(); }} onSubmit={(event) => {
     event.preventDefault();
     if (!valid) { setError("Enter a title (up to 200 characters), deadline and responsible employee. Description may contain up to 4,000 characters."); return; }
     flush(true);
@@ -133,7 +135,7 @@ function TaskForm({ task, projectId, employees, busy, onSave, onCancel, blocked 
     <label>Title<input ref={titleRef} required value={title} onChange={(e) => setTitle(e.target.value)} /></label>
     <label>Description (optional)<textarea rows={3} value={description} onChange={(e) => setDescription(e.target.value)} /></label>
     <div className={styles.grid}>
-      <label>Deadline<input required type="date" min="1000-01-01" max="9999-12-31" value={date} onChange={(e) => setDate(e.target.value)} /></label>
+      <label>Deadline<input {...dateEvents} required type="date" min="1000-01-01" max="9999-12-31" value={date} onChange={(e) => setDate(e.target.value)} /></label>
       <label>Responsible employee<SearchableSelect required value={assignee} onChange={(e) => setAssignee(e.target.value)}><option value="">Select an employee</option>{task?.assignee && !employees.some((p) => p.id === task.assignee.employeeId) && <option value={task.assignee.employeeId}>{task.assignee.displayName} (retained assignment)</option>}{employees.map((p) => <option key={p.id} value={p.id}>{employeeName(p)}</option>)}</SearchableSelect></label>
     </div>
     {error && <ErrorState>{error}</ErrorState>}
