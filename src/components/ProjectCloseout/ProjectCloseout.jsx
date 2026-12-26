@@ -1,3 +1,5 @@
+import { reviewLink, useReviewTarget, useReviewFocus } from "./CloseoutNavigation";
+import CloseoutReview from "./CloseoutReview";
 import StepEditor from "../StepEditor/StepEditor";
 import AttentionNotice from "../AttentionNotice/AttentionNotice";
 import { ErrorState, LoadingState } from "../ReadState/ReadState";
@@ -112,14 +114,14 @@ export function CloseoutPanel({ projectId, refreshKey }) {
   return <div className={styles.panel}>
     <ArchiveAttribution value={data} />
     <GuidanceNote className={styles.hint}>Administrative closeout is a recorded decision. It does not certify reconciled accounts, complete evidence or verified filing, and closeout alone does not lock project work. Archiving locks project data until an authorised user explicitly unarchives it. Downloads, history and storage-review decisions remain available.</GuidanceNote>
-    <div data-action-group="section" className={styles.actions}>{(loadError || historyError || documentError || error || blocked) && <ActionButton type="button" onClick={refresh} disabled={busy || loading}>Retry closeout and observations</ActionButton>}<Link to="/documents">Document checklist</Link><Link to="/risks"><RecordIcon type="open" />Open risks</Link><Link to="/follow-ups"><RecordIcon type="open" />Open follow-ups</Link></div>
+    <div data-action-group="section" className={styles.actions}>{(loadError || historyError || documentError || error || blocked) && <ActionButton type="button" onClick={refresh} disabled={busy || loading}>Retry closeout and observations</ActionButton>}<Link to={reviewLink("/documents", projectId)}>Document checklist</Link><Link to={reviewLink("/risks", projectId)}><RecordIcon type="open" />Open risks</Link><Link to={reviewLink("/follow-ups", projectId)}><RecordIcon type="open" />Open follow-ups</Link></div>
     {initialLoading && <LoadingState>Loading closeout…</LoadingState>}{loadError && <ErrorState>{loadError}</ErrorState>}{error && <ErrorState>{error}</ErrorState>}
     {data && <>
       {data.closeoutReviewRequired && <ErrorState>Closeout review required: acceptance changed. Reopen and close explicitly to reaffirm the decision.</ErrorState>}
       {data.archive?.reviewRequired && <ErrorState>Archive review required. Unarchive before changing project data or reaffirming closeout and filing. Unarchiving does not move files.</ErrorState>}
       <WorkflowIntro>Record final-report acceptance, review outstanding work and decide on administrative closeout. Then record where the project has been filed. These are separate human decisions; project work remains accessible.</WorkflowIntro><WorkflowStep number={1} title="Record final-report acceptance" description="Record acceptance by the relevant party, or explain why it is not applicable. Select exact supporting document versions if available."><DecisionSnapshot value={data} section="acceptance" />{decisionButtons(["acceptance"])}</WorkflowStep><WorkflowStep number={2} title="Review and close administratively" description="Consider the current checklist, risks, follow-ups and financial warnings. Explain outstanding items when closing; a closeout decision does not certify financial completion."><DecisionSnapshot value={data} section="closeout" />
-      <h4>Current attention and coverage</h4><Observation value={data.readiness} />
-      {data.issues?.map((issue,index) => <AttentionNotice key={index}>{issue.message}</AttentionNotice>)}
+      <h4>Current attention and coverage</h4><CloseoutReview data={data} projectId={projectId} authFetch={authFetch} revision={revision + ":" + refreshKey} acceptanceAction={decisionButtons(["acceptance"])} />
+      {data.issues?.filter(issue => issue.code !== "FINAL_REPORT_DECISION_REQUIRED").map((issue,index) => <AttentionNotice key={index}>{issue.message}</AttentionNotice>)}
       {decisionButtons(["close", "reopen"])}</WorkflowStep><WorkflowStep number={3} title="Record archive filing" description="After closeout, record the physical and digital archive references. Archiving locks project data without moving files. Archived projects can be shown in the project selector. Unarchive explicitly before making changes."><DecisionSnapshot value={data} section="archive" />{decisionButtons(["archive", "revoke"])}</WorkflowStep>
       <WorkflowStep number={4} title="Review the digital storage date" description="Confirm which donor final-report approval establishes the ten-year storage review date, or explain why the basis remains unresolved. This does not authorise destruction or determine paper-storage timing.">
         {data.capabilities?.archiveReviewVersion === 1 ? <><ArchiveReview value={data} />{decisionButtons(["confirmReview", "unresolvedReview"])}</> : <p>Storage review is unavailable with this backend version.</p>}
@@ -151,7 +153,9 @@ export function CloseoutPanel({ projectId, refreshKey }) {
   </div>;
 }
 export default function ProjectCloseout({ projectId }) {
+  const target = useReviewTarget();
+  const focusReview = useReviewFocus();
   const [opened, setOpened] = useState(false), [entry, setEntry] = useState(0);
   if (!projectId) return null;
-  return <details data-mobile-tile="Closeout & archive" className={styles.section} onToggle={e => { if (e.currentTarget === e.target && e.currentTarget.open) { setOpened(true); setEntry(n => n+1); } }}><summary>Closeout &amp; archive</summary>{opened && <CloseoutPanel key={projectId} projectId={projectId} refreshKey={entry} />}</details>;
+  return <details ref={target ? focusReview : undefined} data-mobile-tile="Closeout & archive" className={styles.section} onToggle={e => { if (e.currentTarget === e.target && e.currentTarget.open) { setOpened(true); setEntry(n => n+1); } }}><summary>Closeout &amp; archive</summary>{opened && <CloseoutPanel key={projectId} projectId={projectId} refreshKey={entry} />}</details>;
 }

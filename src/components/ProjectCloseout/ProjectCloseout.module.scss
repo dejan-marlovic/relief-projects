@@ -1,5 +1,62 @@
 @use "../../styles/presentation" as presentation;
 @use "../../styles/colors" as colors;
+.groups { display: grid; gap: .55rem; margin-block: 1rem; }
+.group {
+  border: 1px solid colors.$border;
+  background: colors.$surface;
+  border-radius: .75rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  > summary {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    cursor: pointer;
+    padding: .8rem 1rem;
+    flex-wrap: wrap;
+    &::-webkit-details-marker { display: none; }
+    &::before {
+      content: "";
+      width: .42rem;
+      height: .42rem;
+      border: solid colors.$primary;
+      border-width: 0 2px 2px 0;
+      transform: rotate(-45deg);
+    }
+    > strong, > div { flex: 1 1 10rem; }
+    small { display: block; margin-top: .2rem; color: colors.$text-secondary; }
+    span { border-radius: 1rem; padding: .25rem .65rem; font-size: .82rem; font-weight: 600; background: colors.$primary-a06; }
+    [data-tone="complete"] { color: colors.$success-dark; background: colors.$success-soft; }
+    [data-tone="review"] { color: colors.$warning-dark; background: colors.$warning-soft; }
+    [data-tone="block"] { color: colors.$danger-text; background: colors.$danger-soft; }
+  }
+  &[open] > summary::before { transform: rotate(45deg); }
+  > summary:hover, &[open] > summary { background: colors.$primary-a04; }
+}
+.body {
+  padding: .85rem 1rem;
+  display: grid;
+  gap: .65rem;
+  font-size: .92rem;
+  line-height: 1.55;
+  p { margin: 0; }
+  > a { justify-self: start; }
+}
+.affected {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  li { border-left: 3px solid colors.$primary-border; padding: .8rem; background: colors.$primary-a04; display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+  li + li { margin-top: .5rem; }
+  li > div { flex: 1 1 17rem; min-width: 0; }
+}
+.returnBar {
+  display: flex; flex-wrap: wrap; gap: .75rem; align-items: center;
+  margin: .75rem; padding: .75rem 1rem; border-radius: .75rem;
+  background: colors.$primary-a06; color: colors.$text-secondary;
+  a { color: colors.$primary-dark; font-weight: 600; }
+}
+.highlight { outline: 2px solid colors.$primary-border-strong; outline-offset: 2px; scroll-margin-top: 7rem; }
 .section { margin: 1rem 0; border: 1px solid colors.$border; border-radius: 12px; background: colors.$surface; color: colors.$text; min-width: 0; }
 .section > summary { padding: 1rem; cursor: pointer; color: colors.$primary; font-weight: 600; }
 .panel { padding: 0 1rem 1rem; min-width: 0; }

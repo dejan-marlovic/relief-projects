@@ -1,7 +1,10 @@
+import { useReviewTarget, useReviewFocus } from "../ProjectCloseout/CloseoutNavigation";
 import React, { useId } from "react";
 import styles from "./RecordActivity.module.scss";
 
-export default function RecordActivity({ recordLabel, children, expanded, onExpandedChange, lazy = false }) {
+export default function RecordActivity({ recordId, recordLabel, children, expanded, onExpandedChange, lazy = false }) {
+  const target = useReviewTarget();
+  const focusReview = useReviewFocus();
   const id = useId();
   const [visited, setVisited] = React.useState(false);
   const heading = <>Details &amp; activity {recordLabel && <span>· {recordLabel}</span>}<span className="expanded-record-label" aria-hidden="true">Expanded</span></>;
@@ -12,7 +15,7 @@ export default function RecordActivity({ recordLabel, children, expanded, onExpa
     </div>
   );
   return (
-    <details className={styles.activity} data-record-disclosure="true" onToggle={lazy ? event => {
+    <details ref={recordId && target?.record === String(recordId) ? focusReview : undefined} className={styles.activity} data-record-disclosure="true" onToggle={lazy ? event => {
       if (event.target === event.currentTarget && event.currentTarget.open) setVisited(true);
     } : undefined}>
       <summary>{heading}</summary>

@@ -26,10 +26,10 @@ export function FinancialOverview({ metrics, label }) {
   );
 }
 
-export function FinancialStep({ number, title, summary, description, children }) {
-  const [visited, setVisited] = useState(false);
+export function FinancialStep({ initiallyOpen = false, number, title, summary, description, children }) {
+  const [visited, setVisited] = useState(initiallyOpen);
   return (
-    <details className={styles.step} onToggle={event => {
+    <details open={initiallyOpen || undefined} className={styles.step} onToggle={event => {
       if (event.target === event.currentTarget && event.currentTarget.open) setVisited(true);
     }}>
       <summary>

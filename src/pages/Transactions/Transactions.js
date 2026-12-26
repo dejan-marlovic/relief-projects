@@ -1,3 +1,4 @@
+import { useReviewTarget } from "../../components/ProjectCloseout/CloseoutNavigation";
 import { addFinanceSheets, amountFormat, inBatches, loadFinance } from "./transactionExport";
 import { EmptyState } from "../../components/ReadState/ReadState";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
@@ -146,6 +147,7 @@ const toSortableDate = (value) => {
 };
 
 const Transactions = ({ refreshTrigger }) => {
+  const closeoutTarget = useReviewTarget();
   const { selectedProjectId, projects } = useContext(ProjectContext);
   const { hasRole, hasAnyRole } = useAuth();
   const archivedProject = useArchivedProject();
@@ -1735,7 +1737,7 @@ const Transactions = ({ refreshTrigger }) => {
           ) : displayedTransactions.length === 0 ? (
             <EmptyState className={styles.noData}>No transactions match your filters.</EmptyState>
           ) : (
-            <MobileRecordDeck key={selectedProjectId} label="Transaction" locked={editingId !== null || saving} creating={editingId === "new"}>
+            <MobileRecordDeck initialIndex={closeoutTarget?.record ? displayedTransactions.findIndex(row => String(row.id) === closeoutTarget.record) : 0} key={selectedProjectId} label="Transaction" locked={editingId !== null || saving} creating={editingId === "new"}>
             {displayedTransactions.map((tx, idx) => (
               <Transaction
               compact={compact}

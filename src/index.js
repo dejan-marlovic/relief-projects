@@ -1,3 +1,4 @@
+import { CloseoutDestination } from "./components/ProjectCloseout/CloseoutNavigation";
 import PaymentOrderReport from "./pages/PaymentOrderReport/PaymentOrderReport";
 import OrganisationAssessment from "./pages/OrganisationAssessment/OrganisationAssessment";
 import Assessment from "./pages/Assessment/Assessment";
@@ -62,15 +63,15 @@ export default function App() {
                 <Route index element={<Project />} />
 
               {/* Other sections/tabs */}
-              <Route path="project" element={<Project />} />
+              <Route path="project" element={<CloseoutDestination><Project /></CloseoutDestination>} />
               <Route path="budgets" element={<Budgets />} />
-              <Route path="transactions" element={<Transactions />} />
-              <Route path="payments" element={<PaymentOrders />} />
+              <Route path="transactions" element={<CloseoutDestination><Transactions /></CloseoutDestination>} />
+              <Route path="payments" element={<CloseoutDestination><PaymentOrders /></CloseoutDestination>} />
               <Route path="signatures" element={<Signatures />} />
               <Route path="recipients" element={<Recipients />} />
-              <Route path="documents" element={<Documents />} />
-              <Route path="follow-ups" element={<FollowUps />} />
-              <Route path="risks" element={<Risks />} />
+              <Route path="documents" element={<CloseoutDestination><Documents /></CloseoutDestination>} />
+              <Route path="follow-ups" element={<CloseoutDestination><FollowUps /></CloseoutDestination>} />
+              <Route path="risks" element={<CloseoutDestination><Risks /></CloseoutDestination>} />
               <Route path="results" element={<Results />} />
               <Route path="findings-lessons" element={<Management />} />
               <Route path="assessment" element={<Assessment />} />

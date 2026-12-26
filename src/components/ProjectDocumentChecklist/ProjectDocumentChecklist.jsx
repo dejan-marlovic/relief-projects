@@ -1,3 +1,4 @@
+import { useReviewTarget, useReviewFocus } from "../ProjectCloseout/CloseoutNavigation";
 import DocumentVersionSelect from "../DocumentVersionSelect/DocumentVersionSelect";
 import { ErrorState, EmptyState, LoadingState } from "../ReadState/ReadState";
 import AttachmentItem from "../AttachmentItem/AttachmentItem";
@@ -30,6 +31,8 @@ const counts = { needsAssessment: "Needs assessment", missingEvidence: "Missing 
 const actor = (value) => value?.username || (value?.userId ? `User #${value.userId} · Name unavailable` : "Unknown");
 
 function Item({ item, generation, editable, documents, categories, busy, mutate: performMutation, download, downloading, showHistory }) {
+  const target = useReviewTarget();
+  const focusReview = useReviewFocus();
   const [applicability, setApplicability] = useState(item.applicability);
   const [reason, setReason] = useState(item.notApplicableReason || "");
   const [selected, setSelected] = useState("");
@@ -51,7 +54,7 @@ function Item({ item, generation, editable, documents, categories, busy, mutate:
     setValidation("");
     mutate(item, "applicability", "PUT", { applicability, ...(applicability === "NOT_APPLICABLE" ? { reason: reason.trim() } : {}) });
   };
-  return <details className={styles.item} data-state={item.state} aria-label={item.label}>
+  return <details ref={target?.record === item.itemKey ? focusReview : undefined} className={styles.item} data-state={item.state} aria-label={item.label}>
     <summary>
       <span className={styles.checkmark} aria-hidden="true">{item.state === "EVIDENCE_RECORDED" ? "✓" : item.state === "NOT_APPLICABLE" ? "−" : item.state === "EVIDENCE_UNAVAILABLE" ? "!" : ""}</span>
       <span className={styles.itemHeading}><span>{item.label}</span><small>{nextSteps[item.state] || "Open to review this item"}</small></span>
@@ -213,8 +216,10 @@ function Panel({ projectId, authFetch, categories, refreshKey }) {
 }
 export default function ProjectDocumentChecklist(props) {
   const { confirmDiscardUnsavedChanges } = useUnsavedChanges();
+  const target = useReviewTarget();
+  const focusReview = useReviewFocus();
   const [open, setOpen] = useState(false);
-  return <details className={styles.section} aria-label="Project document checklist" onToggle={(e) => { if (e.target === e.currentTarget) setOpen(e.currentTarget.open); }}>
+  return <details ref={target ? focusReview : undefined} className={styles.section} aria-label="Project document checklist" onToggle={(e) => { if (e.target === e.currentTarget) setOpen(e.currentTarget.open); }}>
     <summary onClick={event => { if (open && !confirmDiscardUnsavedChanges()) event.preventDefault(); }}>Project document checklist</summary>
     {open && <Panel key={props.projectId} {...props} />}
   </details>;

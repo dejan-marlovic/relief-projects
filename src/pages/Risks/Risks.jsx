@@ -1,3 +1,4 @@
+import { useReviewTarget, useReviewFocus } from "../../components/ProjectCloseout/CloseoutNavigation";
 import useDateEditing from "../../hooks/useDateEditing";
 import InlineStatus from "../../components/InlineStatus/InlineStatus";
 import useHistoryReveal from "../../hooks/useHistoryReveal";
@@ -132,8 +133,10 @@ function Editor({ editor, employees, busy, blocked, onDraft, onSave, onCancel, l
 }
 function Register({ projectId, authFetch }) {
   const endpoint = `${BASE_URL}/api/projects/${projectId}/risks`;
+  const target = useReviewTarget();
+  const focusReview = useReviewFocus();
   const [filters, setFilters] = useState({ status: "ALL", deleted: false, overdue: false, ownerEmployeeId: "", likelihood: "", impact: "", reviewFrom: "", reviewTo: "" });
-  const [page, setPage] = useState(0);
+  const [page, setPage] = useState(target?.page || 0);
   const [attempt, setAttempt] = useState(0);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -288,12 +291,12 @@ function Register({ projectId, authFetch }) {
       <p className={styles.muted}>Business date: {data.today} · {data.businessTimezone}. Review dates are the next planned review, not evidence that a review took place.</p>
       {data.projectDeleted && <p>This project is inactive. Its risks and history are read-only.</p>}
       {!loading && !data.content.length && <EmptyState>No risks match these filters.</EmptyState>}
-      <ul className={styles.list}>{data.content.map(risk => <RecordCard as="li" type="record" label={<> Risk </>}  data-mobile-tile={risk.title} key={risk.id}>
+      <ul className={styles.list}>{data.content.map(risk => <RecordCard ref={target?.record === String(risk.id) ? focusReview : undefined} as="li" type="record" label={<> Risk </>}  data-mobile-tile={risk.title} key={risk.id}>
         <RecordHeader as="div" className={styles.heading}><h3>{risk.title}</h3><span>{buckets[risk.reviewBucket] || risk.reviewBucket}{risk.isDeleted ? " · Deleted" : ""}</span></RecordHeader>
         <RecordMeta>{risk.ownerName}{risk.ownerInactive ? " (inactive employee)" : ""} · Review {risk.reviewDate} · {risk.status === "CLOSED" ? "Closed" : "Open"}</RecordMeta>
         <p>Likelihood: {rating(risk.likelihood)} · Impact: {rating(risk.impact)}</p>
         <RecordExcerpt text={risk.description} /><RecordExcerpt text={risk.mitigationPlan} label="Mitigation" />
-        <details><summary>Risk details and workflow</summary>
+        <details data-risk-workflow=""><summary>Risk details and workflow</summary>
         <WorkflowIntro>Identify the risk, assess its likelihood and impact, and maintain a mitigation plan. Revisit the assessment as circumstances change; close or reopen it with an explicit decision.</WorkflowIntro><WorkflowStep number={1} title="Identify and assess" description="Describe what could go wrong, assign an owner and assess likelihood and impact. Use Edit risk to revise the assessment.">
         {risk.description && <p className={styles.text}>{risk.description}</p>}
         </WorkflowStep><WorkflowStep number={2} title="Mitigate and review" description="Maintain the mitigation plan and next review date. Review progress with the owner and update the record; a due date is a reminder, not a completed review."><p>Next review: {risk.reviewDate}</p>{risk.mitigationPlan && <p className={styles.text}><strong>Mitigation: </strong>{risk.mitigationPlan}</p>}

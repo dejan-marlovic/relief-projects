@@ -1,3 +1,4 @@
+import { useReviewTarget } from "../../components/ProjectCloseout/CloseoutNavigation";
 import { EmptyState } from "../../components/ReadState/ReadState";
 import RecordCard from "../../components/RecordCard/RecordCard";
 import ActionButton from "../../components/ActionButton/ActionButton";
@@ -157,6 +158,7 @@ function normalizePO(po) {
 }
 
 function PaymentOrders() {
+  const closeoutTarget = useReviewTarget();
   const { selectedProjectId, projects } = useContext(ProjectContext);
   const { hasRole, hasAnyRole } = useAuth();
   const archivedProject = useArchivedProject();
@@ -1435,7 +1437,7 @@ function PaymentOrders() {
           ) : displayedOrders.length === 0 ? (
             <EmptyState className={styles.noData}>No payment orders match your filters.</EmptyState>
           ) : (
-            <MobileRecordDeck key={selectedProjectId} label="Payment order" locked={editingId !== null || saving} creating={editingId === "new"}>
+            <MobileRecordDeck initialIndex={closeoutTarget?.record ? displayedOrders.findIndex(row => String(row.id) === closeoutTarget.record) : 0} key={selectedProjectId} label="Payment order" locked={editingId !== null || saving} creating={editingId === "new"}>
             {displayedOrders.map((po, idx) => (
               <React.Fragment key={po.id}>
                 <PaymentOrder

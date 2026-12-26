@@ -405,7 +405,7 @@ const PaymentOrder = ({
         {isEditing ? inputText("pinCode") : (po.pinCode ?? "-")}
       </Cell>
     </div>
-      {Boolean(po.id) && <RecordActivity lazy recordLabel={namedReference("Payment order", po.id, po.paymentOrderDescription)}>
+      {Boolean(po.id) && <RecordActivity lazy recordId={po.id} recordLabel={namedReference("Payment order", po.id, po.paymentOrderDescription)}>
         <OutgoingPayments order={po} paymentOrderId={po.id} refreshKey={`${historyRefreshKey}:${lifecycleStatus}`} editingLocked={isEditing || saving || editingLocked} onChanged={onPaymentChanged}>
           <FinancialDocuments recordName={po.paymentOrderDescription} entityType="PAYMENT_ORDER" entityId={po.id} lifecycleStatus={lifecycleStatus} locked={locked} refreshKey={historyRefreshKey} editingLocked={isEditing || saving || editingLocked} />
           <PaymentOrderFinalEvidence paymentOrderId={po.id} refreshKey={`${historyRefreshKey}:${lifecycleStatus}`} editingLocked={isEditing || saving || editingLocked} />

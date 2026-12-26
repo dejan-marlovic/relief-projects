@@ -1,3 +1,4 @@
+import { useReviewTarget } from "../ProjectCloseout/CloseoutNavigation";
 import React from "react";
 import { receiptStatus } from "../../utils/fundingReceipts";
 import { fundingCurrencyLabel } from "../../utils/transactionFunding";
@@ -6,6 +7,7 @@ import { ErrorState } from "../ReadState/ReadState";
 import { FinancialStep, FinancialTimeline, FinancialOverview, financialAmount, recordedAmounts } from "./FinancialTimeline";
 
 export default function FundingTimeline({ transaction, financier, budget, summary, loading, error, retry, receipts, returns, assignments, children }) {
+  const target = useReviewTarget();
   const totals = summary?.returns;
   const recorded = recordedAmounts(totals, loading);
   const currency = fundingCurrencyLabel(transaction.fundingCurrency);
@@ -25,7 +27,7 @@ export default function FundingTimeline({ transaction, financier, budget, summar
       <p>Budget · <strong>{budget}</strong></p>
       {assignments}
     </FinancialStep>
-    <FinancialStep number={2} title="Funding receipts" summary={summary ? receiptStatus(summary.status) : loading ? "Loading…" : "Unavailable"}
+    <FinancialStep initiallyOpen={target?.record === String(transaction?.id)} number={2} title="Funding receipts" summary={summary ? receiptStatus(summary.status) : loading ? "Loading…" : "Unavailable"}
       description="Review or record money received from the financier.">
       {receipts}
     </FinancialStep>

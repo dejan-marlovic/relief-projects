@@ -1,3 +1,4 @@
+import { useReviewTarget, useReviewFocus } from "../../components/ProjectCloseout/CloseoutNavigation";
 import useDateEditing, { isDateField } from "../../hooks/useDateEditing";
 import PaginationControls from "../../components/PaginationControls/PaginationControls";
 import StepEditor from "../../components/StepEditor/StepEditor";
@@ -143,8 +144,10 @@ function TaskForm({ task, projectId, employees, busy, onSave, onCancel, blocked 
   </StepEditor>;
 }
 function Queue({ mode, projectId, authFetch, scopeControls }) {
+  const target = useReviewTarget();
+  const focusReview = useReviewFocus();
   const [filters, setFilters] = useState({ status: "ALL", due: "", deleted: false, dueFrom: "", dueTo: "", assigneeEmployeeId: "" });
-  const [view, setView] = useState(() => localStorage.getItem("follow-up-view") === "list" ? "list" : "board");
+  const [view, setView] = useState(() => target?.record || localStorage.getItem("follow-up-view") === "list" ? "list" : "board");
   const [dragged, setDragged] = useState(null);
   const [dropTarget, setDropTarget] = useState(null);
   const dragSource = useRef(null);
@@ -154,7 +157,7 @@ function Queue({ mode, projectId, authFetch, scopeControls }) {
   const [retry, setRetry] = useState(null);
   const [freshTask, setFreshTask] = useState(null);
   const { confirmDiscardUnsavedChanges } = useUnsavedChanges();
-  const [page, setPage] = useState(0);
+  const [page, setPage] = useState(target?.page || 0);
   const [revision, setRevision] = useState(0);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -318,7 +321,7 @@ function Queue({ mode, projectId, authFetch, scopeControls }) {
     if (command.action === "complete") return setForm({ task, completing: true });
     mutate(task, command.action, command.values);
   };
-  const renderTask = task => <RecordCard as="li" type="followUp" label={<> Follow-up </>}  data-mobile-tile={task.title} key={task.id} className={dragged?.id === task.id ? styles.dragging : undefined}>
+  const renderTask = task => <RecordCard ref={mode === "project" && target?.record === String(task.id) ? focusReview : undefined} as="li" type="followUp" label={<> Follow-up </>}  data-mobile-tile={task.title} key={task.id} className={dragged?.id === task.id ? styles.dragging : undefined}>
         {board && <span className={styles.dragHandle} draggable={!!canDrag(task)} title={canDrag(task) ? "Drag to an available column, or use the action buttons" : "Use available task actions"} onDragStart={event => {
           if (!canDrag(task)) { event.preventDefault(); return; }
           readController.current?.abort();

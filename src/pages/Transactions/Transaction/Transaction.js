@@ -493,7 +493,7 @@ const Transaction = ({
       </div>
 
       <p className={styles.currencyNote}>Current budget currency: <strong>{isCreate ? "Follows selected budget" : fundingCurrencyLabel(tx.fundingCurrency)}</strong> · Current configuration, not verified historical denomination.</p>
-      {Boolean(tx.id) && <RecordActivity lazy recordLabel={namedReference("Transaction", tx.id, projects.find(p => String(p.id) === String(tx.projectId))?.projectName)}>
+      {Boolean(tx.id) && <RecordActivity lazy recordId={tx.id} recordLabel={namedReference("Transaction", tx.id, projects.find(p => String(p.id) === String(tx.projectId))?.projectName)}>
         <FundingReceipts transaction={tx} financier={orgName(tx.financierOrganizationId)} budget={budgetName(tx.budgetId)} transactionId={tx.id} projectId={tx.projectId} refreshKey={`${historyRefreshKey}:${lifecycleStatus}`} editingLocked={isEditing || editingLocked} onChanged={onReceiptMutationSuccess}
           assignments={<RevisionFundingAssignments recordName={tx.transactionDescription} transactionId={tx.id} originBudgetId={tx.budgetId} disabled={isEditing || editingLocked} refreshKey={historyRefreshKey} onChanged={onAllocationMutationSuccess} />}>
           <FinancialDocuments recordName={tx.transactionDescription} entityType="TRANSACTION" entityId={tx.id} lifecycleStatus={lifecycleStatus} refreshKey={historyRefreshKey} editingLocked={isEditing} />

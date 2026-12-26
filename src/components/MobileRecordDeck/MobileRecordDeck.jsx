@@ -5,14 +5,14 @@ import useSwipeNavigation from "../../hooks/useSwipeNavigation";
 import styles from "./MobileRecordDeck.module.scss";
 
 // Keep records mounted so expanded details and unfinished child forms survive navigation.
-export default function MobileRecordDeck({ children, label = "Record", locked = false, creating = false }) {
+export default function MobileRecordDeck({ children, initialIndex = 0, label = "Record", locked = false, creating = false }) {
   const mobile = useMediaQuery("(max-width: 700px)");
   const records = Children.toArray(children);
   const [selectedKey, setSelectedKey] = useState(null);
   const root = useRef(null);
   const editingIndex = records.findIndex(child => child.props.isEditing);
   const selectedIndex = records.findIndex(child => child.key === selectedKey);
-  const index = editingIndex >= 0 ? editingIndex : Math.max(0, selectedIndex);
+  const index = editingIndex >= 0 ? editingIndex : selectedIndex >= 0 ? selectedIndex : Math.max(0, Math.min(initialIndex, records.length - 1));
   const currentKey = records[index]?.key;
   useEffect(() => {
     if (currentKey !== selectedKey) setSelectedKey(currentKey ?? null);
