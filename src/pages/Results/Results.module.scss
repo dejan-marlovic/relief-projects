@@ -33,3 +33,13 @@
 @include workspace.layout;
 
 .page .reasonRequired textarea { border: 2px solid var(--color-warning-border); }
+
+.evidence {
+  margin-block-start: 1rem;
+  padding-block-start: .75rem;
+  border-top: 1px solid var(--color-border-subtle);
+
+  h5 { margin: 0; font-size: .95rem; color: var(--color-primary); }
+  > p { margin: .35rem 0 0; font-size: .9rem; }
+  > article:last-child { margin-bottom: 0; }
+}

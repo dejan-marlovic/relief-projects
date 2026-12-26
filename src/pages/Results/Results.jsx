@@ -28,9 +28,15 @@ import styles from "./Results.module.scss";
 
 function Evidence({ result, endpoint, authFetch, refresh, open, locked }) {
   const [page, setPage] = useState(0), [error, setError] = useState("");
-  const state = useIndicatorRead(authFetch, `${endpoint}/results/${result.id}/evidence?page=${page}&size=20`, refresh);
-  return <section aria-label={`Evidence for report ${result.id}`}><ReadState state={state} />{error && <ErrorState>{error}</ErrorState>}
-    {state.data?.content.map(e => <AttachmentItem as="article" data-mobile-tile="" className={styles.panel} key={e.id}>
+  // The result already includes the first page of evidence, including removed links.
+  const embedded = page === 0 && Array.isArray(result.evidence?.content);
+  const state = useIndicatorRead(authFetch, embedded ? null : `${endpoint}/results/${result.id}/evidence?page=${page}&size=20`, refresh);
+  const data = embedded ? result.evidence : state.data;
+  return <section aria-label={`Evidence for report ${result.id}`} className={styles.evidence}>
+    <h5>Evidence{data && ` (${data.totalElements})`}</h5>
+    {!embedded && <ReadState state={state} />}
+    {error && <ErrorState>{error}</ErrorState>}
+    {data?.content.map(e => <AttachmentItem as="article" data-mobile-tile="" className={styles.panel} key={e.id}>
       <strong><DocumentLabel>{e.capturedName || `Document #${e.documentId} · Name unavailable`} · Version {e.versionNumber ?? "unknown"}</DocumentLabel></strong>
       <p>{e.associationActive ? "Linked" : "Association removed"} · {words(e.availability)} · {e.currentStatus || "Unknown document status"}</p>
       <p>Linked <Attribution at={e.linkedAt} actor={e.linkedBy} /></p>
@@ -39,12 +45,11 @@ function Evidence({ result, endpoint, authFetch, refresh, open, locked }) {
         {e.permissions?.canRemove && <ActionButton editorBlocked="registered" disabled={locked || state.loading} onClick={() => open("remove", result, { ...e, page })}>Remove evidence #{e.id} · {e.capturedName || "Name unavailable"}</ActionButton>}
       </div><small>Availability describes metadata; downloading checks file availability.</small>
     </AttachmentItem>)}
-    {state.data && !state.data.content.length && <p>No evidence associations.</p>}
-    <Pagination data={state.data} page={page} setPage={setPage} label="evidence" disabled={state.loading} />
+    {data && !data.content.length && <p>{page ? "No evidence on this page." : "No evidence linked."}</p>}
+    {(page > 0 || data?.totalPages > 1) && <Pagination data={data} page={page} setPage={setPage} label="evidence" disabled={state.loading} />}
   </section>;
 }
 function Report({ result, endpoint, authFetch, refresh, open, indicator, locked }) {
-  const [evidenceOpen, setEvidenceOpen] = useState(false);
   const indicatorName = result.basis?.name || indicator?.name;
   return <article data-mobile-tile="" className={styles.panel}>
     <h4><RecordIcon type="report" />{indicatorName && `${indicatorName} · `}Report #{result.id} · {words(result.state)} · Through {result.asOfDate}</h4>
@@ -58,9 +63,8 @@ function Report({ result, endpoint, authFetch, refresh, open, indicator, locked 
       {result.permissions?.canVoid && <ActionButton editorBlocked="registered" disabled={locked} onClick={() => open("void", result)}>Void report #{result.id} · {indicatorName || "Name unavailable"}</ActionButton>}
       {result.permissions?.canAddEvidence && <ActionButton editorBlocked="registered" disabled={locked} onClick={() => open("evidence", result)}>Add evidence to #{result.id} · {indicatorName || "Name unavailable"}</ActionButton>}
       {result.state === "VOIDED" && indicator.permissions?.canRecordResult && <ActionButton editorBlocked="registered" disabled={locked} onClick={() => open("reuse", result)}>Report again for this date</ActionButton>}
-      <ActionButton aria-expanded={evidenceOpen} onClick={() => setEvidenceOpen(v => !v)}>{evidenceOpen ? "Hide" : "Show"} evidence ({result.evidence?.totalElements ?? "…"})</ActionButton>
     </div>
-    {evidenceOpen && <Evidence result={result} endpoint={endpoint} authFetch={authFetch} refresh={refresh} open={open} locked={locked} />}
+    <Evidence result={result} endpoint={endpoint} authFetch={authFetch} refresh={refresh} open={open} locked={locked} />
   </article>;
 }
 function History({ endpoint, authFetch, refresh }) {

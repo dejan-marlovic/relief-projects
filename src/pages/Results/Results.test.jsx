@@ -113,9 +113,20 @@ test("reader sees retained reports but no mutation controls", async () => {
   indicator.permissions = {}; reports[0].permissions = {}; mount(); fireEvent.click(await screen.findByText(/Open indicator \#41 ·/));
   await screen.findByText(/Report #91 · effective/); expect(screen.queryByText("Record result")).not.toBeInTheDocument(); expect(screen.queryByText("Edit indicator")).not.toBeInTheDocument(); expect(screen.queryByText(/Correct report \#91 ·/)).not.toBeInTheDocument();
 });
+test("shows empty evidence inline without toggles or single-page controls", async () => {
+  await open();
+  const region = within(await screen.findByRole("region", { name: "Evidence for report 91" }));
+  expect(region.getByText("No evidence linked.")).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: /^(Show|Hide|Next|Previous) evidence/ })).not.toBeInTheDocument();
+});
+
 test("evidence pages expose retained associations beyond first page", async () => {
   const normal = fetcher.getMockImplementation(); fetcher.mockImplementation((url, options) => url.includes("/evidence?") ? Promise.resolve(response({ ...page([{ id: url.includes("page=1") ? 22 : 1, documentId: 42, capturedName: url.includes("page=1") ? "Older evidence" : "First evidence", versionNumber: 1, associationActive: false, availability: "DOCUMENT_DELETED", permissions: {} }]), totalElements: 21, totalPages: 2 })) : normal(url, options));
-  await open(); fireEvent.click(screen.getByText(/Show evidence/)); await screen.findByText(/First evidence/); fireEvent.click(screen.getByText("Next evidence")); await screen.findByText(/Older evidence/);
+  reports[0].evidence = { ...page([{ id: 1, documentId: 42, capturedName: "First evidence", versionNumber: 1, associationActive: true, availability: "AVAILABLE", permissions: {} }]), totalElements: 21, totalPages: 2 };
+  await open();
+  await screen.findByText(/First evidence/);
+  expect(fetcher.mock.calls.some(([url]) => url.includes("/evidence?"))).toBe(false);
+  fireEvent.click(screen.getByText("Next evidence")); await screen.findByText(/Older evidence/);
   expect(within(screen.getByRole("region", { name: "Evidence for report 91" })).getByText(/Download version/)).toBeDisabled();
 });
 test("new indicator keeps unknown baseline and exact target without server-owned fields", async () => {
