@@ -5,6 +5,15 @@
 .mobileActionLabel { display: none; }
 .versionList { list-style: none; padding: 0; margin: 1rem 0; border: 1px solid colors.$border; border-radius: 10px; overflow: hidden; }
 .metadataEditor h3 { overflow-wrap: anywhere; min-width: 0; }
+.replacementReason {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  textarea { box-sizing: border-box; width: 100%; min-width: 0; }
+}
+
 .metadataControls input[type="file"] { overflow: hidden; }
 
 .metadataControls {

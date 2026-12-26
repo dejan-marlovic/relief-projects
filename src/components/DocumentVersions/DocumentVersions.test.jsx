@@ -21,6 +21,22 @@ test("reader sees history and downloads historical active files without write co
   expect(download).toHaveBeenCalledWith(1);
 });
 
+test("shows the recorded reason and sends a separate trimmed reason for the next version", async () => {
+  api.mockResolvedValueOnce(response({ currentDocumentId: 2, currentDocumentDeleted: false,
+    versions: [older, { ...current, replacementReason: "Updated figures" }] }));
+  mount();
+  fireEvent.click(await screen.findByText("Version 2 · new.pdf"));
+  expect(screen.getByText("Updated figures")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Upload replacement" }));
+  const reason = screen.getByLabelText("Replacement reason (optional)");
+  expect(reason).toHaveValue("");
+  fireEvent.change(reason, { target: { value: "  Corrected dates  " } });
+  fireEvent.change(screen.getByLabelText("Replacement file"), { target: { files: [new File(["test"], "next.pdf")] } });
+  fireEvent.click(screen.getByRole("button", { name: "Save replacement" }));
+  await screen.findByText("Replacement uploaded. The previous version is retained.");
+  expect(api.mock.calls.find(([, options]) => options?.method === "POST")[1].body.get("replacementReason")).toBe("Corrected dates");
+});
+
 test("replacement starts Draft with an empty date and category inheritance, sending only permitted multipart fields", async () => {
   mount();
   fireEvent.click(await screen.findByText("Version 2 · new.pdf"));

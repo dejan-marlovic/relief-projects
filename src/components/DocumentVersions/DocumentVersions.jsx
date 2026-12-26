@@ -75,6 +75,8 @@ export default function DocumentVersions({ document, authFetch, categories, canE
       const body = new FormData();
       body.append("file", replacement.file);
       body.append("status", replacement.status);
+      const reason = replacement.reason.trim();
+      if (reason) body.append("replacementReason", reason);
       if (replacement.category) body.append("category", replacement.category);
       if (replacement.date) body.append("documentDate", replacement.date);
       const res = await authFetch(`${BASE_URL}/api/documents/${replacement.id}/replace`, { method: "POST", body });
@@ -120,10 +122,11 @@ export default function DocumentVersions({ document, authFetch, categories, canE
       <div className={styles.docInfo}>
         <span>{statusLabel(version.status)} · {version.isCurrent ? "Current version" : "Historical version"} · {version.isDeleted === true ? "Deleted" : version.isDeleted === false ? "Active" : "Availability unknown"}</span>
         <span className={styles.uploadedBy}>{categories.find((item) => item.id === version.category)?.label || version.category} · Document date: {version.documentDate || "Unknown"}</span>
+        {version.replacementReason && <p className={styles.replacementReason}><strong>Replacement reason</strong>{version.replacementReason}</p>}
       </div>
       <div data-action-group="section" className={styles.docActions}>
         {version.isDeleted === false && <ActionButton type="button" className={styles.downloadLink} disabled={downloading.includes(version.id)} onClick={() => onDownload(version.id)}>Download version {version.versionNumber}</ActionButton>}
-        {canEdit && version.isCurrent === true && version.isDeleted === false && <ActionButton type="button" className={styles.downloadLink} disabled={busy || !categories.length} onClick={() => { setError(""); setReplacement({ id: version.id, name: version.documentName, category: "", date: "", status: "DRAFT", file: null }); }}>Upload replacement</ActionButton>}
+        {canEdit && version.isCurrent === true && version.isDeleted === false && <ActionButton type="button" className={styles.downloadLink} disabled={busy || !categories.length} onClick={() => { setError(""); setReplacement({ id: version.id, name: version.documentName, category: "", date: "", status: "DRAFT", reason: "", file: null }); }}>Upload replacement</ActionButton>}
         {canDelete && typeof version.isDeleted === "boolean" && <ActionButton type="button" className={styles.downloadLink} disabled={busy} onClick={() => changeDeletion(version)}>{version.isDeleted ? "Restore" : "Delete"} version {version.versionNumber}</ActionButton>}
       </div>
     </HistoryEntry>)}</HistoryTimeline>}
@@ -136,6 +139,11 @@ export default function DocumentVersions({ document, authFetch, categories, canE
         <DocumentStatus label="Replacement status" value={replacement.status} disabled={busy} onChange={(e) => setReplacement({ ...replacement, status: e.target.value })} />
 
       </div>
+      <label className={styles.replacementReason}>Replacement reason (optional)
+        <textarea disabled={busy} rows={3} maxLength={1000} value={replacement.reason}
+          placeholder="What changed and why? This will appear in version history."
+          onChange={event => setReplacement({ ...replacement, reason: event.target.value })} />
+      </label>
       <UploadDropzone disabled={busy} aria-label="Choose replacement file" data-dragging={dragging}
         onClick={() => replacementInput.current?.click()}
         onDragOver={event => { event.preventDefault(); if (!busy) setDragging(true); }}
