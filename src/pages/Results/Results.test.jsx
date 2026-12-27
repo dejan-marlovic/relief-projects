@@ -85,7 +85,7 @@ test("records exact quantities and date strings with explicit evidence", async (
   expect(JSON.parse(writes()[0][1].body)).toEqual({ expectedRevision: 3, value: "9007199254740993.123456", asOfDate: "2026-09-25", notes: null, documentIds: [42] });
 });
 test("correction uses captured basis, retains date and explicitly replaces evidence", async () => {
-  await open(); fireEvent.click(screen.getByText(/Correct report \#91 ·/));
+  await open(); await expandReport(); fireEvent.click(screen.getByText(/Correct report \#91 ·/));
   expect(screen.queryByLabelText(/Measured through/)).not.toBeInTheDocument();
   fireEvent.change(screen.getByLabelText(/Reported value/), { target: { value: "300" } });
   fireEvent.change(screen.getByLabelText("Reason"), { target: { value: "Deduplicated" } });
@@ -103,7 +103,7 @@ test("stale response preserves draft and requires explicit review before using f
   await waitFor(() => expect(writes()).toHaveLength(2), { timeout: 2500 }); expect(JSON.parse(writes()[1][1].body).expectedRevision).toBe(4);
 });
 test("voided date reuse sends explicit predecessor and new reporting date", async () => {
-  reports[0] = { ...reports[0], state: "VOIDED", permissions: {} }; await open(); fireEvent.click(screen.getByText("Report again for this date"));
+  reports[0] = { ...reports[0], state: "VOIDED", permissions: {} }; await open(); await expandReport(); fireEvent.click(screen.getByText("Report again for this date"));
   expect(screen.getByLabelText(/Measured through/)).toHaveValue("2026-09-20");
   fireEvent.change(screen.getByLabelText(/Reported value/), { target: { value: "310" } }); fireEvent.change(screen.getByLabelText("Reason"), { target: { value: "Fresh assessment" } });
   await waitFor(() => expect(screen.getByText("Save report again for voided date")).toBeEnabled()); fireEvent.click(screen.getByText("Save report again for voided date"));
@@ -111,7 +111,7 @@ test("voided date reuse sends explicit predecessor and new reporting date", asyn
 });
 test("reader sees retained reports but no mutation controls", async () => {
   indicator.permissions = {}; reports[0].permissions = {}; mount(); fireEvent.click(await screen.findByText(/Open indicator \#41 ·/));
-  await screen.findByText(/Report #91 · effective/); expect(screen.queryByText("Record result")).not.toBeInTheDocument(); expect(screen.queryByText("Edit indicator")).not.toBeInTheDocument(); expect(screen.queryByText(/Correct report \#91 ·/)).not.toBeInTheDocument();
+  await screen.findByText(/Report #91 · effective/); await expandReport(); expect(screen.queryByText("Record result")).not.toBeInTheDocument(); expect(screen.queryByText("Edit indicator")).not.toBeInTheDocument(); expect(screen.queryByText(/Correct report \#91 ·/)).not.toBeInTheDocument();
 });
 test("shows empty evidence inline without toggles or single-page controls", async () => {
   await open();
@@ -198,6 +198,7 @@ test("a failed read offers retry without a permanent refresh button", async () =
 
 test("first correction click opens and scrolls during focus refresh, but cannot save until reads settle", async () => {
   await open();
+  await expandReport();
   await waitFor(() => expect(screen.getByText(/Correct report \#91 ·/)).toBeEnabled());
   const normal = fetcher.getMockImplementation();
   const pendingReads = [];
@@ -220,4 +221,25 @@ test("first correction click opens and scrolls during focus refresh, but cannot 
   } finally {
     HTMLElement.prototype.scrollIntoView = originalScroll;
   }
+});
+
+async function expandReport() {
+  fireEvent.click(await screen.findByRole("button", { name: /^Expand result report #91 / }));
+}
+
+test("reports expand independently and keep linked evidence visible when collapsed", async () => {
+  reports.push({ ...reports[0], id: 92, asOfDate: "2026-09-21", notes: "Later notes" });
+  reports[0].evidence = page([{ id: 4, documentId: 42, capturedName: "Register.pdf", versionNumber: 2,
+    associationActive: true, availability: "AVAILABLE", permissions: {} }]);
+  await open();
+  expect(await screen.findByText(/Register.pdf/)).toBeVisible();
+  expect(screen.queryByText("Original notes")).not.toBeInTheDocument();
+  await expandReport();
+  expect(screen.getByText("Original notes")).toBeVisible();
+  expect(screen.getByRole("button", { name: /^Expand result report #92 / })).toHaveAttribute("aria-expanded", "false");
+  fireEvent.click(screen.getByRole("button", { name: /^Collapse result report #91 / }));
+  expect(screen.getByText("Original notes")).not.toBeVisible();
+  expect(screen.getByText(/Register.pdf/)).toBeVisible();
+  expect(screen.getByRole("button", { name: "Close indicator" })).toBeVisible();
+  expect(writes()).toHaveLength(0);
 });

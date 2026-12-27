@@ -2,6 +2,7 @@ import RecordMeta from "../../components/RecordMeta/RecordMeta";
 import { ErrorState, EmptyState } from "../../components/ReadState/ReadState";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
 import RecordHeader from "../../components/RecordHeader/RecordHeader";
+import ExpandableRecordCard from "../../components/RecordCard/ExpandableRecordCard";
 import RecordWorkspace from "../../components/RecordCard/RecordWorkspace";
 import RecordExcerpt from "../../components/RecordCard/RecordExcerpt";
 import AttachmentItem from "../../components/AttachmentItem/AttachmentItem";
@@ -26,7 +27,7 @@ import { notifySuccess } from "../../utils/successNotifications";
 import useScrollToEditor from "../../hooks/useScrollToEditor";
 import styles from "./Results.module.scss";
 
-function Evidence({ result, endpoint, authFetch, refresh, open, locked }) {
+function Evidence({ expanded, result, endpoint, authFetch, refresh, open, locked }) {
   const [page, setPage] = useState(0), [error, setError] = useState("");
   // The result already includes the first page of evidence, including removed links.
   const embedded = page === 0 && Array.isArray(result.evidence?.content);
@@ -39,33 +40,42 @@ function Evidence({ result, endpoint, authFetch, refresh, open, locked }) {
     {data?.content.map(e => <AttachmentItem as="article" data-mobile-tile="" className={styles.panel} key={e.id}>
       <strong><DocumentLabel>{e.capturedName || `Document #${e.documentId} · Name unavailable`} · Version {e.versionNumber ?? "unknown"}</DocumentLabel></strong>
       <p>{e.associationActive ? "Linked" : "Association removed"} · {words(e.availability)} · {e.currentStatus || "Unknown document status"}</p>
-      <p>Linked <Attribution at={e.linkedAt} actor={e.linkedBy} /></p>
+      {expanded && <p>Linked <Attribution at={e.linkedAt} actor={e.linkedBy} /></p>}
       {e.removedAt && <p>Removed <Attribution at={e.removedAt} actor={e.removedBy} /> · {e.removalReason}</p>}
       <div data-action-group="section" className={styles.actions}><ActionButton disabled={!e.downloadEligible} onClick={async () => { setError(""); try { await downloadDocument(e.documentId, authFetch); } catch (err) { setError(err.message); } }}>Download version {e.versionNumber ?? ""}</ActionButton>
-        {e.permissions?.canRemove && <ActionButton editorBlocked="registered" disabled={locked || state.loading} onClick={() => open("remove", result, { ...e, page })}>Remove evidence #{e.id} · {e.capturedName || "Name unavailable"}</ActionButton>}
-      </div><small>Availability describes metadata; downloading checks file availability.</small>
+        {expanded && e.permissions?.canRemove && <ActionButton editorBlocked="registered" disabled={locked || state.loading} onClick={() => open("remove", result, { ...e, page })}>Remove evidence #{e.id} · {e.capturedName || "Name unavailable"}</ActionButton>}
+      </div>{expanded && <small>Availability describes metadata; downloading checks file availability.</small>}
     </AttachmentItem>)}
     {data && !data.content.length && <p>{page ? "No evidence on this page." : "No evidence linked."}</p>}
     {(page > 0 || data?.totalPages > 1) && <Pagination data={data} page={page} setPage={setPage} label="evidence" disabled={state.loading} />}
   </section>;
 }
-function Report({ result, endpoint, authFetch, refresh, open, indicator, locked }) {
+function Report({ initiallyOpen = false, result, endpoint, authFetch, refresh, open, indicator, locked }) {
   const indicatorName = result.basis?.name || indicator?.name;
-  return <article data-mobile-tile="" className={styles.panel}>
-    <h4><RecordIcon type="report" />{indicatorName && `${indicatorName} · `}Report #{result.id} · {words(result.state)} · Through {result.asOfDate}</h4>
-    <p><strong>{result.value} {result.basis?.unit}</strong> · User reported</p><RecordMeta><Attribution at={result.recordedAt} actor={result.recordedBy} /></RecordMeta>
-    {result.notes && <p className={styles.text}>{result.notes}</p>}{result.reason && <p>Reason: {result.reason}</p>}
-    {result.supersedesResultId && <p>Corrects report #{result.supersedesResultId}.</p>}{result.successorResultId && <p>Replaced by report #{result.successorResultId}.</p>}{result.replacesVoidedResultId && <p>Reuses the date of voided report #{result.replacesVoidedResultId}.</p>}
+  return <ExpandableRecordCard type="report" label="Result report" data-mobile-tile=""
+    className={styles.panel} initiallyOpen={initiallyOpen}
+    name={`result report #${result.id} through ${result.asOfDate}`}
+    summary={<>
+      <h4>{indicatorName && `${indicatorName} · `}Report #{result.id} · {words(result.state)} · Through {result.asOfDate}</h4>
+      <p><strong>{result.value} {result.basis?.unit}</strong> · User reported</p>
+      {result.supersedesResultId && <p>Corrects report #{result.supersedesResultId}.</p>}
+      {result.successorResultId && <p>Replaced by report #{result.successorResultId}.</p>}
+      {result.replacesVoidedResultId && <p>Reuses the date of voided report #{result.replacesVoidedResultId}.</p>}
+      <Issues issues={result.issues} />
+    </>}
+    renderFooter={expanded => <Evidence expanded={expanded} result={result} endpoint={endpoint}
+      authFetch={authFetch} refresh={refresh} open={open} locked={locked} />}>
+    <RecordMeta><Attribution at={result.recordedAt} actor={result.recordedBy} /></RecordMeta>
+    {result.notes && <p className={styles.text}>{result.notes}</p>}
+    {result.reason && <p>Reason: {result.reason}</p>}
     <details><summary>Recorded measurement basis and target</summary><MeasurementBasis basis={result.basis} /></details>
-    <Issues issues={result.issues} />
     <div data-action-group="section" className={styles.actions}>
       {result.permissions?.canCorrect && <ActionButton editorBlocked="registered" disabled={locked} onClick={() => open("correct", result)}>Correct report #{result.id} · {indicatorName || "Name unavailable"}</ActionButton>}
       {result.permissions?.canVoid && <ActionButton editorBlocked="registered" disabled={locked} onClick={() => open("void", result)}>Void report #{result.id} · {indicatorName || "Name unavailable"}</ActionButton>}
       {result.permissions?.canAddEvidence && <ActionButton editorBlocked="registered" disabled={locked} onClick={() => open("evidence", result)}>Add evidence to #{result.id} · {indicatorName || "Name unavailable"}</ActionButton>}
       {result.state === "VOIDED" && indicator.permissions?.canRecordResult && <ActionButton editorBlocked="registered" disabled={locked} onClick={() => open("reuse", result)}>Report again for this date</ActionButton>}
     </div>
-    <Evidence result={result} endpoint={endpoint} authFetch={authFetch} refresh={refresh} open={open} locked={locked} />
-  </article>;
+  </ExpandableRecordCard>;
 }
 function History({ endpoint, authFetch, refresh }) {
   const [page, setPage] = useState(0);
@@ -133,7 +143,7 @@ function IndicatorDetail({ openSequence = 0, id, endpoint: base, authFetch, refr
     </>}
     {form && <ResultsEditor form={form} setForm={setForm} indicator={indicator || form.indicator} authFetch={authFetch} projectId={projectId} busy={busy} refresh={refresh} blocked={!indicator || state.loading || !reports.data || reports.loading || currentResult.loading || currentEvidence.loading || reviewHistory.loading || (form.reviewRequired && !reviewHistory.data) || !allowed()} onCancel={() => setForm(null)} onSave={save} onReview={() => setForm(f => ({ ...f, expectedRevision: indicator.revision, reviewRequired: false, error: "" }))} />}
     {form && <><ReadState state={currentResult} /><ReadState state={currentEvidence} /><ReadState state={reviewHistory} /></>}
-    {inspectId && <section className={styles.panel}><h4>Existing report for this date</h4><ReadState state={inspected} />{inspected.data?.result && indicator && <><p>Review this entry. Cancel the retained new-report draft before choosing an explicit correction.</p><Report result={inspected.data.result} endpoint={endpoint} authFetch={authFetch} refresh={refresh} open={open} indicator={indicator} locked={locked} /></>}<RecordCardActions as="span" placement="section"><ActionButton onClick={() => setInspectId(null)}><RecordIcon type="close" />Close existing report</ActionButton></RecordCardActions></section>}
+    {inspectId && <section className={styles.panel}><h4>Existing report for this date</h4><ReadState state={inspected} />{inspected.data?.result && indicator && <><p>Review this entry. Cancel the retained new-report draft before choosing an explicit correction.</p><Report initiallyOpen key={inspected.data.result.id} result={inspected.data.result} endpoint={endpoint} authFetch={authFetch} refresh={refresh} open={open} indicator={indicator} locked={locked} /></>}<RecordCardActions as="span" placement="section"><ActionButton onClick={() => setInspectId(null)}><RecordIcon type="close" />Close existing report</ActionButton></RecordCardActions></section>}
     <WorkflowStep number={2} title="Record and review results" description="Use Record result to enter the cumulative measurement through a reporting date. Correct or void an inaccurate report explicitly, and link supporting versions where useful. Numeric comparison is not outcome verification."><h3>Reports</h3><FilterPanel as="div" title="Filter reports" guidance={<>Choose report state and reporting date range to narrow this list. These filters do not change the latest-result summary, which uses all effective reports. Clear the dates to remove the date restriction.</>} className={styles.filters}><label>Report state<select value={filters.state} onChange={e => { setPage(0); setFilters(f => ({ ...f, state: e.target.value })); }}><option value="ALL">All, including corrected and voided</option><option value="EFFECTIVE">Effective only</option></select></label><label>Reporting date from<input type="date" value={filters.from} onChange={e => { setPage(0); setFilters(f => ({ ...f, from: e.target.value })); }} /></label><label>Reporting date to<input type="date" value={filters.to} onChange={e => { setPage(0); setFilters(f => ({ ...f, to: e.target.value })); }} /></label></FilterPanel>
     <ReadState state={reports} />{indicator && reports.data?.content.map(result => <Report key={result.id} result={result} endpoint={endpoint} authFetch={authFetch} refresh={refresh} open={open} indicator={indicator} locked={locked} />)}{reports.data && !reports.data.content.length && <EmptyState>No reports match these filters.</EmptyState>}<Pagination data={reports.data} page={page} setPage={setPage} label="reports" disabled={reports.loading} />
     </WorkflowStep><History endpoint={endpoint} authFetch={authFetch} refresh={refresh} />

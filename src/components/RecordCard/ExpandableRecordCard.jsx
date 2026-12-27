@@ -6,7 +6,7 @@ import { RecordToggle } from "../ActionButton/ActionButton";
 // Keep the summary and drag handle mounted. Once opened, retain local
 // attachment drafts and history pagination across subsequent collapses.
 const ExpandableRecordCard = forwardRef(function ExpandableRecordCard({
-  name, summary, description, initiallyOpen = false, children, ...props
+  name, summary, description, renderFooter, initiallyOpen = false, children, ...props
 }, ref) {
   const id = useId();
   const [open, setOpen] = useState(initiallyOpen);
@@ -20,6 +20,7 @@ const ExpandableRecordCard = forwardRef(function ExpandableRecordCard({
     {summary}
     {!open && <RecordExcerpt text={description} previewOnly />}
     <div data-record-body="" id={id} hidden={!open}>{visited && children}</div>
+    {renderFooter?.(open)}
   </RecordCard>;
 });
 

@@ -198,6 +198,7 @@ const sections = [
       "Create the indicator with a clear definition, measurement type and unit, reporting period, direction and target. Record a known baseline or explicitly leave it unknown.",
       "Record a period-to-date value and its reporting date. Select supporting document versions where appropriate.",
       "Check the latest effective report and the target captured with it. Earlier reports remain available.",
+      "Use the chevron on each result report to view notes, review the measurement basis or manage evidence. Linked document versions stay visible when the report is collapsed.",
       "Use Correct for an erroneous report and explain the change. Select the correction’s evidence explicitly. Use Void only when the entry should no longer count.",
       "When changing a target, explain why. Existing reports retain their earlier target; changing the current target does not rewrite them."
     ],
