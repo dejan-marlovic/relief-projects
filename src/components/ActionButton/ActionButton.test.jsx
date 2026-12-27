@@ -1,7 +1,7 @@
 import React, { createRef } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { FiTrash2 } from "react-icons/fi";
-import ActionButton from "./ActionButton";
+import ActionButton, { RecordToggle } from "./ActionButton";
 import RecordIcon from "../RecordIcon/RecordIcon";
 import { OpenEditorState } from "../../context/OpenEditorState";
 
@@ -63,4 +63,17 @@ test("a combined lock only cites an editor when one is registered", () => {
 test("an open record with an editor explains both closing steps", () => {
   render(<OpenEditorState.Provider value={{editors:[{name:"Response"}]}}><ActionButton disabled recordBlocked>Create finding or lesson</ActionButton></OpenEditorState.Provider>);
   expect(screen.getByRole("button")).toHaveAccessibleDescription(/Close the open editor, then close the record/);
+});
+
+test("record chevron exposes its action and expansion state", () => {
+  const toggle = jest.fn();
+  const { rerender } = render(<RecordToggle expanded={false} onClick={toggle}>Open indicator</RecordToggle>);
+  const button = screen.getByRole("button", { name: "Open indicator", expanded: false });
+  expect(button).toHaveAttribute("title", "Open indicator");
+  expect(button).toHaveAttribute("aria-expanded", "false");
+  fireEvent.click(button);
+  expect(toggle).toHaveBeenCalledTimes(1);
+  rerender(<RecordToggle expanded>Close indicator</RecordToggle>);
+  expect(screen.getByRole("button", { name: "Close indicator", expanded: true })).toBe(button);
+  expect(button).toHaveAttribute("title", "Close indicator");
 });

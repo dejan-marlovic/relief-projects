@@ -1,5 +1,5 @@
 import RecordCard from "../../../components/RecordCard/RecordCard";
-import ActionButton from "../../../components/ActionButton/ActionButton";
+import ActionButton, { RecordToggle } from "../../../components/ActionButton/ActionButton";
 import RecordIcon from "../../../components/RecordIcon/RecordIcon";
 import { namedReference } from "../../../utils/recordLabels";
 import { FinancialReviewAttribution } from "../../../components/ReviewAttribution/ReviewAttribution";
@@ -18,8 +18,6 @@ import {
   FiTrash2,
   FiSave,
   FiX,
-  FiChevronDown,
-  FiChevronUp,
   FiSend,
   FiCheck,
   FiCornerUpLeft,
@@ -372,22 +370,13 @@ const Transaction = ({
               )}
 
               {!isCreate && (
-                <ActionButton editorBlocked={Boolean(editingLocked)}
-                  type="button"
-                  className={styles.iconCircleBtn}
+                <RecordToggle expanded={expanded} editorBlocked={Boolean(editingLocked)}
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
                     onToggleAllocations?.();
                   }}
-                  disabled={saving || editingLocked}
-                  title={expanded ? "Hide allocations" : "Show allocations"}
-                  aria-label={
-                    expanded ? "Hide allocations" : "Show allocations"
-                  }
-                >
-                  {expanded ? <FiChevronUp /> : <FiChevronDown />}{compact && <span>Allocations</span>}
-                </ActionButton>
+                  disabled={saving || editingLocked}>{expanded ? "Hide allocations" : "Show allocations"}</RecordToggle>
               )}
 
               {canDelete && !isCreate && (

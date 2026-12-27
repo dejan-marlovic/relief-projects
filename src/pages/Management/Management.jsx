@@ -5,9 +5,9 @@ import FilterPanel from "../../components/FilterPanel/FilterPanel";
 import RecordHeader from "../../components/RecordHeader/RecordHeader";
 import RecordWorkspace from "../../components/RecordCard/RecordWorkspace";
 import RecordExcerpt from "../../components/RecordCard/RecordExcerpt";
-import RecordCard, { RecordCardActions } from "../../components/RecordCard/RecordCard";
+import RecordCard from "../../components/RecordCard/RecordCard";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
-import ActionButton from "../../components/ActionButton/ActionButton";
+import ActionButton, { RecordToggle } from "../../components/ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import useScrollToEditor from "../../hooks/useScrollToEditor";
 import { draftIsDirty, savedDraft } from "../../utils/savedDraft";
@@ -62,7 +62,7 @@ function RecordDetail({ openSequence = 0, id, base, projectId, authFetch, refres
     finally { pending.current = false; if (alive.current) { setBusy(false); reload(); } }
   }
   const buttons = names => <div data-action-group="section" className={styles.actions}>{names.map(action => record?.permissions?.[commandPermission[action]] && <ActionButton editorBlocked={Boolean(form)} key={action} disabled={locked} onClick={() => open(action)}>{["actions", "evidence"].includes(action) && <RecordIcon type="link" />}{titles[action]}</ActionButton>)}</div>;
-  return <RecordCard as="section" variant="detail" viewing type={record?.type === "LESSON" ? "lesson" : "finding"} label={<> {record?.type === "LESSON" ? "Lesson" : "Finding"} </>} ref={detailRef}  className={styles.panel} style={{ scrollMarginTop: 16 }} aria-label="Finding or lesson details"><RecordCardActions as="div" placement="section" className={styles.actions}><ActionButton editorBlocked={Boolean(form)} disabled={!!form || busy} data-reveal-focus onClick={onClose}><RecordIcon type="close" />Close record</ActionButton></RecordCardActions><ReadState state={detail} />
+  return <RecordCard as="section" variant="detail" viewing toggle={<RecordToggle expanded={true} editorBlocked={Boolean(form)} disabled={!!form || busy} data-reveal-focus onClick={onClose}>Close record</RecordToggle>} type={record?.type === "LESSON" ? "lesson" : "finding"} label={<> {record?.type === "LESSON" ? "Lesson" : "Finding"} </>} ref={detailRef}  className={styles.panel} style={{ scrollMarginTop: 16 }} aria-label="Finding or lesson details"><ReadState state={detail} />
     {record && <><h3>{record.title} · #{record.id}</h3><RecordMeta>{label(record.type)} · {label(record.state)}{record.isDeleted ? " · Deleted" : ""}</RecordMeta><WorkflowIntro>Capture an observation, decide how to respond, link any follow-up work and record a reasoned management resolution. Lessons can be retained without a management response.</WorkflowIntro><WorkflowStep number={1} title="Understand the observation" description="Describe the finding or lesson, when it was observed and its source."><p className={styles.text}>{record.observation}</p><RecordMeta>Observed on {record.observedDate} · {label(record.sourceType)}{record.sourceReference ? ` · ${record.sourceReference}` : ""}</RecordMeta><RecordMeta>Created <Attribution at={record.createdAt} actor={record.createdBy} /></RecordMeta>
       {buttons(["edit"])}</WorkflowStep><WorkflowStep number={2} title="Record the response" description="For a finding, record the management response before resolution. A lesson may be retained without a response."><Decisions record={record} section="response" />{buttons(["response"])}</WorkflowStep>
       <WorkflowStep number={3} title="Link actions and evidence" description="Link existing follow-ups and exact document versions. Review progress here; complete tasks in Follow-ups."><Associations kind="actions" endpoint={endpoint} authFetch={authFetch} refresh={refresh} open={open} locked={locked || !record} /><Associations kind="evidence" endpoint={endpoint} authFetch={authFetch} refresh={refresh} open={open} locked={locked || !record} /><Decisions record={record} section="review" />{buttons(["actions", "evidence", "reviews"])}</WorkflowStep>
@@ -112,9 +112,8 @@ export function ManagementRegister({ projectId, authFetch }) {
       onOpen={id => { setSelected(id); setOpenSequence(n => n + 1); }}
       detail={selected && <RecordDetail openSequence={openSequence} key={selected} id={selected} base={base} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} poll={poll} onClose={() => { setSelected(null); }} />}>
       {(record, summaryProps, openProps) => (
-        <RecordCard as="li" {...summaryProps} type={record.type === "LESSON" ? "lesson" : "finding"} label={<> {record.type === "LESSON" ? "Lesson" : "Finding"} </>}  key={record.id}>
+        <RecordCard as="li" {...summaryProps} toggle={<RecordToggle expanded={false} recordBlocked={selected != null && selected !== record.id} editorBlocked={Boolean(form)} disabled={!!form || busy || (selected != null && selected !== record.id)} {...openProps}>{`Open record #${record.id} · ${record.title || "Name unavailable"}`}</RecordToggle>} type={record.type === "LESSON" ? "lesson" : "finding"} label={<> {record.type === "LESSON" ? "Lesson" : "Finding"} </>}  key={record.id}>
           <RecordHeader as="div" className={styles.heading}><h3><RecordIcon type={record.type === "LESSON" ? "lesson" : "finding"} />{record.title}</h3>
-            <RecordCardActions placement="header"><ActionButton recordBlocked={selected != null && selected !== record.id} editorBlocked={Boolean(form)} disabled={!!form || busy || (selected != null && selected !== record.id)} {...openProps}><RecordIcon type="open" />Open record #{record.id} · {record.title || "Name unavailable"}</ActionButton></RecordCardActions>
           </RecordHeader>
           <RecordMeta>{label(record.type)} · Observed {record.observedDate}</RecordMeta><RecordExcerpt text={record.observation} label="Observation" /><DecisionSummary record={record} />
         </RecordCard>

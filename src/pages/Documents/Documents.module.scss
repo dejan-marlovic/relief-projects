@@ -205,6 +205,7 @@ list-style: none;
 }
 
 .documentItem {
+  flex-wrap: wrap;
   padding: 10px 12px;
   border-bottom: 1px solid colors.$divider;
   display: flex;
@@ -229,6 +230,7 @@ list-style: none;
 }
 
 .docInfo {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: 3px;

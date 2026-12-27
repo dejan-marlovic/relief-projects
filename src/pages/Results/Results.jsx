@@ -7,7 +7,7 @@ import RecordExcerpt from "../../components/RecordCard/RecordExcerpt";
 import AttachmentItem from "../../components/AttachmentItem/AttachmentItem";
 import RecordCard, { RecordCardActions } from "../../components/RecordCard/RecordCard";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
-import ActionButton from "../../components/ActionButton/ActionButton";
+import ActionButton, { RecordToggle } from "../../components/ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import DocumentLabel from "../../components/DocumentLabel/DocumentLabel";
 import { HistoryTimeline, SnapshotHistoryEntry } from "../../components/ActivityHistory/ActivityHistory";
@@ -126,7 +126,7 @@ function IndicatorDetail({ openSequence = 0, id, endpoint: base, authFetch, refr
       if (alive.current) { setForm(f => ({ ...f, error: e.message, reviewRequired: true })); if (e.existingResultId) setInspectId(e.existingResultId); }
     } finally { pending.current = false; if (alive.current) { setBusy(false); reload(); } }
   }
-  return <RecordCard as="section" variant="detail" viewing type="indicator" label={<> Indicator </>} ref={detailRef}  className={styles.panel} style={{ scrollMarginTop: 16 }} aria-label="Indicator details"><RecordCardActions as="div" placement="section" className={styles.actions}><ActionButton editorBlocked={Boolean(form)} disabled={busy || !!form} data-reveal-focus="" onClick={onClose}><RecordIcon type="close" />Close indicator</ActionButton></RecordCardActions><ReadState state={state} />
+  return <RecordCard as="section" variant="detail" viewing toggle={<RecordToggle expanded={true} editorBlocked={Boolean(form)} disabled={busy || !!form} data-reveal-focus="" onClick={onClose}>Close indicator</RecordToggle>} type="indicator" label={<> Indicator </>} ref={detailRef}  className={styles.panel} style={{ scrollMarginTop: 16 }} aria-label="Indicator details"><ReadState state={state} />
     {indicator && <><h3>{indicator.name} · #{id}{indicator.isDeleted ? " · Deleted" : ""}</h3><WorkflowIntro>Define what you will measure, then record results for the reporting period. Each report is a full period-to-date snapshot; repeated reports are never added together.</WorkflowIntro><WorkflowStep number={1} title="Define the measurement" description="Set the population, unit, reporting dates, baseline and target. Measurement definitions become fixed after reporting; historical targets are retained."><p className={styles.text}>{indicator.definition}</p><RecordMeta>{indicator.periodStart} through {indicator.periodEnd} · {words(indicator.measurementType)} · {indicator.unit}</RecordMeta><p>Baseline: {indicator.baselineKnown ? `${indicator.baselineValue} ${indicator.unit} on ${indicator.baselineDate}` : "Unknown"}</p>{indicator.notes && <p>{indicator.notes}</p>}<Issues issues={indicator.issues} /></WorkflowStep>
       <ResultSummary summary={indicator.summary} unit={indicator.unit} direction={indicator.direction} />
       <RecordCardActions as="div" placement="section" className={styles.actions}>{[["canEdit", "edit", "Edit indicator"], ["canRecordResult", "report", "Record result"], ["canDelete", "delete", "Delete indicator"], ["canRestore", "restore", "Restore indicator"]].map(([p,a,label]) => indicator.permissions?.[p] && <ActionButton editorBlocked={Boolean(form)} key={a} disabled={locked} onClick={() => open(a)}>{label}</ActionButton>)}</RecordCardActions>
@@ -177,9 +177,8 @@ export function ResultsRegister({ projectId, authFetch }) {
       onOpen={id => { setSelected(id); setOpenSequence(n => n + 1); }}
       detail={selected && <IndicatorDetail openSequence={openSequence} editingRef={detailEditing} key={selected} id={selected} endpoint={endpoint} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} onClose={() => setSelected(null)} />}>
       {(i, summaryProps, openProps) => (
-        <RecordCard as="li" {...summaryProps} type="indicator" label={<> Indicator </>}  key={i.id}>
+        <RecordCard as="li" {...summaryProps} toggle={<RecordToggle expanded={false} recordBlocked={selected != null && selected !== i.id} editorBlocked={Boolean(form)} disabled={!!form || (selected != null && selected !== i.id)} {...openProps}>{`Open indicator #${i.id} · ${i.name || "Name unavailable"}`}</RecordToggle>} type="indicator" label={<> Indicator </>}  key={i.id}>
           <RecordHeader as="div" className={styles.heading}><h3><RecordIcon type="indicator" />{i.name}{i.isDeleted ? " · Deleted" : ""}</h3>
-            <RecordCardActions placement="header"><ActionButton recordBlocked={selected != null && selected !== i.id} editorBlocked={Boolean(form)} disabled={!!form || (selected != null && selected !== i.id)} {...openProps}><RecordIcon type="open" />Open indicator #{i.id} · {i.name || "Name unavailable"}</ActionButton></RecordCardActions>
           </RecordHeader>
           <RecordMeta>{i.periodStart} through {i.periodEnd} · Target {i.targetValue} {i.unit}</RecordMeta><RecordExcerpt text={i.definition} label="Measurement" /><ResultSummary summary={i.summary} unit={i.unit} direction={i.direction} />
         </RecordCard>

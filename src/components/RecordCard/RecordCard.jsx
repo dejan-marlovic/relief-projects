@@ -5,12 +5,13 @@ import RecordListLabel from "../RecordListLabel/RecordListLabel";
  * scrolling, mobile-tile and financial layouts. Workflows remain with callers. */
 const RecordCard = forwardRef(function RecordCard({
   as: Element = "article", variant = "card", type = "record", label,
-  viewing = false, children, ...props
+  viewing = false, toggle, children, ...props
 }, ref) {
+  const status = viewing && <span className="open-record-label">Viewing record</span>;
   return <Element ref={ref} data-record-card="true" data-record-item={variant === "card" ? "card" : undefined}
     data-open-record={viewing ? "true" : undefined} {...props}>
-    {viewing && <span className="open-record-label">Viewing record</span>}
-    {label && <RecordListLabel type={type}>{label}</RecordListLabel>}
+    {!toggle && status}
+    {label && <RecordListLabel type={type} toggle={toggle} status={status}>{label}</RecordListLabel>}
     {children}
   </Element>;
 });

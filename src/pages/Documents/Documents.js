@@ -6,7 +6,7 @@ import RecordWorkspace from "../../components/RecordCard/RecordWorkspace";
 import RecordCard, { RecordCardActions } from "../../components/RecordCard/RecordCard";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import RecordListLabel from "../../components/RecordListLabel/RecordListLabel";
-import ActionButton from "../../components/ActionButton/ActionButton";
+import ActionButton, { RecordToggle } from "../../components/ActionButton/ActionButton";
 import FileTypeIcon from "../../components/FileTypeIcon/FileTypeIcon";
 import useArchivedProject from "../../hooks/useArchivedProject";
 import SearchableSelect from "../../components/SearchableSelect/SearchableSelect";
@@ -513,7 +513,8 @@ const Documents = () => {
                 detail={historyDocument && <DocumentVersions key={`${selectedProjectId}-${historyDocument.id}`} document={historyDocument} authFetch={authFetch} categories={categories} canEdit={canUploadDocuments} canDelete={canDeleteDocuments} onDownload={handleDownload} downloading={downloading} revision={listRevision} onChanged={() => { setListRevision((value) => value + 1); }} onClose={() => setHistoryDocument(null)} validateFile={validateDocumentFile} />}>
                 {(doc, summaryProps, openProps) => (
                   <RecordCard as="li" {...summaryProps} data-mobile-tile={doc.documentName} key={doc.id} className={styles.documentItem}>
-                    <div className={styles.docInfo}><RecordListLabel type="document" icon={<FileTypeIcon fileName={doc.documentName} mimeType={doc.mimeType || doc.contentType} compact />}>Document</RecordListLabel>
+                    <RecordListLabel toggle={<RecordToggle expanded={false} disabled={saving} {...openProps}>Version history</RecordToggle>} type="document" icon={<FileTypeIcon fileName={doc.documentName} mimeType={doc.mimeType || doc.contentType} compact />}>Document</RecordListLabel>
+                    <div className={styles.docInfo}>
                       <span data-record-title="true" className={styles.docName}>{doc.documentName}</span>
                       <RecordMeta as="span">{statusLabel(doc.status)} · Version {doc.versionNumber || 1} · {doc.isCurrent === true ? "Current" : doc.isCurrent === false ? "Historical · read-only" : "Version state unknown"}</RecordMeta>
                       <RecordMeta as="span">
@@ -524,7 +525,6 @@ const Documents = () => {
                     </div>
 
                     <RecordCardActions as="div" placement="section" className={styles.docActions}>
-                      <ActionButton type="button" className={styles.downloadLink} disabled={saving} {...openProps}>Version history</ActionButton>
                       {canUploadDocuments && doc.isCurrent === true && <ActionButton editorBlocked={Boolean(editing)} type="button" className={styles.downloadLink} disabled={saving || !categories.length || !!editing} onClick={() => { setEditing({ original: doc, category: doc.category || "UNCATEGORIZED", documentDate: doc.documentDate || "", status: doc.status || "" }); }}>Edit details</ActionButton>}
                       <ActionButton
                         type="button"

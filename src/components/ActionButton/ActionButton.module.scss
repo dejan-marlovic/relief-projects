@@ -79,3 +79,47 @@ button.close [aria-hidden="true"] { color: inherit; }
 }
 :root button.create:hover:not(:disabled) { background: var(--color-primary-soft-hover); }
 :root button.create:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+:root button.recordToggle {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 50%;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  cursor: pointer;
+
+  > svg { width: 19px; height: 19px; stroke-width: 2.25; pointer-events: none; }
+  &[aria-expanded="true"] { background: var(--color-primary-a08); }
+  &[aria-expanded="true"] > svg { transform: rotate(90deg); }
+  &:hover:not(:disabled) { background: var(--color-primary-soft-hover); }
+  &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+  &:disabled { cursor: not-allowed; opacity: .55; }
+
+  @media (pointer: coarse) { width: 44px; height: 44px; }
+  @media (prefers-reduced-motion: no-preference) {
+    > svg { transition: transform 180ms ease-out; }
+    &[aria-expanded="true"] > svg { animation: expand-chevron 200ms ease-out; }
+  }
+}
+
+@keyframes expand-chevron { from { transform: rotate(0deg); } }
+
+.toggleLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

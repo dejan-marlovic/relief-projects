@@ -1,7 +1,7 @@
 import RecordHeader from "../../../components/RecordHeader/RecordHeader";
 import RecordCard, { RecordCardActions } from "../../../components/RecordCard/RecordCard";
 import RecordListLabel from "../../../components/RecordListLabel/RecordListLabel";
-import ActionButton from "../../../components/ActionButton/ActionButton";
+import ActionButton, { RecordToggle } from "../../../components/ActionButton/ActionButton";
 import RecordIcon from "../../../components/RecordIcon/RecordIcon";
 import SearchableSelect from "../../../components/SearchableSelect/SearchableSelect";
 import useScrollToEditor from "../../../hooks/useScrollToEditor";
@@ -134,14 +134,14 @@ const Organization = ({
   const editorRef = useScrollToEditor(expanded || isEditing, undefined, isEditing, "Organisation relationship editor");
   const open = expanded || isEditing;
   return <RecordCard as="article"  data-mobile-tile={isCreate ? "New organization" : orgName(link.organizationId)} ref={editorRef} tabIndex={-1} className={styles.relationshipCard}>
+    {!isCreate && <RecordListLabel toggle={!isEditing && <RecordToggle expanded={open} onClick={() => { if (open && !confirmDiscardUnsavedChanges()) return; setExpanded(!open); }}>{open ? "Hide details" : "Show details"}</RecordToggle>} type="organization">Organisation</RecordListLabel>}
     <RecordHeader as="header" className={styles.cardHeader}>
-      <div>{!isCreate && <RecordListLabel type="organization">Organisation</RecordListLabel>}<h3>{isCreate ? "Add organisation to this project" : orgName(link.organizationId)}</h3>
+      <div><h3>{isCreate ? "Add organisation to this project" : orgName(link.organizationId)}</h3>
         {!isCreate && <p><strong>Role in this project:</strong> {statusName(link.organizationStatusId)}</p>}
         {!isCreate && <p>Assessment: {assessment}</p>}
       </div>
       <RecordCardActions as="div" placement="section" className={styles.cardActions}>
         {!isCreate && <Link to={`/organisation-assessments/${link.id}`} onClick={e => { if (!confirmDiscardUnsavedChanges()) e.preventDefault(); }}><RecordIcon type="open" />Open assessment</Link>}
-        {!isEditing && <ActionButton type="button" aria-expanded={open} onClick={() => { if (open && !confirmDiscardUnsavedChanges()) return; setExpanded(!open); }}>{open ? "Hide details" : "Show details"}</ActionButton>}
       </RecordCardActions>
     </RecordHeader>
     {open && <RecordCard as="div" variant="detail" viewing type="organization" label={<> Organisation </>} className={styles.cardBody}  data-record-inset="true">

@@ -5,9 +5,9 @@ import FilterPanel from "../../components/FilterPanel/FilterPanel";
 import RecordHeader from "../../components/RecordHeader/RecordHeader";
 import RecordWorkspace from "../../components/RecordCard/RecordWorkspace";
 import RecordExcerpt from "../../components/RecordCard/RecordExcerpt";
-import RecordCard, { RecordCardActions } from "../../components/RecordCard/RecordCard";
+import RecordCard from "../../components/RecordCard/RecordCard";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
-import ActionButton from "../../components/ActionButton/ActionButton";
+import ActionButton, { RecordToggle } from "../../components/ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import useScrollToEditor from "../../hooks/useScrollToEditor";
 import { draftIsDirty, savedDraft } from "../../utils/savedDraft";
@@ -70,8 +70,8 @@ function TravelDetail({ openSequence = 0, id, base, projectId, authFetch, refres
     return record.permissions?.[permission] && <ActionButton editorBlocked={Boolean(form)} key={action} className={approvalStyle(action, styles)} disabled={locked} onClick={() => open(action)}><TravelActionIcon action={action} />{title}</ActionButton>;
   })}</div>;
   const editor = form && <><TravelEditor key={form.action} form={form} setForm={setForm} projectId={projectId} authFetch={authFetch} refresh={refresh} busy={busy} blocked={blocked} onSave={save} onCancel={() => setForm(null)} onReview={() => setForm(f => ({ ...f, record, expectedRevision: record.revision, reviewRequired: false, error: "", draft: f.action === "actions" ? { ...f.draft, followUp: null } : f.draft }))} /><ReadState state={reviewHistory} /><ReadState state={removalPage} /></>;
-  return <RecordCard as="section" variant="detail" viewing type="travel" label={<> Travel request </>} ref={detailRef}  className={styles.panel} style={{ scrollMarginTop: 16 }} aria-label="Travel request details">
-    <RecordCardActions as="div" placement="section" className={styles.actions}><ActionButton editorBlocked={Boolean(form)} disabled={!!form || busy || reportActive} data-reveal-focus="" onClick={onClose}><RecordIcon type="close" />Close request</ActionButton></RecordCardActions><ReadState state={detail} />
+  return <RecordCard as="section" variant="detail" viewing toggle={<RecordToggle expanded={true} editorBlocked={Boolean(form)} disabled={!!form || busy || reportActive} data-reveal-focus="" onClick={onClose}>Close request</RecordToggle>} type="travel" label={<> Travel request </>} ref={detailRef}  className={styles.panel} style={{ scrollMarginTop: 16 }} aria-label="Travel request details">
+    <ReadState state={detail} />
     {record && <><h3>{record.purpose} · Travel request #{record.id}</h3>
       <TravelSummary record={record} />
       <TravelSteps record={record} editingStep={formStep} plan={<>
@@ -135,9 +135,8 @@ export function TravelRegister({ projectId, authFetch, initialRequestId = null }
       onOpen={id => { setSelected(id); setOpenSequence(n => n + 1); }}
       detail={selected && <TravelDetail openSequence={openSequence} key={selected} id={selected} base={base} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} poll={poll} onClose={() => { setSelected(null); }} />}>
       {(record, summaryProps, openProps) => (
-        <RecordCard as="li" {...summaryProps} type="travel" label={<> Travel request </>}  key={record.id}>
+        <RecordCard as="li" {...summaryProps} toggle={<RecordToggle expanded={false} recordBlocked={selected != null && selected !== record.id} editorBlocked={Boolean(form)} disabled={!!form || busy || (selected != null && selected !== record.id)} {...openProps}>{`Open request #${record.id} · ${record.purpose || "Name unavailable"}`}</RecordToggle>} type="travel" label={<> Travel request </>}  key={record.id}>
           <RecordHeader as="div" className={styles.heading}><h3><RecordIcon type="travel" />{record.purpose}</h3>
-            <RecordCardActions placement="header"><ActionButton recordBlocked={selected != null && selected !== record.id} editorBlocked={Boolean(form)} disabled={!!form || busy || (selected != null && selected !== record.id)} {...openProps}><RecordIcon type="open" />Open request #{record.id} · {record.purpose || "Name unavailable"}</ActionButton></RecordCardActions>
           </RecordHeader>
           <RecordExcerpt text={record.notes} label="Notes" /><TravelSummary record={record} />
         </RecordCard>

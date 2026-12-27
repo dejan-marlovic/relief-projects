@@ -1,4 +1,4 @@
-import ActionButton from "../../../components/ActionButton/ActionButton";
+import ActionButton, { RecordToggle } from "../../../components/ActionButton/ActionButton";
 import RecordIcon from "../../../components/RecordIcon/RecordIcon";
 import { namedReference, transactionReference } from "../../../utils/recordLabels";
 import { FinancialReviewAttribution } from "../../../components/ReviewAttribution/ReviewAttribution";
@@ -17,8 +17,6 @@ import {
   FiTrash2,
   FiSave,
   FiX,
-  FiChevronDown,
-  FiChevronUp,
   FiSend,
   FiCheck,
   FiCornerUpLeft,
@@ -313,20 +311,13 @@ const PaymentOrder = ({
             )}
 
             {!isCreate && (
-              <ActionButton editorBlocked={Boolean(editingLocked)}
-                type="button"
-                className={styles.iconCircleBtn}
+              <RecordToggle expanded={expanded} editorBlocked={Boolean(editingLocked)}
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
                   onToggleLines?.();
                 }}
-                disabled={saving || editingLocked}
-                title={expanded ? "Hide lines" : "Show lines"}
-                aria-label={expanded ? "Hide lines" : "Show lines"}
-              >
-                {expanded ? <FiChevronUp /> : <FiChevronDown />}{compact && <span>Lines</span>}
-              </ActionButton>
+                disabled={saving || editingLocked}>{expanded ? "Hide lines" : "Show lines"}</RecordToggle>
             )}
 
             {!isCreate && canDelete && (

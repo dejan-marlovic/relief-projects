@@ -1,6 +1,6 @@
 import React, { forwardRef, useContext, useId } from "react";
 import { OpenEditorState } from "../../context/OpenEditorState";
-import { FiPlus, FiEdit3, FiTrash2, FiMinusCircle, FiSave, FiX, FiSend, FiCheckCircle, FiRotateCcw, FiRefreshCw, FiDownload, FiUpload, FiLink, FiClipboard, FiEye, FiSearch, FiLogOut, FiLogIn, FiSlash, FiPrinter, FiArrowLeft } from "react-icons/fi";
+import { FiChevronRight, FiPlus, FiEdit3, FiTrash2, FiMinusCircle, FiSave, FiX, FiSend, FiCheckCircle, FiRotateCcw, FiRefreshCw, FiDownload, FiUpload, FiLink, FiClipboard, FiEye, FiSearch, FiLogOut, FiLogIn, FiSlash, FiPrinter, FiArrowLeft } from "react-icons/fi";
 import RecordIcon from "../RecordIcon/RecordIcon";
 import styles from "./ActionButton.module.scss";
 
@@ -44,7 +44,7 @@ const actions = [
 
 // Keep native button semantics, refs, handlers and labels. Existing explicit icons win.
 // Plain navigation choices and state labels deliberately receive no inferred action icon.
-const ActionButton = forwardRef(function ActionButton({ children, className, editorBlocked = false, recordBlocked = false, ...props }, ref) {
+const ActionButton = forwardRef(function ActionButton({ children, className, iconOnly = false, editorBlocked = false, recordBlocked = false, ...props }, ref) {
   const { editors } = useContext(OpenEditorState);
   const hintId = useId();
   const blockedByEditor = editorBlocked === "registered" ? editors.length > 0 : !!editorBlocked;
@@ -53,16 +53,26 @@ const ActionButton = forwardRef(function ActionButton({ children, className, edi
     : blockedByEditor ? "Close the related form before using this action. Save or discard unfinished changes first." : null;
   const label = textOf(children) || props["aria-label"] || props.title || "";
   const selectionControl = ["tab", "option"].includes(props.role) || ["listbox", "dialog"].includes(props["aria-haspopup"]);
-  const match = !selectionControl && actions.find(([pattern]) => pattern.test(label));
+  const match = !iconOnly && !selectionControl && actions.find(([pattern]) => pattern.test(label));
   const Icon = match?.[1];
   const danger = match?.[2] === "danger";
   const textAction = Boolean(match && textOf(children));
   const createAction = !selectionControl && /^(new|create|register)\b/i.test(label);
   const exportAction = !selectionControl && /^export\b/i.test(label);
-  const close = !selectionControl && (/^close\b/i.test(label) && !/^close (risk|project)\b/i.test(label) || /^done editing\b/i.test(label));
+  const close = !iconOnly && !selectionControl && (/^close\b/i.test(label) && !/^close (risk|project)\b/i.test(label) || /^done editing\b/i.test(label));
   const button = <button {...props} ref={ref} title={hint ? [props.title, hint].filter(Boolean).join(" — ") : props.title} aria-describedby={[props["aria-describedby"], hint && hintId].filter(Boolean).join(" ") || undefined} className={[className, textAction && styles.standard, createAction && styles.create, exportAction && styles.export, danger && styles.danger, close && styles.close].filter(Boolean).join(" ") || undefined}>
     {Icon && !hasIcon(children) && <span className={styles.icon} aria-hidden="true"><Icon focusable="false" /></span>}{children}
   </button>;
   return hint ? <span className={styles.hintedAction}>{button}<span id={hintId} className={styles.hint}>{hint}</span></span> : button;
 });
+// Only for expanding a record in place. Keep the action name available to
+// assistive technology and as a hover hint even when other editors block it.
+export function RecordToggle({ expanded, children, ...props }) {
+  return <ActionButton type="button" {...props} iconOnly className={styles.recordToggle}
+    title={children} aria-expanded={expanded}>
+    <FiChevronRight aria-hidden="true" focusable="false" />
+    <span className={styles.toggleLabel}>{children}</span>
+  </ActionButton>;
+}
+
 export default ActionButton;

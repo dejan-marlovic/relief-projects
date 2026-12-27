@@ -2,8 +2,7 @@ import FileTypeIcon from "../FileTypeIcon/FileTypeIcon";
 import useHistoryReveal from "../../hooks/useHistoryReveal";
 import { UploadDropzone } from "../UploadAndAttach/UploadAndAttach";
 import GuidanceNote from "../GuidanceNote/GuidanceNote";
-import ActionButton from "../ActionButton/ActionButton";
-import RecordIcon from "../../components/RecordIcon/RecordIcon";
+import ActionButton, { RecordToggle } from "../ActionButton/ActionButton";
 import DocumentLabel from "../DocumentLabel/DocumentLabel";
 import SearchableSelect from "../SearchableSelect/SearchableSelect";
 import { HistoryTimeline, HistoryEntry } from "../ActivityHistory/ActivityHistory";
@@ -112,7 +111,7 @@ export default function DocumentVersions({ document, authFetch, categories, canE
   };
 
   return <section ref={historyRef} tabIndex={-1} className={styles.metadataEditor} aria-label="Document version history">
-    <div data-action-group="section" className={styles.docActions}><h3>Version history · {document.documentName}</h3><ActionButton type="button" className={styles.downloadLink} disabled={busy} onClick={() => { if (confirmDiscardUnsavedChanges()) onClose(); }}><RecordIcon type="close" />Close history</ActionButton>{error && <ActionButton type="button" className={styles.downloadLink} disabled={busy || loading} onClick={() => setRefresh(value => value + 1)}>Retry loading history</ActionButton>}</div>
+    <div data-action-group="section" className={styles.docActions}><h3>Version history · {document.documentName}</h3><RecordToggle expanded disabled={busy} onClick={() => { if (confirmDiscardUnsavedChanges()) onClose(); }}>Close history</RecordToggle>{error && <ActionButton type="button" className={styles.downloadLink} disabled={busy || loading} onClick={() => setRefresh(value => value + 1)}>Retry loading history</ActionButton>}</div>
     <GuidanceNote className={styles.infoText}>Follow this document’s replacement chain. Each entry is an exact version with its own upload attribution and download. Upload a replacement from the current version; existing evidence links continue to reference the version originally selected. Final is a document label, not approval or proof of signing. Earlier versions are read-only.</GuidanceNote>
     {error && <ErrorBanner message={error} onDismiss={() => setError("")} />}
     {message && <p role="status">{message}</p>}
