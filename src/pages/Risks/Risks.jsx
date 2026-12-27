@@ -8,8 +8,8 @@ import RecordMeta from "../../components/RecordMeta/RecordMeta";
 import { ErrorState, LoadingState, EmptyState } from "../../components/ReadState/ReadState";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
 import RecordHeader from "../../components/RecordHeader/RecordHeader";
-import RecordExcerpt from "../../components/RecordCard/RecordExcerpt";
-import RecordCard, { RecordCardActions } from "../../components/RecordCard/RecordCard";
+import ExpandableRecordCard from "../../components/RecordCard/ExpandableRecordCard";
+import { RecordCardActions } from "../../components/RecordCard/RecordCard";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
@@ -291,23 +291,24 @@ function Register({ projectId, authFetch }) {
       <p className={styles.muted}>Business date: {data.today} · {data.businessTimezone}. Review dates are the next planned review, not evidence that a review took place.</p>
       {data.projectDeleted && <p>This project is inactive. Its risks and history are read-only.</p>}
       {!loading && !data.content.length && <EmptyState>No risks match these filters.</EmptyState>}
-      <ul className={styles.list}>{data.content.map(risk => <RecordCard ref={target?.record === String(risk.id) ? focusReview : undefined} as="li" type="record" label={<> Risk </>}  data-mobile-tile={risk.title} key={risk.id}>
+      <ul className={styles.list}>{data.content.map(risk => <ExpandableRecordCard ref={target?.record === String(risk.id) ? focusReview : undefined} as="li" type="record" label={<> Risk </>}  data-mobile-tile={risk.title} key={risk.id}
+        initiallyOpen={target?.record === String(risk.id)}
+        name={`risk ${risk.title}`} description={risk.description}
+        summary={<>
         <RecordHeader as="div" className={styles.heading}><h3>{risk.title}</h3><span>{buckets[risk.reviewBucket] || risk.reviewBucket}{risk.isDeleted ? " · Deleted" : ""}</span></RecordHeader>
         <RecordMeta>{risk.ownerName}{risk.ownerInactive ? " (inactive employee)" : ""} · Review {risk.reviewDate} · {risk.status === "CLOSED" ? "Closed" : "Open"}</RecordMeta>
         <p>Likelihood: {rating(risk.likelihood)} · Impact: {rating(risk.impact)}</p>
-        <div data-risk-preview=""><RecordExcerpt text={risk.description} /><RecordExcerpt text={risk.mitigationPlan} label="Mitigation" /></div>
-        <details data-risk-workflow=""><summary>Risk details and workflow</summary>
+        </>}>
         <WorkflowIntro>Identify the risk, assess its likelihood and impact, and maintain a mitigation plan. Revisit the assessment as circumstances change; close or reopen it with an explicit decision.</WorkflowIntro><WorkflowStep number={1} title="Identify and assess" description="Describe what could go wrong, assign an owner and assess likelihood and impact. Use Edit risk to revise the assessment.">
         {risk.description && <p className={styles.text}>{risk.description}</p>}
         </WorkflowStep><WorkflowStep number={2} title="Mitigate and review" description="Maintain the mitigation plan and next review date. Review progress with the owner and update the record; a due date is a reminder, not a completed review."><p>Next review: {risk.reviewDate}</p>{risk.mitigationPlan && <p className={styles.text}><strong>Mitigation: </strong>{risk.mitigationPlan}</p>}
         </WorkflowStep><WorkflowStep number={3} title="Close or reopen the risk" description="Close with a reason when further monitoring is no longer required. Reopen if circumstances change; the decision history remains available.">{risk.closureReason && <p className={styles.text}><strong>Closure reason: </strong>{risk.closureReason}</p>}
         </WorkflowStep><details><summary>Attribution</summary><p>Created by {risk.createdBy?.username} · {uploadTimeLabel(risk.createdAt)}</p><p>Last changed by {risk.updatedBy?.username} · {uploadTimeLabel(risk.updatedAt)}</p></details>
-        </details>
         <RecordCardActions as="div" placement="section" className={styles.actions}>
           {[["canEdit", "save", "Edit risk"], ["canClose", "close", "Close risk"], ["canReopen", "reopen", "Reopen risk"], ["canDelete", "delete", "Delete risk"], ["canRestore", "restore", "Restore risk"]].map(([permission, action, label]) => risk.permissions?.[permission] && <ActionButton editorBlocked={Boolean(editor)} key={action} disabled={locked || loading} onClick={() => openEditor(risk, action)}>{label}</ActionButton>)}
           <ActionButton disabled={busy} onClick={() => setHistory({ ...risk })}>View history</ActionButton>
         </RecordCardActions>
-      </RecordCard>)}</ul>
+      </ExpandableRecordCard>)}</ul>
       <PaginationControls page={page} totalPages={data.totalPages} totalElements={data.totalElements} onPage={setPage} countLabel="risks" editorBlocked={Boolean(editor)} disabled={locked || loading} />
     </>}
     {history && <History key={history.id} risk={history} endpoint={endpoint} authFetch={authFetch} onClose={() => setHistory(null)} />}

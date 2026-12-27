@@ -21,7 +21,7 @@ afterEach(() => { localStorage.clear(); jest.restoreAllMocks(); });
 
 test("manual save confirms an already saved form without another write", async () => {
   render(<SuccessNotifications />); mount();
-  fireEvent.click(await screen.findByText("Edit follow-up"));
+  await expandCard(); fireEvent.click(await screen.findByText("Edit follow-up"));
   fireEvent.click(screen.getByText("Save follow-up"));
   expect(await screen.findByText("All follow-up changes are already saved.")).toBeVisible();
   expect(writes()).toHaveLength(0);
@@ -32,7 +32,7 @@ test("autosave displays its corner confirmation only after the response is valid
   const normal = fetch.getMockImplementation();
   fetch.mockImplementation((url, options) => options?.method === "PUT" ? Promise.resolve({ok:true,status:200,json:()=>new Promise(resolve=>{finish=resolve;})}) : normal(url,options));
   render(<SuccessNotifications />); mount();
-  fireEvent.click(await screen.findByText("Edit follow-up"));
+  await expandCard(); fireEvent.click(await screen.findByText("Edit follow-up"));
   fireEvent.change(screen.getByLabelText("Description (optional)"),{target:{value:"Confirmed description"}});
   await waitFor(()=>expect(writes()).toHaveLength(1),{timeout:2500});
   expect(screen.getByText("Saving follow-up…")).toBeDisabled();
@@ -48,13 +48,14 @@ test("uses server buckets, date boundaries and permissions", async () => {
   data.content = [{ ...task, dueBucket: "COMPLETED", permissions: { canReopen: true } }]; data.canCreate = false;
   mount(); await screen.findByText("Prepare report");
   expect(screen.getByText(/Business date/)).toHaveTextContent("Europe/Stockholm");
+  await expandCard();
   expect(screen.queryByText("Mark completed")).not.toBeInTheDocument();
   expect(screen.queryByText("Edit follow-up")).not.toBeInTheDocument();
   expect(screen.getByText("Reopen")).toBeEnabled();
 });
 test("assignee completes using anchored project and expected revision only", async () => {
   data.content = [{ ...task, permissions: { canComplete: true } }]; data.canCreate = false;
-  mount(); fireEvent.click(await screen.findByText("Mark completed"));
+  mount(); await expandCard(); fireEvent.click(await screen.findByText("Mark completed"));
   expect(writes()).toHaveLength(0);
   fireEvent.click(await screen.findByText("Confirm completion"));
   await waitFor(() => expect(writes()).toHaveLength(1));
@@ -82,7 +83,7 @@ test("creates plain date and employee ID without server fields", async () => {
 test("stale action reloads without retry", async () => {
   const normal = fetch.getMockImplementation();
   fetch.mockImplementation((url, options) => options?.method === "POST" ? Promise.resolve(response({ message: "Follow-up changed." }, 409)) : normal(url, options));
-  mount(); fireEvent.click(await screen.findByText("Mark completed"));
+  mount(); await expandCard(); fireEvent.click(await screen.findByText("Mark completed"));
   expect(writes()).toHaveLength(0);
   fireEvent.click(await screen.findByText("Confirm completion"));
   await screen.findByText(/no change was automatically retried/);
@@ -100,14 +101,14 @@ test("clears incompatible deadline filter when selecting completed or deleted", 
 });
 test("delete uses revision and restore is a separate action", async () => {
   jest.spyOn(window, "confirm").mockReturnValue(true);
-  mount(); fireEvent.click(await screen.findByText("Delete follow-up"));
+  mount(); await expandCard(); fireEvent.click(await screen.findByText("Delete follow-up"));
   await waitFor(() => expect(writes()).toHaveLength(1));
   expect(writes()[0][0]).toMatch(/9\?expectedRevision=4$/);
   expect(writes()[0][1].method).toBe("DELETE");
 });
 test("editing retains an inactive assignee and carries its loaded revision", async () => {
   data.content = [{ ...task, assignee: { employeeId: 8, displayName: "Former colleague", isDeleted: true } }];
-  mount(); fireEvent.click(await screen.findByText("Edit follow-up"));
+  mount(); await expandCard(); fireEvent.click(await screen.findByText("Edit follow-up"));
   await screen.findByRole("option", { name: /Former colleague/ });
   fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Updated task" } });
   fireEvent.click(screen.getByText("Save follow-up"));
@@ -116,7 +117,7 @@ test("editing retains an inactive assignee and carries its loaded revision", asy
 });
 test("restore sends only expected revision with PUT", async () => {
   data.content = [{ ...task, isDeleted: true, dueBucket: "INACTIVE", permissions: { canRestore: true } }];
-  mount(); fireEvent.click(await screen.findByText("Restore follow-up"));
+  mount(); await expandCard(); fireEvent.click(await screen.findByText("Restore follow-up"));
   await waitFor(() => expect(writes()).toHaveLength(1));
   expect(writes()[0][0]).toMatch(/\/9\/restore$/);
   expect(writes()[0][1].method).toBe("PUT");
@@ -125,7 +126,7 @@ test("restore sends only expected revision with PUT", async () => {
 test("reopen explains attribution clearing before sending action", async () => {
   jest.spyOn(window, "confirm").mockReturnValue(true);
   data.content = [{ ...task, status: "COMPLETED", permissions: { canReopen: true } }];
-  mount(); fireEvent.click(await screen.findByText("Reopen"));
+  mount(); await expandCard(); fireEvent.click(await screen.findByText("Reopen"));
   await waitFor(() => expect(writes()).toHaveLength(1));
   expect(window.confirm).toHaveBeenCalledWith(expect.stringContaining("completion attribution will be cleared"));
   expect(writes()[0][0]).toMatch(/\/9\/reopen$/);
@@ -166,7 +167,7 @@ test("new draft survives closing and reopening without creating a task", async (
 
 
 test("automatically saves valid edits and shows the project saving indicator", async () => {
-  mount(); fireEvent.click(await screen.findByText("Edit follow-up"));
+  mount(); await expandCard(); fireEvent.click(await screen.findByText("Edit follow-up"));
   fireEvent.change(screen.getByLabelText("Title"), {target:{value:"Automatically saved title"}});
   await waitFor(() => expect(writes()).toHaveLength(1), {timeout:2500});
   expect(JSON.parse(writes()[0][1].body)).toMatchObject({title:"Automatically saved title",expectedRevision:4});
@@ -215,7 +216,7 @@ test("uncertain creation pauses autosave and keeps the entered text", async () =
 
 
 test("moving between text fields saves immediately without waiting for the typing pause", async () => {
-  mount(); fireEvent.click(await screen.findByText("Edit follow-up"));
+  mount(); await expandCard(); fireEvent.click(await screen.findByText("Edit follow-up"));
   fireEvent.change(screen.getByLabelText("Description (optional)"), {target:{value:"Save on leaving"}});
   expect(writes()).toHaveLength(0);
   fireEvent.blur(screen.getByLabelText("Description (optional)"), {relatedTarget:screen.getByLabelText("Title")});
@@ -226,7 +227,7 @@ test("moving between text fields saves immediately without waiting for the typin
 
 
 test("moving into Deadline defers the pending edit until the date is chosen", async () => {
-  mount(); fireEvent.click(await screen.findByText("Edit follow-up"));
+  mount(); await expandCard(); fireEvent.click(await screen.findByText("Edit follow-up"));
   const description = screen.getByLabelText("Description (optional)");
   const deadline = screen.getByLabelText("Deadline");
   fireEvent.change(description, { target: { value: "Updated task details" } });
@@ -246,7 +247,7 @@ test("an earlier save cannot erase recovery of newer incomplete edits", async ()
   let finish;
   const normal = fetch.getMockImplementation();
   fetch.mockImplementation((url,options) => options?.method === "PUT" ? new Promise(resolve => {finish=resolve;}) : normal(url,options));
-  mount(); fireEvent.click(await screen.findByText("Edit follow-up"));
+  mount(); await expandCard(); fireEvent.click(await screen.findByText("Edit follow-up"));
   fireEvent.change(screen.getByLabelText("Title"), {target:{value:"Sent title"}});
   fireEvent.click(screen.getByText("Save follow-up"));
   fireEvent.change(screen.getByLabelText("Title"), {target:{value:""}});
@@ -267,7 +268,7 @@ test("opening an editor focuses its title and scrolls the form into view only on
   const scroll = jest.fn();
   HTMLElement.prototype.scrollIntoView = scroll;
   try {
-    mount(); fireEvent.click(await screen.findByText("Edit follow-up"));
+    mount(); await expandCard(); fireEvent.click(await screen.findByText("Edit follow-up"));
     expect(screen.getByLabelText("Title")).toHaveFocus();
     expect(scroll).toHaveBeenCalledTimes(1);
     expect(scroll.mock.instances[0].tagName).toBe("FORM");
@@ -285,7 +286,7 @@ test("opening an editor focuses its title and scrolls the form into view only on
 test("completion records an optional note only on confirmation", async () => {
   data.content = [{ ...task, permissions: { canComplete: true } }];
   mount();
-  fireEvent.click(await screen.findByText("Mark completed"));
+  await expandCard(); fireEvent.click(await screen.findByText("Mark completed"));
   const field = screen.getByLabelText("Completion note (optional)");
   expect(field).toHaveFocus();
   fireEvent.change(field, { target: { value: "  Roles agreed  " } });
@@ -294,3 +295,7 @@ test("completion records an optional note only on confirmation", async () => {
   await waitFor(() => expect(writes()).toHaveLength(1));
   expect(JSON.parse(writes()[0][1].body)).toEqual({ expectedRevision: 4, completionNote: "Roles agreed" });
 });
+
+async function expandCard() {
+  fireEvent.click(await screen.findByRole("button", { name: /^Expand follow-up / }));
+}

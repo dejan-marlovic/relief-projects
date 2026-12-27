@@ -15,7 +15,7 @@ beforeEach(() => { localStorage.setItem("authToken", "test"); downloadFollowUpCa
 afterEach(() => { localStorage.clear(); });
 
 test("read-only readers can download one loaded open task without any API write", async () => {
-  mount(); fireEvent.click(await screen.findByRole("button", { name: "Download calendar entry (.ics)" }));
+  mount(); await expandCard(); fireEvent.click(await screen.findByRole("button", { name: "Download calendar entry (.ics)" }));
   expect(downloadFollowUpCalendar).toHaveBeenCalledWith(task);
   expect(screen.getByText(/Calendar file downloaded/)).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /Show calendar downloads/i }));
@@ -26,7 +26,7 @@ test("read-only readers can download one loaded open task without any API write"
 
 test.each([{ status: "COMPLETED" }, { isDeleted: true }, { projectDeleted: true }, { projectDeleted: null }])("does not offer export for %j", async (changes) => {
   fetch.mockResolvedValue(response([{ ...task, ...changes }]));
-  mount(); await screen.findByText("Prepare report");
+  mount(); await screen.findByText("Prepare report"); await expandCard();
   expect(screen.queryByRole("button", { name: /Download calendar/ })).not.toBeInTheDocument();
 });
 
@@ -35,7 +35,7 @@ test("personal queue exports the loaded task's project, not the project selected
   const other = { ...task, id: 20, projectId: 8, title: "Other project deadline" };
   fetch.mockResolvedValue(response([other]));
   fireEvent.click(screen.getByText("My follow-ups"));
-  await screen.findByText("Other project deadline");
+  await screen.findByText("Other project deadline"); await expandCard();
   fireEvent.click(screen.getByRole("button", { name: /Download calendar/ }));
   expect(downloadFollowUpCalendar).toHaveBeenCalledWith(other);
   expect(screen.queryByText(/Outlook follow-up publication/)).not.toBeInTheDocument();
@@ -43,7 +43,7 @@ test("personal queue exports the loaded task's project, not the project selected
 });
 
 test("keeps the calendar snapshot available during background refresh and excludes completed data afterwards", async () => {
-  mount(); await screen.findByText("Prepare report");
+  mount(); await screen.findByText("Prepare report"); await expandCard();
   let finish;
   fetch.mockImplementationOnce(() => new Promise((resolve) => { finish = resolve; }));
   fireEvent.focus(window);
@@ -54,7 +54,7 @@ test("keeps the calendar snapshot available during background refresh and exclud
 
 test("reports local download failure without mutation or retry", async () => {
   downloadFollowUpCalendar.mockImplementation(() => { throw new Error("Calendar file unavailable."); });
-  mount(); fireEvent.click(await screen.findByRole("button", { name: /Download calendar/ }));
+  mount(); await expandCard(); fireEvent.click(await screen.findByRole("button", { name: /Download calendar/ }));
   expect(screen.getByRole("alert")).toHaveTextContent("Calendar file unavailable.");
   expect(screen.getByText("Prepare report")).toBeInTheDocument();
   expect(downloadFollowUpCalendar).toHaveBeenCalledTimes(1);
@@ -64,3 +64,7 @@ test("reports local download failure without mutation or retry", async () => {
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   expect(screen.getByText(/Calendar file downloaded/)).toBeInTheDocument();
 });
+
+async function expandCard() {
+  fireEvent.click(await screen.findByRole("button", { name: /^Expand follow-up / }));
+}

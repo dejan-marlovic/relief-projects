@@ -29,6 +29,7 @@ test("renders server capabilities and separate unassessed ratings for readers", 
   mount(); await screen.findByText("Delivery delay");
   expect(screen.getByText(/Likelihood: Not assessed/)).toHaveTextContent("Impact: High");
   expect(screen.getByText(/inactive employee/)).toBeInTheDocument();
+  await expandCard();
   expect(screen.queryByText("New risk")).not.toBeInTheDocument(); expect(screen.queryByText("Edit risk")).not.toBeInTheDocument();
   expect(screen.getByText("View history")).toBeEnabled(); expect(screen.getByText(/read-only/)).toBeInTheDocument();
 });
@@ -47,7 +48,7 @@ test("creates only editable fields and sends dates without timezone conversion",
 test("conflict keeps the draft and revision through list refresh and explicit comparison", async () => {
   const normal = fetch.getMockImplementation();
   fetch.mockImplementation((url, options) => options?.method === "PUT" ? Promise.resolve(response({ message: "Risk changed." }, 409)) : normal(url, options));
-  mount(); fireEvent.click(await screen.findByText("Edit risk"));
+  mount(); await expandCard(); fireEvent.click(await screen.findByText("Edit risk"));
   fireEvent.change(screen.getByLabelText("Title"), { target: { value: "My unsaved title" } });
   fireEvent.click(screen.getByText("Save risk"));
   await screen.findByText(/original revision are retained/);
@@ -68,7 +69,7 @@ test("conflict keeps the draft and revision through list refresh and explicit co
 });
 test.each(["Close risk", "Reopen risk"])("%s requires reason and original revision", async label => {
   if (label === "Reopen risk") data.content = [{ ...risk, status: "CLOSED", permissions: { canReopen: true } }];
-  mount(); fireEvent.click(await screen.findByText(label));
+  mount(); await expandCard(); fireEvent.click(await screen.findByText(label));
   const form = screen.getByRole("form", { name: "Risk editor" });
   fireEvent.submit(form); expect(writes()).toHaveLength(0);
   fireEvent.change(screen.getByLabelText("Reason"), { target: { value: " Evidence reviewed " } });
@@ -77,7 +78,7 @@ test.each(["Close risk", "Reopen risk"])("%s requires reason and original revisi
   expect(writes()[0][0]).toMatch(label === "Close risk" ? /\/9\/close$/ : /\/9\/reopen$/);
 });
 test("soft deletion asks for confirmation and includes revision in the URL", async () => {
-  mount(); fireEvent.click(await screen.findByText("Delete risk")); expect(writes()).toHaveLength(0);
+  mount(); await expandCard(); fireEvent.click(await screen.findByText("Delete risk")); expect(writes()).toHaveLength(0);
   fireEvent.click(screen.getByText("Confirm delete")); await waitFor(() => expect(writes()).toHaveLength(1));
   expect(writes()[0][0]).toMatch(/\/9\?expectedRevision=4$/); expect(writes()[0][1].method).toBe("DELETE"); expect(writes()[0][1].body).toBeUndefined();
 });
@@ -95,11 +96,11 @@ test("uncertain create keeps draft, blocks repeat submission and warns about dup
 test("validation errors allow correction without dropping the draft", async () => {
   const normal = fetch.getMockImplementation();
   fetch.mockImplementation((url, options) => options?.method === "PUT" ? Promise.resolve(response({ message: "Validation failed.", fieldErrors: { title: "Invalid title." } }, 400)) : normal(url, options));
-  mount(); fireEvent.click(await screen.findByText("Edit risk")); fireEvent.click(screen.getByText("Save risk"));
+  mount(); await expandCard(); fireEvent.click(await screen.findByText("Edit risk")); fireEvent.click(screen.getByText("Save risk"));
   await screen.findByText(/Invalid title/); expect(screen.getByLabelText("Title")).toHaveValue("Delivery delay"); expect(screen.getByText("Save risk")).toBeEnabled();
 });
 test("history displays immutable before/after snapshots and attribution", async () => {
-  mount(); fireEvent.click(await screen.findByText("View history"));
+  mount(); await expandCard(); fireEvent.click(await screen.findByText("View history"));
   fireEvent.click(await screen.findByText("Created"));
   fireEvent.click(screen.getByText("Full recorded details and references"));
   const history = within(screen.getByRole("region", { name: "Risk history" }));
@@ -121,7 +122,7 @@ test("filters are project scoped and incompatible overdue filtering is cleared",
 test("project switch discards anchored editor and ignores late write results", async () => {
   let finish; const normal = fetch.getMockImplementation();
   fetch.mockImplementation((url, options) => options?.method === "PUT" ? new Promise(resolve => { finish = resolve; }) : normal(url, options));
-  const view = mount(); fireEvent.click(await screen.findByText("Edit risk")); fireEvent.click(screen.getByText("Save risk"));
+  const view = mount(); await expandCard(); fireEvent.click(await screen.findByText("Edit risk")); fireEvent.click(screen.getByText("Save risk"));
   await waitFor(() => expect(writes()).toHaveLength(1));
   data = { ...data, content: [], canCreate: false }; view.rerender(tree(7));
   await screen.findByText("No risks match these filters.");
@@ -133,7 +134,7 @@ test("project switch discards anchored editor and ignores late write results", a
 
 test("month navigation pauses pending autosave until the final review date loses focus", async () => {
   mount();
-  fireEvent.click(await screen.findByText("Edit risk"));
+  await expandCard(); fireEvent.click(await screen.findByText("Edit risk"));
   const date = screen.getByLabelText("Next review date");
   jest.useFakeTimers();
   try {
@@ -163,7 +164,7 @@ test("autosaves valid edits and uses the returned revision for the next save", a
   let revision = 4;
   fetch.mockImplementation((url, options) => options?.method === "PUT"
     ? Promise.resolve(response({ ...risk, ...JSON.parse(options.body), revision: ++revision })) : normal(url, options));
-  mount(); fireEvent.click(await screen.findByText("Edit risk"));
+  mount(); await expandCard(); fireEvent.click(await screen.findByText("Edit risk"));
   fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Updated automatically" } });
   await waitFor(() => expect(writes()).toHaveLength(1), { timeout: 2500 });
   await screen.findByText("Editing revision 5.");
@@ -191,7 +192,7 @@ test("focus refreshes the register but never overwrites an open editor", async (
   data = { ...data, content: [{ ...risk, title: "Updated elsewhere" }] };
   fireEvent.focus(window);
   await screen.findByText("Updated elsewhere");
-  fireEvent.click(screen.getByText("Edit risk"));
+  await expandCard(); fireEvent.click(screen.getByText("Edit risk"));
   fireEvent.change(screen.getByLabelText("Title"), { target: { value: "" } });
   const calls = fetch.mock.calls.length;
   fireEvent.focus(window); fireEvent(window, new Event("online"));
@@ -202,7 +203,7 @@ test("focus refreshes the register but never overwrites an open editor", async (
 test("keeping a conflict draft requires explicit save and uses compared revision", async () => {
   const normal = fetch.getMockImplementation();
   fetch.mockImplementation((url, options) => options?.method === "PUT" ? Promise.resolve(response({ message: "Conflict" }, 409)) : normal(url, options));
-  mount(); fireEvent.click(await screen.findByText("Edit risk"));
+  mount(); await expandCard(); fireEvent.click(await screen.findByText("Edit risk"));
   fireEvent.change(screen.getByLabelText("Title"), { target: { value: "My changes" } });
   fireEvent.click(screen.getByText("Save risk"));
   fireEvent.click(await screen.findByText("Load latest risk for comparison"));
@@ -213,4 +214,21 @@ test("keeping a conflict draft requires explicit save and uses compared revision
   fireEvent.click(screen.getByText("Save risk"));
   await waitFor(() => expect(writes()).toHaveLength(2));
   expect(JSON.parse(writes()[1][1].body).expectedRevision).toBe(5);
+});
+
+async function expandCard() {
+  fireEvent.click(await screen.findByRole("button", { name: /^Expand risk / }));
+}
+
+test("risk chevron opens the workflow without changing risk status", async () => {
+  mount();
+  const button = await screen.findByRole("button", { name: "Expand risk Delivery delay" });
+  expect(button).toHaveAttribute("aria-expanded", "false");
+  expect(screen.queryByText("Edit risk")).not.toBeInTheDocument();
+  fireEvent.click(button);
+  expect(screen.getByText("Identify and assess")).toBeVisible();
+  expect(screen.getByText("Edit risk")).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Collapse risk Delivery delay" }));
+  expect(screen.getByText("Edit risk")).not.toBeVisible();
+  expect(writes()).toHaveLength(0);
 });

@@ -167,6 +167,7 @@ const sections = [
     intro: "Open Project work → Follow-ups. Selected project shows its actions; My follow-ups shows work assigned to your Employee identity across active projects.",
     steps: [
       "Create an action with a specific title, useful description, responsible person and deadline.",
+      "In either the list or the board, use the top-right chevron to see the full description, actions, attachments and history. You can drag a board card while it is collapsed.",
       "Use the board to move work from To do to In progress and Done. Drag by the card’s handle or use the available action buttons.",
       "To reopen Done work, confirm the action. It returns to To do; start work separately if appropriate.",
       "Refresh and check filters and the pages within each column if you cannot find an action. Deadline warnings are separate from progress."
@@ -181,6 +182,7 @@ const sections = [
     intro: "Open Project work → Risks to track what might affect delivery and what the team will do about it.",
     steps: [
       "Describe a specific risk, assign an owner and record the available likelihood and impact assessments.",
+      "Use the top-right chevron to review the mitigation plan, actions and history. Collapsing the card leaves the risk status unchanged.",
       "Explain the mitigation and choose a review date. Unknown or unassessed information should remain visibly unknown.",
       "Review and update the risk as circumstances change. Close it with a reason when appropriate.",
       "Reopen before making further changes to a closed risk. An authorised administrator can restore a deleted risk where permitted."

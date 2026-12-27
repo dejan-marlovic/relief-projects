@@ -37,7 +37,7 @@ test("attachment writes lock task actions and advance the revision used by progr
     return original(url,options);
   });
   mount(); await board();
-  fireEvent.click(screen.getByRole("button",{name:/Details & activity/}));
+  await expandCard();
   fireEvent.click(await screen.findByText("Link existing project document"));
   await screen.findByRole("option",{name:/Plan.pdf/});
   fireEvent.change(screen.getByLabelText("Exact document version"),{target:{value:"71"}});
@@ -52,7 +52,7 @@ test("attachment writes lock task actions and advance the revision used by progr
   expect(JSON.parse(writes()[1][1].body).expectedRevision).toBe(5);
 });
 test("capability detection precedes board queries; old servers remain in List", async () => {
-  supported = false; localStorage.setItem("follow-up-view", "board"); mount(); await screen.findByText("Prepare report");
+  supported = false; localStorage.setItem("follow-up-view", "board"); mount(); await screen.findByText("Prepare report"); await expandCard();
   expect(screen.queryByRole("button", { name: "Board", exact: true })).not.toBeInTheDocument();
   expect(fetch.mock.calls.every(([url]) => !url.includes("workflowState"))).toBe(true);
   expect(screen.queryByText("Start work")).not.toBeInTheDocument();
@@ -73,7 +73,7 @@ test("three bounded compatible queries keep deadline and progress separate", asy
 });
 test("start work uses only the captured revision and target; refresh moves the card", async () => {
   write = async () => { current = { ...current, workflowState: "IN_PROGRESS", revision: 5, permissions: { canReturnToTodo: true } }; return response(current); };
-  mount(); await board(); fireEvent.click(screen.getByText("Start work"));
+  mount(); await board(); await expandCard(); fireEvent.click(screen.getByText("Start work"));
   await waitFor(() => expect(within(screen.getByRole("region", { name: "In progress column" })).getByText("Prepare report")).toBeInTheDocument());
   expect(writes()).toHaveLength(1); expect(writes()[0][0]).toMatch(/projects\/2\/follow-ups\/9\/progress$/);
   expect(JSON.parse(writes()[0][1].body)).toEqual({ expectedRevision: 4, target: "IN_PROGRESS" });
@@ -85,7 +85,7 @@ test("independent column paging uses observed total, not loaded card count", asy
 });
 test("failed edit keeps text, explicitly refreshes detail and requires review before save", async () => {
   write = async () => { current = { ...current, revision: 5, title: "Other user's title" }; return response({ message: "Task changed." }, 409); };
-  mount(); await board(); fireEvent.click(screen.getByText("Edit follow-up"));
+  mount(); await board(); await expandCard(); fireEvent.click(screen.getByText("Edit follow-up"));
   fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Keep this draft" } }); fireEvent.click(screen.getByText("Save follow-up"));
   await screen.findByText(/Task changed/); expect(screen.getByLabelText("Title")).toHaveValue("Keep this draft"); expect(screen.getByText("Save follow-up")).toBeDisabled();
   const enable = screen.getByText("I reviewed the refreshed state; enable save"); await waitFor(() => expect(enable).toBeEnabled());
@@ -104,7 +104,7 @@ test("a duplicate across observations uses newest revision without changing hist
 });
 test("reassignment revokes retry capability without losing the intended action", async () => {
   write = async () => { current = { ...current, revision: 5, assignee: { employeeId: 4, displayName: "New owner", isDeleted: false }, permissions: {} }; return response({ message: "Assignment changed." }, 409); };
-  mount(); await board(); fireEvent.click(screen.getByText("Start work"));
+  mount(); await board(); await expandCard(); fireEvent.click(screen.getByText("Start work"));
   await screen.findByText(/Assignment changed/);
   await waitFor(() => expect(screen.getByRole("region", { name: "Review failed follow-up action" })).toHaveTextContent("New owner"));
   expect(screen.getByText("I reviewed the refreshed state; retry action")).toBeDisabled(); expect(writes()).toHaveLength(1);
@@ -174,4 +174,22 @@ test("an explicit List preference is retained", async () => {
   localStorage.setItem("follow-up-view", "list"); mount(); await screen.findByText("Prepare report");
   expect(screen.getByRole("button", { name: "List", exact: true })).toHaveAttribute("aria-pressed", "true");
   expect(fetch.mock.calls.every(([url]) => !url.includes("workflowState"))).toBe(true);
+});
+
+async function expandCard() {
+  fireEvent.click(await screen.findByRole("button", { name: /^Expand follow-up / }));
+}
+
+test("board card toggles in its column and leaves the drag handle available", async () => {
+  mount(); await board();
+  const column = within(screen.getByRole("region", { name: "To do column" }));
+  const handle = column.getByText(/Drag to move/);
+  expect(column.queryByText("Edit follow-up")).not.toBeInTheDocument();
+  await expandCard();
+  expect(column.getByText("Edit follow-up")).toBeVisible();
+  expect(handle).toBeVisible();
+  fireEvent.click(column.getByRole("button", { name: "Collapse follow-up Prepare report" }));
+  expect(column.getByText("Edit follow-up")).not.toBeVisible();
+  expect(handle).toBeVisible();
+  expect(writes()).toHaveLength(0);
 });

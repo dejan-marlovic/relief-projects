@@ -31,13 +31,13 @@ async function selectExisting() {
   fireEvent.change(screen.getByLabelText("Exact document version"), { target: { value: "71" } });
   fireEvent.click(screen.getByText("Link selected version"));
 }
-test("attachments remain visible with details collapsed and older backends stay compatible", async () => {
+test("attachments remain visible with history collapsed and older backends stay compatible", async () => {
   const view = render(<FollowUpDetails task={task} authFetch={fetch} />);
   expect(await screen.findByText("Upload and attach")).toBeVisible();
-  expect(screen.getByRole("button", { name: "Details & activity" })).toHaveAttribute("aria-expanded", "false");
+  expect(screen.getByRole("button", { name: "History" })).toHaveAttribute("aria-expanded", "false");
   expect(screen.getByText(/0 attachments/)).toBeVisible();
   view.rerender(<FollowUpDetails task={{ ...task, attachmentCount: undefined }} />);
-  fireEvent.click(screen.getByText("Details & activity"));
+  expect(screen.getByText("No description recorded.")).toBeVisible();
   expect(screen.queryByRole("region", { name: "Follow-up attachments" })).not.toBeInTheDocument();
 });
 test("links a historical exact ID against the task project and observed revision", async () => {

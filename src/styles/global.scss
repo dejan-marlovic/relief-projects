@@ -421,8 +421,6 @@ details[data-record-disclosure="true"][open] > summary > .expanded-record-label 
   border-inline-start-color: color-mix(in srgb, var(--color-primary) 65%, var(--color-surface));
 }
 
-[data-follow-up-preview]:has(~ [data-open-record="true"]),
-[data-risk-preview]:has(+ [data-risk-workflow][open]) { display: none; }
 
 // Keep the full layout available for focus and scrolling while revealing the card.
 [data-workspace-detail] > section {
@@ -432,7 +430,7 @@ details[data-record-disclosure="true"][open] > summary > .expanded-record-label 
   [data-workspace-detail] > section,
   :is([data-record-inset], [data-expand-record])[data-open-record="true"],
   details[data-record-disclosure="true"][open],
-  [data-risk-workflow][open],
+  [data-record-body]:not([hidden]),
   [data-open-record="true"] > button[aria-expanded="true"] + div {
     animation: unfold-record 290ms cubic-bezier(.22, .72, .24, 1);
   }

@@ -34,8 +34,6 @@ export function useReviewFocus() {
     if (!node || seen.current === node) return;
     seen.current = node;
     if (node.tagName === "DETAILS") node.open = true;
-    const workflow = node.querySelector("[data-risk-workflow]");
-    if (workflow) workflow.open = true;
     node.classList.add(styles.highlight);
     node.tabIndex = -1;
     node.focus({ preventScroll: true });

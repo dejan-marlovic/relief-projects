@@ -9,7 +9,7 @@ test.each([["ATTACHMENT_ADDED", "Attachment added"], ["ATTACHMENT_REMOVED", "Att
   const attachment = { documentId: 71, documentName: "Original report.pdf", versionNumber: 1 };
   const fetch = jest.fn(async () => response({ ...listing, content: [{ ...event, action, changedFields: ["attachment"], before: { attachment: { ...attachment, linked: action === "ATTACHMENT_REMOVED" } }, after: { attachment: { ...attachment, linked: action === "ATTACHMENT_ADDED" } } }] }));
   render(<FollowUpDetails task={task} authFetch={fetch} />);
-  fireEvent.click(screen.getByText("Details & activity"));
+  fireEvent.click(screen.getByText("History"));
   fireEvent.click(await screen.findByText(label));
   expect(screen.getAllByText(/Original report.pdf · Version 1 · Document #71/)[0]).toBeVisible();
   expect(screen.queryByText(/\[object Object\]/)).not.toBeInTheDocument();
@@ -18,7 +18,7 @@ test("loads lazily using the task project and renders captured changes as text",
   const fetch = jest.fn(async()=>response(listing));
   render(<FollowUpDetails task={task} authFetch={fetch} />);
   expect(fetch).not.toHaveBeenCalled();
-  fireEvent.click(screen.getByText("Details & activity"));
+  fireEvent.click(screen.getByText("History"));
   await screen.findByText("Details changed");
   expect(fetch.mock.calls[0][0]).toContain("/projects/7/follow-ups/3/history?page=0&size=20");
   expect(screen.getByText(/Earlier changes are not available/)).toBeVisible();
@@ -30,7 +30,7 @@ test("loads lazily using the task project and renders captured changes as text",
 test("paging resets to latest history after a task revision changes", async () => {
   const fetch = jest.fn(async url=>response({...listing,page:url.includes("page=1")?1:0,totalPages:2,totalElements:21}));
   const view = render(<FollowUpDetails task={task} authFetch={fetch} />);
-  fireEvent.click(screen.getByText("Details & activity"));
+  fireEvent.click(screen.getByText("History"));
   fireEvent.click(await screen.findByText("Older history"));
   await waitFor(()=>expect(fetch.mock.calls.at(-1)[0]).toContain("page=1"));
   view.rerender(<FollowUpDetails task={{...task,revision:2}} authFetch={fetch} />);
@@ -39,7 +39,7 @@ test("paging resets to latest history after a task revision changes", async () =
 test("failed history is separate from saved task data and retryable", async () => {
   const fetch = jest.fn().mockRejectedValueOnce(new Error("History unavailable")).mockResolvedValue(response({...listing,content:[],totalPages:0,totalElements:0}));
   render(<FollowUpDetails task={task} authFetch={fetch} />);
-  fireEvent.click(screen.getByText("Details & activity"));
+  fireEvent.click(screen.getByText("History"));
   await screen.findByRole("alert");
   expect(screen.queryByText(/No detailed changes/)).not.toBeInTheDocument();
   fireEvent.click(screen.getByText("Retry history"));
@@ -50,7 +50,7 @@ test("failed history is separate from saved task data and retryable", async () =
 test.each([["CREATE","Created"],["PROGRESS","Progress changed"],["COMPLETE","Completed"],["REOPEN","Reopened"],["DELETE","Deleted"],["RESTORE","Restored"]])("labels %s and shows cleared or initial values accurately", async (action,label) => {
   const fetch = jest.fn(async()=>response({...listing,coverage:"FROM_CREATION",content:[{...event,action,before:action === "CREATE" ? null : {completedAt:"2026-10-17T10:00:00Z"},after:{completedAt:null},changedFields:["completedAt"]}]}));
   render(<FollowUpDetails task={task} authFetch={fetch} />);
-  fireEvent.click(screen.getByText("Details & activity"));
+  fireEvent.click(screen.getByText("History"));
   fireEvent.click(await screen.findByText(label));
   expect(screen.getByText("History recorded from creation.")).toBeVisible();
   expect(screen.queryByText(/Earlier changes are not available/)).not.toBeInTheDocument();
@@ -61,7 +61,7 @@ test("refresh retains expanded history while the newer revision is loading", asy
   let finish;
   const fetch = jest.fn().mockResolvedValueOnce(response(listing)).mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve;}));
   const view = render(<FollowUpDetails task={task} authFetch={fetch} />);
-  fireEvent.click(screen.getByText("Details & activity"));
+  fireEvent.click(screen.getByText("History"));
   const heading = await screen.findByText("Details changed");
   fireEvent.click(heading);
   view.rerender(<FollowUpDetails task={{...task,revision:2}} authFetch={fetch} />);
@@ -74,7 +74,7 @@ test("refresh retains expanded history while the newer revision is loading", asy
 test("legacy creation appears once at the end, without duplicate current attribution", async () => {
   const fetch = jest.fn(async url=>response({...listing,page:url.includes("page=1")?1:0,totalPages:2,totalElements:21}));
   render(<FollowUpDetails task={{...task,createdAt:"2026-10-01T09:00:00Z",createdBy:{username:"original.creator"},updatedAt:event.occurredAt,completedAt:event.occurredAt}} authFetch={fetch} />);
-  fireEvent.click(screen.getByText("Details & activity"));
+  fireEvent.click(screen.getByText("History"));
   await screen.findByText("Details changed");
   expect(screen.queryByText("Created · from existing record")).not.toBeInTheDocument();
   fireEvent.click(screen.getByText("Older history"));
@@ -86,7 +86,7 @@ test("legacy creation appears once at the end, without duplicate current attribu
 test.each([["IN_PROGRESS","Started work"],["TODO","Returned to To do"]])("uses a clear label for %s progress", async (workflowState,label) => {
   const fetch = jest.fn(async()=>response({...listing,content:[{...event,action:"PROGRESS",after:{workflowState},changedFields:["workflowState"]}]}));
   render(<FollowUpDetails task={task} authFetch={fetch} />);
-  fireEvent.click(screen.getByText("Details & activity"));
+  fireEvent.click(screen.getByText("History"));
   expect(await screen.findByText(label)).toBeVisible();
 });
 
@@ -96,7 +96,7 @@ test("pairs follow-up IDs with historical titles and labels a current project na
     before: { id: 3, projectId: 7, title: "Original task" },
     after: { id: 3, projectId: 7, title: "Updated task" }, changedFields: ["title"] }] }));
   render(<FollowUpDetails task={{ ...task, projectName: "Riverbend" }} authFetch={fetch} />);
-  fireEvent.click(screen.getByText("Details & activity"));
+  fireEvent.click(screen.getByText("History"));
   fireEvent.click(await screen.findByText("Details changed"));
   fireEvent.click(screen.getByText("Full recorded details and references"));
   expect(screen.getByText("Original task · Reference 3")).toBeVisible();
