@@ -1,7 +1,6 @@
 import RecordHeader from "../../../components/RecordHeader/RecordHeader";
 import RecordCard, { RecordCardActions } from "../../../components/RecordCard/RecordCard";
-import RecordListLabel from "../../../components/RecordListLabel/RecordListLabel";
-import ActionButton, { RecordToggle } from "../../../components/ActionButton/ActionButton";
+import ActionButton from "../../../components/ActionButton/ActionButton";
 import RecordIcon from "../../../components/RecordIcon/RecordIcon";
 import SearchableSelect from "../../../components/SearchableSelect/SearchableSelect";
 import useScrollToEditor from "../../../hooks/useScrollToEditor";
@@ -133,8 +132,12 @@ const Organization = ({
 
   const editorRef = useScrollToEditor(expanded || isEditing, undefined, isEditing, "Organisation relationship editor");
   const open = expanded || isEditing;
-  return <RecordCard as="article"  data-mobile-tile={isCreate ? "New organization" : orgName(link.organizationId)} ref={editorRef} tabIndex={-1} className={styles.relationshipCard}>
-    {!isCreate && <RecordListLabel toggle={!isEditing && <RecordToggle expanded={open} onClick={() => { if (open && !confirmDiscardUnsavedChanges()) return; setExpanded(!open); }}>{open ? "Hide details" : "Show details"}</RecordToggle>} type="organization">Organisation</RecordListLabel>}
+  return <RecordCard as="article" mode="expandable" type="organization" label={isCreate ? null : "Organisation"}
+    data-mobile-tile={isCreate ? "New organization" : orgName(link.organizationId)} ref={editorRef}
+    tabIndex={-1} className={styles.relationshipCard} expanded={open} hideToggle={isEditing || isCreate}
+    toggleLabel={open ? "Hide details" : "Show details"}
+    onExpandedChange={next => { if (next || confirmDiscardUnsavedChanges()) setExpanded(next); }}
+    summary={
     <RecordHeader as="header" className={styles.cardHeader}>
       <div><h3>{isCreate ? "Add organisation to this project" : orgName(link.organizationId)}</h3>
         {!isCreate && <p><strong>Role in this project:</strong> {statusName(link.organizationStatusId)}</p>}
@@ -144,7 +147,8 @@ const Organization = ({
         {!isCreate && <Link to={`/organisation-assessments/${link.id}`} onClick={e => { if (!confirmDiscardUnsavedChanges()) e.preventDefault(); }}><RecordIcon type="open" />Open assessment</Link>}
       </RecordCardActions>
     </RecordHeader>
-    {open && <RecordCard as="div" variant="detail" viewing type="organization" label={<> Organisation </>} className={styles.cardBody}  data-record-inset="true">
+    }>
+    {open && <div className={styles.cardBody}>
       <section data-mobile-tile="Project relationship" data-purpose-tile="section"><h4>Project relationship</h4><p>This role belongs to the selected project. An organisation can have other roles in other projects.</p>
         {isEditing ? <>
           <label>Organisation{selectOrg()}</label><label>Role in this project{selectStatus()}</label>
@@ -168,7 +172,7 @@ const Organization = ({
         {showBankDetails && <BankDetails organizationId={link.organizationId} canManage={canManageBankDetails} />}
       </section>}
       {!isCreate && canManage && <footer className={styles.removal}><RecordCardActions as="span" placement="section"><ActionButton editorBlocked={Boolean(editingLocked)} type="button" disabled={saving || editingLocked} onClick={() => onDelete(link.id)} aria-label="Delete organization relation"><FiTrash2 /> Remove from this project</ActionButton></RecordCardActions><small>Removes this project relationship, not the organisation itself.</small></footer>}
-    </RecordCard>}
+    </div>}
   </RecordCard>;
 };
 export default Organization;

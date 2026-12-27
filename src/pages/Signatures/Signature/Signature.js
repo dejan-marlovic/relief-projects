@@ -1,3 +1,4 @@
+import RecordCard from "../../../components/RecordCard/RecordCard";
 import ActionButton from "../../../components/ActionButton/ActionButton";
 import { namedReference } from "../../../utils/recordLabels";
 import SearchableSelect from "../../../components/SearchableSelect/SearchableSelect";
@@ -299,22 +300,23 @@ const SignatureRow = ({
   );
 
   if (compact) return (
-    <section data-mobile-tile={isCreate ? "New signature" : namedReference("Signature", row.id, employeeOptions.find(employee => String(employee.id) === String(row.employeeId))?.label)} ref={editorRef} className={styles.compactCard} aria-label={isCreate ? "New signature" : `Signature ${row.id}`}>
+    <RecordCard as="section" mode="expandable" type="signature" label="Signature"
+      name={`signature #${row.id}`} expanded={isEditing ? true : undefined} hideToggle={isEditing}
+      renderFooter={() => actionCell}
+      data-mobile-tile={isCreate ? "New signature" : namedReference("Signature", row.id, employeeOptions.find(employee => String(employee.id) === String(row.employeeId))?.label)} ref={editorRef} className={styles.compactCard} aria-label={isCreate ? "New signature" : `Signature ${row.id}`}
+      summary={<>
       <div className={styles.cardTitle}>{isCreate ? "New signature" : namedReference("Signature", row.id, employeeOptions.find(employee => String(employee.id) === String(row.employeeId))?.label)}</div>
       <div className={styles.cardSummary}>
         <div><span className={styles.fieldLabel}>Status</span>{isEditing ? selectStatus : statusLabelById(row.signatureStatusId)}</div>
         <div><span className={styles.fieldLabel}>Employee</span>{isEditing ? selectEmployee : employeeLabelById(row.employeeId)}</div>
         <div><span className={styles.fieldLabel}>Payment order</span>{isEditing ? selectPO : (row.paymentOrderId != null ? namedReference("Payment order", row.paymentOrderId, poOptions.find(po => String(po.id) === String(row.paymentOrderId))?.paymentOrderDescription) : "-")}</div>
       </div>
-      <details data-record-disclosure="true" className={styles.cardDetails} open={isEditing ? true : undefined}>
-        <summary>Signature details<span className="expanded-record-label">Expanded</span></summary>
+      </>}>
         <div className={styles.detailFields}>
           <div><span className={styles.fieldLabel}>Signature</span>{isEditing ? inputText("signature") : (row.signature || "-")}</div>
           <div><span className={styles.fieldLabel}>Date</span>{isEditing ? inputDate : row.signatureDate ? new Date(row.signatureDate).toLocaleString() : "-"}</div>
         </div>
-      </details>
-      {actionCell}
-    </section>
+    </RecordCard>
   );
 
   return (

@@ -5,8 +5,7 @@ import UploadAndAttach, { UploadDropzone } from "../../components/UploadAndAttac
 import RecordWorkspace from "../../components/RecordCard/RecordWorkspace";
 import RecordCard, { RecordCardActions } from "../../components/RecordCard/RecordCard";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
-import RecordListLabel from "../../components/RecordListLabel/RecordListLabel";
-import ActionButton, { RecordToggle } from "../../components/ActionButton/ActionButton";
+import ActionButton from "../../components/ActionButton/ActionButton";
 import FileTypeIcon from "../../components/FileTypeIcon/FileTypeIcon";
 import useArchivedProject from "../../hooks/useArchivedProject";
 import SearchableSelect from "../../components/SearchableSelect/SearchableSelect";
@@ -512,8 +511,10 @@ const Documents = () => {
                 }}
                 detail={historyDocument && <DocumentVersions key={`${selectedProjectId}-${historyDocument.id}`} document={historyDocument} authFetch={authFetch} categories={categories} canEdit={canUploadDocuments} canDelete={canDeleteDocuments} onDownload={handleDownload} downloading={downloading} revision={listRevision} onChanged={() => { setListRevision((value) => value + 1); }} onClose={() => setHistoryDocument(null)} validateFile={validateDocumentFile} />}>
                 {(doc, summaryProps, openProps) => (
-                  <RecordCard as="li" {...summaryProps} data-mobile-tile={doc.documentName} key={doc.id} className={styles.documentItem}>
-                    <RecordListLabel toggle={<RecordToggle expanded={false} disabled={saving} {...openProps}>Version history</RecordToggle>} type="document" icon={<FileTypeIcon fileName={doc.documentName} mimeType={doc.mimeType || doc.contentType} compact />}>Document</RecordListLabel>
+                  <RecordCard as="li" mode="workspace" {...summaryProps} data-mobile-tile={doc.documentName}
+                    key={doc.id} className={styles.documentItem} type="document" label="Document"
+                    icon={<FileTypeIcon fileName={doc.documentName} mimeType={doc.mimeType || doc.contentType} compact />}
+                    toggleLabel="Version history" toggleProps={{ ...openProps, disabled: saving }}>
                     <div className={styles.docInfo}>
                       <span data-record-title="true" className={styles.docName}>{doc.documentName}</span>
                       <RecordMeta as="span">{statusLabel(doc.status)} · Version {doc.versionNumber || 1} · {doc.isCurrent === true ? "Current" : doc.isCurrent === false ? "Historical · read-only" : "Version state unknown"}</RecordMeta>

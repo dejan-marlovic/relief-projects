@@ -6,8 +6,7 @@ import RecordMeta from "../../components/RecordMeta/RecordMeta";
 import { ErrorState, LoadingState, EmptyState } from "../../components/ReadState/ReadState";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
 import RecordHeader from "../../components/RecordHeader/RecordHeader";
-import ExpandableRecordCard from "../../components/RecordCard/ExpandableRecordCard";
-import { RecordCardActions } from "../../components/RecordCard/RecordCard";
+import RecordCard, { RecordCardActions } from "../../components/RecordCard/RecordCard";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
@@ -321,7 +320,7 @@ function Queue({ mode, projectId, authFetch, scopeControls }) {
     if (command.action === "complete") return setForm({ task, completing: true });
     mutate(task, command.action, command.values);
   };
-  const renderTask = task => <ExpandableRecordCard ref={mode === "project" && target?.record === String(task.id) ? focusReview : undefined} as="li" type="followUp" label={<> Follow-up </>}  data-mobile-tile={task.title} key={task.id} className={dragged?.id === task.id ? styles.dragging : undefined}
+  const renderTask = task => <RecordCard mode="expandable" ref={mode === "project" && target?.record === String(task.id) ? focusReview : undefined} as="li" type="followUp" label={<> Follow-up </>}  data-mobile-tile={task.title} key={task.id} className={dragged?.id === task.id ? styles.dragging : undefined}
         initiallyOpen={mode === "project" && target?.record === String(task.id)}
         name={`follow-up ${task.title}`} description={task.description}
         summary={<>
@@ -343,7 +342,7 @@ function Queue({ mode, projectId, authFetch, scopeControls }) {
           {task.permissions?.canDelete && <ActionButton disabled={taskActionsDisabled} onClick={() => { if (window.confirm("Delete this follow-up? An administrator can restore it.")) mutate(task, "delete"); }}>Delete follow-up</ActionButton>}
           {task.permissions?.canRestore && <ActionButton disabled={taskActionsDisabled} onClick={() => mutate(task, "restore")}>Restore follow-up</ActionButton>}
         </RecordCardActions><FollowUpDetails task={task} authFetch={authFetch} disabled={taskActionsDisabled} onAttachmentOperation={attachmentOperation} observation={revision} />
-      </ExpandableRecordCard>;
+      </RecordCard>;
   const retryPermission = retry && (retry.action === "progress" ? retry.values.target === "TODO" ? "canReturnToTodo" : "canStartWork" : { save: "canEdit", complete: "canComplete", reopen: "canReopen", delete: "canDelete", restore: "canRestore" }[retry.action]);
   const loadedColumns = columns ? boardColumns(columns) : null;
   return <>

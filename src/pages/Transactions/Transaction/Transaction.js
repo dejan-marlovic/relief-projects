@@ -253,7 +253,7 @@ const Transaction = ({
 
   return (
     <>
-      <div
+      <RecordCard as="div" mode="static" variant={compact ? "card" : "row"}
         data-mobile-tile={`Transaction ${txIdLabel}`} ref={editorRef}
         className={`${styles.row} ${styles.gridRow} ${
           isEven ? styles.zebraEven : ""
@@ -479,7 +479,7 @@ const Transaction = ({
           {compact && <span className={styles.fieldLabel}>OK status</span>}
           {isEditing ? selectYesNo("okStatus") : (tx.okStatus ?? "-")}
         </Cell>
-      </div>
+      </RecordCard>
 
       <p className={styles.currencyNote}>Current budget currency: <strong>{isCreate ? "Follows selected budget" : fundingCurrencyLabel(tx.fundingCurrency)}</strong> · Current configuration, not verified historical denomination.</p>
       {Boolean(tx.id) && <RecordActivity lazy recordId={tx.id} recordLabel={namedReference("Transaction", tx.id, projects.find(p => String(p.id) === String(tx.projectId))?.projectName)}>

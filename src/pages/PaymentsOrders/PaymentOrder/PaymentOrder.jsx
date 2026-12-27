@@ -1,3 +1,4 @@
+import RecordCard from "../../../components/RecordCard/RecordCard";
 import ActionButton, { RecordToggle } from "../../../components/ActionButton/ActionButton";
 import RecordIcon from "../../../components/RecordIcon/RecordIcon";
 import { namedReference, transactionReference } from "../../../utils/recordLabels";
@@ -183,7 +184,7 @@ const PaymentOrder = ({
 
   return (
     <>
-    <div
+    <RecordCard as="div" mode="static" variant={compact ? "card" : "row"}
       data-mobile-tile={`Payment order ${poIdLabel}`} ref={editorRef}
       className={`${styles.row} ${styles.gridRow} ${
         isEven ? styles.zebraEven : ""
@@ -395,7 +396,7 @@ const PaymentOrder = ({
         {compact && <span className={styles.fieldLabel}>PIN code</span>}
         {isEditing ? inputText("pinCode") : (po.pinCode ?? "-")}
       </Cell>
-    </div>
+    </RecordCard>
       {Boolean(po.id) && <RecordActivity lazy recordId={po.id} recordLabel={namedReference("Payment order", po.id, po.paymentOrderDescription)}>
         <OutgoingPayments order={po} paymentOrderId={po.id} refreshKey={`${historyRefreshKey}:${lifecycleStatus}`} editingLocked={isEditing || saving || editingLocked} onChanged={onPaymentChanged}>
           <FinancialDocuments recordName={po.paymentOrderDescription} entityType="PAYMENT_ORDER" entityId={po.id} lifecycleStatus={lifecycleStatus} locked={locked} refreshKey={historyRefreshKey} editingLocked={isEditing || saving || editingLocked} />

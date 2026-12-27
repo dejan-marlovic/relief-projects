@@ -1,3 +1,4 @@
+import RecordCard from "../../../components/RecordCard/RecordCard";
 import ActionButton from "../../../components/ActionButton/ActionButton";
 import { namedReference } from "../../../utils/recordLabels";
 import SearchableSelect from "../../../components/SearchableSelect/SearchableSelect";
@@ -143,7 +144,7 @@ const RecipientRow = ({
     "Booked (final signature) — this recipient is read-only. Undo/remove the Booked signature to edit.";
 
   return (
-    <div
+    <RecordCard as="div" mode="static" variant={compact ? "card" : "row"}
       role="group"
       aria-label={isCreate ? "New recipient" : `Recipient ${row.id}`}
       data-mobile-tile={isCreate ? "New recipient" : `Recipient #${row.id}`} ref={editorRef}
@@ -258,7 +259,7 @@ const RecipientRow = ({
 
       {/* 3: Amount (computed, read-only) */}
       <Cell label="Amount" className={hc(3)}>{isCreate ? <span>Calculated after saving from this organization's payment-order lines, including their currency.</span> : <PaymentAmount record={row} />}</Cell>
-    </div>
+    </RecordCard>
   );
 };
 

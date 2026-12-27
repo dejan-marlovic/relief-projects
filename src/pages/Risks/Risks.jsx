@@ -8,8 +8,7 @@ import RecordMeta from "../../components/RecordMeta/RecordMeta";
 import { ErrorState, LoadingState, EmptyState } from "../../components/ReadState/ReadState";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
 import RecordHeader from "../../components/RecordHeader/RecordHeader";
-import ExpandableRecordCard from "../../components/RecordCard/ExpandableRecordCard";
-import { RecordCardActions } from "../../components/RecordCard/RecordCard";
+import RecordCard, { RecordCardActions } from "../../components/RecordCard/RecordCard";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
@@ -291,7 +290,7 @@ function Register({ projectId, authFetch }) {
       <p className={styles.muted}>Business date: {data.today} · {data.businessTimezone}. Review dates are the next planned review, not evidence that a review took place.</p>
       {data.projectDeleted && <p>This project is inactive. Its risks and history are read-only.</p>}
       {!loading && !data.content.length && <EmptyState>No risks match these filters.</EmptyState>}
-      <ul className={styles.list}>{data.content.map(risk => <ExpandableRecordCard ref={target?.record === String(risk.id) ? focusReview : undefined} as="li" type="record" label={<> Risk </>}  data-mobile-tile={risk.title} key={risk.id}
+      <ul className={styles.list}>{data.content.map(risk => <RecordCard mode="expandable" ref={target?.record === String(risk.id) ? focusReview : undefined} as="li" type="record" label={<> Risk </>}  data-mobile-tile={risk.title} key={risk.id}
         initiallyOpen={target?.record === String(risk.id)}
         name={`risk ${risk.title}`} description={risk.description}
         summary={<>
@@ -308,7 +307,7 @@ function Register({ projectId, authFetch }) {
           {[["canEdit", "save", "Edit risk"], ["canClose", "close", "Close risk"], ["canReopen", "reopen", "Reopen risk"], ["canDelete", "delete", "Delete risk"], ["canRestore", "restore", "Restore risk"]].map(([permission, action, label]) => risk.permissions?.[permission] && <ActionButton editorBlocked={Boolean(editor)} key={action} disabled={locked || loading} onClick={() => openEditor(risk, action)}>{label}</ActionButton>)}
           <ActionButton disabled={busy} onClick={() => setHistory({ ...risk })}>View history</ActionButton>
         </RecordCardActions>
-      </ExpandableRecordCard>)}</ul>
+      </RecordCard>)}</ul>
       <PaginationControls page={page} totalPages={data.totalPages} totalElements={data.totalElements} onPage={setPage} countLabel="risks" editorBlocked={Boolean(editor)} disabled={locked || loading} />
     </>}
     {history && <History key={history.id} risk={history} endpoint={endpoint} authFetch={authFetch} onClose={() => setHistory(null)} />}

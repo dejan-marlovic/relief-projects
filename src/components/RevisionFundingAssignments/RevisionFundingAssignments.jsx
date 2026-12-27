@@ -1,3 +1,4 @@
+import RecordCard from "../RecordCard/RecordCard";
 import DetailsGrid from "../DetailsGrid/DetailsGrid";
 import AttentionNotice from "../AttentionNotice/AttentionNotice";
 import { LoadingState, ErrorState } from "../ReadState/ReadState";
@@ -74,14 +75,14 @@ export function AssignmentPanel({ transactionId, originBudgetId, disabled = fals
       {(data.issues || []).map((issue, i) => <AttentionNotice key={i}>{issue.message}</AttentionNotice>)}
       {!form && data.eligibility.canCreateAssignment && <ActionButton disabled={disabled || busy || loading} onClick={() => open()}>Assign unused funding to revised costs</ActionButton>}
       {!data.assignments.length && <p>No revision funding assignments.</p>}
-      {data.assignments.map(row => <article className={styles.card} key={row.id}>
+      {data.assignments.map(row => <RecordCard mode="static" className={styles.card} key={row.id}>
         <h4>Assignment #{row.id} · {row.targetCostDescription || "Name unavailable"} · {row.state === "RELEASED" ? "Released" : "Assigned"}</h4>
         <p>Original budget #{row.originBudgetId} · {row.originBudgetName || "Name unavailable"} → Use plan #{row.targetBudgetId} · {row.targetBudgetName || "Name unavailable"} · Cost detail #{row.targetCostDetailId} · {row.targetCostDescription || "Name unavailable"} · Allocation #{row.allocationId}</p>
         <DetailsGrid className={styles.fields}><dt>Assigned amount</dt><dd>{exactAmount(row.amount)}</dd><dt>Minimum to cover commitments</dt><dd>{exactAmount(row.minimumAmount)}</dd><dt>Maximum additional assignment now</dt><dd>{exactAmount(row.maximumAdditionalAmount)}</dd></DetailsGrid>
         <p className={styles.hint}>Creation authorized by execution decision #{row.executionDecisionId}. This historical reference does not change when another plan is activated.</p>
         {!row.eligibility.canIncrease && <GuidanceNote className={styles.hint}>Increase unavailable; current target, execution and capacity restrictions apply.</GuidanceNote>}
         {!form && <div data-action-group="section" className={styles.actions}>{(row.eligibility.canIncrease || row.eligibility.canReduce) && <ActionButton disabled={disabled || busy || loading} onClick={() => open(row)}>Change amount #{row.id} · {row.targetCostDescription || "Name unavailable"}</ActionButton>}{row.eligibility.canRelease && <ActionButton disabled={disabled || busy || loading} onClick={() => open(row, true)}>Release assignment #{row.id} · {row.targetCostDescription || "Name unavailable"}</ActionButton>}</div>}
-      </article>)}
+      </RecordCard>)}
     </>}
     {form && <StepEditor title={<>{form.id ? `Change assignment #${form.id} · ${assignment?.targetCostDescription || "Name unavailable"}` : "Assign unused approved funding"}</>} description="Assign unused approved funding to a revised cost row. This changes funding allocation, not cash receipts or payments." heading={<h4>{form.id ? `Change assignment #${form.id} · ${assignment?.targetCostDescription || "Name unavailable"}` : "Assign unused approved funding"}</h4>} footer={<><fieldset disabled={busy || disabled}><ActionButton disabled={busy || blocked || stale || loading || !data}>Save assignment</ActionButton><ActionButton type="button" onClick={() => { setForm(null); setBlocked(false); setError(""); }}>Close editor</ActionButton></fieldset></>} className={styles.form} onSubmit={submit}><fieldset disabled={busy || disabled}>
       {!form.id ? <label>Revised cost row<SearchableSelect required value={form.targetCostDetailId} onChange={e => change("targetCostDetailId", e.target.value)}><option value="">Select revised cost</option>{(data?.targets || []).filter(row => row.canAssign).map(row => <option key={row.targetCostDetailId} value={row.targetCostDetailId}>Budget #{row.targetBudgetId} · {row.targetBudgetName || "Name unavailable"} · Cost detail #{row.targetCostDetailId} · {row.targetCostDescription || "Name unavailable"} · Additional maximum {exactAmount(row.maximumAdditionalAmount)}</option>)}</SearchableSelect></label> : <p>Target cost #{form.targetCostDetailId} · {target?.targetCostDescription || assignment?.targetCostDescription || "Name unavailable"} is fixed. Reduce and separately assign elsewhere if permitted; no capacity is reserved between commands.</p>}

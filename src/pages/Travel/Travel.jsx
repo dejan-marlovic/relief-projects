@@ -7,7 +7,7 @@ import RecordWorkspace from "../../components/RecordCard/RecordWorkspace";
 import RecordExcerpt from "../../components/RecordCard/RecordExcerpt";
 import RecordCard from "../../components/RecordCard/RecordCard";
 import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
-import ActionButton, { RecordToggle } from "../../components/ActionButton/ActionButton";
+import ActionButton from "../../components/ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import useScrollToEditor from "../../hooks/useScrollToEditor";
 import { draftIsDirty, savedDraft } from "../../utils/savedDraft";
@@ -70,7 +70,8 @@ function TravelDetail({ openSequence = 0, id, base, projectId, authFetch, refres
     return record.permissions?.[permission] && <ActionButton editorBlocked={Boolean(form)} key={action} className={approvalStyle(action, styles)} disabled={locked} onClick={() => open(action)}><TravelActionIcon action={action} />{title}</ActionButton>;
   })}</div>;
   const editor = form && <><TravelEditor key={form.action} form={form} setForm={setForm} projectId={projectId} authFetch={authFetch} refresh={refresh} busy={busy} blocked={blocked} onSave={save} onCancel={() => setForm(null)} onReview={() => setForm(f => ({ ...f, record, expectedRevision: record.revision, reviewRequired: false, error: "", draft: f.action === "actions" ? { ...f.draft, followUp: null } : f.draft }))} /><ReadState state={reviewHistory} /><ReadState state={removalPage} /></>;
-  return <RecordCard as="section" variant="detail" viewing toggle={<RecordToggle expanded={true} editorBlocked={Boolean(form)} disabled={!!form || busy || reportActive} data-reveal-focus="" onClick={onClose}>Close request</RecordToggle>} type="travel" label={<> Travel request </>} ref={detailRef}  className={styles.panel} style={{ scrollMarginTop: 16 }} aria-label="Travel request details">
+  return <RecordCard as="section" mode="workspace" viewing toggleLabel="Close request"
+    toggleProps={{ editorBlocked: Boolean(form), disabled: !!form || busy || reportActive, "data-reveal-focus": "", onClick: onClose }} type="travel" label={<> Travel request </>} ref={detailRef}  className={styles.panel} style={{ scrollMarginTop: 16 }} aria-label="Travel request details">
     <ReadState state={detail} />
     {record && <><h3>{record.purpose} · Travel request #{record.id}</h3>
       <TravelSummary record={record} />
@@ -135,7 +136,9 @@ export function TravelRegister({ projectId, authFetch, initialRequestId = null }
       onOpen={id => { setSelected(id); setOpenSequence(n => n + 1); }}
       detail={selected && <TravelDetail openSequence={openSequence} key={selected} id={selected} base={base} projectId={projectId} authFetch={authFetch} refresh={refresh} reload={reload} poll={poll} onClose={() => { setSelected(null); }} />}>
       {(record, summaryProps, openProps) => (
-        <RecordCard as="li" {...summaryProps} toggle={<RecordToggle expanded={false} recordBlocked={selected != null && selected !== record.id} editorBlocked={Boolean(form)} disabled={!!form || busy || (selected != null && selected !== record.id)} {...openProps}>{`Open request #${record.id} · ${record.purpose || "Name unavailable"}`}</RecordToggle>} type="travel" label={<> Travel request </>}  key={record.id}>
+        <RecordCard as="li" {...summaryProps} mode="workspace"
+          toggleLabel={`Open request #${record.id} · ${record.purpose || "Name unavailable"}`}
+          toggleProps={{ ...openProps, recordBlocked: selected != null && selected !== record.id, editorBlocked: Boolean(form), disabled: !!form || busy || (selected != null && selected !== record.id) }} type="travel" label={<> Travel request </>}  key={record.id}>
           <RecordHeader as="div" className={styles.heading}><h3><RecordIcon type="travel" />{record.purpose}</h3>
           </RecordHeader>
           <RecordExcerpt text={record.notes} label="Notes" /><TravelSummary record={record} />

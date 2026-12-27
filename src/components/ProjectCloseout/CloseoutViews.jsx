@@ -1,3 +1,4 @@
+import RecordCard from "../RecordCard/RecordCard";
 import DetailsGrid from "../DetailsGrid/DetailsGrid";
 import AttentionNotice from "../AttentionNotice/AttentionNotice";
 import { ErrorState } from "../ReadState/ReadState";
@@ -34,17 +35,17 @@ export function Observation({ value }) {
   </div>;
 }
 export function FinancialRow({ row }) {
-  if (row.coverage !== "COMPLETE") return <article className={styles.card}><h4>{readable(row.recordType)} · Restricted or unavailable</h4><p>Some diagnostics could not be assessed. This is not a zero-warning result.</p></article>;
+  if (row.coverage !== "COMPLETE") return <RecordCard mode="static" className={styles.card}><h4>{readable(row.recordType)} · Restricted or unavailable</h4><p>Some diagnostics could not be assessed. This is not a zero-warning result.</p></RecordCard>;
   const s = row.summary || {}, payment = row.recordType === "PAYMENT", current = payment ? s.currentOrderConfiguration?.currency : s.currentFundingCurrency?.currency;
   const values = payment ? [["Paid",s.paidTotal],["Recipient commitments",s.recipientCommitment],["Recipient remaining",s.recipientRemaining],["Recipient excess",s.recipientExcess],["Order commitments",s.orderCommitment],["Order remaining",s.orderRemaining],["Order excess",s.orderExcess]] : [["Approved funding",s.approvedFunding],["Received",s.receivedTotal],["Remaining to receive",s.remainingToReceive],["Excess received",s.excessReceived]];
-  return <article className={styles.card}><h4>{payment ? "Payment order" : "Transaction"} #{row.recordId} · {row.recordName || row.paymentOrderDescription || row.transactionDescription || "Name unavailable"} · {readable(row.status)}</h4><p>Current configuration: {current ? `${current.name} (#${current.id})` : "Currency unavailable"}</p>
+  return <RecordCard mode="static" className={styles.card}><h4>{payment ? "Payment order" : "Transaction"} #{row.recordId} · {row.recordName || row.paymentOrderDescription || row.transactionDescription || "Name unavailable"} · {readable(row.status)}</h4><p>Current configuration: {current ? `${current.name} (#${current.id})` : "Currency unavailable"}</p>
     <DetailsGrid className={styles.fields}>{values.map(([label,value]) => <React.Fragment key={label}><dt>{label}</dt><dd>{value == null ? "Unavailable" : String(value)}</dd></React.Fragment>)}</DetailsGrid>
     {s.totalsByCurrency?.map(t => <p key={t.currencyId}>Recorded {t.recordedLabel} (#{t.currencyId}): {String(t.amount)}</p>)}
     {!payment && <><p>Funding comparisons use gross receipts; returns do not change the recorded closeout decision.</p><FundingReturnSummary summary={s.returns} /></>}
     {payment && <RecipientReturnSummary summary={s.returns} />}
     {payment && <GuidanceNote className={styles.hint}>Order remaining is not authorization to pay this recipient. This is an order-level diagnostic, not an amount attributed to this project.</GuidanceNote>}
     <ul>{s.issues?.map((issue,index) => <AttentionNotice as="li" key={index}>{issue.message || readable(issue.code)}</AttentionNotice>)}</ul>
-  </article>;
+  </RecordCard>;
 }
 
 export function ArchiveReview({ value, historical = false }) {

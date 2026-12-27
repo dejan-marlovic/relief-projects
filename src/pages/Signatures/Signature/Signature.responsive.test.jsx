@@ -5,7 +5,8 @@ test("compact form exposes all fields and saves explicitly", () => {
   const props = base(); render(<Signature {...props} isEditing fieldErrors={{ signature: "Signature is required" }} />);
   const signature = screen.getByRole("textbox", { name: "Signature" });
   expect(signature).toHaveAccessibleDescription("Signature is required");
-  expect(screen.getByText("Signature details").parentElement).toHaveAttribute("open");
+  expect(signature).toBeVisible();
+  expect(screen.queryByRole("button", { name: /Collapse signature/ })).not.toBeInTheDocument();
   fireEvent.change(signature, { target: { value: "Updated" } }); fireEvent.blur(signature);
   expect(props.onChange).toHaveBeenCalledWith("signature", "Updated"); expect(props.onSave).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button", { name: "Save" })); expect(props.onSave).toHaveBeenCalledTimes(1);
@@ -26,7 +27,11 @@ test("viewer cards show details but no mutations", () => {
   expect(screen.queryByRole("button", { name: "Edit" })).not.toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Delete signature" })).not.toBeInTheDocument();
   expect(screen.getByText("Example signer")).toBeInTheDocument();
-  expect(screen.getByText("Signature details").parentElement).not.toHaveAttribute("open");
+  const toggle = screen.getByRole("button", { name: "Expand signature #7" });
+  expect(toggle).toHaveAttribute("aria-expanded", "false");
+  fireEvent.click(toggle);
+  expect(screen.getByText("Date")).toBeVisible();
+  expect(toggle).toHaveAttribute("aria-expanded", "true");
 });
 test("resize retains the controlled draft and pending saves disable controls", () => {
   const props = base(), draft = { signature: "Unsaved" };
