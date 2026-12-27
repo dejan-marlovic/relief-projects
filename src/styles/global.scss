@@ -286,7 +286,7 @@ a {
 /* Shared visual state for opened records; independent of workflow status. */
 :root [data-open-record="true"], :root details[data-record-disclosure="true"][open] {
   border: 1px solid var(--color-primary-border);
-  border-inline-start: 3px solid var(--color-primary);
+  border-inline-start: 2px solid color-mix(in srgb, var(--color-primary) 65%, var(--color-surface));
   border-radius: 14px;
   box-sizing: border-box;
 }
@@ -363,7 +363,6 @@ details[data-record-disclosure="true"][open] > summary > .expanded-record-label 
 // Saved list entries share an edge without introducing another nested outline.
 :root [data-record-card="true"][data-record-item="card"] {
   min-width: 0;
-  border: 2px solid color-mix(in srgb, var(--color-primary) 38%, var(--color-surface));
   border-radius: 14px;
   box-sizing: border-box;
   box-shadow: 0 2px 6px var(--color-primary-a04);
@@ -415,8 +414,11 @@ details[data-record-disclosure="true"][open] > summary > .expanded-record-label 
 // Explicit shared-card selectors take precedence over page-specific surfaces.
 :root [data-record-card="true"][data-record-item="card"],
 :root [data-record-card="true"][data-open-record="true"] {
-  border: 2px solid color-mix(in srgb, var(--color-primary) 38%, var(--color-surface));
-  border-inline-start: 3px solid var(--color-primary);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 20%, var(--color-surface));
+  border-inline-start: 2px solid color-mix(in srgb, var(--color-primary) 40%, var(--color-surface));
+}
+:root [data-record-card="true"][data-open-record="true"] {
+  border-inline-start-color: color-mix(in srgb, var(--color-primary) 65%, var(--color-surface));
 }
 
 [data-follow-up-preview]:has(~ [data-open-record="true"]),
@@ -425,7 +427,6 @@ details[data-record-disclosure="true"][open] > summary > .expanded-record-label 
 // Keep the full layout available for focus and scrolling while revealing the card.
 [data-workspace-detail] > section {
   background-image: linear-gradient(to bottom, var(--color-primary-a08), transparent 6rem);
-  border-inline-start: 3px solid var(--color-primary);
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   [data-workspace-detail] > section,
@@ -439,7 +440,7 @@ details[data-record-disclosure="true"][open] > summary > .expanded-record-label 
 @keyframes unfold-record {
   from {
     clip-path: inset(0 0 max(0px, 100% - 5rem) 0 round 14px);
-    box-shadow: inset 0 0 0 2px var(--color-primary);
+    box-shadow: inset 0 0 0 1px var(--color-primary-border);
   }
   75% { clip-path: inset(0 0 max(0px, 100% - 95vh) 0 round 14px); }
   to { clip-path: inset(0 round 14px); box-shadow: inset 0 0 0 0 transparent; }
