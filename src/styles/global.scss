@@ -1,5 +1,6 @@
 /* src/styles/global.scss */
 
+@use "./disclosure";
 @use "./colors" as colors;
 
 /*
@@ -464,19 +465,8 @@ details[data-record-disclosure="true"][open] > summary > .expanded-record-label 
 }
 :root details:not([data-custom-disclosure-icon]) > summary::-webkit-details-marker { display: none; }
 :root details:not([data-custom-disclosure-icon]) > summary::marker { content: ""; }
-:root details:not([data-custom-disclosure-icon]) > summary::before {
-  content: "";
-  display: inline-block;
-  flex: 0 0 auto;
-  width: .45em;
-  height: .45em;
-  margin-inline-end: .65em;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(-45deg);
-  vertical-align: .1em;
-}
-:root details:not([data-custom-disclosure-icon])[open] > summary::before { transform: rotate(45deg); }
+:root details:not([data-custom-disclosure-icon]) > summary::before { @include disclosure.marker; }
+:root details:not([data-custom-disclosure-icon])[open] > summary::before { transform: rotate(90deg); }
 
 // Entered values have a clear reading hierarchy across full and compact editors.
 // Preserve each control's geometry and all existing focus/validation styling.

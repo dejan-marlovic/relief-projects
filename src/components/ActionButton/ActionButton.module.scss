@@ -1,3 +1,4 @@
+@use "../../styles/disclosure";
 @use "../../styles/forms" as forms;
 .icon {
   display: inline-flex;
@@ -92,22 +93,20 @@ button.close [aria-hidden="true"] { color: inherit; }
   height: 36px;
   min-height: 36px;
   padding: 0;
-  border: 1px solid var(--color-primary-border);
-  border-radius: 50%;
+  border: 0;
+  border-radius: 6px;
   color: var(--color-primary);
-  background: var(--color-surface);
+  background: transparent;
   cursor: pointer;
 
-  > svg { width: 19px; height: 19px; stroke-width: 2.25; pointer-events: none; }
-  &[aria-expanded="true"] { background: var(--color-primary-a08); }
+  > svg { @include disclosure.icon; pointer-events: none; }
   &[aria-expanded="true"] > svg { transform: rotate(90deg); }
-  &:hover:not(:disabled) { background: var(--color-primary-soft-hover); }
+  &:hover:not(:disabled) > svg { background: var(--color-primary-soft-hover); }
   &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
   &:disabled { cursor: not-allowed; opacity: .55; }
 
   @media (pointer: coarse) { width: 44px; height: 44px; }
   @media (prefers-reduced-motion: no-preference) {
-    > svg { transition: transform 180ms ease-out; }
     &[aria-expanded="true"] > svg { animation: expand-chevron 200ms ease-out; }
   }
 }

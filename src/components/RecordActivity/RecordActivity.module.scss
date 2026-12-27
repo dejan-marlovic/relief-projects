@@ -1,3 +1,4 @@
+@use "../../styles/disclosure";
 @use "../../styles/colors" as colors;
 @use "../../styles/record-activity" as activity;
 
@@ -31,18 +32,8 @@
   margin: 0;
   font-family: inherit;
 }
-.toggle::before {
-  content: "";
-  display: inline-block;
-  width: .45em;
-  height: .45em;
-  margin-inline-end: .65em;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(-45deg);
-  vertical-align: .1em;
-}
-.toggle[aria-expanded="true"]::before { transform: rotate(45deg); }
+.toggle::before { @include disclosure.marker; }
+.toggle[aria-expanded="true"]::before { transform: rotate(90deg); }
 .toggle[aria-expanded="true"] > :global(.expanded-record-label) { display: inline-flex; }
 .toggle > :global(.expanded-record-label) { pointer-events: none; }
 

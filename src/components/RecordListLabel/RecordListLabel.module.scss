@@ -21,15 +21,17 @@
 
 .row {
   display: flex;
+  box-sizing: border-box;
   width: 100%;
+  padding: .5rem .75rem 0;
   justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  margin-block-end: .65rem;
 
   > :global(.open-record-label) {
     margin: 0 auto 0 0;
   }
-  align-items: center;
-  gap: .5rem;
-  margin-block-end: .65rem;
 
   > .label {
     align-self: center;

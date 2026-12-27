@@ -1,0 +1,37 @@
+// Match the navigation tile while keeping the parent control's hit area.
+@mixin tile {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--color-primary-a08);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 180ms ease-out;
+  }
+}
+
+@mixin icon {
+  @include tile;
+  padding: 3px;
+  stroke-width: 2;
+}
+
+// Native summaries have no SVG child. Match the padded Feather chevron
+// with an alpha mask so the marker inherits the text colour in every theme.
+@mixin marker {
+  @include tile;
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-end: .45em;
+  background: currentColor;
+  $shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='6' opacity='.08'/%3E%3Cpath d='M8.25 6.5 11.75 10 8.25 13.5' fill='none' stroke='black' stroke-width='1.17' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  -webkit-mask: $shape center / contain no-repeat;
+  mask: $shape center / contain no-repeat;
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+}

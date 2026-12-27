@@ -1,3 +1,4 @@
+@use "../../styles/disclosure";
 @use "../../styles/presentation" as presentation;
 @use "../../styles/colors" as colors;
 $secondary-color: colors.$danger;
@@ -529,14 +530,7 @@ $secondary-color: colors.$danger;
     .projectTabSubtitle { color: colors.$text-muted; }
   }
 
-  .groupTitle > svg {
-    flex-shrink: 0;
-    padding: 3px;
-    width: 20px;
-    height: 20px;
-    border-radius: 6px;
-    background: colors.$primary-a08;
-  }
+  .groupTitle > svg { @include disclosure.icon; }
 }
 
 .pageActions {
