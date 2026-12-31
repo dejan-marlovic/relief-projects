@@ -90,3 +90,8 @@ test("uses retained document or project names for references without changing re
   expect(formatFieldValue({ id: 7, projectName: "Riverbend" }, "REFERENCE")).toBe("Riverbend (ID 7)");
   expect(formatFieldValue({ id: 42, capturedName: "Hidden.pdf" }, "REDACTED")).toBe("Values not retained");
 });
+
+test("formats unnamed financial references by field", () => {
+  expect(formatFieldValue({ id: 13 }, "REFERENCE", "transactionId")).toBe("Transaction #13");
+  expect(formatFieldValue({ id: 14 }, "REFERENCE", "paymentOrderId")).toBe("Payment order #14");
+});

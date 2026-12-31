@@ -1,3 +1,5 @@
+import { financialReference } from "./financialReference";
+
 export const AUDIT_ACTION_LABELS = {
   CREATE: "Created",
   VOID: "Voided",
@@ -53,8 +55,12 @@ export const auditRecordName = event => {
   const titleField = { BUDGET: "budgetName", TRANSACTION: "transactionDescription", PAYMENT_ORDER: "paymentOrderDescription" }[event.entityType];
   const titleChange = titleField && event.fieldChanges?.find(change => change.field === titleField);
   const capturedTitle = typeof titleChange?.newValue === "string" ? titleChange.newValue : null;
-  return event.entityName || capturedTitle || event.costDetailContext?.costDescription
-    || event.allocationContext?.costDetail?.label || event.lineContext?.costDetail?.label
-    || event.recipientContext?.organization?.label || event.signatureContext?.employee?.label
-    || party?.label || party?.name || "Name not recorded";
+  return [
+    event.entityName, capturedTitle, event.costDetailContext?.costDescription,
+    event.allocationContext?.costDetail?.label, event.lineContext?.costDetail?.label,
+    event.recipientContext?.organization?.label, event.signatureContext?.employee?.label,
+    party?.label, party?.name,
+  ].find(name => typeof name === "string" && name.trim())
+    || financialReference(event.entityType, event.entityId)
+    || (event.entityId != null && auditActionLabel(event).includes(`#${event.entityId}`) ? null : "Name not recorded");
 };

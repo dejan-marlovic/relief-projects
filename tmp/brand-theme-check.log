@@ -1,0 +1,13 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand ThemeSettings BrandingThemes UploadAndAttach
+
+PASS src/pages/Admin/ThemeSettings/BrandingThemes.test.jsx (6.641 s)
+PASS src/pages/Admin/ThemeSettings/ThemeSettings.test.jsx
+PASS src/components/UploadAndAttach/UploadAndAttach.test.jsx
+
+Test Suites: 3 passed, 3 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        12.213 s
+Ran all test suites matching /ThemeSettings|BrandingThemes|UploadAndAttach/i.

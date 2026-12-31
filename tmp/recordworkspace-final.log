@@ -1,0 +1,19 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand src/pages/Results src/pages/Travel src/components/RecordCard
+
+PASS src/pages/Travel/TravelReport.test.jsx (32.303 s)
+PASS src/pages/Results/Results.test.jsx (15.809 s)
+PASS src/pages/Travel/Travel.test.jsx (13.988 s)
+PASS src/pages/Travel/TravelSchedule.test.jsx
+PASS src/pages/Travel/TravelNavigation.test.jsx
+PASS src/components/RecordCard/RecordCard.test.jsx
+PASS src/pages/Results/indicatorApi.refresh.test.js
+PASS src/components/RecordCard/RecordWorkspace.test.jsx
+PASS src/components/RecordCard/RecordExcerpt.test.jsx
+
+Test Suites: 9 passed, 9 total
+Tests:       88 passed, 88 total
+Snapshots:   0 total
+Time:        69.697 s
+Ran all test suites matching /src\\pages\\Results|src\\pages\\Travel|src\\components\\RecordCard/i.

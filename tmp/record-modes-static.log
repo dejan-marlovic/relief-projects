@@ -1,0 +1,22 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand src/components/ProjectCloseout src/components/RevisionFundingAssignments src/components/BudgetRevisions src/pages/Assessment src/pages/OrganisationAssessment src/components/FundingReceipts src/components/FundingReturns src/components/RecipientReturns src/components/OutgoingPayments
+
+PASS src/pages/Assessment/Assessment.test.jsx (29.926 s)
+PASS src/pages/OrganisationAssessment/OrganisationAssessment.test.jsx (18.514 s)
+PASS src/components/ProjectCloseout/ProjectCloseout.test.jsx (8.067 s)
+PASS src/components/OutgoingPayments/OutgoingPayments.test.jsx
+PASS src/components/FundingReceipts/FundingReceipts.test.jsx
+PASS src/components/BudgetRevisions/BudgetRevisions.test.jsx
+PASS src/components/RecipientReturns/RecipientReturns.test.jsx
+PASS src/components/FundingReturns/FundingReturns.test.jsx
+PASS src/components/RevisionFundingAssignments/RevisionFundingAssignments.test.jsx
+PASS src/components/ProjectCloseout/CloseoutReview.test.jsx
+PASS src/pages/OrganisationAssessment/AssessmentSnapshot.test.jsx
+PASS src/components/ProjectCloseout/ArchiveAttribution.test.jsx
+
+Test Suites: 12 passed, 12 total
+Tests:       111 passed, 111 total
+Snapshots:   0 total
+Time:        77.269 s
+Ran all test suites matching /src\\components\\ProjectCloseout|src\\components\\RevisionFundingAssignments|src\\components\\BudgetRevisions|src\\pages\\Assessment|src\\pages\\OrganisationAssessment|src\\components\\FundingReceipts|src\\components\\FundingReturns|src\\components\\RecipientReturns|src\\components\\OutgoingPayments/i.

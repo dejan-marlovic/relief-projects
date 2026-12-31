@@ -1,0 +1,7 @@
+
+D:\projects\relief-projects\src\components\ProjectCloseout\ProjectCloseout.jsx
+  70:6  warning  React Hook React.useCallback has unnecessary dependencies: 'refreshKey' and 'revision'. Either exclude them or remove the dependency array  react-hooks/exhaustive-deps
+  75:6  warning  React Hook React.useCallback has unnecessary dependencies: 'refreshKey' and 'revision'. Either exclude them or remove the dependency array  react-hooks/exhaustive-deps
+
+✖ 2 problems (0 errors, 2 warnings)
+

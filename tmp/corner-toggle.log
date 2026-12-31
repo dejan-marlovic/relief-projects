@@ -1,0 +1,23 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand src/components/RecordCard src/pages/Management src/pages/Results/Results.test src/pages/Travel/Travel.test src/pages/Documents src/pages/Organizations
+
+PASS src/pages/Management/Management.test.jsx (31.474 s)
+PASS src/pages/Results/Results.test.jsx (17.353 s)
+PASS src/pages/Travel/Travel.test.jsx (19.105 s)
+PASS src/pages/Documents/Documents.metadata.test.js (7.013 s)
+PASS src/pages/Organizations/Organization/BankDetails.test.jsx
+PASS src/pages/Documents/Documents.authorization.test.js
+PASS src/pages/Organizations/Organization/AddressDetails.test.jsx
+PASS src/pages/Organizations/Organization/Organization.authorization.test.js
+PASS src/pages/Organizations/Organizations.autosave.test.jsx
+PASS src/pages/Documents/Documents.fileValidation.test.js
+PASS src/components/RecordCard/RecordCard.test.jsx
+PASS src/components/RecordCard/RecordWorkspace.test.jsx
+PASS src/components/RecordCard/RecordExcerpt.test.jsx
+
+Test Suites: 13 passed, 13 total
+Tests:       129 passed, 129 total
+Snapshots:   0 total
+Time:        92.477 s
+Ran all test suites matching /src\\components\\RecordCard|src\\pages\\Management|src\\pages\\Results\\Results.test|src\\pages\\Travel\\Travel.test|src\\pages\\Documents|src\\pages\\Organizations/i.

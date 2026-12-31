@@ -1,0 +1,28 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand src/pages/Risks
+
+PASS src/pages/Risks/Risks.test.jsx (16.006 s)
+  √ requires a selected project and does not load another register (101 ms)
+  √ renders server capabilities and separate unassessed ratings for readers (260 ms)
+  √ creates only editable fields and sends dates without timezone conversion (755 ms)
+  √ conflict keeps the draft and revision through list refresh and explicit comparison (1025 ms)
+  √ Close risk requires reason and original revision (346 ms)
+  √ Reopen risk requires reason and original revision (342 ms)
+  √ soft deletion asks for confirmation and includes revision in the URL (203 ms)
+  √ uncertain create keeps draft, blocks repeat submission and warns about duplicates (559 ms)
+  √ validation errors allow correction without dropping the draft (186 ms)
+  √ history displays immutable before/after snapshots and attribution (174 ms)
+  √ filters are project scoped and incompatible overdue filtering is cleared (317 ms)
+  √ project switch discards anchored editor and ignores late write results (201 ms)
+  √ month navigation pauses pending autosave until the final review date loses focus (516 ms)
+  √ autosaves valid edits and uses the returned revision for the next save (2365 ms)
+  √ recovers unfinished draft after remount without automatically writing it (345 ms)
+  √ focus refreshes the register but never overwrites an open editor (502 ms)
+  √ keeping a conflict draft requires explicit save and uses compared revision (373 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       17 passed, 17 total
+Snapshots:   0 total
+Time:        20.117 s
+Ran all test suites matching /src\\pages\\Risks/i.

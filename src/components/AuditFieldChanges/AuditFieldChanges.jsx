@@ -1,3 +1,4 @@
+import { financialReference } from "../../utils/financialReference";
 import DetailsGrid from "../DetailsGrid/DetailsGrid";
 import React from "react";
 import CurrencyChangeContext from "./CurrencyChangeContext";
@@ -24,12 +25,14 @@ const labels = {
   localExchangeRateToGbpId: "Local-to-GBP exchange rate",
   reportingExchangeRateSekId: "SEK reporting exchange rate", reportingExchangeRateEurId: "EUR reporting exchange rate",
 };
-export const formatFieldValue = (value, type) => {
+export const formatFieldValue = (value, type, field) => {
   if (type === "REDACTED") return "Values not retained";
   if (value == null) return "Not set";
   if (value === "") return "Empty text";
   if (type === "REFERENCE" && typeof value === "object") {
     const label = [value.label, value.capturedName, value.documentName, value.projectName, value.name].find(item => typeof item === "string" && item.trim());
+    const reference = financialReference(field, value.id);
+    if (!label && reference) return reference;
     return label ? `${label}${value.id != null ? ` (ID ${value.id})` : ""}` : value.id != null ? `ID ${value.id} · Name not recorded` : "Not set";
   }
   // Preserve decimal precision and local date/time without timezone conversion.
@@ -46,8 +49,8 @@ export default function AuditFieldChanges({ event }) {
       <dt>{["PAYMENT_ORDER_LINE", "COST_DETAIL_ALLOCATION"].includes(event.entityType) && change.field === "transactionId" ? "Transaction" : labels[change.field] || change.field || "Unknown field"}</dt>
       {change.type === "REDACTED" || (event.entityType === "SIGNATURE" && change.field === "signature") ?
         <dd>Signature content changed; values not retained.</dd> : <>
-      <dd className={comparison.cell}><span className={comparison.label}>Before</span><span className={comparison.value}>{formatFieldValue(change.oldValue, change.type)}</span></dd>
-      <dd className={comparison.cell}><span className={comparison.label}>After</span><span className={comparison.value}>{formatFieldValue(change.newValue, change.type)}</span></dd>
+      <dd className={comparison.cell}><span className={comparison.label}>Before</span><span className={comparison.value}>{formatFieldValue(change.oldValue, change.type, change.field)}</span></dd>
+      <dd className={comparison.cell}><span className={comparison.label}>After</span><span className={comparison.value}>{formatFieldValue(change.newValue, change.type, change.field)}</span></dd>
       </>}
     </div>)}
   </DetailsGrid></>;

@@ -1,0 +1,443 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand src/pages/Results
+
+FAIL src/pages/Results/Results.test.jsx (12.031 s)
+  ● opening a indicator replaces its summary and closing restores keyboard focus
+
+    ReferenceError: data is not defined
+
+      71 |   const [page, setPage] = useState(0);
+      72 |   const state = useIndicatorRead(authFetch, `${endpoint}/history?page=${page}&size=20`, refresh);
+    > 73 |   return <section aria-label="Retained indicator history"><h4>Retained decision history</h4><HistoryIntro>Review indicator changes and recorded reports, including corrections and voids. Historical measurement definitions and targets remain part of each report.</HistoryIntro><ReadState state={state} /><HistoryTimeline>{data?.content.map(e => <SnapshotHistoryEntry key={e.id} event={e} title={words(e.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline><Pagination history data={state.data} page={page} setPage={setPage} label="history" disabled={state.loading} /></section>;
+         |                                                                                                                                                                                                                                                                                                                                 ^
+      74 | }
+      75 |
+      76 | function IndicatorDetail({ openSequence = 0, id, endpoint: base, authFetch, refresh, reload, projectId, onClose, editingRef }) {
+
+      at History (src/pages/Results/Results.jsx:73:321)
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:23863:20)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom-client.development.js:5529:22)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom-client.development.js:8897:19)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:10522:18)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:15140:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:14956:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:14936:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14462:44)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:16231:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:16079:21)
+      at processRootScheduleInMicrotask (node_modules/react-dom/cjs/react-dom-client.development.js:16116:7)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16241:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:566:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:860:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:107:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.click (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at open (src/pages/Results/Results.test.jsx:54:44)
+      at Object.<anonymous> (src/pages/Results/Results.test.jsx:56:3)
+
+  ● records exact quantities and date strings with explicit evidence
+
+    ReferenceError: data is not defined
+
+      71 |   const [page, setPage] = useState(0);
+      72 |   const state = useIndicatorRead(authFetch, `${endpoint}/history?page=${page}&size=20`, refresh);
+    > 73 |   return <section aria-label="Retained indicator history"><h4>Retained decision history</h4><HistoryIntro>Review indicator changes and recorded reports, including corrections and voids. Historical measurement definitions and targets remain part of each report.</HistoryIntro><ReadState state={state} /><HistoryTimeline>{data?.content.map(e => <SnapshotHistoryEntry key={e.id} event={e} title={words(e.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline><Pagination history data={state.data} page={page} setPage={setPage} label="history" disabled={state.loading} /></section>;
+         |                                                                                                                                                                                                                                                                                                                                 ^
+      74 | }
+      75 |
+      76 | function IndicatorDetail({ openSequence = 0, id, endpoint: base, authFetch, refresh, reload, projectId, onClose, editingRef }) {
+
+      at History (src/pages/Results/Results.jsx:73:321)
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:23863:20)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom-client.development.js:5529:22)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom-client.development.js:8897:19)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:10522:18)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:15140:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:14956:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:14936:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14462:44)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:16231:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:16079:21)
+      at processRootScheduleInMicrotask (node_modules/react-dom/cjs/react-dom-client.development.js:16116:7)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16241:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:566:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:860:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:107:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.click (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at open (src/pages/Results/Results.test.jsx:54:44)
+      at Object.<anonymous> (src/pages/Results/Results.test.jsx:79:43)
+
+  ● correction uses captured basis, retains date and explicitly replaces evidence
+
+    ReferenceError: data is not defined
+
+      71 |   const [page, setPage] = useState(0);
+      72 |   const state = useIndicatorRead(authFetch, `${endpoint}/history?page=${page}&size=20`, refresh);
+    > 73 |   return <section aria-label="Retained indicator history"><h4>Retained decision history</h4><HistoryIntro>Review indicator changes and recorded reports, including corrections and voids. Historical measurement definitions and targets remain part of each report.</HistoryIntro><ReadState state={state} /><HistoryTimeline>{data?.content.map(e => <SnapshotHistoryEntry key={e.id} event={e} title={words(e.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline><Pagination history data={state.data} page={page} setPage={setPage} label="history" disabled={state.loading} /></section>;
+         |                                                                                                                                                                                                                                                                                                                                 ^
+      74 | }
+      75 |
+      76 | function IndicatorDetail({ openSequence = 0, id, endpoint: base, authFetch, refresh, reload, projectId, onClose, editingRef }) {
+
+      at History (src/pages/Results/Results.jsx:73:321)
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:23863:20)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom-client.development.js:5529:22)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom-client.development.js:8897:19)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:10522:18)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:15140:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:14956:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:14936:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14462:44)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:16231:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:16079:21)
+      at processRootScheduleInMicrotask (node_modules/react-dom/cjs/react-dom-client.development.js:16116:7)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16241:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:566:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:860:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:107:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.click (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at open (src/pages/Results/Results.test.jsx:54:44)
+      at Object.<anonymous> (src/pages/Results/Results.test.jsx:88:3)
+
+  ● stale response preserves draft and requires explicit review before using fresh revision
+
+    ReferenceError: data is not defined
+
+      71 |   const [page, setPage] = useState(0);
+      72 |   const state = useIndicatorRead(authFetch, `${endpoint}/history?page=${page}&size=20`, refresh);
+    > 73 |   return <section aria-label="Retained indicator history"><h4>Retained decision history</h4><HistoryIntro>Review indicator changes and recorded reports, including corrections and voids. Historical measurement definitions and targets remain part of each report.</HistoryIntro><ReadState state={state} /><HistoryTimeline>{data?.content.map(e => <SnapshotHistoryEntry key={e.id} event={e} title={words(e.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline><Pagination history data={state.data} page={page} setPage={setPage} label="history" disabled={state.loading} /></section>;
+         |                                                                                                                                                                                                                                                                                                                                 ^
+      74 | }
+      75 |
+      76 | function IndicatorDetail({ openSequence = 0, id, endpoint: base, authFetch, refresh, reload, projectId, onClose, editingRef }) {
+
+      at History (src/pages/Results/Results.jsx:73:321)
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:23863:20)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom-client.development.js:5529:22)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom-client.development.js:8897:19)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:10522:18)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:15140:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:14956:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:14936:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14462:44)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:16231:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:16079:21)
+      at processRootScheduleInMicrotask (node_modules/react-dom/cjs/react-dom-client.development.js:16116:7)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16241:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:566:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:860:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:107:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.click (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at open (src/pages/Results/Results.test.jsx:54:44)
+      at Object.<anonymous> (src/pages/Results/Results.test.jsx:97:23)
+
+  ● voided date reuse sends explicit predecessor and new reporting date
+
+    ReferenceError: data is not defined
+
+      71 |   const [page, setPage] = useState(0);
+      72 |   const state = useIndicatorRead(authFetch, `${endpoint}/history?page=${page}&size=20`, refresh);
+    > 73 |   return <section aria-label="Retained indicator history"><h4>Retained decision history</h4><HistoryIntro>Review indicator changes and recorded reports, including corrections and voids. Historical measurement definitions and targets remain part of each report.</HistoryIntro><ReadState state={state} /><HistoryTimeline>{data?.content.map(e => <SnapshotHistoryEntry key={e.id} event={e} title={words(e.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline><Pagination history data={state.data} page={page} setPage={setPage} label="history" disabled={state.loading} /></section>;
+         |                                                                                                                                                                                                                                                                                                                                 ^
+      74 | }
+      75 |
+      76 | function IndicatorDetail({ openSequence = 0, id, endpoint: base, authFetch, refresh, reload, projectId, onClose, editingRef }) {
+
+      at History (src/pages/Results/Results.jsx:73:321)
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:23863:20)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom-client.development.js:5529:22)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom-client.development.js:8897:19)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:10522:18)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:15140:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:14956:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:14936:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14462:44)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:16231:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:16079:21)
+      at processRootScheduleInMicrotask (node_modules/react-dom/cjs/react-dom-client.development.js:16116:7)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16241:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:566:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:860:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:107:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.click (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at open (src/pages/Results/Results.test.jsx:54:44)
+      at Object.<anonymous> (src/pages/Results/Results.test.jsx:106:69)
+
+  ● reader sees retained reports but no mutation controls
+
+    ReferenceError: data is not defined
+
+      71 |   const [page, setPage] = useState(0);
+      72 |   const state = useIndicatorRead(authFetch, `${endpoint}/history?page=${page}&size=20`, refresh);
+    > 73 |   return <section aria-label="Retained indicator history"><h4>Retained decision history</h4><HistoryIntro>Review indicator changes and recorded reports, including corrections and voids. Historical measurement definitions and targets remain part of each report.</HistoryIntro><ReadState state={state} /><HistoryTimeline>{data?.content.map(e => <SnapshotHistoryEntry key={e.id} event={e} title={words(e.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline><Pagination history data={state.data} page={page} setPage={setPage} label="history" disabled={state.loading} /></section>;
+         |                                                                                                                                                                                                                                                                                                                                 ^
+      74 | }
+      75 |
+      76 | function IndicatorDetail({ openSequence = 0, id, endpoint: base, authFetch, refresh, reload, projectId, onClose, editingRef }) {
+
+      at History (src/pages/Results/Results.jsx:73:321)
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:23863:20)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom-client.development.js:5529:22)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom-client.development.js:8897:19)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:10522:18)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:15140:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:14956:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:14936:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14462:44)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:16231:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:16079:21)
+      at processRootScheduleInMicrotask (node_modules/react-dom/cjs/react-dom-client.development.js:16116:7)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16241:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:566:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:860:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:107:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.click (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at Object.<anonymous> (src/pages/Results/Results.test.jsx:113:79)
+
+  ● shows empty evidence inline without toggles or single-page controls
+
+    ReferenceError: data is not defined
+
+      71 |   const [page, setPage] = useState(0);
+      72 |   const state = useIndicatorRead(authFetch, `${endpoint}/history?page=${page}&size=20`, refresh);
+    > 73 |   return <section aria-label="Retained indicator history"><h4>Retained decision history</h4><HistoryIntro>Review indicator changes and recorded reports, including corrections and voids. Historical measurement definitions and targets remain part of each report.</HistoryIntro><ReadState state={state} /><HistoryTimeline>{data?.content.map(e => <SnapshotHistoryEntry key={e.id} event={e} title={words(e.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline><Pagination history data={state.data} page={page} setPage={setPage} label="history" disabled={state.loading} /></section>;
+         |                                                                                                                                                                                                                                                                                                                                 ^
+      74 | }
+      75 |
+      76 | function IndicatorDetail({ openSequence = 0, id, endpoint: base, authFetch, refresh, reload, projectId, onClose, editingRef }) {
+
+      at History (src/pages/Results/Results.jsx:73:321)
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:23863:20)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom-client.development.js:5529:22)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom-client.development.js:8897:19)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:10522:18)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:15140:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:14956:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:14936:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14462:44)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:16231:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:16079:21)
+      at processRootScheduleInMicrotask (node_modules/react-dom/cjs/react-dom-client.development.js:16116:7)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16241:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:566:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:860:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:107:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.click (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at open (src/pages/Results/Results.test.jsx:54:44)
+      at Object.<anonymous> (src/pages/Results/Results.test.jsx:117:3)
+
+  ● evidence pages expose retained associations beyond first page
+
+    ReferenceError: data is not defined
+
+      71 |   const [page, setPage] = useState(0);
+      72 |   const state = useIndicatorRead(authFetch, `${endpoint}/history?page=${page}&size=20`, refresh);
+    > 73 |   return <section aria-label="Retained indicator history"><h4>Retained decision history</h4><HistoryIntro>Review indicator changes and recorded reports, including corrections and voids. Historical measurement definitions and targets remain part of each report.</HistoryIntro><ReadState state={state} /><HistoryTimeline>{data?.content.map(e => <SnapshotHistoryEntry key={e.id} event={e} title={words(e.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline><Pagination history data={state.data} page={page} setPage={setPage} label="history" disabled={state.loading} /></section>;
+         |                                                                                                                                                                                                                                                                                                                                 ^
+      74 | }
+      75 |
+      76 | function IndicatorDetail({ openSequence = 0, id, endpoint: base, authFetch, refresh, reload, projectId, onClose, editingRef }) {
+
+      at History (src/pages/Results/Results.jsx:73:321)
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:23863:20)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom-client.development.js:5529:22)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom-client.development.js:8897:19)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:10522:18)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:15140:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:14956:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:14936:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14462:44)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:16231:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:16079:21)
+      at processRootScheduleInMicrotask (node_modules/react-dom/cjs/react-dom-client.development.js:16116:7)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16241:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:566:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:860:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:107:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.click (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at open (src/pages/Results/Results.test.jsx:54:44)
+      at Object.<anonymous> (src/pages/Results/Results.test.jsx:126:3)
+
+  ● occupied date exposes existing entry without automatically correcting it
+
+    ReferenceError: data is not defined
+
+      71 |   const [page, setPage] = useState(0);
+      72 |   const state = useIndicatorRead(authFetch, `${endpoint}/history?page=${page}&size=20`, refresh);
+    > 73 |   return <section aria-label="Retained indicator history"><h4>Retained decision history</h4><HistoryIntro>Review indicator changes and recorded reports, including corrections and voids. Historical measurement definitions and targets remain part of each report.</HistoryIntro><ReadState state={state} /><HistoryTimeline>{data?.content.map(e => <SnapshotHistoryEntry key={e.id} event={e} title={words(e.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline><Pagination history data={state.data} page={page} setPage={setPage} label="history" disabled={state.loading} /></section>;
+         |                                                                                                                                                                                                                                                                                                                                 ^
+      74 | }
+      75 |
+      76 | function IndicatorDetail({ openSequence = 0, id, endpoint: base, authFetch, refresh, reload, projectId, onClose, editingRef }) {
+
+      at History (src/pages/Results/Results.jsx:73:321)
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:23863:20)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom-client.development.js:5529:22)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom-client.development.js:8897:19)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:10522:18)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:15140:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:14956:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:14936:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14462:44)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:16231:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:16079:21)
+      at processRootScheduleInMicrotask (node_modules/react-dom/cjs/react-dom-client.development.js:16116:7)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16241:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:566:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:860:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:107:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.click (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at open (src/pages/Results/Results.test.jsx:54:44)
+      at Object.<anonymous> (src/pages/Results/Results.test.jsx:145:3)
+
+  ● permission loss after conflict blocks explicit retry
+
+    ReferenceError: data is not defined
+
+      71 |   const [page, setPage] = useState(0);
+      72 |   const state = useIndicatorRead(authFetch, `${endpoint}/history?page=${page}&size=20`, refresh);
+    > 73 |   return <section aria-label="Retained indicator history"><h4>Retained decision history</h4><HistoryIntro>Review indicator changes and recorded reports, including corrections and voids. Historical measurement definitions and targets remain part of each report.</HistoryIntro><ReadState state={state} /><HistoryTimeline>{data?.content.map(e => <SnapshotHistoryEntry key={e.id} event={e} title={words(e.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline><Pagination history data={state.data} page={page} setPage={setPage} label="history" disabled={state.loading} /></section>;
+         |                                                                                                                                                                                                                                                                                                                                 ^
+      74 | }
+      75 |
+      76 | function IndicatorDetail({ openSequence = 0, id, endpoint: base, authFetch, refresh, reload, projectId, onClose, editingRef }) {
+
+      at History (src/pages/Results/Results.jsx:73:321)
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:23863:20)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom-client.development.js:5529:22)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom-client.development.js:8897:19)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:10522:18)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:15140:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:14956:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:14936:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14462:44)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:16231:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:16079:21)
+      at processRootScheduleInMicrotask (node_modules/react-dom/cjs/react-dom-client.development.js:16116:7)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16241:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:566:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:860:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:107:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.click (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at open (src/pages/Results/Results.test.jsx:54:44)
+      at Object.<anonymous> (src/pages/Results/Results.test.jsx:151:3)
+
+  ● opening an indicator does not save; edits wait for a reason and remain open after saving
+
+    ReferenceError: data is not defined
+
+      71 |   const [page, setPage] = useState(0);
+      72 |   const state = useIndicatorRead(authFetch, `${endpoint}/history?page=${page}&size=20`, refresh);
+    > 73 |   return <section aria-label="Retained indicator history"><h4>Retained decision history</h4><HistoryIntro>Review indicator changes and recorded reports, including corrections and voids. Historical measurement definitions and targets remain part of each report.</HistoryIntro><ReadState state={state} /><HistoryTimeline>{data?.content.map(e => <SnapshotHistoryEntry key={e.id} event={e} title={words(e.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline><Pagination history data={state.data} page={page} setPage={setPage} label="history" disabled={state.loading} /></section>;
+         |                                                                                                                                                                                                                                                                                                                                 ^
+      74 | }
+      75 |
+      76 | function IndicatorDetail({ openSequence = 0, id, endpoint: base, authFetch, refresh, reload, projectId, onClose, editingRef }) {
+
+      at History (src/pages/Results/Results.jsx:73:321)
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:23863:20)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom-client.development.js:5529:22)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom-client.development.js:8897:19)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:10522:18)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:15140:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:14956:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:14936:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14462:44)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:16231:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:16079:21)
+      at processRootScheduleInMicrotask (node_modules/react-dom/cjs/react-dom-client.development.js:16116:7)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16241:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:566:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:860:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:107:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.click (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at open (src/pages/Results/Results.test.jsx:54:44)
+      at Object.<anonymous> (src/pages/Results/Results.test.jsx:157:3)
+
+  ● first correction click opens and scrolls during focus refresh, but cannot save until reads settle
+
+    ReferenceError: data is not defined
+
+      71 |   const [page, setPage] = useState(0);
+      72 |   const state = useIndicatorRead(authFetch, `${endpoint}/history?page=${page}&size=20`, refresh);
+    > 73 |   return <section aria-label="Retained indicator history"><h4>Retained decision history</h4><HistoryIntro>Review indicator changes and recorded reports, including corrections and voids. Historical measurement definitions and targets remain part of each report.</HistoryIntro><ReadState state={state} /><HistoryTimeline>{data?.content.map(e => <SnapshotHistoryEntry key={e.id} event={e} title={words(e.action)} Snapshot={HistorySnapshot} />)}</HistoryTimeline><Pagination history data={state.data} page={page} setPage={setPage} label="history" disabled={state.loading} /></section>;
+         |                                                                                                                                                                                                                                                                                                                                 ^
+      74 | }
+      75 |
+      76 | function IndicatorDetail({ openSequence = 0, id, endpoint: base, authFetch, refresh, reload, projectId, onClose, editingRef }) {
+
+      at History (src/pages/Results/Results.jsx:73:321)
+      at Object.react_stack_bottom_frame (node_modules/react-dom/cjs/react-dom-client.development.js:23863:20)
+      at renderWithHooks (node_modules/react-dom/cjs/react-dom-client.development.js:5529:22)
+      at updateFunctionComponent (node_modules/react-dom/cjs/react-dom-client.development.js:8897:19)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:10522:18)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:15140:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:14956:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:14936:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14462:44)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:16231:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:16079:21)
+      at processRootScheduleInMicrotask (node_modules/react-dom/cjs/react-dom-client.development.js:16116:7)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16241:11
+      at flushActQueue (node_modules/react/cjs/react.development.js:566:34)
+      at Object.<anonymous>.process.env.NODE_ENV.exports.act (node_modules/react/cjs/react.development.js:860:10)
+      at node_modules/@testing-library/react/dist/act-compat.js:47:25
+      at Object.eventWrapper (node_modules/@testing-library/react/dist/pure.js:107:28)
+      at fireEvent (node_modules/@testing-library/dom/dist/events.js:12:35)
+      at Function.fireEvent.<computed> [as click] (node_modules/@testing-library/dom/dist/events.js:110:36)
+      at Function.click (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at open (src/pages/Results/Results.test.jsx:54:44)
+      at Object.<anonymous> (src/pages/Results/Results.test.jsx:200:3)
+
+PASS src/pages/Results/indicatorApi.refresh.test.js
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       12 failed, 16 passed, 28 total
+Snapshots:   0 total
+Time:        15.256 s
+Ran all test suites matching /src\\pages\\Results/i.

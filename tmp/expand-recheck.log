@@ -1,0 +1,41 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand FollowUps.test.jsx FollowUps.board.test.jsx Budget.lifecycle.test.jsx Transaction.responsive.test.jsx
+
+PASS src/pages/FollowUps/FollowUps.test.jsx (18.403 s)
+PASS src/pages/FollowUps/FollowUps.board.test.jsx (5.429 s)
+PASS src/pages/Budgets/Budget/Budget.lifecycle.test.jsx (6.299 s)
+PASS src/pages/Transactions/Transaction/Transaction.responsive.test.jsx
+  ● Console
+
+    console.error
+      Each child in a list should have a unique "key" prop.
+      
+      Check the render method of `section`. It was passed a child from FundingReturnSummary. See https://react.dev/link/warning-keys for more information.
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:24030:21
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at warnForMissingKey (node_modules/react-dom/cjs/react-dom-client.development.js:24029:11)
+      at warnOnInvalidKey (node_modules/react-dom/cjs/react-dom-client.development.js:7550:13)
+      at reconcileChildrenArray (node_modules/react-dom/cjs/react-dom-client.development.js:7631:31)
+      at reconcileChildFibersImpl (node_modules/react-dom/cjs/react-dom-client.development.js:7952:30)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:8057:33
+      at reconcileChildren (node_modules/react-dom/cjs/react-dom-client.development.js:8621:13)
+      at beginWork (node_modules/react-dom/cjs/react-dom-client.development.js:10870:13)
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at performUnitOfWork (node_modules/react-dom/cjs/react-dom-client.development.js:15140:22)
+      at workLoopSync (node_modules/react-dom/cjs/react-dom-client.development.js:14956:41)
+      at renderRootSync (node_modules/react-dom/cjs/react-dom-client.development.js:14936:11)
+      at performWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:14419:13)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom-client.development.js:16231:7)
+      at flushSyncWorkAcrossRoots_impl (node_modules/react-dom/cjs/react-dom-client.development.js:16079:21)
+      at processRootScheduleInMicrotask (node_modules/react-dom/cjs/react-dom-client.development.js:16116:7)
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16250:13
+      at node_modules/jsdom/lib/jsdom/browser/Window.js:550:9
+
+
+Test Suites: 4 passed, 4 total
+Tests:       70 passed, 70 total
+Snapshots:   0 total
+Time:        35 s
+Ran all test suites matching /FollowUps.test.jsx|FollowUps.board.test.jsx|Budget.lifecycle.test.jsx|Transaction.responsive.test.jsx/i.

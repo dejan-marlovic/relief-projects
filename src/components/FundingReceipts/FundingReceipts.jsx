@@ -1,3 +1,4 @@
+import CommitmentRelease from "../CommitmentRelease/CommitmentRelease";
 import FundingTimeline from "../RecordActivity/FundingTimeline";
 import PaginationControls from "../PaginationControls/PaginationControls";
 import DocumentVersionSelect from "../DocumentVersionSelect/DocumentVersionSelect";
@@ -156,7 +157,7 @@ export function ReceiptsPanel({ transactionId, projectId, refreshKey, editingLoc
   const pagination = data && <PaginationControls page={page} totalPages={Math.ceil(data.totalElements / 20)} totalElements={data.totalElements} onPage={setPage} label="receipts" countLabel="receipts" editorBlocked={Boolean(form)} disabled={busy || loading || !!form || !!pending} />;
   const receipts = <div className={styles.panel}>
     <GuidanceNote className={styles.hint}>Record incoming money against approved funding. These entries do not increase spending capacity and are not bank reconciliation. Voiding corrects an entry; it does not record a refund.</GuidanceNote>
-    <div data-action-group="section" className={styles.actions}>{(loadError || error || documentError || !!pending) && <ActionButton type="button" disabled={busy || loading} onClick={refresh}>Retry receipts</ActionButton>}{can("create") && !form && !pending && <ActionButton type="button" onClick={() => open("create")}>Record funding receipt</ActionButton>}</div>
+    <div data-action-group="section" className={styles.actions}>{(loadError || error || documentError || !!pending) && <ActionButton type="button" disabled={busy || loading} onClick={refresh}>Retry receipts</ActionButton>}{can("create") && summary?.release?.remaining !== "0" && !form && !pending && <ActionButton type="button" onClick={() => open("create")}>Record funding receipt</ActionButton>}</div>
     {initialLoading && <LoadingState>Loading receipts…</LoadingState>}
     {loadError && <ErrorState>{loadError}</ErrorState>}
     {error && <ErrorState>{error}{(form || pending) && " Your input has been retained. Reload and review before making a new attempt."}</ErrorState>}
@@ -173,12 +174,15 @@ export function ReceiptsPanel({ transactionId, projectId, refreshKey, editingLoc
     {summary && <>
       <h4>{receiptStatus(summary.status)}</h4>
       <p className={styles.hint}>Current funding currency: {receiptCurrency(currency)}. Totals include all pages and exclude voided entries.</p>
-      <DetailsGrid className={styles.totals}>{[["Approved funding", summary.approvedFunding], ["Received", summary.receivedTotal], ["Remaining to receive", summary.remainingToReceive], ["Excess received", summary.excessReceived]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{receiptMoney(value)}</dd></div>)}</DetailsGrid>
+      <DetailsGrid className={styles.totals}>{[["Approved funding", summary.approvedFunding], ["Received", summary.receivedTotal], [summary.release ? "Remaining to receive before releases" : "Remaining to receive", summary.remainingToReceive], ["Excess received", summary.excessReceived]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{receiptMoney(value)}</dd></div>)}</DetailsGrid>
       <GuidanceNote className={styles.hint}>These are gross receipts versus approved funding; recorded returns do not change remaining-to-receive or excess comparisons.</GuidanceNote>
       {!transaction && <FundingReturnSummary summary={summary.returns} />}
       {summary.status === "OVER_RECEIVED" && <AttentionNotice role="status">Receipts exceed approved funding. The excess does not increase spending capacity.</AttentionNotice>}
       {summary.totalsByCurrency?.map(total => <p key={total.currencyId}>Recorded {total.recordedLabel} (#{total.currencyId}): {receiptMoney(total.amount)}</p>)}
       {[...(summary.issues || []), ...(eligibility.issues || [])].filter((issue, index, all) => all.findIndex(item => item.code === issue.code) === index).map(issue => <AttentionNotice key={issue.code} role="status">{issue.message}</AttentionNotice>)}
+      {(transaction?.lifecycleStatus === "APPROVED" || summary.release) && <CommitmentRelease
+        key={transactionId} kind="FUNDING" id={transactionId} authFetch={authFetch} snapshot={summary.release}
+        blocked={editingLocked || busy || !!form || !!pending || !!loadError} onChanged={() => { refresh(); onChanged?.(); }} />}
       {editingLocked && <AttentionNotice>Finish editing the transaction before changing receipts.</AttentionNotice>}
       {binding && <details className={styles.secondaryDetails}><summary>Currency confirmation details</summary><p className={styles.hint}>Currency interpretation adopted: {binding.capturedName} (#{binding.currencyId}), approved amount {receiptMoney(binding.approvedAmountAtConfirmation)}, by {actor(binding.confirmedBy)} on {stamp(binding.confirmedAt)}. This is not historical verification.{binding.labelChanged && ` Current label: ${binding.currentName}.`}</p></details>}
     </>}

@@ -1,0 +1,249 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand Documents.metadata Documents.authorization CreateDocument.test UpdateDocument.test DocumentVersions.test FollowUpAttachments.test DocumentUploadFields.test
+
+PASS src/pages/Documents/Documents.metadata.test.js (26.672 s)
+PASS src/pages/FollowUps/FollowUpAttachments.test.jsx (8.136 s)
+PASS src/components/DocumentVersions/DocumentVersions.test.jsx (9.819 s)
+PASS src/pages/Documents/Documents.authorization.test.js (5.108 s)
+PASS src/pages/Admin/UpdateDocument/UpdateDocument.test.jsx
+PASS src/pages/Admin/CreateDocument/CreateDocument.test.jsx (5.789 s)
+  ● Console
+
+    console.error
+      An update to CreateDocument inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      79 |
+      80 |   const resetForm = () => {
+    > 81 |     setForm(initialForm);
+         |     ^
+      82 |     setFieldErrors({});
+      83 |     setFormError("");
+      84 |   };
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16023:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:16022:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:14396:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:6969:13)
+      at setForm (node_modules/react-dom/cjs/react-dom-client.development.js:6927:7)
+      at resetForm (src/pages/Admin/CreateDocument/CreateDocument.jsx:81:5)
+      at handleCreate (src/pages/Admin/CreateDocument/CreateDocument.jsx:123:7)
+
+    console.error
+      An update to CreateDocument inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      80 |   const resetForm = () => {
+      81 |     setForm(initialForm);
+    > 82 |     setFieldErrors({});
+         |     ^
+      83 |     setFormError("");
+      84 |   };
+      85 |
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16023:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:16022:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:14396:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:6969:13)
+      at setFieldErrors (node_modules/react-dom/cjs/react-dom-client.development.js:6927:7)
+      at resetForm (src/pages/Admin/CreateDocument/CreateDocument.jsx:82:5)
+      at handleCreate (src/pages/Admin/CreateDocument/CreateDocument.jsx:123:7)
+
+    console.error
+      An update to CreateDocument inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      81 |     setForm(initialForm);
+      82 |     setFieldErrors({});
+    > 83 |     setFormError("");
+         |     ^
+      84 |   };
+      85 |
+      86 |   const handleCreate = async () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16023:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:16022:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:14396:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:6969:13)
+      at setFormError (node_modules/react-dom/cjs/react-dom-client.development.js:6927:7)
+      at resetForm (src/pages/Admin/CreateDocument/CreateDocument.jsx:83:5)
+      at handleCreate (src/pages/Admin/CreateDocument/CreateDocument.jsx:123:7)
+
+    console.error
+      An update to CreateDocument inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      128 |       );
+      129 |     } finally {
+    > 130 |       setLoading(false);
+          |       ^
+      131 |     }
+      132 |   };
+      133 |
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16023:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:16022:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:14396:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:6969:13)
+      at setLoading (node_modules/react-dom/cjs/react-dom-client.development.js:6927:7)
+      at handleCreate (src/pages/Admin/CreateDocument/CreateDocument.jsx:130:7)
+
+    console.error
+      An update to CreateDocument inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      79 |
+      80 |   const resetForm = () => {
+    > 81 |     setForm(initialForm);
+         |     ^
+      82 |     setFieldErrors({});
+      83 |     setFormError("");
+      84 |   };
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16023:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:16022:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:14396:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:6969:13)
+      at setForm (node_modules/react-dom/cjs/react-dom-client.development.js:6927:7)
+      at resetForm (src/pages/Admin/CreateDocument/CreateDocument.jsx:81:5)
+      at handleCreate (src/pages/Admin/CreateDocument/CreateDocument.jsx:123:7)
+
+    console.error
+      An update to CreateDocument inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      80 |   const resetForm = () => {
+      81 |     setForm(initialForm);
+    > 82 |     setFieldErrors({});
+         |     ^
+      83 |     setFormError("");
+      84 |   };
+      85 |
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16023:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:16022:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:14396:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:6969:13)
+      at setFieldErrors (node_modules/react-dom/cjs/react-dom-client.development.js:6927:7)
+      at resetForm (src/pages/Admin/CreateDocument/CreateDocument.jsx:82:5)
+      at handleCreate (src/pages/Admin/CreateDocument/CreateDocument.jsx:123:7)
+
+    console.error
+      An update to CreateDocument inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      81 |     setForm(initialForm);
+      82 |     setFieldErrors({});
+    > 83 |     setFormError("");
+         |     ^
+      84 |   };
+      85 |
+      86 |   const handleCreate = async () => {
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16023:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:16022:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:14396:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:6969:13)
+      at setFormError (node_modules/react-dom/cjs/react-dom-client.development.js:6927:7)
+      at resetForm (src/pages/Admin/CreateDocument/CreateDocument.jsx:83:5)
+      at handleCreate (src/pages/Admin/CreateDocument/CreateDocument.jsx:123:7)
+
+    console.error
+      An update to CreateDocument inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      128 |       );
+      129 |     } finally {
+    > 130 |       setLoading(false);
+          |       ^
+      131 |     }
+      132 |   };
+      133 |
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16023:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:16022:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:14396:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:6969:13)
+      at setLoading (node_modules/react-dom/cjs/react-dom-client.development.js:6927:7)
+      at handleCreate (src/pages/Admin/CreateDocument/CreateDocument.jsx:130:7)
+
+PASS src/components/DocumentUploadFields/DocumentUploadFields.test.jsx
+
+Test Suites: 7 passed, 7 total
+Tests:       50 passed, 50 total
+Snapshots:   0 total
+Time:        70.408 s
+Ran all test suites matching /Documents.metadata|Documents.authorization|CreateDocument.test|UpdateDocument.test|DocumentVersions.test|FollowUpAttachments.test|DocumentUploadFields.test/i.

@@ -1,3 +1,5 @@
+@use "../../styles/forms" as forms;
+
 .fields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
@@ -5,6 +7,11 @@
   grid-column: 1 / -1;
   margin-block: .75rem;
   label { display: grid; align-content: start; gap: .4rem; min-width: 0; }
+  input[type=date] {
+    @include forms.text-input;
+    min-height: 42px;
+    padding-block: .55rem;
+  }
   input[type=date], select, textarea { width: 100%; min-width: 0; box-sizing: border-box; }
   .toggle { display: flex; align-items: center; margin-top: .5rem; }
   .toggle input { width: auto; margin: 0; }

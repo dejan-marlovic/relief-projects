@@ -1,0 +1,32 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand src/pages/FollowUps/FollowUps.board.test src/pages/OperationalGuide
+
+PASS src/pages/FollowUps/FollowUps.board.test.jsx (17.163 s)
+  √ attachment writes lock task actions and advance the revision used by progress changes (1254 ms)
+  √ capability detection precedes board queries; old servers remain in List (208 ms)
+  √ three bounded compatible queries keep deadline and progress separate (502 ms)
+  √ start work uses only the captured revision and target; refresh moves the card (456 ms)
+  √ independent column paging uses observed total, not loaded card count (432 ms)
+  √ failed edit keeps text, explicitly refreshes detail and requires review before save (801 ms)
+  √ personal board never adds selected project or assignee overrides (341 ms)
+  √ a duplicate across observations uses newest revision without changing historical OPEN meaning (2 ms)
+  √ reassignment revokes retry capability without losing the intended action (437 ms)
+  √ deleted filter falls back to List and never queries workflow columns for deleted tasks (254 ms)
+  √ Board is the default after capability detection (85 ms)
+  √ drag TODO to In progress sends a single revision-checked command (291 ms)
+  √ drag IN_PROGRESS to To do sends a single revision-checked command (237 ms)
+  √ drag TODO to Done sends a single revision-checked command (277 ms)
+  √ drag IN_PROGRESS to Done sends a single revision-checked command (362 ms)
+  √ Done drag requires confirmation and cannot skip straight to In progress (333 ms)
+  √ read-only cards and external drops cannot issue commands (165 ms)
+  √ failed drag retains action and does not move optimistically or retry (249 ms)
+  √ background refresh waits until dragging finishes (165 ms)
+  √ an explicit List preference is retained (101 ms)
+  √ board card toggles in its column and leaves the drag handle available (295 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       21 passed, 21 total
+Snapshots:   0 total
+Time:        20.81 s
+Ran all test suites matching /src\\pages\\FollowUps\\FollowUps.board.test|src\\pages\\OperationalGuide/i.

@@ -1,0 +1,17 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand src/pages/Results src/components/RecordCard src/pages/Risks/Risks.test src/pages/FollowUps/FollowUps.board.test
+
+PASS src/pages/Results/Results.test.jsx (28.478 s)
+PASS src/pages/Risks/Risks.test.jsx (12.99 s)
+PASS src/pages/FollowUps/FollowUps.board.test.jsx (7.07 s)
+PASS src/components/RecordCard/RecordCard.test.jsx
+PASS src/pages/Results/indicatorApi.refresh.test.js
+PASS src/components/RecordCard/RecordWorkspace.test.jsx
+PASS src/components/RecordCard/RecordExcerpt.test.jsx
+
+Test Suites: 7 passed, 7 total
+Tests:       72 passed, 72 total
+Snapshots:   0 total
+Time:        56.289 s
+Ran all test suites matching /src\\pages\\Results|src\\components\\RecordCard|src\\pages\\Risks\\Risks.test|src\\pages\\FollowUps\\FollowUps.board.test/i.

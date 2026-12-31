@@ -1,0 +1,70 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand src/components/RecordCard src/pages/FollowUps src/pages/Risks src/pages/Results src/pages/Travel src/pages/Management src/pages/Organizations src/pages/Documents src/components/DocumentVersions src/components/FinancialDocuments src/components/ProjectDocumentChecklist
+
+PASS src/pages/Travel/TravelReport.test.jsx (35.439 s)
+PASS src/pages/Management/Management.test.jsx (22.292 s)
+PASS src/pages/Results/Results.test.jsx (18.519 s)
+PASS src/pages/FollowUps/FollowUps.test.jsx (14.52 s)
+PASS src/pages/Travel/Travel.test.jsx (20.01 s)
+PASS src/pages/Risks/Risks.test.jsx (14.749 s)
+PASS src/pages/FollowUps/FollowUps.board.test.jsx (10.723 s)
+PASS src/components/ProjectDocumentChecklist/ProjectDocumentChecklist.test.jsx
+  ● Console
+
+    console.error
+      An update to Panel inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      151 |         const result = await res.json();
+      152 |         if (!Array.isArray(result)) throw new Error("Could not load project documents.");
+    > 153 |         if (!controller.signal.aborted) setDocuments(result.filter((doc) => doc.isDeleted === false && String(doc.projectId) === String(projectId)));
+          |                                         ^
+      154 |       } catch (err) { if (!controller.signal.aborted) setDocumentError(err.message); }
+      155 |     })();
+      156 |     return () => controller.abort();
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16023:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:16022:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:14396:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:6969:13)
+      at setDocuments (node_modules/react-dom/cjs/react-dom-client.development.js:6927:7)
+      at src/components/ProjectDocumentChecklist/ProjectDocumentChecklist.jsx:153:41
+
+PASS src/pages/Documents/Documents.metadata.test.js (6.374 s)
+PASS src/pages/FollowUps/FollowUpAttachments.test.jsx
+PASS src/components/FinancialDocuments/FinancialDocuments.test.jsx
+PASS src/components/DocumentVersions/DocumentVersions.test.jsx
+PASS src/pages/FollowUps/FollowUpHistory.test.jsx
+PASS src/pages/Travel/TravelSchedule.test.jsx
+PASS src/pages/Organizations/Organization/BankDetails.test.jsx
+PASS src/pages/Documents/Documents.authorization.test.js
+PASS src/pages/Organizations/Organization/AddressDetails.test.jsx
+PASS src/pages/FollowUps/FollowUps.calendar.test.jsx
+PASS src/pages/Organizations/Organization/Organization.authorization.test.js
+PASS src/pages/Travel/TravelNavigation.test.jsx
+PASS src/pages/FollowUps/AttachmentDetailsEditor.test.jsx
+PASS src/pages/Organizations/Organizations.autosave.test.jsx
+PASS src/pages/Documents/Documents.fileValidation.test.js
+PASS src/components/RecordCard/RecordCard.test.jsx
+PASS src/pages/FollowUps/EmployeeFilter.test.jsx
+PASS src/components/DocumentVersionSelect/DocumentVersionSelect.test.jsx
+PASS src/pages/Results/indicatorApi.refresh.test.js
+PASS src/components/RecordCard/RecordWorkspace.test.jsx
+PASS src/components/RecordCard/RecordExcerpt.test.jsx
+PASS src/pages/FollowUps/FollowUpDetails.test.jsx
+
+Test Suites: 30 passed, 30 total
+Tests:       314 passed, 314 total
+Snapshots:   0 total
+Time:        200.399 s
+Ran all test suites matching /src\\components\\RecordCard|src\\pages\\FollowUps|src\\pages\\Risks|src\\pages\\Results|src\\pages\\Travel|src\\pages\\Management|src\\pages\\Organizations|src\\pages\\Documents|src\\components\\DocumentVersions|src\\components\\FinancialDocuments|src\\components\\ProjectDocumentChecklist/i.

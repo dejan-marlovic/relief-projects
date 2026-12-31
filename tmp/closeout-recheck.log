@@ -1,0 +1,13 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand ProjectCloseout
+
+PASS src/components/ProjectCloseout/ProjectCloseout.test.jsx (11.94 s)
+PASS src/components/ProjectCloseout/CloseoutReview.test.jsx
+PASS src/components/ProjectCloseout/ArchiveAttribution.test.jsx
+
+Test Suites: 3 passed, 3 total
+Tests:       23 passed, 23 total
+Snapshots:   0 total
+Time:        16.14 s
+Ran all test suites matching /ProjectCloseout/i.

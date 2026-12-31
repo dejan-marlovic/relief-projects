@@ -1,0 +1,281 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------< io.github.dejanmarlovic.reliefprojects:relief_projects >-------
+[INFO] Building relief_projects 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ relief_projects ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 73 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ relief_projects ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 559 source files with javac [debug parameters release 23] to target\classes
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/CostDetailMapper.java:[35,16] Unmapped target property: "copiedFromCostDetailId".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/CostDetailMapper.java:[65,10] Unmapped target property: "copiedFromCostDetailId".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/MemoMapper.java:[12,10] Unmapped target properties: "position, project, employee, isDeleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/MemoMapper.java:[23,10] Unmapped target properties: "position, project, employee, isDeleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/OrganizationStatusMapper.java:[18,24] Unmapped target properties: "deleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/ProjectOrganizationMapper.java:[15,25] Unmapped target properties: "project, organization, organizationStatus, deleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/ProjectOrganizationMapper.java:[29,10] Unmapped target properties: "project, organization, organizationStatus, deleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/BudgetMapper.java:[34,12] Unmapped target property: "deleted".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/BudgetMapper.java:[73,10] Unmapped target property: "deleted".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/SectorMapper.java:[16,12] Unmapped target properties: "isDeleted, deletedAt, projectSectors".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/CurrencyMapper.java:[15,14] Unmapped target properties: "isDeleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/ProjectMapper.java:[37,13] Unmapped target properties: "coverImageList, coverImageCaptionList".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/ProjectMapper.java:[48,16] Unmapped target property: "assessmentSummary".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/ProjectMapper.java:[76,10] Unmapped target properties: "coverImageList, coverImageCaptionList".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/PositionMapper.java:[38,14] Unmapped target properties: "isDeleted, deletedAt, employees".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/CostTypeMapper.java:[16,14] Unmapped target properties: "isDeleted, deletedAt, costs".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/ProjectStatusMapper.java:[16,19] Unmapped target properties: "deleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/ProjectTypeMapper.java:[16,17] Unmapped target properties: "isDeleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/RecipientMapper.java:[31,18] Unmapped target property: "amountSummary".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/CostMapper.java:[18,10] Unmapped target properties: "costType, isDeleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/TransactionStatusMapper.java:[21,23] Unmapped target properties: "isDeleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/TransactionStatusMapper.java:[28,10] Unmapped target properties: "isDeleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/SignatureStatusMapper.java:[21,21] Unmapped target properties: "isDeleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/SignatureStatusMapper.java:[28,10] Unmapped target properties: "isDeleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/EmployeeProjectMapper.java:[12,21] Unmapped target properties: "deleted, project, employee, position, isDeleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/EmployeeProjectMapper.java:[23,10] Unmapped target properties: "deleted, project, employee, position, isDeleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/OrganizationMapper.java:[37,18] Unmapped target properties: "deleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/OrganizationMapper.java:[51,10] Unmapped target properties: "deleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/PaymentOrderMapper.java:[43,21] Unmapped target property: "amountSummary".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/AddressMapper.java:[21,13] Unmapped target properties: "organizationAssociations, location, deleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/AddressMapper.java:[28,10] Unmapped target properties: "organizationAssociations, location, deleted, deletedAt".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/PaymentOrderLineMapper.java:[31,25] Unmapped target property: "revisionFundingAssignmentId".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/LocationMapper.java:[12,14] Unmapped target properties: "address, isDeleted, deletedAt, deleted".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/LocationMapper.java:[21,10] Unmapped target properties: "address, isDeleted, deletedAt, deleted".
+[WARNING] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/mapper/CostDetailAllocationMapper.java:[12,29] Unmapped target property: "revisionFundingAssignmentId".
+[INFO] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/model/Employee.java: Some input files use or override a deprecated API.
+[INFO] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/model/Employee.java: Recompile with -Xlint:deprecation for details.
+[INFO] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/repository/FinancialDocumentAssociations.java: D:\projects\relief_projects\src\main\java\io\github\dejanmarlovic\reliefprojects\relief_projects\repository\FinancialDocumentAssociations.java uses unchecked or unsafe operations.
+[INFO] /D:/projects/relief_projects/src/main/java/io/github/dejanmarlovic/reliefprojects/relief_projects/repository/FinancialDocumentAssociations.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ relief_projects ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ relief_projects ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 106 source files with javac [debug parameters release 23] to target\test-classes
+[INFO] /D:/projects/relief_projects/src/test/java/io/github/dejanmarlovic/reliefprojects/relief_projects/BudgetCostDetailDependencyIntegrityTest.java: Some input files use or override a deprecated API.
+[INFO] /D:/projects/relief_projects/src/test/java/io/github/dejanmarlovic/reliefprojects/relief_projects/BudgetCostDetailDependencyIntegrityTest.java: Recompile with -Xlint:deprecation for details.
+[INFO] /D:/projects/relief_projects/src/test/java/io/github/dejanmarlovic/reliefprojects/relief_projects/AllocationAuditIntegrationTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /D:/projects/relief_projects/src/test/java/io/github/dejanmarlovic/reliefprojects/relief_projects/AllocationAuditIntegrationTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ relief_projects ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running io.github.dejanmarlovic.reliefprojects.relief_projects.DocumentMetadataIntegrationTest
+21:00:51.868 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [io.github.dejanmarlovic.reliefprojects.relief_projects.DocumentMetadataIntegrationTest]: DocumentMetadataIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:00:52.886 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration io.github.dejanmarlovic.reliefprojects.relief_projects.ReliefProjectsApplication for test class io.github.dejanmarlovic.reliefprojects.relief_projects.DocumentMetadataIntegrationTest
+21:00:53.682 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.2)
+
+2026-12-26T21:00:55.129+01:00  INFO 23856 --- [relief_projects] [           main] .g.d.r.r.DocumentMetadataIntegrationTest : Starting DocumentMetadataIntegrationTest using Java 23.0.2 with PID 23856 (started by dmarl in D:\projects\relief_projects)
+2026-12-26T21:00:55.133+01:00  INFO 23856 --- [relief_projects] [           main] .g.d.r.r.DocumentMetadataIntegrationTest : The following 1 profile is active: "test"
+2026-12-26T21:00:57.692+01:00  INFO 23856 --- [relief_projects] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26T21:00:58.612+01:00  INFO 23856 --- [relief_projects] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 891 ms. Found 37 JPA repository interfaces.
+2026-12-26T21:00:58.935+01:00  INFO 23856 --- [relief_projects] [           main] beddedDataSourceBeanFactoryPostProcessor : Replacing 'dataSource' DataSource bean with embedded version
+2026-12-26T21:00:59.644+01:00  INFO 23856 --- [relief_projects] [           main] o.s.j.d.e.EmbeddedDatabaseFactory        : Starting embedded database: url='jdbc:h2:mem:112fdb4e-9953-4093-8a7a-c6f41060ae76;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+2026-12-26T21:01:00.743+01:00  INFO 23856 --- [relief_projects] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-26T21:01:01.003+01:00  INFO 23856 --- [relief_projects] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.5.Final
+2026-12-26T21:01:01.168+01:00  INFO 23856 --- [relief_projects] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-26T21:01:02.294+01:00  INFO 23856 --- [relief_projects] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26T21:01:02.457+01:00  WARN 23856 --- [relief_projects] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-26T21:01:02.514+01:00  INFO 23856 --- [relief_projects] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseFactory$EmbeddedDataSourceProxy@32328dc4']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26T21:01:09.970+01:00  INFO 23856 --- [relief_projects] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26T21:01:10.689+01:00  INFO 23856 --- [relief_projects] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26T21:01:11.866+01:00  INFO 23856 --- [relief_projects] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26T21:01:18.232+01:00  INFO 23856 --- [relief_projects] [           main] .g.d.r.r.DocumentMetadataIntegrationTest : Started DocumentMetadataIntegrationTest in 24.592 seconds (process running for 29.705)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\dmarl\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.11\byte-buddy-agent-1.15.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-26T21:01:20.576+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:20.577+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:20.584+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+2026-12-26T21:01:21.362+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:21.362+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:21.363+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:21.444+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:21.445+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:21.445+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:21.528+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:21.528+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:21.529+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:21.606+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:21.607+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:21.607+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:22.261+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:22.262+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:22.262+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:22.384+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:22.385+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:22.386+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:22.843+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:22.843+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:22.844+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:23.049+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:23.049+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:23.050+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:23.256+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:23.256+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:23.257+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:23.374+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:23.375+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:23.376+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:23.500+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:23.500+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:23.501+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:23.629+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:23.630+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:23.630+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:23.807+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:23.807+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:23.808+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:23.930+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:23.930+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:23.931+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:24.154+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:24.154+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:24.154+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:24.282+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:24.283+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:24.284+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:24.419+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:24.421+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:24.421+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:24.592+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:24.593+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:24.593+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:24.726+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:24.726+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:24.727+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:24.842+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:24.842+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:24.843+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:25.200+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:25.200+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:25.201+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:25.298+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:25.299+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:25.300+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:25.360+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:25.361+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:25.362+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:25.415+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:25.415+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:25.416+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:25.475+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:25.476+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:25.477+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:25.534+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:25.534+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:25.534+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:25.590+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:25.590+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:25.591+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:25.645+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:25.645+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:25.646+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:25.721+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:25.722+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:25.722+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:25.786+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:25.786+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:25.787+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:25.863+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:25.864+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:25.864+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:25.953+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:25.953+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:25.954+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:26.020+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:26.021+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:26.021+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:26.090+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:26.091+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:26.091+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:26.156+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:26.157+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:26.158+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:26.222+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:26.223+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:26.223+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:26.290+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:26.290+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:26.291+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:26.418+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:26.418+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:26.419+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:26.548+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:26.548+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:26.549+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:26.670+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:26.670+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:26.671+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:26.814+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:26.815+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:26.815+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-26T21:01:26.917+01:00  INFO 23856 --- [relief_projects] [           main] o.s.mock.web.MockServletContext          : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:26.918+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:26.918+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+[INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 35.73 s -- in io.github.dejanmarlovic.reliefprojects.relief_projects.DocumentMetadataIntegrationTest
+[INFO] Running io.github.dejanmarlovic.reliefprojects.relief_projects.DocumentReplacementStorageTest
+2026-12-26T21:01:27.636+01:00  WARN 23856 --- [relief_projects] [           main] i.g.d.r.r.s.DocumentReplacementService   : Document replacement file cleanup failed; storage reconciliation may be required.
+2026-12-26T21:01:27.652+01:00  WARN 23856 --- [relief_projects] [           main] i.g.d.r.r.s.DocumentReplacementService   : Document replacement commit outcome unknown; storage reconciliation may be required.
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.686 s -- in io.github.dejanmarlovic.reliefprojects.relief_projects.DocumentReplacementStorageTest
+[INFO] Running io.github.dejanmarlovic.reliefprojects.relief_projects.ProtectedDocumentDownloadTest
+2026-12-26T21:01:27.697+01:00  INFO 23856 --- [relief_projects] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.github.dejanmarlovic.reliefprojects.relief_projects.ProtectedDocumentDownloadTest]: ProtectedDocumentDownloadTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-26T21:01:27.739+01:00  INFO 23856 --- [relief_projects] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.github.dejanmarlovic.reliefprojects.relief_projects.ReliefProjectsApplication for test class io.github.dejanmarlovic.reliefprojects.relief_projects.ProtectedDocumentDownloadTest
+2026-12-26T21:01:27.763+01:00  INFO 23856 --- [relief_projects] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.2)
+
+2026-12-26T21:01:27.872+01:00  INFO 23856 --- [relief_projects] [           main] i.g.d.r.r.ProtectedDocumentDownloadTest  : Starting ProtectedDocumentDownloadTest using Java 23.0.2 with PID 23856 (started by dmarl in D:\projects\relief_projects)
+2026-12-26T21:01:27.873+01:00  INFO 23856 --- [relief_projects] [           main] i.g.d.r.r.ProtectedDocumentDownloadTest  : The following 1 profile is active: "test"
+2026-12-26T21:01:30.010+01:00  INFO 23856 --- [relief_projects] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name io.github.dejanmarlovic.reliefprojects.relief_projects.serviceImpl.UserDetailsServiceImpl#0
+2026-12-26T21:01:31.598+01:00  INFO 23856 --- [relief_projects] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T21:01:31.599+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T21:01:31.600+01:00  INFO 23856 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-26T21:01:31.637+01:00  INFO 23856 --- [relief_projects] [           main] i.g.d.r.r.ProtectedDocumentDownloadTest  : Started ProtectedDocumentDownloadTest in 3.876 seconds (process running for 43.111)
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.041 s -- in io.github.dejanmarlovic.reliefprojects.relief_projects.ProtectedDocumentDownloadTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 67, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:51 min
+[INFO] Finished at: 2026-12-26T21:01:33+01:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,13 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand CommitmentRelease FundingReceipts.test OutgoingPayments.test
+
+PASS src/components/OutgoingPayments/OutgoingPayments.test.jsx (9.927 s)
+PASS src/components/FundingReceipts/FundingReceipts.test.jsx
+PASS src/components/CommitmentRelease/CommitmentRelease.test.jsx
+
+Test Suites: 3 passed, 3 total
+Tests:       23 passed, 23 total
+Snapshots:   0 total
+Time:        18.389 s
+Ran all test suites matching /CommitmentRelease|FundingReceipts.test|OutgoingPayments.test/i.

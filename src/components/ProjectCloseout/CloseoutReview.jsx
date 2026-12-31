@@ -14,6 +14,12 @@ const groups = [
   ["payments", "PAYMENT_", "Payment orders", "payment order", "Check the recipient, commitments and recorded payments. Document any historical limitations."]
 ];
 const titles = {
+  FUNDING_RELEASE_PENDING: "Funding release awaiting independent review",
+  PAYMENT_RELEASE_PENDING: "Payment release awaiting independent review",
+  FUNDING_PARTIAL_RELEASE: "Funding still outstanding after partial release",
+  PAYMENT_PARTIAL_RELEASE: "Payment still outstanding after partial release",
+  FUNDING_RELEASE_REVIEW_REQUIRED: "Review funding release amount and currency",
+  PAYMENT_RELEASE_REVIEW_REQUIRED: "Review payment release amount and currency",
   FUNDING_NO_RECEIPTS: "Approved funding without recorded receipts",
   PAYMENT_COMPARISON_UNAVAILABLE: "Payment comparison unavailable",
   PAYMENT_RECIPIENT_UNAVAILABLE: "Payment recipient unavailable",

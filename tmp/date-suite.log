@@ -1,0 +1,117 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand Risks FollowUps Results Management Travel ScrollToForm useRecordAutosave useProjectAutosave pages/Project/ pages/Documents/ pages/Budgets/ ProjectClassification
+
+PASS src/pages/Travel/TravelReport.test.jsx (29.147 s)
+PASS src/pages/Management/Management.test.jsx (17.006 s)
+PASS src/pages/Results/Results.test.jsx (14.809 s)
+FAIL src/pages/FollowUps/FollowUps.test.jsx (11.352 s)
+  ● Console
+
+    console.error
+      An update to Queue inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      246 |         const result = await res.json();
+      247 |         if (!Array.isArray(result)) throw new Error("Could not load employees.");
+    > 248 |         if (!controller.signal.aborted) setEmployees(result);
+          |                                         ^
+      249 |       } catch (err) { if (!controller.signal.aborted) setEmployeeError(err.message); }
+      250 |     })();
+      251 |     return () => controller.abort();
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:16023:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1522:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:16022:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:14396:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:6969:13)
+      at setEmployees (node_modules/react-dom/cjs/react-dom-client.development.js:6927:7)
+      at src/pages/FollowUps/FollowUps.jsx:248:41
+
+  ● leaving a field saves immediately without waiting for the typing pause
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 0
+    Received array:  []
+
+      220 |   expect(writes()).toHaveLength(0);
+      221 |   fireEvent.blur(screen.getByLabelText("Description (optional)"), {relatedTarget:screen.getByLabelText("Deadline")});
+    > 222 |   expect(writes()).toHaveLength(1);
+          |                    ^
+      223 |   await waitFor(() => expect(screen.getByText("Close editor")).toBeEnabled());
+      224 |   expect(screen.queryByText("Saved", {exact:true})).not.toBeInTheDocument();
+      225 | });
+
+      at Object.<anonymous> (src/pages/FollowUps/FollowUps.test.jsx:222:20)
+
+PASS src/pages/Travel/Travel.test.jsx (13.441 s)
+PASS src/pages/Risks/Risks.test.jsx (8.609 s)
+PASS src/pages/FollowUps/FollowUps.board.test.jsx
+PASS src/pages/FollowUps/FollowUpAttachments.test.jsx
+PASS src/pages/Documents/Documents.metadata.test.js
+PASS src/pages/Budgets/Budget/Budget.lifecycle.test.jsx (5.277 s)
+PASS src/utils/useProjectAutosave.test.js
+PASS src/pages/FollowUps/FollowUpHistory.test.jsx
+PASS src/pages/Travel/TravelSchedule.test.jsx
+PASS src/pages/Admin/UserRoleManagement/UserRoleManagement.test.jsx
+PASS src/pages/Budgets/BudgetCurrency.integration.test.jsx
+PASS src/pages/Budgets/BudgetName.test.jsx
+PASS src/pages/Documents/Documents.authorization.test.js
+PASS src/components/ProjectClassification/ProjectClassification.test.jsx
+PASS src/pages/Project/ImageZoomModal/ImageZoomModal.test.jsx
+PASS src/pages/FollowUps/FollowUps.calendar.test.jsx
+PASS src/utils/useRecordAutosave.test.js
+PASS src/pages/Budgets/Budget/CostDetails/CostDetail/CostDetail.test.jsx
+PASS src/pages/Travel/TravelNavigation.test.jsx
+PASS src/pages/FollowUps/AttachmentDetailsEditor.test.jsx
+PASS src/pages/Budgets/Budget/Budget.export.test.jsx (5.255 s)
+PASS src/pages/Budgets/Budget/CostDetails/CostDetails.calculation.test.jsx
+PASS src/components/ProjectClassification/CountryPicker.test.jsx
+PASS src/pages/Project/ProjectSnapshot/ProjectSnapshot.test.js (6.252 s)
+PASS src/components/ScrollToForm/ScrollToForm.test.jsx
+PASS src/components/ScrollToForm/ScrollToForm.autosave.test.jsx
+PASS src/pages/Budgets/Budget/CostDetails/CostDetails.validation.test.js
+PASS src/pages/Project/Memos/Memos.mobile.test.jsx
+PASS src/pages/Documents/Documents.fileValidation.test.js
+PASS src/pages/Budgets/Budgets.refresh.test.jsx
+PASS src/pages/FollowUps/EmployeeFilter.test.jsx
+PASS src/pages/Budgets/Budget/CostDetails/CostDetails.history.test.jsx
+PASS src/pages/Results/indicatorApi.refresh.test.js
+PASS src/pages/FollowUps/FollowUpDetails.test.jsx
+
+Summary of all failing tests
+FAIL src/pages/FollowUps/FollowUps.test.jsx (11.352 s)
+  ● leaving a field saves immediately without waiting for the typing pause
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 0
+    Received array:  []
+
+      220 |   expect(writes()).toHaveLength(0);
+      221 |   fireEvent.blur(screen.getByLabelText("Description (optional)"), {relatedTarget:screen.getByLabelText("Deadline")});
+    > 222 |   expect(writes()).toHaveLength(1);
+          |                    ^
+      223 |   await waitFor(() => expect(screen.getByText("Close editor")).toBeEnabled());
+      224 |   expect(screen.queryByText("Saved", {exact:true})).not.toBeInTheDocument();
+      225 | });
+
+      at Object.<anonymous> (src/pages/FollowUps/FollowUps.test.jsx:222:20)
+
+
+Test Suites: 1 failed, 37 passed, 38 total
+Tests:       1 failed, 354 passed, 355 total
+Snapshots:   0 total
+Time:        160.892 s
+Ran all test suites matching /Risks|FollowUps|Results|Management|Travel|ScrollToForm|useRecordAutosave|useProjectAutosave|pages\\Project\\|pages\\Documents\\|pages\\Budgets\\|ProjectClassification/i.

@@ -1,3 +1,4 @@
+import { financialReference } from "../../utils/financialReference";
 import DocumentLabel from "../DocumentLabel/DocumentLabel";
 import RecordIcon from "../RecordIcon/RecordIcon";
 import React, { useContext } from "react";
@@ -37,6 +38,7 @@ export default function RecordReference({ field, value, record = {}, currentProj
     const name = text(project?.projectName) || text(project?.name);
     if (name) return decorate(field, <>{name} (current name) · Reference {String(value)}</>);
   }
-  if (/^(transactionId|paymentOrderId|originalReceiptId|originalPaymentId|replacesReceiptId|replacementReceiptId|replacesPaymentId|replacementPaymentId|recipientId)$/.test(field)) return decorate(field, <>Reference {String(value)}</>);
+  const reference = financialReference(field, value);
+  if (reference) return decorate(field, reference);
   return decorate(field, <>Reference {String(value)} · Name not recorded</>);
 }

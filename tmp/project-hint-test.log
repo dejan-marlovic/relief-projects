@@ -1,0 +1,18 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand ProjectClassification.test.jsx
+
+PASS src/components/ProjectClassification/ProjectClassification.test.jsx (6.675 s)
+  √ capability requires every response key, including explicit nulls (3 ms)
+  √ unrelated metadata writes omit classification and approval; changes preserve clear semantics (7 ms)
+  √ save uses fresh required fields and sends only the edited optional property (210 ms)
+  √ failed save retains the draft and offers an explicit retry (234 ms)
+  √ old backend exposes no editable new fields (45 ms)
+  √ read-only readers see plain values and no save control (32 ms)
+  √ clearing countries sends an empty set without changing titles, target group or address (123 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       7 passed, 7 total
+Snapshots:   0 total
+Time:        14.371 s
+Ran all test suites matching /ProjectClassification.test.jsx/i.

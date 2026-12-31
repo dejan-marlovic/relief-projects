@@ -1,0 +1,45 @@
+16:12:23.483 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [io.github.dejanmarlovic.reliefprojects.relief_projects.OutgoingPaymentIntegrationTest]: OutgoingPaymentIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:12:24.620 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration io.github.dejanmarlovic.reliefprojects.relief_projects.ReliefProjectsApplication for test class io.github.dejanmarlovic.reliefprojects.relief_projects.OutgoingPaymentIntegrationTest
+16:12:25.046 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.2)
+
+2026-12-27T16:12:25.969+01:00  INFO 20440 --- [relief_projects] [           main] i.g.d.r.r.OutgoingPaymentIntegrationTest : Starting OutgoingPaymentIntegrationTest using Java 23.0.2 with PID 20440 (started by dmarl in D:\projects\relief_projects)
+2026-12-27T16:12:25.974+01:00  INFO 20440 --- [relief_projects] [           main] i.g.d.r.r.OutgoingPaymentIntegrationTest : The following 1 profile is active: "test"
+2026-12-27T16:12:30.647+01:00  INFO 20440 --- [relief_projects] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-27T16:12:31.546+01:00  INFO 20440 --- [relief_projects] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 865 ms. Found 37 JPA repository interfaces.
+2026-12-27T16:12:33.458+01:00  INFO 20440 --- [relief_projects] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-27T16:12:33.812+01:00  INFO 20440 --- [relief_projects] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.5.Final
+2026-12-27T16:12:33.945+01:00  INFO 20440 --- [relief_projects] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-27T16:12:34.994+01:00  INFO 20440 --- [relief_projects] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-27T16:12:35.663+01:00  WARN 20440 --- [relief_projects] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-27T16:12:35.729+01:00  INFO 20440 --- [relief_projects] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-27T16:12:43.260+01:00  INFO 20440 --- [relief_projects] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-27T16:12:44.679+01:00  INFO 20440 --- [relief_projects] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-27T16:12:46.181+01:00  INFO 20440 --- [relief_projects] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+AuthController initialized with JwtEncoder: org.springframework.security.oauth2.jwt.NimbusJwtEncoder
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\dmarl\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.11\byte-buddy-agent-1.15.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-27T16:13:02.964+01:00  INFO 20440 --- [relief_projects] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsServiceImpl
+2026-12-27T16:13:06.947+01:00  INFO 20440 --- [relief_projects] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-27T16:13:06.948+01:00  INFO 20440 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-27T16:13:06.952+01:00  INFO 20440 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+2026-12-27T16:13:07.071+01:00  INFO 20440 --- [relief_projects] [           main] i.g.d.r.r.OutgoingPaymentIntegrationTest : Started OutgoingPaymentIntegrationTest in 42.065 seconds (process running for 46.424)

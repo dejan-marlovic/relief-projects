@@ -38,6 +38,10 @@ export function FinancialRow({ row }) {
   if (row.coverage !== "COMPLETE") return <RecordCard mode="static" className={styles.card}><h4>{readable(row.recordType)} · Restricted or unavailable</h4><p>Some diagnostics could not be assessed. This is not a zero-warning result.</p></RecordCard>;
   const s = row.summary || {}, payment = row.recordType === "PAYMENT", current = payment ? s.currentOrderConfiguration?.currency : s.currentFundingCurrency?.currency;
   const values = payment ? [["Paid",s.paidTotal],["Recipient commitments",s.recipientCommitment],["Recipient remaining",s.recipientRemaining],["Recipient excess",s.recipientExcess],["Order commitments",s.orderCommitment],["Order remaining",s.orderRemaining],["Order excess",s.orderExcess]] : [["Approved funding",s.approvedFunding],["Received",s.receivedTotal],["Remaining to receive",s.remainingToReceive],["Excess received",s.excessReceived]];
+  if (s.release) {
+    for (const pair of values) if (pair[0].toLowerCase().includes("remaining")) pair[0] += " before releases";
+    values.push(["Approved releases", s.release.released], ["Remaining after releases", s.release.remaining]);
+  }
   return <RecordCard mode="static" className={styles.card}><h4>{payment ? "Payment order" : "Transaction"} #{row.recordId} · {row.recordName || row.paymentOrderDescription || row.transactionDescription || "Name unavailable"} · {readable(row.status)}</h4><p>Current configuration: {current ? `${current.name} (#${current.id})` : "Currency unavailable"}</p>
     <DetailsGrid className={styles.fields}>{values.map(([label,value]) => <React.Fragment key={label}><dt>{label}</dt><dd>{value == null ? "Unavailable" : String(value)}</dd></React.Fragment>)}</DetailsGrid>
     {s.totalsByCurrency?.map(t => <p key={t.currencyId}>Recorded {t.recordedLabel} (#{t.currencyId}): {String(t.amount)}</p>)}

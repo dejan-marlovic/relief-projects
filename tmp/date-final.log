@@ -1,0 +1,14 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand FollowUps.test.jsx Risks.test.jsx useRecordAutosave.test.js ScrollToForm.autosave.test.jsx
+
+PASS src/pages/FollowUps/FollowUps.test.jsx (19.312 s)
+PASS src/pages/Risks/Risks.test.jsx (8.005 s)
+PASS src/utils/useRecordAutosave.test.js
+PASS src/components/ScrollToForm/ScrollToForm.autosave.test.jsx
+
+Test Suites: 4 passed, 4 total
+Tests:       50 passed, 50 total
+Snapshots:   0 total
+Time:        31.213 s
+Ran all test suites matching /FollowUps.test.jsx|Risks.test.jsx|useRecordAutosave.test.js|ScrollToForm.autosave.test.jsx/i.

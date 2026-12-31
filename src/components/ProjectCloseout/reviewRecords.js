@@ -21,7 +21,7 @@ async function financialRecords(get, projectId, payment) {
   const type = payment ? "PAYMENT" : "FUNDING";
   const diagnostics = await pages(get, api + "/projects/" + projectId + "/closeout/financial-attention");
   const affected = diagnostics.filter(row => row.recordType === type && row.coverage === "COMPLETE" && row.recordId &&
-    (row.status !== (payment ? "RECIPIENT_FULLY_PAID" : "FULLY_RECEIVED") || row.issueCodes?.length));
+    (!["COMMITMENT_RELEASED", payment ? "RECIPIENT_FULLY_PAID" : "FULLY_RECEIVED"].includes(row.status) || row.issueCodes?.length));
   if (!affected.length) return [];
   // Optional display names come only from the same authorized lists as Finance.
   const list = async path => {

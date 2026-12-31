@@ -1,0 +1,282 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand src/pages/Risks src/pages/FollowUps src/components/RecordCard src/components/ProjectCloseout
+
+FAIL src/pages/FollowUps/FollowUps.test.jsx (19.984 s)
+  ● an earlier save cannot erase recovery of newer incomplete edits
+
+    Unable to find role="button" and name `/^Expand follow-up /`
+
+    Ignored nodes: comments, script, style
+    <body>
+      <div>
+        <section
+          class="page"
+          data-page-shell="surface"
+        >
+          <h2>
+            Follow-ups
+          </h2>
+          <aside
+            aria-label="About follow-ups"
+            class="note muted"
+            data-guidance-open="false"
+          >
+            <svg
+              aria-hidden="true"
+              class="info"
+              fill="none"
+              height="1em"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="1em"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+              />
+              <line
+                x1="12"
+                x2="12"
+                y1="16"
+                y2="12"
+              />
+              <line
+                x1="12"
+                x2="12.01"
+                y1="8"
+                y2="8"
+              />
+            </svg>
+            <div
+              class="content"
+            >
+              <button
+                aria-expanded="false"
+                class="reopen"
+                type="button"
+              >
+                Show 
+                about follow-ups
+              </button>
+            </div>
+          </aside>
+          <aside
+            aria-label="Calendar downloads"
+            class="note muted"
+            data-guidance-open="false"
+          >
+            <svg
+              aria-hidden="true"
+              class="info"
+              fill="none"
+              height="1em"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="1em"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+              />
+              <line
+                x1="12"
+                x2="12"
+                y1="16"
+                y2="12"
+              />
+              <line
+                x1="12"
+                x2="12.01"
+                y1="8"
+                y2="8"
+              />
+            </svg>
+            <div
+              class="content"
+            >
+              <button
+                aria-expanded="false"
+                class="reopen"
+                type="button"
+              >
+                Show 
+                calendar downloads
+              </button>
+            </div>
+          </aside>
+          <aside
+            aria-label="Which follow-ups are shown"
+            class="note muted"
+            data-guidance-open="false"
+          >
+            <svg
+              aria-hidden="true"
+              class="info"
+              fill="none"
+              height="1em"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="1em"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+              />
+              <line
+                x1="12"
+                x2="12"
+                y1="16"
+                y2="12"
+              />
+              <line
+                x1="12"
+                x2="12.01"
+                y1="8"
+                y2="8"
+              />
+            </svg>
+            <div
+              class="content"
+            >
+              <button
+                aria-expanded="false"
+                class="reopen"
+                type="button"
+              >
+                Show 
+                which follow-ups are shown
+              </button>
+            </div>
+          </aside>
+          <div
+            class="queueToolbar"
+          >
+            <div
+              class="actions"
+              data-action-group="section"
+            >
+              <button
+                aria-pressed="true"
+              >
+                Selected project
+              </button>
+              <button
+                aria-pressed="false"
+              >
+                My follow-ups
+              </button>
+            </div>
+            <div
+              aria-hidden="true"
+              aria-label="Follow-up view"
+              class="actions"
+              data-action-group="section"
+              style="visibility: hidden;"
+            >
+              <button
+                aria-pressed="false"
+              >
+                Board
+              </button>
+              <button
+                aria-pressed="true"
+              >
+                List
+              </button>
+            </div>
+          ...
+
+      297 |
+      298 | async function expandCard() {
+    > 299 |   fireEvent.click(await screen.findByRole("button", { name: /^Expand follow-up / }));
+          |                                ^
+      300 | }
+      301 |
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at findByRole (node_modules/@testing-library/dom/dist/query-helpers.js:86:33)
+      at expandCard (src/pages/FollowUps/FollowUps.test.jsx:299:32)
+      at Object.<anonymous> (src/pages/FollowUps/FollowUps.test.jsx:256:9)
+
+PASS src/pages/Risks/Risks.test.jsx (10.292 s)
+PASS src/components/ProjectCloseout/ProjectCloseout.test.jsx (8.405 s)
+PASS src/pages/FollowUps/FollowUps.board.test.jsx (5.747 s)
+FAIL src/pages/FollowUps/FollowUpAttachments.test.jsx
+  ● attachments remain visible with details collapsed and older backends stay compatible
+
+    TestingLibraryElementError: Unable to find an element with the text: History. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    <body>
+      <div>
+        <dl
+          class="grid taskDetails"
+        >
+          <dt>
+            Responsible employee
+          </dt>
+          <dd>
+            Unavailable
+          </dd>
+          <dt>
+            Deadline
+          </dt>
+          <dd />
+          <dt>
+            Description
+          </dt>
+          <dd
+            class="description"
+          >
+            No description recorded.
+          </dd>
+        </dl>
+      </div>
+    </body>
+
+      38 |   expect(screen.getByText(/0 attachments/)).toBeVisible();
+      39 |   view.rerender(<FollowUpDetails task={{ ...task, attachmentCount: undefined }} />);
+    > 40 |   fireEvent.click(screen.getByText("History"));
+         |                          ^
+      41 |   expect(screen.queryByRole("region", { name: "Follow-up attachments" })).not.toBeInTheDocument();
+      42 | });
+      43 | test("links a historical exact ID against the task project and observed revision", async () => {
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at getByText (node_modules/@testing-library/dom/dist/query-helpers.js:95:19)
+      at Object.<anonymous> (src/pages/FollowUps/FollowUpAttachments.test.jsx:40:26)
+
+PASS src/pages/FollowUps/FollowUpHistory.test.jsx
+PASS src/pages/FollowUps/FollowUps.calendar.test.jsx
+PASS src/components/ProjectCloseout/CloseoutReview.test.jsx
+PASS src/pages/FollowUps/AttachmentDetailsEditor.test.jsx
+PASS src/components/RecordCard/RecordCard.test.jsx
+PASS src/pages/FollowUps/EmployeeFilter.test.jsx
+PASS src/components/RecordCard/RecordWorkspace.test.jsx
+PASS src/components/ProjectCloseout/ArchiveAttribution.test.jsx
+PASS src/components/RecordCard/RecordExcerpt.test.jsx
+PASS src/pages/FollowUps/FollowUpDetails.test.jsx
+
+Test Suites: 2 failed, 13 passed, 15 total
+Tests:       2 failed, 125 passed, 127 total
+Snapshots:   0 total
+Time:        58.51 s
+Ran all test suites matching /src\\pages\\Risks|src\\pages\\FollowUps|src\\components\\RecordCard|src\\components\\ProjectCloseout/i.

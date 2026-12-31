@@ -1,0 +1,15 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand ThemeSettings
+
+PASS src/pages/Admin/ThemeSettings/ThemeSettings.test.jsx (15.999 s)
+  √ pasting "#006CB2" replaces the entire code and updates the swatch (330 ms)
+  √ pasting "006cb2" replaces the entire code and updates the swatch (172 ms)
+  √ pasting "  #006cb2\n" replaces the entire code and updates the swatch (130 ms)
+  √ incomplete codes block saving and the picker can restore a valid value (176 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        22.711 s
+Ran all test suites matching /ThemeSettings/i.

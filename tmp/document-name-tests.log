@@ -1,0 +1,13 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand src/pages/Documents
+
+PASS src/pages/Documents/Documents.metadata.test.js (9.74 s)
+PASS src/pages/Documents/Documents.authorization.test.js
+PASS src/pages/Documents/Documents.fileValidation.test.js
+
+Test Suites: 3 passed, 3 total
+Tests:       35 passed, 35 total
+Snapshots:   0 total
+Time:        14.503 s
+Ran all test suites matching /src\\pages\\Documents/i.

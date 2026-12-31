@@ -1,3 +1,4 @@
+import { releaseLabel } from "../CommitmentRelease/CommitmentRelease";
 import { useReviewTarget } from "../ProjectCloseout/CloseoutNavigation";
 import React from "react";
 import { receiptStatus } from "../../utils/fundingReceipts";
@@ -27,8 +28,8 @@ export default function FundingTimeline({ transaction, financier, budget, summar
       <p>Budget · <strong>{budget}</strong></p>
       {assignments}
     </FinancialStep>
-    <FinancialStep initiallyOpen={target?.record === String(transaction?.id)} number={2} title="Funding receipts" summary={summary ? receiptStatus(summary.status) : loading ? "Loading…" : "Unavailable"}
-      description="Review or record money received from the financier.">
+    <FinancialStep initiallyOpen={target?.record === String(transaction?.id)} number={2} title="Funding receipts" summary={summary ? [receiptStatus(summary.status), releaseLabel(summary.release)].filter(Boolean).join(" \u00b7 ") : loading ? "Loading…" : "Unavailable"}
+      description="Review or record money received from the financier, or review a funding commitment release.">
       {receipts}
     </FinancialStep>
     <FinancialStep number={3} title="Returns to financier" summary={totals?.recordedCount != null ? `${totals.recordedCount} recorded` : recorded("returnedToFinancier")}

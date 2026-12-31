@@ -1,0 +1,2675 @@
+16:09:31.002 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration io.github.dejanmarlovic.reliefprojects.relief_projects.ReliefProjectsApplication for test class io.github.dejanmarlovic.reliefprojects.relief_projects.ProjectCloseoutIntegrationTest
+16:09:31.387 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.2)
+
+2026-12-27T16:09:32.115+01:00  INFO 8964 --- [relief_projects] [           main] i.g.d.r.r.ProjectCloseoutIntegrationTest : Starting ProjectCloseoutIntegrationTest using Java 23.0.2 with PID 8964 (started by dmarl in D:\projects\relief-projects\tmp\baseline-closeout-3drc3055)
+2026-12-27T16:09:32.118+01:00  INFO 8964 --- [relief_projects] [           main] i.g.d.r.r.ProjectCloseoutIntegrationTest : The following 1 profile is active: "test"
+2026-12-27T16:09:37.341+01:00  INFO 8964 --- [relief_projects] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-27T16:09:38.812+01:00  INFO 8964 --- [relief_projects] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 1436 ms. Found 37 JPA repository interfaces.
+2026-12-27T16:09:41.633+01:00  INFO 8964 --- [relief_projects] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-27T16:09:42.144+01:00  INFO 8964 --- [relief_projects] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.5.Final
+2026-12-27T16:09:42.352+01:00  INFO 8964 --- [relief_projects] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-27T16:09:44.581+01:00  INFO 8964 --- [relief_projects] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-27T16:09:45.614+01:00  WARN 8964 --- [relief_projects] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-27T16:09:45.703+01:00  INFO 8964 --- [relief_projects] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-27T16:09:56.506+01:00  INFO 8964 --- [relief_projects] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    drop table if exists addresses cascade 
+Hibernate: 
+    drop table if exists application_branding cascade 
+Hibernate: 
+    drop table if exists application_themes cascade 
+Hibernate: 
+    drop table if exists bank_details cascade 
+Hibernate: 
+    drop table if exists budget_documents cascade 
+Hibernate: 
+    drop table if exists budget_execution_costs cascade 
+Hibernate: 
+    drop table if exists budget_revision_decisions cascade 
+Hibernate: 
+    drop table if exists budget_revision_evidence cascade 
+Hibernate: 
+    drop table if exists budget_revision_families cascade 
+Hibernate: 
+    drop table if exists budgets cascade 
+Hibernate: 
+    drop table if exists cost_detail_allocations cascade 
+Hibernate: 
+    drop table if exists cost_details cascade 
+Hibernate: 
+    drop table if exists cost_types cascade 
+Hibernate: 
+    drop table if exists costs cascade 
+Hibernate: 
+    drop table if exists currencies cascade 
+Hibernate: 
+    drop table if exists documents cascade 
+Hibernate: 
+    drop table if exists employee_project cascade 
+Hibernate: 
+    drop table if exists employees cascade 
+Hibernate: 
+    drop table if exists exchange_rates cascade 
+Hibernate: 
+    drop table if exists financial_approval_state cascade 
+Hibernate: 
+    drop table if exists financial_approval_submissions cascade 
+Hibernate: 
+    drop table if exists funding_receipt_bindings cascade 
+Hibernate: 
+    drop table if exists funding_receipt_commands cascade 
+Hibernate: 
+    drop table if exists funding_receipt_evidence cascade 
+Hibernate: 
+    drop table if exists funding_receipts cascade 
+Hibernate: 
+    drop table if exists funding_return_collections cascade 
+Hibernate: 
+    drop table if exists funding_return_commands cascade 
+Hibernate: 
+    drop table if exists funding_return_evidence cascade 
+Hibernate: 
+    drop table if exists funding_returns cascade 
+Hibernate: 
+    drop table if exists lifecycle_audit_events cascade 
+Hibernate: 
+    drop table if exists locations cascade 
+Hibernate: 
+    drop table if exists memos cascade 
+Hibernate: 
+    drop table if exists organization_addresses cascade 
+Hibernate: 
+    drop table if exists organization_assessment_evidence cascade 
+Hibernate: 
+    drop table if exists organization_assessment_history cascade 
+Hibernate: 
+    drop table if exists organization_assessments cascade 
+Hibernate: 
+    drop table if exists organization_statuses cascade 
+Hibernate: 
+    drop table if exists organizations cascade 
+Hibernate: 
+    drop table if exists outgoing_payment_bindings cascade 
+Hibernate: 
+    drop table if exists outgoing_payment_commands cascade 
+Hibernate: 
+    drop table if exists outgoing_payment_evidence cascade 
+Hibernate: 
+    drop table if exists outgoing_payments cascade 
+Hibernate: 
+    drop table if exists outlook_attempts cascade 
+Hibernate: 
+    drop table if exists outlook_connections cascade 
+Hibernate: 
+    drop table if exists outlook_event_links cascade 
+Hibernate: 
+    drop table if exists payment_order_documents cascade 
+Hibernate: 
+    drop table if exists payment_order_final_evidence cascade 
+Hibernate: 
+    drop table if exists payment_order_final_evidence_history cascade 
+Hibernate: 
+    drop table if exists payment_order_final_evidence_state cascade 
+Hibernate: 
+    drop table if exists payment_order_lines cascade 
+Hibernate: 
+    drop table if exists payment_orders cascade 
+Hibernate: 
+    drop table if exists positions cascade 
+Hibernate: 
+    drop table if exists project_assessment_evidence cascade 
+Hibernate: 
+    drop table if exists project_assessment_history cascade 
+Hibernate: 
+    drop table if exists project_assessments cascade 
+Hibernate: 
+    drop table if exists project_closeout_evidence cascade 
+Hibernate: 
+    drop table if exists project_closeout_history cascade 
+Hibernate: 
+    drop table if exists project_closeouts cascade 
+Hibernate: 
+    drop table if exists project_document_checklist_evidence cascade 
+Hibernate: 
+    drop table if exists project_document_checklist_items cascade 
+Hibernate: 
+    drop table if exists project_follow_up_attachments cascade 
+Hibernate: 
+    drop table if exists project_follow_up_history cascade 
+Hibernate: 
+    drop table if exists project_follow_ups cascade 
+Hibernate: 
+    drop table if exists project_indicator_evidence cascade 
+Hibernate: 
+    drop table if exists project_indicator_history cascade 
+Hibernate: 
+    drop table if exists project_indicator_result_slots cascade 
+Hibernate: 
+    drop table if exists project_indicator_results cascade 
+Hibernate: 
+    drop table if exists project_indicators cascade 
+Hibernate: 
+    drop table if exists project_management_action_links cascade 
+Hibernate: 
+    drop table if exists project_management_evidence cascade 
+Hibernate: 
+    drop table if exists project_management_history cascade 
+Hibernate: 
+    drop table if exists project_management_records cascade 
+Hibernate: 
+    drop table if exists project_operating_countries cascade 
+Hibernate: 
+    drop table if exists project_organization cascade 
+Hibernate: 
+    drop table if exists project_risk_history cascade 
+Hibernate: 
+    drop table if exists project_risks cascade 
+Hibernate: 
+    drop table if exists project_sector cascade 
+Hibernate: 
+    drop table if exists project_statuses cascade 
+Hibernate: 
+    drop table if exists project_travel_action_links cascade 
+Hibernate: 
+    drop table if exists project_travel_evidence cascade 
+Hibernate: 
+    drop table if exists project_travel_history cascade 
+Hibernate: 
+    drop table if exists project_travel_report_actions cascade 
+Hibernate: 
+    drop table if exists project_travel_report_evidence cascade 
+Hibernate: 
+    drop table if exists project_travel_report_history cascade 
+Hibernate: 
+    drop table if exists project_travel_reports cascade 
+Hibernate: 
+    drop table if exists project_travel_requests cascade 
+Hibernate: 
+    drop table if exists project_types cascade 
+Hibernate: 
+    drop table if exists projects cascade 
+Hibernate: 
+    drop table if exists recipient_return_collections cascade 
+Hibernate: 
+    drop table if exists recipient_return_commands cascade 
+Hibernate: 
+    drop table if exists recipient_return_evidence cascade 
+Hibernate: 
+    drop table if exists recipient_returns cascade 
+Hibernate: 
+    drop table if exists recipients cascade 
+Hibernate: 
+    drop table if exists revision_funding_assignments cascade 
+Hibernate: 
+    drop table if exists roles cascade 
+Hibernate: 
+    drop table if exists sectors cascade 
+Hibernate: 
+    drop table if exists signature_statuses cascade 
+Hibernate: 
+    drop table if exists signatures cascade 
+Hibernate: 
+    drop table if exists theme_branding cascade 
+Hibernate: 
+    drop table if exists transaction_documents cascade 
+Hibernate: 
+    drop table if exists transaction_statuses cascade 
+Hibernate: 
+    drop table if exists transactions cascade 
+Hibernate: 
+    drop table if exists user_roles cascade 
+Hibernate: 
+    drop table if exists users cascade 
+Hibernate: 
+    create table addresses (
+        is_deleted BOOLEAN DEFAULT FALSE,
+        address_id bigint generated by default as identity,
+        deleted_at timestamp(6),
+        postal_code varchar(20),
+        country varchar(50),
+        state varchar(50),
+        city varchar(100),
+        street varchar(255),
+        primary key (address_id)
+    )
+Hibernate: 
+    create table application_branding (
+        favicon_updated_at timestamp(6) not null,
+        id bigint not null,
+        theme_updated_at timestamp(6) not null,
+        updated_at timestamp(6) not null,
+        application_title varchar(80),
+        color_theme varchar(80) not null,
+        favicon_content_type varchar(100),
+        logo_content_type varchar(100),
+        application_subtitle varchar(160),
+        favicon_file_name varchar(255),
+        logo_file_name varchar(255),
+        favicon_data LONGBLOB,
+        logo_data LONGBLOB,
+        primary key (id)
+    )
+Hibernate: 
+    create table application_themes (
+        background_color varchar(7) not null,
+        danger_color varchar(7) not null,
+        primary_color varchar(7) not null,
+        success_color varchar(7) not null,
+        surface_color varchar(7) not null,
+        text_color varchar(7) not null,
+        warning_color varchar(7) not null,
+        created_at timestamp(6) not null,
+        updated_at timestamp(6) not null,
+        theme_name varchar(40) not null unique,
+        theme_id varchar(80) not null,
+        primary key (theme_id)
+    )
+Hibernate: 
+    create table bank_details (
+        is_deleted BOOLEAN DEFAULT FALSE,
+        bank_id bigint generated by default as identity,
+        deleted_at timestamp(6),
+        organization_id bigint,
+        swift_code varchar(20),
+        account_number varchar(50) not null unique,
+        bank_name varchar(255) not null,
+        branch_name varchar(255),
+        primary key (bank_id)
+    )
+Hibernate: 
+    create table budget_documents (
+        budget_id bigint not null,
+        document_id bigint not null,
+        primary key (budget_id, document_id)
+    )
+Hibernate: 
+    create table budget_execution_costs (
+        bucket_id bigint not null,
+        budget_id bigint not null,
+        cost_detail_id bigint not null,
+        family_id bigint not null,
+        primary key (cost_detail_id),
+        unique (budget_id, bucket_id)
+    )
+Hibernate: 
+    create table budget_revision_decisions (
+        actor_user_id bigint not null,
+        budget_id bigint not null,
+        family_id bigint not null,
+        id bigint generated by default as identity,
+        occurred_at timestamp(6) with time zone not null,
+        revision bigint not null,
+        target_decision_id bigint,
+        kind varchar(32) not null,
+        actor_username varchar(255) not null,
+        details LONGTEXT not null,
+        primary key (id),
+        unique (family_id, revision)
+    )
+Hibernate: 
+    create table budget_revision_evidence (
+        decision_id bigint not null,
+        document_id bigint not null,
+        id bigint generated by default as identity,
+        primary key (id),
+        unique (decision_id, document_id)
+    )
+Hibernate: 
+    create table budget_revision_families (
+        created_at timestamp(6) with time zone not null,
+        created_by_user_id bigint not null,
+        current_donor_decision_id bigint,
+        current_plan_budget_id bigint,
+        executable_budget_id bigint,
+        execution_decision_id bigint,
+        execution_donor_decision_id bigint,
+        execution_revision bigint not null,
+        financial_budget_id bigint not null unique,
+        id bigint generated by default as identity,
+        local_currency_id bigint not null,
+        next_number bigint not null,
+        project_id bigint not null,
+        revision bigint not null,
+        execution_status varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table budgets (
+        execution_enabled boolean not null,
+        is_deleted BOOLEAN DEFAULT FALSE,
+        total_amount numeric(21,3) not null,
+        budget_id bigint generated by default as identity,
+        budget_limit_currency_id bigint,
+        budget_preparation_date timestamp(6),
+        content_revision bigint not null,
+        deleted_at timestamp(6),
+        local_currency bigint,
+        local_currency_to_gbp bigint,
+        local_exchange_rate_id bigint,
+        local_exchange_rate_to_gbp bigint,
+        predecessor_budget_id bigint,
+        project_id bigint not null,
+        reporting_currency_eur bigint,
+        reporting_currency_sek bigint,
+        reporting_exchange_rate_eur bigint not null,
+        reporting_exchange_rate_sek bigint not null,
+        revision_family_id bigint,
+        revision_number bigint,
+        budget_name varchar(150) not null,
+        budget_description varchar(1000),
+        lifecycle_status enum ('APPROVED','DRAFT','RETURNED','SUBMITTED') not null,
+        primary key (budget_id)
+    )
+Hibernate: 
+    create table cost_detail_allocations (
+        is_deleted BOOLEAN DEFAULT FALSE not null,
+        planned_amount numeric(20,6) not null,
+        allocation_id bigint generated by default as identity,
+        cost_detail_id bigint not null,
+        deleted_at timestamp(6),
+        transaction_id bigint not null,
+        note varchar(255),
+        primary key (allocation_id)
+    )
+Hibernate: 
+    create table cost_details (
+        amount_euro numeric(20,3),
+        amount_gbp numeric(20,3),
+        amount_local_currency numeric(20,3),
+        amount_reporting_currency numeric(20,3),
+        is_deleted BOOLEAN DEFAULT FALSE,
+        no_of_units numeric(31,12),
+        percentage_charging numeric(15,12),
+        unit_price numeric(30,12),
+        budget_id bigint not null,
+        copied_from_cost_detail_id bigint,
+        cost_detail_id bigint generated by default as identity,
+        cost_id bigint not null,
+        cost_type_id bigint not null,
+        deleted_at timestamp(6),
+        frequency_months bigint,
+        cost_description varchar(255),
+        primary key (cost_detail_id)
+    )
+Hibernate: 
+    create table cost_types (
+        is_deleted BOOLEAN NOT NULL DEFAULT FALSE not null,
+        cost_type_id bigint generated by default as identity,
+        deleted_at timestamp(6),
+        cost_type_name varchar(255) not null,
+        primary key (cost_type_id)
+    )
+Hibernate: 
+    create table costs (
+        is_deleted BOOLEAN DEFAULT FALSE,
+        cost_id bigint generated by default as identity,
+        cost_type_id bigint not null,
+        deleted_at timestamp(6),
+        cost_name varchar(255) not null,
+        primary key (cost_id)
+    )
+Hibernate: 
+    create table currencies (
+        is_deleted BOOLEAN NOT NULL DEFAULT FALSE not null,
+        currency_id bigint generated by default as identity,
+        deleted_at timestamp(6),
+        currency_name varchar(50) not null unique,
+        currency_description varchar(255) not null unique,
+        primary key (currency_id)
+    )
+Hibernate: 
+    create table documents (
+        document_date date,
+        is_deleted BOOLEAN DEFAULT FALSE,
+        version_number integer not null,
+        deleted_at timestamp(6),
+        document_id bigint generated by default as identity,
+        employee_id bigint not null,
+        predecessor_document_id bigint unique,
+        project_id bigint not null,
+        root_document_id bigint,
+        uploaded_at datetime(6),
+        uploaded_by_user_id bigint,
+        status varchar(16) check (status in ('DRAFT','FINAL')),
+        category varchar(32) not null check (category in ('ASSESSMENT','APPLICATION','AGREEMENTS_DECISIONS','FINANCE','CORRESPONDENCE','INTERIM_REPORT','TRAVEL','FINAL_REPORT','OTHER','UNCATEGORIZED')),
+        document_path varchar(1000),
+        replacement_reason varchar(1000),
+        document_name varchar(255),
+        uploaded_by_username varchar(255),
+        primary key (document_id)
+    )
+Hibernate: 
+    create table employee_project (
+        is_deleted BOOLEAN DEFAULT FALSE,
+        deleted_at timestamp(6),
+        employee_id bigint not null,
+        position_id bigint not null,
+        project_id bigint not null,
+        project_participant_id bigint generated by default as identity,
+        primary key (project_participant_id)
+    )
+Hibernate: 
+    create table employees (
+        is_deleted BOOLEAN NOT NULL DEFAULT FALSE not null,
+        deleted_at timestamp(6),
+        employee_id bigint generated by default as identity,
+        position_id bigint,
+        first_name varchar(255) not null,
+        last_name varchar(255) not null,
+        primary key (employee_id)
+    )
+Hibernate: 
+    create table exchange_rates (
+        is_deleted BOOLEAN NOT NULL DEFAULT FALSE not null,
+        rate numeric(20,8) not null,
+        base_currency_id bigint not null,
+        deleted_at DATETIME DEFAULT NULL,
+        exchange_rate_id bigint generated by default as identity,
+        quote_currency_id bigint not null,
+        rate_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP not null,
+        primary key (exchange_rate_id),
+        constraint uq_exr unique (base_currency_id, quote_currency_id, rate_date)
+    )
+Hibernate: 
+    create table financial_approval_state (
+        complete boolean not null,
+        revision bigint not null,
+        submission_id bigint,
+        id varchar(64) not null,
+        contributors LONGTEXT not null,
+        employee_contributors LONGTEXT not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table financial_approval_submissions (
+        complete boolean not null,
+        approved_at timestamp(6) with time zone,
+        approved_by_user_id bigint,
+        id bigint generated by default as identity,
+        preparation_revision bigint not null,
+        submitted_at timestamp(6) with time zone not null,
+        submitted_by_user_id bigint not null,
+        record_key varchar(64) not null,
+        contributors LONGTEXT not null,
+        employee_contributors LONGTEXT not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table funding_receipt_bindings (
+        approved_amount_at_confirmation numeric(22,3) not null,
+        budget_id bigint not null,
+        confirmed_at timestamp(6) with time zone not null,
+        confirmed_by_user_id bigint not null,
+        currency_id bigint not null,
+        financier_id bigint not null,
+        project_id bigint not null,
+        transaction_id bigint not null,
+        currency_name varchar(50) not null,
+        confirmed_by_username varchar(255) not null,
+        primary key (transaction_id)
+    )
+Hibernate: 
+    create table funding_receipt_commands (
+        http_status integer,
+        actor_id bigint not null,
+        id bigint generated by default as identity,
+        transaction_id bigint not null,
+        operation varchar(24) not null,
+        request_id varchar(36) not null,
+        fingerprint varchar(64) not null,
+        response_json longtext,
+        primary key (id),
+        constraint uq_receipt_command unique (actor_id, operation, request_id)
+    )
+Hibernate: 
+    create table funding_receipt_evidence (
+        document_id bigint not null,
+        id bigint generated by default as identity,
+        receipt_id bigint not null,
+        primary key (id),
+        constraint uq_receipt_document unique (receipt_id, document_id)
+    )
+Hibernate: 
+    create table funding_receipts (
+        amount numeric(22,3) not null,
+        received_date date not null,
+        created_at timestamp(6) with time zone not null,
+        created_by_user_id bigint not null,
+        currency_id bigint not null,
+        financier_id bigint not null,
+        id bigint generated by default as identity,
+        project_id bigint not null,
+        replaces_receipt_id bigint unique,
+        revision bigint not null,
+        transaction_id bigint not null,
+        voided_at timestamp(6) with time zone,
+        voided_by_user_id bigint,
+        status varchar(16) not null,
+        currency_name varchar(50) not null,
+        external_reference varchar(150),
+        note varchar(1000),
+        void_reason varchar(1000),
+        created_by_username varchar(255) not null,
+        financier_name varchar(255) not null,
+        project_label varchar(255) not null,
+        voided_by_username varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table funding_return_collections (
+        receipt_id bigint not null,
+        revision bigint not null,
+        primary key (receipt_id)
+    )
+Hibernate: 
+    create table funding_return_commands (
+        http_status integer,
+        actor_id bigint not null,
+        id bigint generated by default as identity,
+        transaction_id bigint not null,
+        operation varchar(24) not null,
+        request_id varchar(36) not null,
+        fingerprint varchar(64) not null,
+        response_json longtext,
+        primary key (id),
+        constraint uq_return_command unique (actor_id, operation, request_id)
+    )
+Hibernate: 
+    create table funding_return_evidence (
+        document_id bigint not null,
+        id bigint generated by default as identity,
+        return_id bigint not null,
+        primary key (id),
+        constraint uq_return_document unique (return_id, document_id)
+    )
+Hibernate: 
+    create table funding_returns (
+        amount numeric(22,3) not null,
+        returned_date date not null,
+        created_at timestamp(6) with time zone not null,
+        created_by_user_id bigint not null,
+        currency_id bigint not null,
+        financier_id bigint not null,
+        id bigint generated by default as identity,
+        project_id bigint not null,
+        receipt_id bigint not null,
+        replaces_return_id bigint unique,
+        transaction_id bigint not null,
+        voided_at timestamp(6) with time zone,
+        voided_by_user_id bigint,
+        status varchar(16) not null,
+        currency_name varchar(50) not null,
+        external_reference varchar(150),
+        note varchar(1000),
+        reason varchar(1000) not null,
+        void_reason varchar(1000),
+        created_by_username varchar(255) not null,
+        financier_name varchar(255) not null,
+        project_label varchar(255) not null,
+        voided_by_username varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table lifecycle_audit_events (
+        audit_event_id bigint generated by default as identity,
+        entity_id bigint not null,
+        occurred_at timestamp(6) with time zone not null,
+        parent_budget_id bigint,
+        parent_payment_order_id bigint,
+        parent_transaction_id bigint,
+        previous_parent_budget_id bigint,
+        previous_parent_payment_order_id bigint,
+        previous_parent_transaction_id bigint,
+        project_id bigint,
+        new_state varchar(20),
+        previous_state varchar(20),
+        conversion_preview_id varchar(36) unique,
+        performed_by varchar(100) not null,
+        return_reason varchar(2000),
+        performed_by_display varchar(255) not null,
+        action enum ('APPROVE','CREATE','DELETE','RESTORE','RETURN','SUBMIT','UPDATE','VOID') not null,
+        allocation_context json,
+        budget_currency_change_context json,
+        cost_detail_context json,
+        entity_type enum ('BUDGET','COST_DETAIL','COST_DETAIL_ALLOCATION','FUNDING_RECEIPT','FUNDING_RETURN','OUTGOING_PAYMENT','PAYMENT_ORDER','PAYMENT_ORDER_LINE','RECIPIENT','RECIPIENT_RETURN','SIGNATURE','TRANSACTION') not null,
+        field_changes json,
+        funding_receipt_context json,
+        funding_return_context json,
+        line_context json,
+        outgoing_payment_context json,
+        payment_currency_context json,
+        recipient_context json,
+        recipient_return_context json,
+        signature_context json,
+        transaction_currency_context json,
+        primary key (audit_event_id)
+    )
+Hibernate: 
+    create table locations (
+        is_deleted BOOLEAN DEFAULT FALSE,
+        latitude float(53),
+        longitude float(53),
+        address_id bigint,
+        deleted_at timestamp(6),
+        location_id bigint generated by default as identity,
+        location_name varchar(255),
+        primary key (location_id)
+    )
+Hibernate: 
+    create table memos (
+        is_deleted boolean not null,
+        memo_date date not null,
+        deleted_at timestamp(6),
+        employee_id bigint not null,
+        memo_id bigint generated by default as identity,
+        position_id bigint not null,
+        project_id bigint not null,
+        message TEXT,
+        primary key (memo_id)
+    )
+Hibernate: 
+    create table organization_addresses (
+        is_primary boolean not null,
+        address_id bigint not null,
+        organization_address_id bigint generated by default as identity,
+        organization_id bigint not null,
+        primary key (organization_address_id),
+        constraint uq_organization_addresses unique (organization_id, address_id)
+    )
+Hibernate: 
+    create table organization_assessment_evidence (
+        active_key boolean,
+        version_number integer not null,
+        assessment_id bigint not null,
+        document_id bigint not null,
+        id bigint generated by default as identity,
+        linked_at timestamp(6) with time zone not null,
+        linked_by_user_id bigint not null,
+        removed_at timestamp(6) with time zone,
+        removed_by_user_id bigint,
+        purpose varchar(32) not null,
+        removal_reason varchar(1000),
+        captured_name varchar(255) not null,
+        linked_by_username varchar(255) not null,
+        removed_by_username varchar(255),
+        primary key (id),
+        unique (assessment_id, document_id, active_key)
+    )
+Hibernate: 
+    create table organization_assessment_history (
+        actor_employee_id bigint,
+        actor_user_id bigint not null,
+        assessment_id bigint not null,
+        id bigint generated by default as identity,
+        occurred_at timestamp(6) with time zone not null,
+        revision bigint not null,
+        action varchar(32) not null,
+        reason varchar(1000),
+        actor_employee_name varchar(255),
+        actor_username varchar(255) not null,
+        after_snapshot LONGTEXT not null,
+        before_snapshot LONGTEXT,
+        primary key (id),
+        unique (assessment_id, revision)
+    )
+Hibernate: 
+    create table organization_assessments (
+        is_deleted boolean not null,
+        created_at timestamp(6) with time zone not null,
+        created_by_user_id bigint not null,
+        creator_employee_id bigint,
+        current_decision_id bigint,
+        current_submission_id bigint,
+        deleted_at timestamp(6) with time zone,
+        deleted_by_user_id bigint,
+        id bigint generated by default as identity,
+        organization_id bigint not null,
+        organization_status_id bigint not null,
+        project_id bigint not null,
+        relationship_id bigint not null,
+        revision bigint not null,
+        updated_at timestamp(6) with time zone not null,
+        updated_by_user_id bigint not null,
+        state varchar(16) not null,
+        notes varchar(2000),
+        capacity_summary varchar(4000),
+        material_concerns varchar(4000),
+        suitability_summary varchar(4000),
+        contributors LONGTEXT not null,
+        created_by_username varchar(255) not null,
+        creator_employee_name varchar(255),
+        deleted_by_username varchar(255),
+        updated_by_username varchar(255) not null,
+        primary key (id),
+        unique (relationship_id)
+    )
+Hibernate: 
+    create table organization_statuses (
+        is_deleted BOOLEAN DEFAULT FALSE,
+        deleted_at timestamp(6),
+        organization_status_id bigint generated by default as identity,
+        organization_status_name varchar(255) not null,
+        primary key (organization_status_id)
+    )
+Hibernate: 
+    create table organizations (
+        is_deleted BOOLEAN DEFAULT FALSE,
+        deleted_at timestamp(6),
+        organization_id bigint generated by default as identity,
+        contact_email varchar(255),
+        contact_phone varchar(255),
+        organization_name varchar(255) not null,
+        primary key (organization_id)
+    )
+Hibernate: 
+    create table outgoing_payment_bindings (
+        order_commitment numeric(65,6) not null,
+        recipient_commitment numeric(65,6) not null,
+        confirmed_at timestamp(6) with time zone not null,
+        confirmed_by_user_id bigint not null,
+        currency_id bigint not null,
+        organization_id bigint not null,
+        payment_order_id bigint not null,
+        project_id bigint not null,
+        recipient_id bigint not null,
+        currency_name varchar(50) not null,
+        commitment_basis longtext not null,
+        confirmed_by_username varchar(255) not null,
+        organization_name varchar(255) not null,
+        project_label varchar(255) not null,
+        primary key (payment_order_id)
+    )
+Hibernate: 
+    create table outgoing_payment_commands (
+        http_status integer,
+        actor_id bigint not null,
+        id bigint generated by default as identity,
+        payment_order_id bigint not null,
+        operation varchar(24) not null,
+        request_id varchar(36) not null,
+        fingerprint varchar(64) not null,
+        response_json longtext,
+        primary key (id),
+        constraint uq_payment_command unique (actor_id, operation, request_id)
+    )
+Hibernate: 
+    create table outgoing_payment_evidence (
+        document_id bigint not null,
+        id bigint generated by default as identity,
+        payment_id bigint not null,
+        primary key (id),
+        constraint uq_payment_document unique (payment_id, document_id)
+    )
+Hibernate: 
+    create table outgoing_payments (
+        amount numeric(25,6) not null,
+        paid_date date not null,
+        created_at timestamp(6) with time zone not null,
+        created_by_user_id bigint not null,
+        currency_id bigint not null,
+        id bigint generated by default as identity,
+        organization_id bigint not null,
+        payment_order_id bigint not null,
+        project_id bigint not null,
+        recipient_id bigint not null,
+        replaces_payment_id bigint unique,
+        revision bigint not null,
+        voided_at timestamp(6) with time zone,
+        voided_by_user_id bigint,
+        status varchar(16) not null,
+        currency_name varchar(50) not null,
+        external_reference varchar(150),
+        note varchar(1000),
+        void_reason varchar(1000),
+        created_by_username varchar(255) not null,
+        organization_name varchar(255) not null,
+        project_label varchar(255) not null,
+        voided_by_username varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table outlook_attempts (
+        consumed boolean not null,
+        expires_at timestamp(6) with time zone not null,
+        connection_id varchar(36) not null,
+        correlation_hash varchar(64) not null,
+        id varchar(64) not null,
+        secret TEXT,
+        primary key (id)
+    )
+Hibernate: 
+    create table outlook_connections (
+        failures integer not null,
+        cleanup_deadline timestamp(6) with time zone,
+        created_at timestamp(6) with time zone not null,
+        employee_id bigint not null,
+        last_attempt timestamp(6) with time zone,
+        last_success timestamp(6) with time zone,
+        lease_until timestamp(6) with time zone,
+        link_cursor bigint not null,
+        live_employee_id bigint,
+        live_user_id bigint,
+        next_attempt timestamp(6) with time zone,
+        retired_at timestamp(6) with time zone,
+        revision bigint not null,
+        source_cursor bigint not null,
+        user_id bigint not null,
+        id varchar(36) not null,
+        lease varchar(36),
+        state varchar(40) not null,
+        issue varchar(60),
+        tenant varchar(100),
+        account_label varchar(200),
+        live_mailbox varchar(200),
+        mailbox varchar(200),
+        calendar_id varchar(1024),
+        credentials MEDIUMTEXT,
+        primary key (id),
+        unique (live_user_id),
+        unique (live_employee_id),
+        unique (live_mailbox)
+    )
+Hibernate: 
+    create table outlook_event_links (
+        id bigint generated by default as identity,
+        observed_at timestamp(6) with time zone,
+        task_id bigint not null,
+        connection_id varchar(36) not null,
+        generation varchar(36) not null,
+        state varchar(40) not null,
+        issue varchar(60),
+        payload_hash varchar(64),
+        marker varchar(200) not null,
+        event_id varchar(1024),
+        primary key (id),
+        unique (connection_id, task_id)
+    )
+Hibernate: 
+    create table payment_order_documents (
+        document_id bigint not null,
+        payment_order_id bigint not null,
+        primary key (document_id, payment_order_id)
+    )
+Hibernate: 
+    create table payment_order_final_evidence (
+        version_number integer not null,
+        active_document_id bigint,
+        attached_at timestamp(6) with time zone not null,
+        attached_by_user_id bigint not null,
+        document_id bigint not null,
+        header_transaction_id bigint not null,
+        id bigint generated by default as identity,
+        payment_order_id bigint not null,
+        project_id bigint not null,
+        removed_at timestamp(6) with time zone,
+        removed_by_user_id bigint,
+        replacement_entry_id bigint,
+        replaces_entry_id bigint,
+        root_document_id bigint not null,
+        role varchar(32) not null,
+        reason varchar(1000) not null,
+        removal_reason varchar(1000),
+        attached_by_username varchar(255) not null,
+        captured_document_name varchar(255),
+        removed_by_username varchar(255),
+        primary key (id),
+        unique (payment_order_id, active_document_id)
+    )
+Hibernate: 
+    create table payment_order_final_evidence_history (
+        actor_user_id bigint not null,
+        id bigint generated by default as identity,
+        occurred_at timestamp(6) with time zone not null,
+        payment_order_id bigint not null,
+        revision bigint not null,
+        action varchar(16) not null,
+        reason varchar(1000) not null,
+        actor_username varchar(255) not null,
+        entries LONGTEXT not null,
+        primary key (id),
+        unique (payment_order_id, revision)
+    )
+Hibernate: 
+    create table payment_order_final_evidence_state (
+        header_transaction_id bigint not null,
+        payment_order_id bigint not null,
+        project_id bigint not null,
+        revision bigint not null,
+        primary key (payment_order_id)
+    )
+Hibernate: 
+    create table payment_order_lines (
+        amount numeric(20,6) not null,
+        is_deleted BOOLEAN DEFAULT FALSE,
+        cost_detail_id bigint,
+        line_id bigint generated by default as identity,
+        organization_id bigint not null,
+        payment_order_id bigint not null,
+        transaction_id bigint,
+        memo varchar(255),
+        primary key (line_id)
+    )
+Hibernate: 
+    create table payment_orders (
+        is_deleted BOOLEAN DEFAULT FALSE,
+        deleted_at timestamp(6),
+        number_of_transactions bigint,
+        payment_order_date timestamp(6) not null,
+        payment_order_id bigint generated by default as identity,
+        transaction_id bigint,
+        pin_code varchar(50) not null,
+        message varchar(255) not null,
+        payment_order_description TEXT not null,
+        lifecycle_status enum ('APPROVED','DRAFT','RETURNED','SUBMITTED') not null,
+        primary key (payment_order_id)
+    )
+Hibernate: 
+    create table positions (
+        is_deleted BOOLEAN DEFAULT FALSE,
+        deleted_at timestamp(6),
+        position_id bigint generated by default as identity,
+        position_name varchar(255) not null,
+        primary key (position_id)
+    )
+Hibernate: 
+    create table project_assessment_evidence (
+        active_key boolean,
+        version_number integer not null,
+        assessment_id bigint not null,
+        document_id bigint not null,
+        id bigint generated by default as identity,
+        linked_at timestamp(6) with time zone not null,
+        linked_by_user_id bigint not null,
+        removed_at timestamp(6) with time zone,
+        removed_by_user_id bigint,
+        purpose varchar(32) not null,
+        removal_reason varchar(1000),
+        captured_name varchar(255) not null,
+        linked_by_username varchar(255) not null,
+        removed_by_username varchar(255),
+        primary key (id),
+        unique (assessment_id, document_id, active_key)
+    )
+Hibernate: 
+    create table project_assessment_history (
+        actor_employee_id bigint,
+        actor_user_id bigint not null,
+        assessment_id bigint not null,
+        id bigint generated by default as identity,
+        occurred_at timestamp(6) with time zone not null,
+        revision bigint not null,
+        action varchar(32) not null,
+        reason varchar(1000),
+        actor_employee_name varchar(255),
+        actor_username varchar(255) not null,
+        after_snapshot LONGTEXT not null,
+        before_snapshot LONGTEXT,
+        primary key (id),
+        unique (assessment_id, revision)
+    )
+Hibernate: 
+    create table project_assessments (
+        is_deleted boolean not null,
+        legacy_value_at_enrollment varchar(3),
+        created_at timestamp(6) with time zone not null,
+        created_by_user_id bigint not null,
+        creator_employee_id bigint,
+        current_approval_id bigint,
+        current_submission_id bigint,
+        deleted_at timestamp(6) with time zone,
+        deleted_by_user_id bigint,
+        id bigint generated by default as identity,
+        project_id bigint not null,
+        revision bigint not null,
+        updated_at timestamp(6) with time zone not null,
+        updated_by_user_id bigint not null,
+        recommendation varchar(16),
+        state varchar(16) not null,
+        notes varchar(2000),
+        feasibility_summary varchar(4000),
+        rationale varchar(4000),
+        risk_considerations varchar(4000),
+        contributors LONGTEXT not null,
+        created_by_username varchar(255) not null,
+        creator_employee_name varchar(255),
+        deleted_by_username varchar(255),
+        updated_by_username varchar(255) not null,
+        primary key (id),
+        unique (project_id)
+    )
+Hibernate: 
+    create table project_closeout_evidence (
+        document_id bigint not null,
+        id bigint generated by default as identity,
+        project_id bigint not null,
+        primary key (id),
+        unique (project_id, document_id)
+    )
+Hibernate: 
+    create table project_closeout_history (
+        actor_user_id bigint not null,
+        id bigint generated by default as identity,
+        occurred_at timestamp(6) with time zone not null,
+        project_id bigint not null,
+        revision bigint not null,
+        action varchar(32) not null,
+        reason varchar(1000) not null,
+        actor_username varchar(255) not null,
+        after_snapshot LONGTEXT not null,
+        before_snapshot LONGTEXT not null,
+        warning_observation LONGTEXT not null,
+        primary key (id),
+        unique (project_id, revision)
+    )
+Hibernate: 
+    create table project_closeouts (
+        project_id bigint not null,
+        revision bigint not null,
+        decision_state LONGTEXT not null,
+        primary key (project_id)
+    )
+Hibernate: 
+    create table project_document_checklist_evidence (
+        document_id bigint not null,
+        id bigint generated by default as identity,
+        item_id bigint not null,
+        linked_at timestamp(6) with time zone not null,
+        linked_by_user_id bigint not null,
+        linked_by_username varchar(255) not null,
+        primary key (id),
+        unique (item_id, document_id)
+    )
+Hibernate: 
+    create table project_document_checklist_items (
+        applicability_changed_at timestamp(6) with time zone,
+        applicability_changed_by_user_id bigint,
+        id bigint generated by default as identity,
+        last_changed_at timestamp(6) with time zone,
+        last_changed_by_user_id bigint,
+        project_id bigint not null,
+        revision bigint not null,
+        applicability varchar(20) not null,
+        item_key varchar(40) not null,
+        reason varchar(1000),
+        applicability_changed_by_username varchar(255),
+        last_changed_by_username varchar(255),
+        primary key (id),
+        unique (project_id, item_key)
+    )
+Hibernate: 
+    create table project_follow_up_attachments (
+        active boolean not null,
+        document_id bigint not null,
+        follow_up_id bigint not null,
+        id bigint generated by default as identity,
+        linked_at timestamp(6) with time zone not null,
+        linked_by_employee_id bigint,
+        linked_by_user_id bigint not null,
+        linked_by_employee_name varchar(511),
+        linked_by_username varchar(255) not null,
+        primary key (id),
+        unique (follow_up_id, document_id)
+    )
+Hibernate: 
+    create table project_follow_up_history (
+        actor_employee_id bigint,
+        actor_user_id bigint not null,
+        follow_up_id bigint not null,
+        id bigint generated by default as identity,
+        occurred_at timestamp(6) with time zone not null,
+        revision bigint not null,
+        action varchar(32) not null,
+        actor_employee_name varchar(511),
+        actor_username varchar(255) not null,
+        after_snapshot LONGTEXT not null,
+        before_snapshot LONGTEXT,
+        primary key (id),
+        unique (follow_up_id, revision)
+    )
+Hibernate: 
+    create table project_follow_ups (
+        due_date date not null,
+        is_deleted boolean not null,
+        assignee_employee_id bigint not null,
+        completed_at timestamp(6) with time zone,
+        completed_by_user_id bigint,
+        created_at timestamp(6) with time zone not null,
+        created_by_user_id bigint not null,
+        deleted_at timestamp(6) with time zone,
+        id bigint generated by default as identity,
+        project_id bigint not null,
+        revision bigint not null,
+        updated_at timestamp(6) with time zone not null,
+        updated_by_user_id bigint not null,
+        status varchar(16) not null,
+        workflow_state varchar(16) not null,
+        title varchar(200) not null,
+        description varchar(4000),
+        completed_by_username varchar(255),
+        created_by_username varchar(255) not null,
+        updated_by_username varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table project_indicator_evidence (
+        active_key boolean,
+        version_number integer not null,
+        document_id bigint not null,
+        id bigint generated by default as identity,
+        linked_at timestamp(6) with time zone not null,
+        linked_by_user_id bigint not null,
+        removed_at timestamp(6) with time zone,
+        removed_by_user_id bigint,
+        result_id bigint not null,
+        removal_reason varchar(1000),
+        captured_name varchar(255) not null,
+        linked_by_username varchar(255) not null,
+        removed_by_username varchar(255),
+        primary key (id),
+        unique (result_id, document_id, active_key)
+    )
+Hibernate: 
+    create table project_indicator_history (
+        actor_user_id bigint not null,
+        id bigint generated by default as identity,
+        indicator_id bigint not null,
+        occurred_at timestamp(6) with time zone not null,
+        revision bigint not null,
+        action varchar(32) not null,
+        reason varchar(1000),
+        actor_username varchar(255) not null,
+        after_snapshot LONGTEXT not null,
+        before_snapshot LONGTEXT,
+        primary key (id),
+        unique (indicator_id, revision)
+    )
+Hibernate: 
+    create table project_indicator_result_slots (
+        as_of_date date not null,
+        effective_result_id bigint,
+        id bigint generated by default as identity,
+        indicator_id bigint not null,
+        last_voided_result_id bigint,
+        primary key (id),
+        unique (indicator_id, as_of_date)
+    )
+Hibernate: 
+    create table project_indicator_results (
+        reported_value numeric(24,6) not null,
+        id bigint generated by default as identity,
+        recorded_at timestamp(6) with time zone not null,
+        recorded_by_user_id bigint not null,
+        replaces_voided_result_id bigint,
+        slot_id bigint not null,
+        supersedes_result_id bigint unique,
+        state varchar(16) not null,
+        reason varchar(1000),
+        notes varchar(4000),
+        basis LONGTEXT not null,
+        recorded_by_username varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table project_indicators (
+        baseline_date date,
+        baseline_known boolean not null,
+        baseline_value numeric(24,6),
+        ever_reported boolean not null,
+        is_deleted boolean not null,
+        period_end date not null,
+        period_start date not null,
+        target_value numeric(24,6) not null,
+        created_at timestamp(6) with time zone not null,
+        created_by_user_id bigint not null,
+        deleted_at timestamp(6) with time zone,
+        id bigint generated by default as identity,
+        project_id bigint not null,
+        revision bigint not null,
+        target_revision bigint not null,
+        updated_at timestamp(6) with time zone not null,
+        updated_by_user_id bigint not null,
+        measurement_type varchar(16) not null,
+        direction varchar(32) not null,
+        unit varchar(80) not null,
+        name varchar(200) not null,
+        definition varchar(4000) not null,
+        notes varchar(4000),
+        created_by_username varchar(255) not null,
+        updated_by_username varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table project_management_action_links (
+        active_key boolean,
+        follow_up_id bigint not null,
+        id bigint generated by default as identity,
+        linked_at timestamp(6) with time zone not null,
+        linked_by_user_id bigint not null,
+        record_id bigint not null,
+        removed_at timestamp(6) with time zone,
+        removed_by_user_id bigint,
+        removal_reason varchar(1000),
+        captured_name varchar(255) not null,
+        linked_by_username varchar(255) not null,
+        removed_by_username varchar(255),
+        primary key (id),
+        unique (record_id, follow_up_id, active_key)
+    )
+Hibernate: 
+    create table project_management_evidence (
+        active_key boolean,
+        version_number integer not null,
+        document_id bigint not null,
+        id bigint generated by default as identity,
+        linked_at timestamp(6) with time zone not null,
+        linked_by_user_id bigint not null,
+        record_id bigint not null,
+        removed_at timestamp(6) with time zone,
+        removed_by_user_id bigint,
+        removal_reason varchar(1000),
+        captured_name varchar(255) not null,
+        linked_by_username varchar(255) not null,
+        removed_by_username varchar(255),
+        primary key (id),
+        unique (record_id, document_id, active_key)
+    )
+Hibernate: 
+    create table project_management_history (
+        actor_user_id bigint not null,
+        id bigint generated by default as identity,
+        occurred_at timestamp(6) with time zone not null,
+        record_id bigint not null,
+        revision bigint not null,
+        action varchar(32) not null,
+        reason varchar(1000),
+        actor_username varchar(255) not null,
+        after_snapshot LONGTEXT not null,
+        before_snapshot LONGTEXT,
+        primary key (id),
+        unique (record_id, revision)
+    )
+Hibernate: 
+    create table project_management_records (
+        is_deleted boolean not null,
+        observed_date date not null,
+        created_at timestamp(6) with time zone not null,
+        created_by_user_id bigint not null,
+        deleted_at timestamp(6) with time zone,
+        deleted_by_user_id bigint,
+        id bigint generated by default as identity,
+        project_id bigint not null,
+        revision bigint not null,
+        updated_at timestamp(6) with time zone not null,
+        updated_by_user_id bigint not null,
+        state varchar(16) not null,
+        type varchar(16) not null,
+        source_type varchar(32) not null,
+        title varchar(200) not null,
+        source_reference varchar(500),
+        observation varchar(4000) not null,
+        created_by_username varchar(255) not null,
+        deleted_by_username varchar(255),
+        latest_review LONGTEXT,
+        resolution LONGTEXT,
+        response LONGTEXT,
+        updated_by_username varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table project_operating_countries (
+        country_code varchar(2) not null,
+        project_id bigint not null,
+        primary key (project_id, country_code)
+    )
+Hibernate: 
+    create table project_organization (
+        is_deleted boolean not null,
+        assessment_context_version bigint not null,
+        deleted_at timestamp(6),
+        id bigint generated by default as identity,
+        organization_id bigint not null,
+        organization_status_id bigint not null,
+        project_id bigint not null,
+        primary key (id),
+        constraint UK_project_organization unique (project_id, organization_id, organization_status_id)
+    )
+Hibernate: 
+    create table project_risk_history (
+        actor_user_id bigint not null,
+        id bigint generated by default as identity,
+        occurred_at timestamp(6) with time zone not null,
+        revision bigint not null,
+        risk_id bigint not null,
+        action varchar(16) not null,
+        reason varchar(1000),
+        actor_username varchar(255) not null,
+        after_snapshot LONGTEXT not null,
+        before_snapshot LONGTEXT,
+        primary key (id),
+        constraint uk_risk_history_revision unique (risk_id, revision)
+    )
+Hibernate: 
+    create table project_risks (
+        is_deleted boolean not null,
+        review_date date not null,
+        closed_at timestamp(6) with time zone,
+        closed_by_user_id bigint,
+        created_at timestamp(6) with time zone not null,
+        created_by_user_id bigint not null,
+        deleted_at timestamp(6) with time zone,
+        id bigint generated by default as identity,
+        owner_employee_id bigint not null,
+        project_id bigint not null,
+        revision bigint not null,
+        updated_at timestamp(6) with time zone not null,
+        updated_by_user_id bigint not null,
+        impact varchar(16),
+        likelihood varchar(16),
+        status varchar(16) not null,
+        title varchar(200) not null,
+        closure_reason varchar(1000),
+        description varchar(4000),
+        mitigation_plan varchar(4000),
+        closed_by_username varchar(255),
+        created_by_username varchar(255) not null,
+        updated_by_username varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table project_sector (
+        is_deleted BOOLEAN DEFAULT FALSE,
+        deleted_at timestamp(6),
+        project_id bigint not null,
+        project_sector_id bigint generated by default as identity,
+        sector_id bigint not null,
+        primary key (project_sector_id),
+        constraint UKbobqi1sw935qevqfshvmkvgxj unique (project_id, sector_id)
+    )
+Hibernate: 
+    create table project_statuses (
+        is_deleted BOOLEAN DEFAULT FALSE,
+        deleted_at timestamp(6),
+        project_status_id bigint generated by default as identity,
+        status_name varchar(50) not null,
+        primary key (project_status_id)
+    )
+Hibernate: 
+    create table project_travel_action_links (
+        active_key boolean,
+        follow_up_id bigint not null,
+        id bigint generated by default as identity,
+        linked_at timestamp(6) with time zone not null,
+        linked_by_user_id bigint not null,
+        removed_at timestamp(6) with time zone,
+        removed_by_user_id bigint,
+        request_id bigint not null,
+        purpose varchar(16) not null,
+        removal_reason varchar(1000),
+        captured_name varchar(255) not null,
+        linked_by_username varchar(255) not null,
+        removed_by_username varchar(255),
+        primary key (id),
+        unique (request_id, follow_up_id, active_key)
+    )
+Hibernate: 
+    create table project_travel_evidence (
+        active_key boolean,
+        version_number integer not null,
+        document_id bigint not null,
+        id bigint generated by default as identity,
+        linked_at timestamp(6) with time zone not null,
+        linked_by_user_id bigint not null,
+        removed_at timestamp(6) with time zone,
+        removed_by_user_id bigint,
+        request_id bigint not null,
+        removal_reason varchar(1000),
+        captured_name varchar(255) not null,
+        linked_by_username varchar(255) not null,
+        removed_by_username varchar(255),
+        primary key (id),
+        unique (request_id, document_id, active_key)
+    )
+Hibernate: 
+    create table project_travel_history (
+        actor_employee_id bigint,
+        actor_user_id bigint not null,
+        id bigint generated by default as identity,
+        occurred_at timestamp(6) with time zone not null,
+        request_id bigint not null,
+        revision bigint not null,
+        action varchar(32) not null,
+        reason varchar(1000),
+        actor_employee_name varchar(255),
+        actor_username varchar(255) not null,
+        after_snapshot LONGTEXT not null,
+        before_snapshot LONGTEXT,
+        primary key (id),
+        unique (request_id, revision)
+    )
+Hibernate: 
+    create table project_travel_report_actions (
+        active_key boolean,
+        follow_up_id bigint not null,
+        id bigint generated by default as identity,
+        linked_at timestamp(6) with time zone not null,
+        linked_by_user_id bigint not null,
+        removed_at timestamp(6) with time zone,
+        removed_by_user_id bigint,
+        report_id bigint not null,
+        removal_reason varchar(1000),
+        captured_name varchar(255) not null,
+        linked_by_username varchar(255) not null,
+        removed_by_username varchar(255),
+        primary key (id),
+        unique (report_id, follow_up_id, active_key)
+    )
+Hibernate: 
+    create table project_travel_report_evidence (
+        active_key boolean,
+        version_number integer not null,
+        document_id bigint not null,
+        id bigint generated by default as identity,
+        linked_at timestamp(6) with time zone not null,
+        linked_by_user_id bigint not null,
+        removed_at timestamp(6) with time zone,
+        removed_by_user_id bigint,
+        report_id bigint not null,
+        removal_reason varchar(1000),
+        captured_name varchar(255) not null,
+        linked_by_username varchar(255) not null,
+        removed_by_username varchar(255),
+        primary key (id),
+        unique (report_id, document_id, active_key)
+    )
+Hibernate: 
+    create table project_travel_report_history (
+        actor_employee_id bigint,
+        actor_user_id bigint not null,
+        id bigint generated by default as identity,
+        occurred_at timestamp(6) with time zone not null,
+        report_id bigint not null,
+        revision bigint not null,
+        action varchar(32) not null,
+        reason varchar(1000),
+        actor_employee_name varchar(255),
+        actor_username varchar(255) not null,
+        after_snapshot LONGTEXT not null,
+        before_snapshot LONGTEXT,
+        primary key (id),
+        unique (report_id, revision)
+    )
+Hibernate: 
+    create table project_travel_reports (
+        actual_departure_date date,
+        actual_return_date date,
+        is_deleted boolean not null,
+        material_differences boolean,
+        basis_approval_id bigint,
+        created_at timestamp(6) with time zone not null,
+        created_by_user_id bigint not null,
+        creator_employee_id bigint,
+        current_acceptance_id bigint,
+        current_submission_id bigint,
+        deleted_at timestamp(6) with time zone,
+        deleted_by_user_id bigint,
+        id bigint generated by default as identity,
+        revision bigint not null,
+        travel_request_id bigint not null unique,
+        updated_at timestamp(6) with time zone not null,
+        updated_by_user_id bigint not null,
+        state varchar(16) not null,
+        outcome varchar(24),
+        explanation varchar(2000),
+        outcome_summary varchar(4000),
+        created_by_username varchar(255) not null,
+        creator_employee_name varchar(255),
+        deleted_by_username varchar(255),
+        plan_basis LONGTEXT not null,
+        updated_by_username varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table project_travel_requests (
+        departure_date date not null,
+        is_deleted boolean not null,
+        return_date date not null,
+        created_at timestamp(6) with time zone not null,
+        created_by_user_id bigint not null,
+        creator_employee_id bigint,
+        current_approval_id bigint,
+        current_submission_id bigint,
+        deleted_at timestamp(6) with time zone,
+        deleted_by_user_id bigint,
+        id bigint generated by default as identity,
+        project_id bigint not null,
+        revision bigint not null,
+        traveller_employee_id bigint not null,
+        updated_at timestamp(6) with time zone not null,
+        updated_by_user_id bigint not null,
+        state varchar(16) not null,
+        destination varchar(300) not null,
+        notes varchar(2000),
+        purpose varchar(2000) not null,
+        created_by_username varchar(255) not null,
+        creator_employee_name varchar(255),
+        deleted_by_username varchar(255),
+        updated_by_username varchar(255) not null,
+        primary key (id)
+    )
+Hibernate: 
+    create table project_types (
+        is_deleted BOOLEAN DEFAULT FALSE not null,
+        deleted_at timestamp(6),
+        project_type_id bigint generated by default as identity,
+        project_type_name varchar(255) not null unique,
+        primary key (project_type_id)
+    )
+Hibernate: 
+    create table projects (
+        checklist_definition_version integer not null,
+        fo_support_cost_percent numeric(4,2),
+        irw_support_cost_percent numeric(4,2),
+        is_deleted boolean not null,
+        address_id bigint,
+        deleted_at timestamp(6),
+        part_of bigint,
+        project_date timestamp(6) not null,
+        project_end timestamp(6) not null,
+        project_end_rev timestamp(6),
+        project_id bigint generated by default as identity,
+        project_period_months bigint,
+        project_start timestamp(6) not null,
+        project_start_rev timestamp(6),
+        project_status_id bigint not null,
+        project_type_id bigint not null,
+        approval_source varchar(32) not null,
+        target_group_description varchar(2000),
+        funding_source varchar(255),
+        pin_code varchar(255),
+        project_code varchar(255) not null unique,
+        project_cover_image TEXT,
+        project_cover_image_caption TEXT,
+        project_description TEXT,
+        project_name varchar(255) not null unique,
+        project_name_en varchar(255),
+        project_name_sv varchar(255),
+        ref_project_no varchar(255),
+        approved enum ('No','Yes') not null,
+        primary key (project_id)
+    )
+Hibernate: 
+    create table recipient_return_collections (
+        payment_id bigint not null,
+        revision bigint not null,
+        primary key (payment_id)
+    )
+Hibernate: 
+    create table recipient_return_commands (
+        http_status integer,
+        actor_id bigint not null,
+        id bigint generated by default as identity,
+        payment_order_id bigint not null,
+        operation varchar(24) not null,
+        request_id varchar(36) not null,
+        fingerprint varchar(64) not null,
+        response_json longtext,
+        primary key (id),
+        constraint uq_rreturn_command unique (actor_id, operation, request_id)
+    )
+Hibernate: 
+    create table recipient_return_evidence (
+        document_id bigint not null,
+        id bigint generated by default as identity,
+        return_id bigint not null,
+        primary key (id),
+        constraint uq_rreturn_document unique (return_id, document_id)
+    )
+Hibernate: 
+    create table recipient_returns (
+        amount numeric(25,6) not null,
+        returned_date date not null,
+        created_at timestamp(6) with time zone not null,
+        created_by_user_id bigint not null,
+        currency_id bigint not null,
+        id bigint generated by default as identity,
+        organization_id bigint not null,
+        payment_id bigint not null,
+        payment_order_id bigint not null,
+        project_id bigint not null,
+        recipient_id bigint not null,
+        replaces_return_id bigint unique,
+        voided_at timestamp(6) with time zone,
+        voided_by_user_id bigint,
+        status varchar(16) not null,
+        currency_name varchar(50) not null,
+        external_reference varchar(150),
+        note varchar(1000),
+        reason varchar(1000) not null,
+        void_reason varchar(1000),
+        created_by_username varchar(255) not null,
+        organization_name varchar(255) not null,
+        project_label varchar(255) not null,
+        voided_by_username varchar(255),
+        primary key (id)
+    )
+Hibernate: 
+    create table recipients (
+        is_deleted BOOLEAN DEFAULT FALSE,
+        deleted_at timestamp(6),
+        organization_id bigint not null,
+        payment_order_id bigint not null,
+        recipient_id bigint generated by default as identity,
+        primary key (recipient_id)
+    )
+Hibernate: 
+    create table revision_funding_assignments (
+        allocation_id bigint not null,
+        changed_at timestamp(6) with time zone,
+        cost_detail_id bigint not null,
+        created_at timestamp(6) with time zone not null,
+        created_by_user_id bigint not null,
+        execution_decision_id bigint not null,
+        family_id bigint not null,
+        id bigint generated by default as identity,
+        origin_budget_id bigint not null,
+        revision bigint not null,
+        target_budget_id bigint not null,
+        transaction_id bigint not null,
+        primary key (id),
+        unique (transaction_id, cost_detail_id),
+        unique (allocation_id)
+    )
+Hibernate: 
+    create table roles (
+        role_id bigint generated by default as identity,
+        role_name varchar(50) not null unique,
+        role_description varchar(255),
+        primary key (role_id)
+    )
+Hibernate: 
+    create table sectors (
+        is_deleted BOOLEAN DEFAULT FALSE not null,
+        deleted_at timestamp(6),
+        sector_id bigint generated by default as identity,
+        sector_code varchar(50) not null unique,
+        sector_description varchar(255) not null unique,
+        primary key (sector_id)
+    )
+Hibernate: 
+    create table signature_statuses (
+        is_deleted BOOLEAN DEFAULT FALSE,
+        deleted_at timestamp(6),
+        signature_status_id bigint generated by default as identity,
+        signature_status_name varchar(255) not null,
+        primary key (signature_status_id)
+    )
+Hibernate: 
+    create table signatures (
+        is_deleted BOOLEAN DEFAULT FALSE,
+        deleted_at timestamp(6),
+        employee_id bigint not null,
+        payment_order_id bigint not null,
+        signature_date timestamp(6),
+        signature_id bigint generated by default as identity,
+        signature_status_id bigint not null,
+        signature varchar(50) not null,
+        primary key (signature_id)
+    )
+Hibernate: 
+    create table theme_branding (
+        favicon_updated_at timestamp(6) not null,
+        updated_at timestamp(6) not null,
+        application_title varchar(80),
+        theme_id varchar(80) not null,
+        favicon_content_type varchar(100),
+        logo_content_type varchar(100),
+        application_subtitle varchar(160),
+        favicon_file_name varchar(255),
+        logo_file_name varchar(255),
+        favicon_data LONGBLOB,
+        logo_data LONGBLOB,
+        primary key (theme_id)
+    )
+Hibernate: 
+    create table transaction_documents (
+        document_id bigint not null,
+        transaction_id bigint not null,
+        primary key (document_id, transaction_id)
+    )
+Hibernate: 
+    create table transaction_statuses (
+        is_deleted BOOLEAN DEFAULT FALSE not null,
+        deleted_at timestamp(6),
+        transaction_status_id bigint generated by default as identity,
+        transaction_status_name varchar(255) not null,
+        primary key (transaction_status_id)
+    )
+Hibernate: 
+    create table transactions (
+        applied_for_amount numeric(22,3),
+        approved_amount numeric(22,3),
+        is_deleted BOOLEAN DEFAULT FALSE,
+        budget_id bigint not null,
+        date_planned timestamp(6),
+        deleted_at timestamp(6),
+        financier_organization_id bigint not null,
+        organization_id bigint not null,
+        project_id bigint not null,
+        transaction_id bigint generated by default as identity,
+        transaction_status_id bigint not null,
+        lifecycle_status enum ('APPROVED','DRAFT','RETURNED','SUBMITTED') not null,
+        ok enum ('No','Yes') not null,
+        own_contribution enum ('No','Yes') not null,
+        primary key (transaction_id)
+    )
+Hibernate: 
+    create table user_roles (
+        role_id bigint not null,
+        user_id bigint not null,
+        primary key (role_id, user_id)
+    )
+Hibernate: 
+    create table users (
+        is_deleted BOOLEAN NOT NULL DEFAULT FALSE not null,
+        created_at timestamp(6),
+        deleted_at timestamp(6),
+        employee_id bigint not null,
+        user_id bigint generated by default as identity,
+        email varchar(255) not null unique,
+        password_hash varchar(255) not null,
+        username varchar(255) not null unique,
+        primary key (user_id)
+    )
+Hibernate: 
+    create index idx_receipt_transaction_date 
+       on funding_receipts (transaction_id, received_date, id)
+Hibernate: 
+    create index idx_return_transaction_date 
+       on funding_returns (transaction_id, returned_date, id)
+Hibernate: 
+    create index idx_payment_transaction_date 
+       on outgoing_payments (payment_order_id, paid_date, id)
+Hibernate: 
+    create index idx_follow_up_project_due 
+       on project_follow_ups (project_id, is_deleted, status, due_date, id)
+Hibernate: 
+    create index idx_follow_up_assignee_due 
+       on project_follow_ups (assignee_employee_id, is_deleted, status, due_date, id)
+Hibernate: 
+    create index idx_risk_history 
+       on project_risk_history (risk_id, id)
+Hibernate: 
+    create index idx_risk_project_review 
+       on project_risks (project_id, is_deleted, status, review_date, id)
+Hibernate: 
+    create index idx_rreturn_order_date 
+       on recipient_returns (payment_order_id, returned_date, id)
+Hibernate: 
+    alter table if exists bank_details 
+       add constraint FK415w21b3c1h0mlc4tnf1b4ns0 
+       foreign key (organization_id) 
+       references organizations
+Hibernate: 
+    alter table if exists budget_documents 
+       add constraint FK1o8cfuxwo423hal1t8lsy4bxf 
+       foreign key (document_id) 
+       references documents
+Hibernate: 
+    alter table if exists budget_documents 
+       add constraint FK6sirin9ypwajp51u75tkkre6t 
+       foreign key (budget_id) 
+       references budgets
+Hibernate: 
+    alter table if exists budgets 
+       add constraint FKfda5nuolm5xaob43mcbbkns1r 
+       foreign key (budget_limit_currency_id) 
+       references currencies
+Hibernate: 
+    alter table if exists budgets 
+       add constraint FK2mhulmianrekltbhbe0l97pi2 
+       foreign key (revision_family_id) 
+       references budget_revision_families
+Hibernate: 
+    alter table if exists budgets 
+       add constraint FKsq5h5evg3un0r6t3hqjcihpf7 
+       foreign key (local_currency) 
+       references currencies
+Hibernate: 
+    alter table if exists budgets 
+       add constraint FK8u1ug9ookluje0wit0pyeh2p4 
+       foreign key (local_currency_to_gbp) 
+       references currencies
+Hibernate: 
+    alter table if exists budgets 
+       add constraint FKfb9ryd3xvxnk5mk56h06m9152 
+       foreign key (local_exchange_rate_id) 
+       references exchange_rates
+Hibernate: 
+    alter table if exists budgets 
+       add constraint FKas0gm019s94lekw6p5qiuskdx 
+       foreign key (local_exchange_rate_to_gbp) 
+       references exchange_rates
+Hibernate: 
+    alter table if exists budgets 
+       add constraint FKnqpic8mas0n2piiw5trkdswe9 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists budgets 
+       add constraint FK7cgn5j503340nlqsf5mh8klem 
+       foreign key (reporting_currency_eur) 
+       references currencies
+Hibernate: 
+    alter table if exists budgets 
+       add constraint FK6irenh97tyw2l988sg5fiqcco 
+       foreign key (reporting_currency_sek) 
+       references currencies
+Hibernate: 
+    alter table if exists budgets 
+       add constraint FKdavrk745nl151818mx8fjbe3m 
+       foreign key (reporting_exchange_rate_eur) 
+       references exchange_rates
+Hibernate: 
+    alter table if exists budgets 
+       add constraint FKrbxq743ss0sv0jcyx16r5onfm 
+       foreign key (reporting_exchange_rate_sek) 
+       references exchange_rates
+Hibernate: 
+    alter table if exists cost_detail_allocations 
+       add constraint FK7un4c5xwptp12lab37g3ry2ne 
+       foreign key (cost_detail_id) 
+       references cost_details
+Hibernate: 
+    alter table if exists cost_detail_allocations 
+       add constraint FKjoffhf1fo427nugrd3kbci099 
+       foreign key (transaction_id) 
+       references transactions
+Hibernate: 
+    alter table if exists cost_details 
+       add constraint FK7y6vte0w39bdfbwhn6u2dw09f 
+       foreign key (budget_id) 
+       references budgets
+Hibernate: 
+    alter table if exists cost_details 
+       add constraint FKriaqhsp3jurv5xcbvs1c9hxh7 
+       foreign key (cost_id) 
+       references costs
+Hibernate: 
+    alter table if exists cost_details 
+       add constraint FK95uwx7f0oralmihuli92rdw2l 
+       foreign key (cost_type_id) 
+       references cost_types
+Hibernate: 
+    alter table if exists costs 
+       add constraint FK8hpwn0jrwqmj4l896mv12v9mp 
+       foreign key (cost_type_id) 
+       references cost_types
+Hibernate: 
+    alter table if exists documents 
+       add constraint FKl8t4kh93dtp8uak3pvg5cqgr7 
+       foreign key (employee_id) 
+       references employees
+Hibernate: 
+    alter table if exists documents 
+       add constraint FKn3yorpjknmi88ikdmdrrkrp0g 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists employee_project 
+       add constraint FKc3ieuo3g8v3rwtaiehx1e5kdr 
+       foreign key (employee_id) 
+       references employees
+Hibernate: 
+    alter table if exists employee_project 
+       add constraint FKqp0y9c0k33s40h0uvlwfnmvq5 
+       foreign key (position_id) 
+       references positions
+Hibernate: 
+    alter table if exists employee_project 
+       add constraint FK21riulocr3wn8p1gf1s211e7y 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists employees 
+       add constraint FKngcpgx7fx5kednw3m7u0u8of3 
+       foreign key (position_id) 
+       references positions
+Hibernate: 
+    alter table if exists exchange_rates 
+       add constraint FKrqnh6pk2bh3emod0btk37g0fp 
+       foreign key (base_currency_id) 
+       references currencies
+Hibernate: 
+    alter table if exists exchange_rates 
+       add constraint FKruy03omu63vrtw71sfvdi85i8 
+       foreign key (quote_currency_id) 
+       references currencies
+Hibernate: 
+    alter table if exists funding_receipt_bindings 
+       add constraint FKd3g8jdxy9uuuk4aaqlly66dkv 
+       foreign key (budget_id) 
+       references budgets
+Hibernate: 
+    alter table if exists funding_receipt_bindings 
+       add constraint FK53kk6ekyx66jpn34dyqw93iaq 
+       foreign key (currency_id) 
+       references currencies
+Hibernate: 
+    alter table if exists funding_receipt_bindings 
+       add constraint FK9iv8mtjnrwkbljabfxwkcc0q 
+       foreign key (financier_id) 
+       references organizations
+Hibernate: 
+    alter table if exists funding_receipt_bindings 
+       add constraint FKh4ac6o3h88ywu1ih98dkwrr7p 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists funding_receipt_bindings 
+       add constraint FKmgrdsrh9oqiqok9fa7u6u86ei 
+       foreign key (transaction_id) 
+       references transactions
+Hibernate: 
+    alter table if exists funding_receipt_evidence 
+       add constraint FKo7mjgxpj4p7bdda67deib69jb 
+       foreign key (document_id) 
+       references documents
+Hibernate: 
+    alter table if exists funding_receipt_evidence 
+       add constraint FKcgw9ooiuhbc0xtqwi7o6qf56y 
+       foreign key (receipt_id) 
+       references funding_receipts
+Hibernate: 
+    alter table if exists funding_receipts 
+       add constraint FKpe2olh5kqvtbq0ihe6s31cvy5 
+       foreign key (currency_id) 
+       references currencies
+Hibernate: 
+    alter table if exists funding_receipts 
+       add constraint FKbd79nthxxqukah3jdm70yt7ea 
+       foreign key (financier_id) 
+       references organizations
+Hibernate: 
+    alter table if exists funding_receipts 
+       add constraint FKhqkpbbjjap51ioxigo9rj1toj 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists funding_receipts 
+       add constraint FK5dly6y93ngujf757wecobafek 
+       foreign key (replaces_receipt_id) 
+       references funding_receipts
+Hibernate: 
+    alter table if exists funding_receipts 
+       add constraint FKsq7q5ia9n9f9gis93qt6jw2qk 
+       foreign key (transaction_id) 
+       references transactions
+Hibernate: 
+    alter table if exists funding_return_collections 
+       add constraint FK1s0lmq1bb2b5rqslmj20wnl8r 
+       foreign key (receipt_id) 
+       references funding_receipts
+Hibernate: 
+    alter table if exists funding_return_evidence 
+       add constraint FKm1xhv9f9rc7djoy9r4e0rwqj8 
+       foreign key (document_id) 
+       references documents
+Hibernate: 
+    alter table if exists funding_return_evidence 
+       add constraint FKkmrhc77vtkhxktbntatxo445k 
+       foreign key (return_id) 
+       references funding_returns
+Hibernate: 
+    alter table if exists funding_returns 
+       add constraint FKcxfpfttcaipkqdfqcwe39ggyu 
+       foreign key (currency_id) 
+       references currencies
+Hibernate: 
+    alter table if exists funding_returns 
+       add constraint FKa4bktvd1hg457fl79pp22o4i0 
+       foreign key (financier_id) 
+       references organizations
+Hibernate: 
+    alter table if exists funding_returns 
+       add constraint FK2fj21flhjo4dclgn307bic41g 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists funding_returns 
+       add constraint FKltg6h9j5pts3ewkl8ewmnjqx9 
+       foreign key (receipt_id) 
+       references funding_receipts
+Hibernate: 
+    alter table if exists funding_returns 
+       add constraint FKedhtmgudtmmriju95x996d91a 
+       foreign key (replaces_return_id) 
+       references funding_returns
+Hibernate: 
+    alter table if exists funding_returns 
+       add constraint FKhnyr6aexmg50eylsyxel1r9ca 
+       foreign key (transaction_id) 
+       references transactions
+Hibernate: 
+    alter table if exists locations 
+       add constraint FKd0253cj4ou9w19m1vwbitcqme 
+       foreign key (address_id) 
+       references addresses
+Hibernate: 
+    alter table if exists memos 
+       add constraint FK56j4txpwjkfnm5i7ei4syweou 
+       foreign key (employee_id) 
+       references employees
+Hibernate: 
+    alter table if exists memos 
+       add constraint FK9xywi56k84y89ukr4yy23d6nl 
+       foreign key (position_id) 
+       references positions
+Hibernate: 
+    alter table if exists memos 
+       add constraint FKc725yxlasdmphjk00to3i6pga 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists organization_addresses 
+       add constraint FK4q91070salkwo9a8oxdrgf8w3 
+       foreign key (address_id) 
+       references addresses
+Hibernate: 
+    alter table if exists organization_addresses 
+       add constraint FKd0n463bohbk3yg8lll568ejdi 
+       foreign key (organization_id) 
+       references organizations
+Hibernate: 
+    alter table if exists organization_assessment_evidence 
+       add constraint FKncofer49fq0laudayxl2x6eo3 
+       foreign key (assessment_id) 
+       references organization_assessments
+Hibernate: 
+    alter table if exists organization_assessment_evidence 
+       add constraint FK6cewll2tyv7es1qc8v7ggvfsa 
+       foreign key (document_id) 
+       references documents
+Hibernate: 
+    alter table if exists organization_assessment_history 
+       add constraint FKo7gn3gidgcc8a2oi7yju1tam8 
+       foreign key (assessment_id) 
+       references organization_assessments
+Hibernate: 
+    alter table if exists organization_assessments 
+       add constraint FKo4igwgdj09t8g11c9civtwod6 
+       foreign key (organization_id) 
+       references organizations
+Hibernate: 
+    alter table if exists organization_assessments 
+       add constraint FK9iv5h0obfi9y04x1pwxbr8f9g 
+       foreign key (organization_status_id) 
+       references organization_statuses
+Hibernate: 
+    alter table if exists organization_assessments 
+       add constraint FKd4fj4b9kab6lajqh2s4jporiv 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists organization_assessments 
+       add constraint FK2ahsnge0w1q9myink4gynurm8 
+       foreign key (relationship_id) 
+       references project_organization
+Hibernate: 
+    alter table if exists outgoing_payment_bindings 
+       add constraint FK59uo1a01fb03gqulfvlegtqek 
+       foreign key (currency_id) 
+       references currencies
+Hibernate: 
+    alter table if exists outgoing_payment_bindings 
+       add constraint FKf4xylul8vghkhmwbans6mj0oe 
+       foreign key (organization_id) 
+       references organizations
+Hibernate: 
+    alter table if exists outgoing_payment_bindings 
+       add constraint FKjnal2a8bgtnwr00iwbpgyow8h 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists outgoing_payment_bindings 
+       add constraint FKnl3r2jcw6cu70em4vavoarie7 
+       foreign key (recipient_id) 
+       references recipients
+Hibernate: 
+    alter table if exists outgoing_payment_evidence 
+       add constraint FKflena3ktsck2x6cb8i15y2au3 
+       foreign key (document_id) 
+       references documents
+Hibernate: 
+    alter table if exists outgoing_payment_evidence 
+       add constraint FKbece8uuq0vp7kel31gfl6b0cb 
+       foreign key (payment_id) 
+       references outgoing_payments
+Hibernate: 
+    alter table if exists outgoing_payments 
+       add constraint FK28akkn6jysxbab2jxocy6py2d 
+       foreign key (currency_id) 
+       references currencies
+Hibernate: 
+    alter table if exists outgoing_payments 
+       add constraint FKsbs81vwwyxm9oxci88u24fiua 
+       foreign key (organization_id) 
+       references organizations
+Hibernate: 
+    alter table if exists outgoing_payments 
+       add constraint FKfpoyequ5vm908r8ia5v2st5w7 
+       foreign key (payment_order_id) 
+       references payment_orders
+Hibernate: 
+    alter table if exists outgoing_payments 
+       add constraint FK30thb80mlvrj9accen1gy3yjn 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists outgoing_payments 
+       add constraint FK2xs3mh2hjvxy54u1cxvysfq0o 
+       foreign key (recipient_id) 
+       references recipients
+Hibernate: 
+    alter table if exists outgoing_payments 
+       add constraint FKo5qnfau4wl2y6fardilqi9rd6 
+       foreign key (replaces_payment_id) 
+       references outgoing_payments
+Hibernate: 
+    alter table if exists payment_order_documents 
+       add constraint FKogloyoi0s6x4y54q4stsgh193 
+       foreign key (document_id) 
+       references documents
+Hibernate: 
+    alter table if exists payment_order_documents 
+       add constraint FKe3o3e6raooycnhhw7axbe5whi 
+       foreign key (payment_order_id) 
+       references payment_orders
+Hibernate: 
+    alter table if exists payment_order_lines 
+       add constraint FKdgwtcqwg2m25t9u2oe8qn3qso 
+       foreign key (cost_detail_id) 
+       references cost_details
+Hibernate: 
+    alter table if exists payment_order_lines 
+       add constraint FK23ku889v1gshl91sl3nmu3906 
+       foreign key (organization_id) 
+       references organizations
+Hibernate: 
+    alter table if exists payment_order_lines 
+       add constraint FK7y5qy6t6ujvrhtmxr2lr5vfoi 
+       foreign key (payment_order_id) 
+       references payment_orders
+Hibernate: 
+    alter table if exists payment_order_lines 
+       add constraint FKk8ft73asj64eptuhk85yegtas 
+       foreign key (transaction_id) 
+       references transactions
+Hibernate: 
+    alter table if exists payment_orders 
+       add constraint FKh73f6i3wrp1s4arg5efkkr2to 
+       foreign key (transaction_id) 
+       references transactions
+Hibernate: 
+    alter table if exists project_assessment_evidence 
+       add constraint FKt7027xnhto57cnvolp833o8f0 
+       foreign key (assessment_id) 
+       references project_assessments
+Hibernate: 
+    alter table if exists project_assessment_evidence 
+       add constraint FK8lsx7sfu4lply23rmjwtwed7r 
+       foreign key (document_id) 
+       references documents
+Hibernate: 
+    alter table if exists project_assessment_history 
+       add constraint FKejje5bah6w54bv8vruhuxu8ph 
+       foreign key (assessment_id) 
+       references project_assessments
+Hibernate: 
+    alter table if exists project_assessments 
+       add constraint FKsgji92e1yir74c47vae19l1dv 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists project_closeout_evidence 
+       add constraint FKpxhumywbgcl23uxb684rq2rb5 
+       foreign key (document_id) 
+       references documents
+Hibernate: 
+    alter table if exists project_document_checklist_evidence 
+       add constraint FKmc6lq26267s8ik86mpxmmwdes 
+       foreign key (document_id) 
+       references documents
+Hibernate: 
+    alter table if exists project_document_checklist_evidence 
+       add constraint FKcii42twt2pfgic3w79j5kx0fb 
+       foreign key (item_id) 
+       references project_document_checklist_items
+Hibernate: 
+    alter table if exists project_document_checklist_items 
+       add constraint FKt3farjgjw6wrjjm7im151wty7 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists project_follow_up_attachments 
+       add constraint FKmn6bwo16rvbvapacfpw9gl048 
+       foreign key (document_id) 
+       references documents
+Hibernate: 
+    alter table if exists project_follow_up_attachments 
+       add constraint FKpgtx8n9re13e0lbe27euijlp9 
+       foreign key (follow_up_id) 
+       references project_follow_ups
+Hibernate: 
+    alter table if exists project_follow_up_history 
+       add constraint FK9okttsyhxod00kiu8sondybxk 
+       foreign key (follow_up_id) 
+       references project_follow_ups
+Hibernate: 
+    alter table if exists project_follow_ups 
+       add constraint FK9odhwtvqeuln13nyscf1p44n2 
+       foreign key (assignee_employee_id) 
+       references employees
+Hibernate: 
+    alter table if exists project_follow_ups 
+       add constraint FK6w9v8v7em11lkdtpw2knlmqgr 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists project_indicator_evidence 
+       add constraint FKdmdemtgvx8gkqqmpy35dlrdck 
+       foreign key (document_id) 
+       references documents
+Hibernate: 
+    alter table if exists project_indicator_evidence 
+       add constraint FKcxg21bkx5kcl9e7otjoayot56 
+       foreign key (result_id) 
+       references project_indicator_results
+Hibernate: 
+    alter table if exists project_indicator_history 
+       add constraint FKi57hemcxvpq7n11rbf8fkluqi 
+       foreign key (indicator_id) 
+       references project_indicators
+Hibernate: 
+    alter table if exists project_indicator_result_slots 
+       add constraint FKt0mwj0t6xnak6ccc0l1pn02qp 
+       foreign key (indicator_id) 
+       references project_indicators
+Hibernate: 
+    alter table if exists project_indicator_results 
+       add constraint FK2h2htc10kxhvgw02d48dl7654 
+       foreign key (slot_id) 
+       references project_indicator_result_slots
+Hibernate: 
+    alter table if exists project_indicators 
+       add constraint FK5ngjkxgqc65ocehcgn7wygram 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists project_management_action_links 
+       add constraint FKtmh84n4pgsinuhgh1bikdikge 
+       foreign key (follow_up_id) 
+       references project_follow_ups
+Hibernate: 
+    alter table if exists project_management_action_links 
+       add constraint FKixmlgq18yv9y5y85q20r33vwq 
+       foreign key (record_id) 
+       references project_management_records
+Hibernate: 
+    alter table if exists project_management_evidence 
+       add constraint FKdh9s1dr3kcl1drpp7mvhnrqce 
+       foreign key (document_id) 
+       references documents
+Hibernate: 
+    alter table if exists project_management_evidence 
+       add constraint FK7cnmc8xqacbxulbsqa4x9cpgr 
+       foreign key (record_id) 
+       references project_management_records
+Hibernate: 
+    alter table if exists project_management_history 
+       add constraint FKjwvu4hg563joh1odhq8q725n8 
+       foreign key (record_id) 
+       references project_management_records
+Hibernate: 
+    alter table if exists project_management_records 
+       add constraint FK9pm90tmrvf4utjcvevg3ri1yt 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists project_operating_countries 
+       add constraint FK7ohwfciodk1c1uyvpirmyco5y 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists project_organization 
+       add constraint FKlrjvdkg3i4tomvwxkrf8y4ykg 
+       foreign key (organization_id) 
+       references organizations
+Hibernate: 
+    alter table if exists project_organization 
+       add constraint FKlw7fwuxk3cai667i8rfgo2jra 
+       foreign key (organization_status_id) 
+       references organization_statuses
+Hibernate: 
+    alter table if exists project_organization 
+       add constraint FKeas2xm020enaucdygkqvp5b41 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists project_risk_history 
+       add constraint FKqdcfn4pkvp4rrt06tg4ilf0t6 
+       foreign key (risk_id) 
+       references project_risks
+Hibernate: 
+    alter table if exists project_risks 
+       add constraint FK70td3hkumk245b2eiicgcnwux 
+       foreign key (owner_employee_id) 
+       references employees
+Hibernate: 
+    alter table if exists project_risks 
+       add constraint FK121yxrwrlxyac5ab5gifn1br6 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists project_sector 
+       add constraint FKp1c7nmiv6drrdmd7bhwttgqbl 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists project_sector 
+       add constraint FKqw7fo0g0whvhj66u38qh347vq 
+       foreign key (sector_id) 
+       references sectors
+Hibernate: 
+    alter table if exists project_travel_action_links 
+       add constraint FKevi0ueq39xqv539josfe0o248 
+       foreign key (follow_up_id) 
+       references project_follow_ups
+Hibernate: 
+    alter table if exists project_travel_action_links 
+       add constraint FKnwbqa9dcp37vf3rhcxjgtc5gi 
+       foreign key (request_id) 
+       references project_travel_requests
+Hibernate: 
+    alter table if exists project_travel_evidence 
+       add constraint FK8wc4b6t2gepissqpay6lyothv 
+       foreign key (document_id) 
+       references documents
+Hibernate: 
+    alter table if exists project_travel_evidence 
+       add constraint FKsh989v5jnbvq5swto91pnege1 
+       foreign key (request_id) 
+       references project_travel_requests
+Hibernate: 
+    alter table if exists project_travel_history 
+       add constraint FKh0gyl7jj7jmg3mbq1t7ftv3hh 
+       foreign key (request_id) 
+       references project_travel_requests
+Hibernate: 
+    alter table if exists project_travel_report_actions 
+       add constraint FKjvrq5jtv71ls6rtgploonrik0 
+       foreign key (follow_up_id) 
+       references project_follow_ups
+Hibernate: 
+    alter table if exists project_travel_report_actions 
+       add constraint FK8mgky3osa55fcdvmc2t8hha6h 
+       foreign key (report_id) 
+       references project_travel_reports
+Hibernate: 
+    alter table if exists project_travel_report_evidence 
+       add constraint FKcynewr4sllu5oegr2a0hpd6ue 
+       foreign key (document_id) 
+       references documents
+Hibernate: 
+    alter table if exists project_travel_report_evidence 
+       add constraint FK3j53a2x0wibe5l7qn83physwh 
+       foreign key (report_id) 
+       references project_travel_reports
+Hibernate: 
+    alter table if exists project_travel_report_history 
+       add constraint FKh0e7kiaj6vemvuk724tai87hf 
+       foreign key (report_id) 
+       references project_travel_reports
+Hibernate: 
+    alter table if exists project_travel_reports 
+       add constraint FKsvkwbkgqp06i19sx9cbtruku4 
+       foreign key (travel_request_id) 
+       references project_travel_requests
+Hibernate: 
+    alter table if exists project_travel_requests 
+       add constraint FKfx1oda90p6ks4hw2acuqsrgc2 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists project_travel_requests 
+       add constraint FKnptueach1thab2b281sd4hsad 
+       foreign key (traveller_employee_id) 
+       references employees
+Hibernate: 
+    alter table if exists projects 
+       add constraint FKrs4su0wathaku7j5nqefu574q 
+       foreign key (address_id) 
+       references addresses
+Hibernate: 
+    alter table if exists projects 
+       add constraint FK4y97x6j3yqjv7uyi51y0c6yea 
+       foreign key (part_of) 
+       references projects
+Hibernate: 
+    alter table if exists projects 
+       add constraint FKjbxwnpu2b2gedrdsrpb27hn4g 
+       foreign key (project_status_id) 
+       references project_statuses
+Hibernate: 
+    alter table if exists projects 
+       add constraint FK32rlnrtomhrneti1oxawtw0wx 
+       foreign key (project_type_id) 
+       references project_types
+Hibernate: 
+    alter table if exists recipient_return_collections 
+       add constraint FKdwkf5ifrh1cuseptwsaa2oybt 
+       foreign key (payment_id) 
+       references outgoing_payments
+Hibernate: 
+    alter table if exists recipient_return_evidence 
+       add constraint FK625m8vsnnrfa2b4k81q5i1dbu 
+       foreign key (document_id) 
+       references documents
+Hibernate: 
+    alter table if exists recipient_return_evidence 
+       add constraint FKhph85iu2bydww0mmgyeud0hic 
+       foreign key (return_id) 
+       references recipient_returns
+Hibernate: 
+    alter table if exists recipient_returns 
+       add constraint FKoetqjcx1iw8n4hvw558n7svyl 
+       foreign key (currency_id) 
+       references currencies
+Hibernate: 
+    alter table if exists recipient_returns 
+       add constraint FK7kuylmfouhkovjk6ag53kn8q6 
+       foreign key (organization_id) 
+       references organizations
+Hibernate: 
+    alter table if exists recipient_returns 
+       add constraint FKq3ytjsfkeo5whbchul2psrsgg 
+       foreign key (payment_id) 
+       references outgoing_payments
+Hibernate: 
+    alter table if exists recipient_returns 
+       add constraint FKoh03l569lhob71pswc696t06q 
+       foreign key (payment_order_id) 
+       references payment_orders
+Hibernate: 
+    alter table if exists recipient_returns 
+       add constraint FKtjbliqjbnmy86k11rtbntlrbx 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists recipient_returns 
+       add constraint FKdquw072t40xj56h03xe6miyqt 
+       foreign key (recipient_id) 
+       references recipients
+Hibernate: 
+    alter table if exists recipient_returns 
+       add constraint FK599292ossgv5vofectl0p7bpf 
+       foreign key (replaces_return_id) 
+       references recipient_returns
+Hibernate: 
+    alter table if exists recipients 
+       add constraint FK7ad7fb92mep9hkwkxojjca8lb 
+       foreign key (organization_id) 
+       references organizations
+Hibernate: 
+    alter table if exists recipients 
+       add constraint FKe6mu99kmj3cavmce9bswvrod 
+       foreign key (payment_order_id) 
+       references payment_orders
+Hibernate: 
+    alter table if exists signatures 
+       add constraint FK4ddbdeg5kb585mc8sgnqbgqjw 
+       foreign key (employee_id) 
+       references employees
+Hibernate: 
+    alter table if exists signatures 
+       add constraint FKnejhvtlnpdt4wdcmr0j0bafuv 
+       foreign key (payment_order_id) 
+       references payment_orders
+Hibernate: 
+    alter table if exists signatures 
+       add constraint FKdqabki7svjfo4t6frcw61sn37 
+       foreign key (signature_status_id) 
+       references signature_statuses
+Hibernate: 
+    alter table if exists transaction_documents 
+       add constraint FK7c8yft1nl35eihgjk8vxujdt 
+       foreign key (document_id) 
+       references documents
+Hibernate: 
+    alter table if exists transaction_documents 
+       add constraint FKkoqth0y4kaj4lkktc7ovlpfem 
+       foreign key (transaction_id) 
+       references transactions
+Hibernate: 
+    alter table if exists transactions 
+       add constraint FK72hg9l0h9etv2h69eg6mk5dpc 
+       foreign key (budget_id) 
+       references budgets
+Hibernate: 
+    alter table if exists transactions 
+       add constraint FKljw9q6g3scmvhb5vlq7iyatca 
+       foreign key (financier_organization_id) 
+       references organizations
+Hibernate: 
+    alter table if exists transactions 
+       add constraint FKdern1k9mj7u7j22pfowogecmy 
+       foreign key (organization_id) 
+       references organizations
+Hibernate: 
+    alter table if exists transactions 
+       add constraint FK4ip0ky0sey13ur3svrjdwvw79 
+       foreign key (project_id) 
+       references projects
+Hibernate: 
+    alter table if exists transactions 
+       add constraint FKgxn8h1b4mxtuo0uwxy2m819p 
+       foreign key (transaction_status_id) 
+       references transaction_statuses
+Hibernate: 
+    alter table if exists user_roles 
+       add constraint FKh8ciramu9cc9q3qcqiv4ue8a6 
+       foreign key (role_id) 
+       references roles
+Hibernate: 
+    alter table if exists user_roles 
+       add constraint FKhfh9dx7w3ubf1co1vdev94g3f 
+       foreign key (user_id) 
+       references users
+Hibernate: 
+    alter table if exists users 
+       add constraint FK6p2ib82uai0pj9yk1iassppgq 
+       foreign key (employee_id) 
+       references employees
+2026-12-27T16:09:57.750+01:00  INFO 8964 --- [relief_projects] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-27T16:09:59.759+01:00  INFO 8964 --- [relief_projects] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+AuthController initialized with JwtEncoder: org.springframework.security.oauth2.jwt.NimbusJwtEncoder
+2026-12-27T16:10:14.089+01:00  INFO 8964 --- [relief_projects] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsServiceImpl
+2026-12-27T16:10:19.141+01:00  INFO 8964 --- [relief_projects] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-27T16:10:19.141+01:00  INFO 8964 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-27T16:10:19.145+01:00  INFO 8964 --- [relief_projects] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-27T16:10:19.320+01:00  INFO 8964 --- [relief_projects] [           main] i.g.d.r.r.ProjectCloseoutIntegrationTest : Started ProjectCloseoutIntegrationTest in 47.953 seconds (process running for 50.98)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\dmarl\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.11\byte-buddy-agent-1.15.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project relief_projects: 
+[ERROR] 
+[ERROR] See D:\projects\relief-projects\tmp\baseline-closeout-3drc3055\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] The forked VM terminated without properly saying goodbye. VM crash or System.exit called?
+[ERROR] Command was cmd.exe /X /C ""C:\Program Files\Java\jdk-23\bin\java" -jar C:\Users\dmarl\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{db0c5326-0e08-4d1e-8c57-4732416df547}\Temp\surefire12939891374466118143\surefirebooter-20261227160928082_3.jar C:\Users\dmarl\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{db0c5326-0e08-4d1e-8c57-4732416df547}\Temp\surefire12939891374466118143 2026-12-27T16-09-27_711-jvmRun1 surefire-20261227160928082_1tmp surefire_0-20261227160928082_2tmp"
+[ERROR] Error occurred in starting fork, check output in log
+[ERROR] Process Exit Code: -1
+[ERROR] Crashed tests:
+[ERROR] io.github.dejanmarlovic.reliefprojects.relief_projects.ProjectCloseoutIntegrationTest
+[ERROR] org.apache.maven.surefire.booter.SurefireBooterForkException: The forked VM terminated without properly saying goodbye. VM crash or System.exit called?
+[ERROR] Command was cmd.exe /X /C ""C:\Program Files\Java\jdk-23\bin\java" -jar C:\Users\dmarl\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{db0c5326-0e08-4d1e-8c57-4732416df547}\Temp\surefire12939891374466118143\surefirebooter-20261227160928082_3.jar C:\Users\dmarl\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{db0c5326-0e08-4d1e-8c57-4732416df547}\Temp\surefire12939891374466118143 2026-12-27T16-09-27_711-jvmRun1 surefire-20261227160928082_1tmp surefire_0-20261227160928082_2tmp"
+[ERROR] Error occurred in starting fork, check output in log
+[ERROR] Process Exit Code: -1
+[ERROR] Crashed tests:
+[ERROR] io.github.dejanmarlovic.reliefprojects.relief_projects.ProjectCloseoutIntegrationTest
+[ERROR] 	at org.apache.maven.plugin.surefire.booterclient.ForkStarter.fork(ForkStarter.java:643)
+[ERROR] 	at org.apache.maven.plugin.surefire.booterclient.ForkStarter.run(ForkStarter.java:285)
+[ERROR] 	at org.apache.maven.plugin.surefire.booterclient.ForkStarter.run(ForkStarter.java:250)
+[ERROR] 	at org.apache.maven.plugin.surefire.AbstractSurefireMojo.executeProvider(AbstractSurefireMojo.java:1336)
+[ERROR] 	at org.apache.maven.plugin.surefire.AbstractSurefireMojo.executeAfterPreconditionsChecked(AbstractSurefireMojo.java:1134)
+[ERROR] 	at org.apache.maven.plugin.surefire.AbstractSurefireMojo.execute(AbstractSurefireMojo.java:968)
+[ERROR] 	at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo(DefaultBuildPluginManager.java:126)
+[ERROR] 	at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2(MojoExecutor.java:328)
+[ERROR] 	at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute(MojoExecutor.java:316)
+[ERROR] 	at org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:212)
+[ERROR] 	at org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:174)
+[ERROR] 	at org.apache.maven.lifecycle.internal.MojoExecutor.access$000(MojoExecutor.java:75)
+[ERROR] 	at org.apache.maven.lifecycle.internal.MojoExecutor$1.run(MojoExecutor.java:162)
+[ERROR] 	at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute(DefaultMojosExecutionStrategy.java:39)
+[ERROR] 	at org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:159)
+[ERROR] 	at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject(LifecycleModuleBuilder.java:105)
+[ERROR] 	at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject(LifecycleModuleBuilder.java:73)
+[ERROR] 	at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build(SingleThreadedBuilder.java:53)
+[ERROR] 	at org.apache.maven.lifecycle.internal.LifecycleStarter.execute(LifecycleStarter.java:118)
+[ERROR] 	at org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:261)
+[ERROR] 	at org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:173)
+[ERROR] 	at org.apache.maven.DefaultMaven.execute(DefaultMaven.java:101)
+[ERROR] 	at org.apache.maven.cli.MavenCli.execute(MavenCli.java:906)
+[ERROR] 	at org.apache.maven.cli.MavenCli.doMain(MavenCli.java:283)
+[ERROR] 	at org.apache.maven.cli.MavenCli.main(MavenCli.java:206)
+[ERROR] 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+[ERROR] 	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+[ERROR] 	at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced(Launcher.java:255)
+[ERROR] 	at org.codehaus.plexus.classworlds.launcher.Launcher.launch(Launcher.java:201)
+[ERROR] 	at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode(Launcher.java:361)
+[ERROR] 	at org.codehaus.plexus.classworlds.launcher.Launcher.main(Launcher.java:314)
+[ERROR] 
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

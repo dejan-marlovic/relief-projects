@@ -1,3 +1,4 @@
+import { releaseLabel } from "../CommitmentRelease/CommitmentRelease";
 import { useReviewTarget } from "../ProjectCloseout/CloseoutNavigation";
 import React from "react";
 import { summaryAmount } from "../../utils/paymentFunding";
@@ -26,8 +27,8 @@ export default function PaymentTimeline({ order, summary, loading, recipient, er
       {recipient && <p>Recipient · <strong>{recipient}</strong></p>}
       <a href={`/payment-orders/${order.id}/report`} target="_blank" rel="noopener noreferrer">View / print payment-order report</a>
     </Section>
-    <Section initiallyOpen={target?.record === String(order?.id)} number={2} title="Outgoing payments" summary={summary ? paymentStatus(summary.status) : loading ? "Loading…" : "Unavailable"}
-      description="Review or record money paid to the recipient.">
+    <Section initiallyOpen={target?.record === String(order?.id)} number={2} title="Outgoing payments" summary={summary ? [paymentStatus(summary.status), releaseLabel(summary.release)].filter(Boolean).join(" \u00b7 ") : loading ? "Loading…" : "Unavailable"}
+      description="Review or record money paid to the recipient, or review a payment commitment release.">
       {payments}
     </Section>
     <Section number={3} title="Recipient returns" summary={totals?.recordedCount != null ? `${totals.recordedCount} recorded` : recorded("returnedFromRecipient")}

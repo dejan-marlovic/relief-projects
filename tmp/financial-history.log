@@ -1,0 +1,21 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand auditEvents AuditHistory RecordHistory AuditFieldChanges RecordReference CostDetailAuditDetails SignatureAuditDetails BudgetExecution
+
+PASS src/components/RecordHistory/RecordHistory.test.jsx (14.386 s)
+PASS src/pages/Admin/AuditHistory/AuditHistory.test.js (8.842 s)
+PASS src/components/AuditFieldChanges/AuditFieldChanges.test.jsx
+PASS src/components/BudgetExecution/BudgetExecution.test.jsx
+PASS src/components/CostDetailAuditDetails/CostDetailAuditDetails.test.jsx
+PASS src/components/SignatureAuditDetails/SignatureAuditDetails.test.jsx (6.593 s)
+PASS src/components/RecordReference/RecordReference.test.jsx
+PASS src/components/AuditFieldChanges/CurrencyChangeContext.test.jsx
+PASS src/utils/auditEvents.names.test.js
+PASS src/utils/budgetExecution.test.js
+PASS src/components/BudgetExecution/ExecutionAuditContext.test.jsx
+
+Test Suites: 11 passed, 11 total
+Tests:       75 passed, 75 total
+Snapshots:   0 total
+Time:        52.474 s
+Ran all test suites matching /auditEvents|AuditHistory|RecordHistory|AuditFieldChanges|RecordReference|CostDetailAuditDetails|SignatureAuditDetails|BudgetExecution/i.

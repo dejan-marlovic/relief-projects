@@ -1,0 +1,12 @@
+
+> relief-projects@0.1.0 test
+> react-scripts test --watchAll=false --runInBand src/pages/Results
+
+PASS src/pages/Results/Results.test.jsx (20.038 s)
+PASS src/pages/Results/indicatorApi.refresh.test.js
+
+Test Suites: 2 passed, 2 total
+Tests:       28 passed, 28 total
+Snapshots:   0 total
+Time:        22.798 s
+Ran all test suites matching /src\\pages\\Results/i.
