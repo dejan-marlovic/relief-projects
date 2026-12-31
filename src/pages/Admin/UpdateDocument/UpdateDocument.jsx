@@ -397,6 +397,7 @@ const UpdateDocument = () => {
                   <label htmlFor="document-date">Document date (optional)</label>
                   <input id="document-date" name="documentDate" className={inputClass("documentDate")} type="date" min="1000-01-01" max="9999-12-31" value={form.documentDate} onChange={handleInputChange} disabled={!form.selectedId || saving || historical} />
                   <small>Leave empty to clear the document date.</small>
+                  {!form.documentDate && selectedDocument?.documentDateUnknownReason && <small>Unknown date · {selectedDocument.documentDateUnknownReason}</small>}
                   {fieldErrors.documentDate && <ErrorState as="span" >{fieldErrors.documentDate}</ErrorState>}
                 </div>
                 {selectedDocument && <div className={styles.formGroup}>

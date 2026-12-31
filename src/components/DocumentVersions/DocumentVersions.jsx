@@ -1,3 +1,4 @@
+import DocumentUploadFields, { emptyMetadata, missingMetadata, appendMetadata } from "../DocumentUploadFields/DocumentUploadFields";
 import FileTypeIcon from "../FileTypeIcon/FileTypeIcon";
 import useHistoryReveal from "../../hooks/useHistoryReveal";
 import { UploadDropzone } from "../UploadAndAttach/UploadAndAttach";
@@ -5,7 +6,7 @@ import GuidanceNote from "../GuidanceNote/GuidanceNote";
 import RecordCard from "../RecordCard/RecordCard";
 import ActionButton from "../ActionButton/ActionButton";
 import DocumentLabel from "../DocumentLabel/DocumentLabel";
-import SearchableSelect from "../SearchableSelect/SearchableSelect";
+
 import { HistoryTimeline, HistoryEntry } from "../ActivityHistory/ActivityHistory";
 import StepEditor from "../StepEditor/StepEditor";
 import { FiUploadCloud } from "react-icons/fi";
@@ -15,7 +16,7 @@ import useTransientMessage from "../../hooks/useTransientMessage";
 import React, { useEffect, useRef, useState } from "react";
 import { BASE_URL } from "../../config/api";
 import { readDocumentError, uploaderLabel } from "../../utils/documentMetadata";
-import DocumentStatus, { statusLabel } from "../DocumentStatus/DocumentStatus";
+import { statusLabel } from "../DocumentStatus/DocumentStatus";
 import ErrorBanner from "../ErrorBanner/ErrorBanner";
 import styles from "../../pages/Documents/Documents.module.scss";
 
@@ -65,7 +66,7 @@ export default function DocumentVersions({ document, authFetch, categories, canE
   const refreshViews = () => { setRefresh((value) => value + 1); onChanged(); };
   const replace = async (event) => {
     event.preventDefault();
-    if (!canEdit || mutation.current || !replacement) return;
+    if (!canEdit || mutation.current || !replacement || missingMetadata(replacement, categories).length) return;
     const validation = validateFile(replacement.file);
     if (validation) { setError(validation); return; }
     mutation.current = true;
@@ -74,11 +75,9 @@ export default function DocumentVersions({ document, authFetch, categories, canE
     try {
       const body = new FormData();
       body.append("file", replacement.file);
-      body.append("status", replacement.status);
+      appendMetadata(body, replacement);
       const reason = replacement.reason.trim();
       if (reason) body.append("replacementReason", reason);
-      if (replacement.category) body.append("category", replacement.category);
-      if (replacement.date) body.append("documentDate", replacement.date);
       const res = await authFetch(`${BASE_URL}/api/documents/${replacement.id}/replace`, { method: "POST", body });
       receivedResponse = true;
       if (!res.ok) {
@@ -123,24 +122,19 @@ export default function DocumentVersions({ document, authFetch, categories, canE
     {chain && <HistoryTimeline>{chain.versions.map((version) => <HistoryEntry key={version.id} title={<DocumentLabel fileName={version.documentName}>{`Version ${version.versionNumber} · ${version.documentName}`}</DocumentLabel>} at={version.uploadedAt} actor={uploaderLabel(version)}>
       <div className={styles.docInfo}>
         <span>{statusLabel(version.status)} · {version.isCurrent ? "Current version" : "Historical version"} · {version.isDeleted === true ? "Deleted" : version.isDeleted === false ? "Active" : "Availability unknown"}</span>
-        <span className={styles.uploadedBy}>{categories.find((item) => item.id === version.category)?.label || version.category} · Document date: {version.documentDate || "Unknown"}</span>
+        <span className={styles.uploadedBy}>{categories.find((item) => item.id === version.category)?.label || version.category} · Document date: {version.documentDate || (version.documentDateUnknownReason ? "Unknown — " + version.documentDateUnknownReason : "Not recorded")}</span>
         {version.replacementReason && <p className={styles.replacementReason}><strong>Replacement reason</strong>{version.replacementReason}</p>}
       </div>
       <div data-action-group="section" className={styles.docActions}>
         {version.isDeleted === false && <ActionButton type="button" className={styles.downloadLink} disabled={downloading.includes(version.id)} onClick={() => onDownload(version.id)}>Download version {version.versionNumber}</ActionButton>}
-        {canEdit && version.isCurrent === true && version.isDeleted === false && <ActionButton type="button" className={styles.downloadLink} disabled={busy || !categories.length} onClick={() => { setError(""); setReplacement({ id: version.id, name: version.documentName, category: "", date: "", status: "DRAFT", reason: "", file: null }); }}>Upload replacement</ActionButton>}
+        {canEdit && version.isCurrent === true && version.isDeleted === false && <ActionButton type="button" className={styles.downloadLink} disabled={busy || !categories.length} onClick={() => { setError(""); setReplacement({ id: version.id, name: version.documentName, ...emptyMetadata(version.category), reason: "", file: null }); }}>Upload replacement</ActionButton>}
         {canDelete && typeof version.isDeleted === "boolean" && <ActionButton type="button" className={styles.downloadLink} disabled={busy} onClick={() => changeDeletion(version)}>{version.isDeleted ? "Restore" : "Delete"} version {version.versionNumber}</ActionButton>}
       </div>
     </HistoryEntry>)}</HistoryTimeline>}
-    {replacement && <StepEditor title={<>Replace {replacement.name}</>} description="Upload a replacement as a new document version. The earlier version remains in the retained history." heading={<h4>Replace {replacement.name}</h4>} footer={<><ActionButton type="submit" className={styles.downloadLink} disabled={busy}>{busy ? "Uploading…" : "Save replacement"}</ActionButton><ActionButton type="button" className={styles.downloadLink} disabled={busy} onClick={() => setReplacement(null)}>Close editor</ActionButton></>} onSubmit={replace} className={styles.metadataEditor}>
+    {replacement && <StepEditor title={<>Replace {replacement.name}</>} description="Upload a replacement as a new document version. The earlier version remains in the retained history." heading={<h4>Replace {replacement.name}</h4>} footer={<><ActionButton type="submit" className={styles.downloadLink} disabled={busy || !replacement.file || !!missingMetadata(replacement, categories).length}>{busy ? "Uploading…" : "Save replacement"}</ActionButton><ActionButton type="button" className={styles.downloadLink} disabled={busy} onClick={() => setReplacement(null)}>Close editor</ActionButton></>} onSubmit={replace} className={styles.metadataEditor}>
 
-      <GuidanceNote className={styles.infoText}>This creates a new version. Category is inherited unless changed; document date starts empty and status starts as Draft.</GuidanceNote>
-      <div className={styles.metadataControls}>
-        <label>Replacement category<SearchableSelect disabled={busy} value={replacement.category} onChange={(e) => setReplacement({ ...replacement, category: e.target.value })}><option value="">Inherit current category</option>{categories.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</SearchableSelect></label>
-        <label>Replacement document date<input type="date" min="1000-01-01" max="9999-12-31" disabled={busy} value={replacement.date} onChange={(e) => setReplacement({ ...replacement, date: e.target.value })} /></label>
-        <DocumentStatus label="Replacement status" value={replacement.status} disabled={busy} onChange={(e) => setReplacement({ ...replacement, status: e.target.value })} />
-
-      </div>
+      <GuidanceNote className={styles.infoText}>Check the previous category and choose the status and date for this new version.</GuidanceNote>
+      <DocumentUploadFields replacement value={replacement} onChange={setReplacement} categories={categories} disabled={busy} />
       <label className={styles.replacementReason}>Replacement reason (optional)
         <textarea disabled={busy} rows={3} maxLength={1000} value={replacement.reason}
           placeholder="What changed and why? This will appear in version history."

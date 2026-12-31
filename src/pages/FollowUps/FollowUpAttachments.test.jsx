@@ -15,7 +15,7 @@ beforeEach(() => {
   current = { ...envelope }; uploaded = { id: 71, projectId: 2, documentName: "Report.pdf" };
   command = async () => response({ ...task, revision: 5, attachmentCount: 1 });
   fetch = jest.fn(async (url, options = {}) => {
-    if (url.endsWith("/categories")) return response([{ id: "UNCATEGORIZED", label: "Uncategorized" }]);
+    if (url.endsWith("/categories")) return response([{ id: "FINANCE", label: "Finance" }]);
     if (url.endsWith("/upload")) return response(uploaded);
     if (options.method) return command(url, options);
     if (url.includes("/documents/project/")) return response([{ ...uploaded, versionNumber: 1, isCurrent: false }]);
@@ -45,10 +45,10 @@ test("links a historical exact ID against the task project and observed revision
   await waitFor(() => expect(onOperation).toHaveBeenCalledTimes(1));
   expect(fetch.mock.calls.find(([,o]) => o?.method === "POST")).toEqual([expect.stringContaining("/projects/2/follow-ups/9/attachments"), expect.objectContaining({ body: JSON.stringify({documentId:71,expectedRevision:4}) })]);
 });
-test("first file selection survives a focus refresh and uploads once with unchanged defaults", async () => {
+test("first file selection survives a focus refresh and uploads once with explicit metadata", async () => {
   const view = mount();
   fireEvent.click(await screen.findByText("Upload and attach"));
-  await waitFor(() => expect(screen.getByRole("button", {name:/Choose a file, or drag/})).toBeEnabled());
+  await fillMetadata();
   let finish;
   const original = fetch.getMockImplementation();
   fetch.mockImplementation((url, options) => url.includes("/attachments?") ? new Promise(resolve => { finish = resolve; }) : original(url, options));
@@ -61,15 +61,15 @@ test("first file selection survives a focus refresh and uploads once with unchan
   await waitFor(() => expect(onOperation).toHaveBeenCalledTimes(1));
   const uploads = fetch.mock.calls.filter(([url]) => url.endsWith("/upload"));
   expect(uploads).toHaveLength(1);
-  expect(uploads[0][1].body.get("category")).toBe("UNCATEGORIZED");
+  expect(uploads[0][1].body.get("category")).toBe("FINANCE");
   expect(uploads[0][1].body.get("status")).toBe("DRAFT");
-  expect(uploads[0][1].body.has("documentDate")).toBe(false);
+  expect(uploads[0][1].body.get("documentDate")).toBe("2026-01-01");
   await waitFor(() => expect(fetch.mock.calls.filter(([,options]) => options?.method === "POST")).toHaveLength(2));
 });
 test("upload then conflict retains document ID and retries only linking with refreshed revision", async () => {
   command = async () => { current = {...envelope, followUpRevision: 6}; return response({message:"Task changed"},409); };
   mount(); await screen.findByText("Upload and attach");
-  await waitFor(() => expect(screen.getByLabelText("Upload follow-up attachment")).toBeEnabled());
+  await fillMetadata();
   fireEvent.change(screen.getByLabelText("Upload follow-up attachment"), { target: { files: [new File(["data"],"Report.pdf",{type:"application/pdf"})] } });
   await screen.findByText(/Uploaded to Project Documents:/);
   const review = await screen.findByText("I reviewed the refreshed attachments");
@@ -86,7 +86,7 @@ test("uncertain upload blocks a second upload and survives remount in this accou
   const original = fetch.getMockImplementation();
   fetch.mockImplementation((url, options) => url.endsWith("/upload") ? Promise.reject(new Error("Connection lost")) : original(url, options));
   const view = mount();
-  await waitFor(() => expect(screen.getByLabelText("Upload follow-up attachment")).toBeEnabled());
+  await fillMetadata();
   fireEvent.change(screen.getByLabelText("Upload follow-up attachment"), { target: { files: [new File(["data"],"Report.pdf",{type:"application/pdf"})] } });
   await screen.findByText(/The upload result is uncertain/);
   expect(screen.getByLabelText("Upload follow-up attachment")).toBeDisabled();
@@ -130,7 +130,7 @@ test("upload respects shared busy lock and rejects unsupported files", async () 
   fireEvent.click(screen.getByText("Upload and attach"));
   expect(screen.getByRole("button", { name: /Choose a file, or drag/ })).toBeDisabled();
   view.rerender(<FollowUpAttachments task={task} authFetch={fetch} onOperation={onOperation} />);
-  await waitFor(()=>expect(screen.getByLabelText("Upload follow-up attachment")).toBeEnabled());
+  await fillMetadata();
   fireEvent.change(screen.getByLabelText("Upload follow-up attachment"),{target:{files:[new File(["data"],"test.exe")]}});
   expect(await screen.findByText(/Unsupported file type/)).toBeVisible();
   expect(onOperation).not.toHaveBeenCalled();
@@ -147,3 +147,12 @@ test("upload respects shared busy lock and rejects unsupported files", async () 
   view.rerender(<FollowUpAttachments task={task} authFetch={fetch} onOperation={onOperation} observation={2} />);
   await waitFor(() => expect(screen.queryByRole("button", {name:"Edit details"})).not.toBeInTheDocument());
 });
+
+async function fillMetadata() {
+  await waitFor(() => expect(screen.getByLabelText("Upload status *")).toBeEnabled());
+  expect(screen.getByLabelText("Upload follow-up attachment")).toBeDisabled();
+  fireEvent.change(screen.getByLabelText("Upload status *"), {target:{value:"DRAFT"}});
+  fireEvent.change(screen.getByLabelText("Upload category *"), {target:{value:"FINANCE"}});
+  fireEvent.change(screen.getByLabelText("Document date *"), {target:{value:"2026-01-01"}});
+  await waitFor(() => expect(screen.getByLabelText("Upload follow-up attachment")).toBeEnabled());
+}

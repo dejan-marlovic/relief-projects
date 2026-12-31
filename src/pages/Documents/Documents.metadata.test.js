@@ -83,11 +83,16 @@ test("editing clears a date with null, resets classification and omits immutable
   await waitFor(() => expect(screen.queryByRole("button", { name: "Save details" })).not.toBeInTheDocument());
 });
 
-test.each(["", "2024-02-29"])("upload sends optional date %s and refreshes the active filter", async (date) => {
+test.each(["", "2024-02-29"])("upload sends document date or explanation %s and refreshes the active filter", async (date) => {
   const view = mount();
   await screen.findByText("Report.pdf");
-  fireEvent.change(screen.getByLabelText("Upload category"), { target: { value: "FINANCE" } });
-  fireEvent.change(screen.getByLabelText("Document date (optional)"), { target: { value: date } });
+  fireEvent.change(screen.getByLabelText("Upload category *"), { target: { value: "FINANCE" } });
+  fireEvent.change(screen.getByLabelText("Upload status *"), { target: { value: "FINAL" } });
+  if (date) fireEvent.change(screen.getByLabelText("Document date *"), { target: { value: date } });
+  else {
+    fireEvent.click(screen.getByLabelText("Document date unknown"));
+    fireEvent.change(screen.getByLabelText(/Why is the document date/), { target: { value: "  Undated scan  " } });
+  }
   fireEvent.change(screen.getByLabelText("Filter by category"), { target: { value: "UNCATEGORIZED" } });
   await screen.findByText("No documents match this category.");
   fireEvent.change(view.container.querySelector('input[type="file"]'), { target: { files: [new File(["demo"], "demo.txt", { type: "text/plain" })] } });
@@ -95,6 +100,8 @@ test.each(["", "2024-02-29"])("upload sends optional date %s and refreshes the a
   const request = fetch.mock.calls.find(([, options]) => options?.method === "POST")[1];
   expect(request.body.get("category")).toBe("FINANCE");
   expect(request.body.get("documentDate")).toBe(date || null);
+  expect(request.body.get("status")).toBe("FINAL");
+  expect(request.body.get("documentDateUnknownReason")).toBe(date ? null : "Undated scan");
   expect(request.headers["Content-Type"]).toBeUndefined();
   expect(screen.queryByText("Report.pdf")).not.toBeInTheDocument();
   await screen.findByText("No documents match this category.");

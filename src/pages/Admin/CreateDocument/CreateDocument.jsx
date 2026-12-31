@@ -1,3 +1,4 @@
+import DocumentUploadFields, { emptyMetadata, missingMetadata, appendMetadata } from "../../../components/DocumentUploadFields/DocumentUploadFields";
 import DocumentLabel from "../../../components/DocumentLabel/DocumentLabel";
 import { ErrorState } from "../../../components/ReadState/ReadState";
 import GuidanceNote from "../../../components/GuidanceNote/GuidanceNote";
@@ -12,14 +13,12 @@ import { BASE_URL } from "../../../config/api";
 import { createAuthFetch, safeReadJson } from "../../../utils/http";
 import ErrorBanner from "../../../components/ErrorBanner/ErrorBanner";
 import useDocumentCategories from "../../../hooks/useDocumentCategories";
-import DocumentStatus from "../../../components/DocumentStatus/DocumentStatus";
+
 
 const initialForm = {
   projectId: "",
   file: null,
-  category: "UNCATEGORIZED",
-  documentDate: "",
-  status: "DRAFT",
+  ...emptyMetadata(),
 };
 
 const validate = (values) => {
@@ -85,6 +84,7 @@ const CreateDocument = () => {
   };
 
   const handleCreate = async () => {
+    if (loading || missingMetadata(form, categories).length) return;
     try {
       setFormError("");
       setFieldErrors({});
@@ -101,10 +101,7 @@ const CreateDocument = () => {
       const formData = new FormData();
       formData.append("file", form.file);
       formData.append("projectId", String(Number(form.projectId)));
-      formData.append("category", form.category);
-      formData.append("status", form.status);
-      if (form.documentDate) formData.append("documentDate", form.documentDate);
-
+      appendMetadata(formData, form);
       const res = await authFetch(`${BASE_URL}/api/documents/upload`, {
         method: "POST",
         body: formData,
@@ -173,10 +170,10 @@ const CreateDocument = () => {
             </div>
 
             <div className={styles.formGroup}>
-              <label>Project</label>
+              <label htmlFor="upload-project">Project *</label>
               <SearchableSelect
                 className={inputClass("projectId")}
-                name="projectId"
+                id="upload-project" name="projectId"
                 value={form.projectId}
                 onChange={handleChange}
               >
@@ -196,29 +193,15 @@ const CreateDocument = () => {
               <div className={styles.cardMeta}>Required file</div>
             </div>
 
+            <DocumentUploadFields value={form} onChange={setForm} categories={categories} disabled={loading} />
+            {["status", "category", "documentDate", "documentDateUnknownReason"].map(key =>
+              fieldErrors[key] && <ErrorState key={key}>{fieldErrors[key]}</ErrorState>)}
             <div className={styles.formGroup}>
-              <label htmlFor="new-document-category">Category</label>
-              <SearchableSelect id="new-document-category" name="category" className={inputClass("category")} value={form.category} onChange={handleChange} disabled={loading || !categories.length}>
-                {categories.map((category) => <option key={category.id} value={category.id}>{category.label}</option>)}
-              </SearchableSelect>
-              {fieldErrors.category && <ErrorState as="span" >{fieldErrors.category}</ErrorState>}
-            </div>
-            <div className={styles.formGroup}>
-              <DocumentStatus className={inputClass("status")} value={form.status} disabled={loading} onChange={(e) => setForm((previous) => ({ ...previous, status: e.target.value }))} />
-              <small>Final is a descriptive label, not approval or proof of signing.</small>
-              {fieldErrors.status && <ErrorState as="span" >{fieldErrors.status}</ErrorState>}
-            </div>
-            <div className={styles.formGroup}>
-              <label htmlFor="new-document-date">Document date (optional)</label>
-              <input id="new-document-date" name="documentDate" type="date" min="1000-01-01" max="9999-12-31" className={inputClass("documentDate")} value={form.documentDate} onChange={handleChange} disabled={loading} />
-              {fieldErrors.documentDate && <ErrorState as="span" >{fieldErrors.documentDate}</ErrorState>}
-            </div>
-            <div className={styles.formGroup}>
-              <label>File</label>
+              <label htmlFor="upload-file">File *</label>
               <input
                 className={inputClass("file")}
                 type="file"
-                name="file"
+                id="upload-file" name="file"
                 onChange={handleChange}
               />
               {form.file && (
@@ -235,7 +218,7 @@ const CreateDocument = () => {
             type="button"
             onClick={handleCreate}
             className={styles.saveButton}
-            disabled={loading || !categories.length}
+            disabled={loading || !form.file || !form.projectId || !!missingMetadata(form, categories).length}
           >
             <FiSave /> Upload document
           </ActionButton>

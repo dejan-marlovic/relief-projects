@@ -28,6 +28,7 @@ test("shows the recorded reason and sends a separate trimmed reason for the next
   fireEvent.click(await screen.findByText("Version 2 · new.pdf"));
   expect(screen.getByText("Updated figures")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Upload replacement" }));
+  fillReplacement();
   const reason = screen.getByLabelText("Replacement reason (optional)");
   expect(reason).toHaveValue("");
   fireEvent.change(reason, { target: { value: "  Corrected dates  " } });
@@ -37,19 +38,17 @@ test("shows the recorded reason and sends a separate trimmed reason for the next
   expect(api.mock.calls.find(([, options]) => options?.method === "POST")[1].body.get("replacementReason")).toBe("Corrected dates");
 });
 
-test("replacement starts Draft with an empty date and category inheritance, sending only permitted multipart fields", async () => {
+test("replacement starts without a status with an empty date and category inheritance, sending only permitted multipart fields", async () => {
   mount();
   fireEvent.click(await screen.findByText("Version 2 · new.pdf"));
   fireEvent.click(screen.getByRole("button", { name: "Upload replacement" }));
-  expect(screen.getByLabelText("Replacement status")).toHaveValue("DRAFT");
-  expect(screen.getByLabelText("Replacement document date")).toHaveValue("");
-  expect(screen.getByLabelText("Replacement category")).toHaveValue("");
+  fillReplacement();
   fireEvent.change(screen.getByLabelText("Replacement file"), { target: { files: [new File(["test"], "next.pdf", { type: "application/pdf" })] } });
   fireEvent.click(screen.getByRole("button", { name: "Save replacement" }));
   await screen.findByText("Replacement uploaded. The previous version is retained.");
   const [url, options] = api.mock.calls.find(([, options]) => options?.method === "POST");
   expect(url).toMatch(/\/documents\/2\/replace$/);
-  expect([...options.body.keys()]).toEqual(["file", "status"]);
+  expect([...options.body.keys()]).toEqual(["file", "category", "status", "documentDate"]);
   expect(options.body.get("status")).toBe("DRAFT");
   expect(options.headers).toBeUndefined();
   expect(changed).toHaveBeenCalledTimes(1);
@@ -61,6 +60,7 @@ test.each([409, 404, 500])("replacement failure %s refreshes history and closes 
   mount();
   fireEvent.click(await screen.findByText("Version 2 · new.pdf"));
   fireEvent.click(screen.getByRole("button", { name: "Upload replacement" }));
+  fillReplacement();
   fireEvent.change(screen.getByLabelText("Replacement file"), { target: { files: [new File(["test"], "next.pdf")] } });
   fireEvent.click(screen.getByRole("button", { name: "Save replacement" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("Refresh history");
@@ -75,6 +75,7 @@ test("uncertain network failure refreshes history without retrying upload", asyn
   mount();
   fireEvent.click(await screen.findByText("Version 2 · new.pdf"));
   fireEvent.click(screen.getByRole("button", { name: "Upload replacement" }));
+  fillReplacement();
   fireEvent.change(screen.getByLabelText("Replacement file"), { target: { files: [new File(["test"], "next.pdf")] } });
   fireEvent.click(screen.getByRole("button", { name: "Save replacement" }));
   expect(await screen.findByRole("alert")).toHaveTextContent("outcome could not be confirmed");
@@ -106,6 +107,7 @@ test("drop selects one file without uploading and rejects multiple files", async
   mount();
   fireEvent.click(await screen.findByText("Version 2 · new.pdf"));
   fireEvent.click(screen.getByRole("button", { name: "Upload replacement" }));
+  fillReplacement();
   const picker = screen.getByRole("button", { name: "Choose replacement file" });
   const file = new File(["test"], "dropped.pdf", { type: "application/pdf" });
   fireEvent.drop(picker, { dataTransfer: { files: [file] } });
@@ -118,3 +120,12 @@ test("drop selects one file without uploading and rejects multiple files", async
   await screen.findByText("Replacement uploaded. The previous version is retained.");
   expect(api.mock.calls.find(([, options]) => options?.method === "POST")[1].body.get("file").name).toBe("dropped.pdf");
 });
+
+function fillReplacement() {
+  expect(screen.getByLabelText("Replacement category *")).toHaveValue("FINANCE");
+  expect(screen.getByLabelText("Replacement status *")).toHaveValue("");
+  expect(screen.getByLabelText("Replacement document date *")).toHaveValue("");
+  expect(screen.getByRole("button", { name: "Save replacement" })).toBeDisabled();
+  fireEvent.change(screen.getByLabelText("Replacement status *"), { target: { value: "DRAFT" } });
+  fireEvent.change(screen.getByLabelText("Replacement document date *"), { target: { value: "2026-01-01" } });
+}

@@ -1,0 +1,13 @@
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem 1rem;
+  grid-column: 1 / -1;
+  margin-block: .75rem;
+  label { display: grid; align-content: start; gap: .4rem; min-width: 0; }
+  input[type=date], select, textarea { width: 100%; min-width: 0; box-sizing: border-box; }
+  .toggle { display: flex; align-items: center; margin-top: .5rem; }
+  .toggle input { width: auto; margin: 0; }
+  .full { grid-column: 1 / -1; overflow-wrap: anywhere; }
+  small[role=status] { font-weight: 600; }
+}

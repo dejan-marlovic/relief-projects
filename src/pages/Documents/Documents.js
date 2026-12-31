@@ -1,3 +1,4 @@
+import DocumentUploadFields, { emptyMetadata, missingMetadata, appendMetadata } from "../../components/DocumentUploadFields/DocumentUploadFields";
 import RecordMeta from "../../components/RecordMeta/RecordMeta";
 import { ErrorState } from "../../components/ReadState/ReadState";
 import FilterPanel from "../../components/FilterPanel/FilterPanel";
@@ -46,9 +47,7 @@ const Documents = () => {
   const [nameFilter, setNameFilter] = useState("");
   const [currentOnly, setCurrentOnly] = useState(true);
   const [historyDocument, setHistoryDocument] = useState(null);
-  const [uploadStatus, setUploadStatus] = useState("DRAFT");
-  const [uploadCategory, setUploadCategory] = useState("UNCATEGORIZED");
-  const [uploadDate, setUploadDate] = useState("");
+  const [upload, setUpload] = useState(emptyMetadata);
   const [listRevision, setListRevision] = useState(0);
   const [editing, setEditing] = useState(null);
   const currentProject = useRef(null);
@@ -67,11 +66,9 @@ const Documents = () => {
     setNameFilter("");
     setEditing(null);
     setHistoryDocument(null);
-    setUploadStatus("DRAFT");
+    setUpload(emptyMetadata());
     setUploadInfo("");
     setUploadError("");
-    setUploadCategory("UNCATEGORIZED");
-    setUploadDate("");
     setDownloadError("");
     setDownloading([]);
     const requests = downloadRequests.current;
@@ -107,6 +104,7 @@ const Documents = () => {
 
   const [uploadFile, setUploadFile] = useState(null);
   const uploading = !!uploadFile;
+  const uploadReady = !missingMetadata(upload, categories).length;
   const [uploadError, setUploadError] = useState("");
 
   const [deletingId, setDeletingId] = useState(null);
@@ -213,7 +211,7 @@ const Documents = () => {
   const readApiErrorMessage = (res) => readDocumentError(res, "Request failed.");
 
   const uploadDocument = async (file) => {
-    if (!canUploadDocuments || !file || !selectedProjectId || uploading || !categories.length) return;
+    if (!canUploadDocuments || !file || !selectedProjectId || uploading || !uploadReady) return;
     const uploadProject = selectedProjectId;
 
     setUploadError("");
@@ -238,10 +236,7 @@ const Documents = () => {
       formData.append("file", file);
       formData.append("projectId", selectedProjectId);
       formData.append("employeeId", user.employeeId);
-      formData.append("category", uploadCategory);
-      formData.append("status", uploadStatus);
-      if (uploadDate) formData.append("documentDate", uploadDate);
-
+      appendMetadata(formData, upload);
       const res = await authFetch(`${BASE_URL}/api/documents/upload`, {
         method: "POST",
         headers: {
@@ -266,6 +261,7 @@ const Documents = () => {
       await res.json();
       if (currentProject.current === uploadProject) {
         setListRevision((value) => value + 1);
+        setUpload(emptyMetadata());
         setUploadInfo("Upload complete. The list shows documents matching the active filters.");
       }
     } catch (err) {
@@ -298,7 +294,7 @@ const Documents = () => {
   };
 
   const handleClickPicker = () => {
-    if (!canUploadDocuments || uploading || !categories.length) return;
+    if (!canUploadDocuments || uploading || !uploadReady) return;
     const input = document.getElementById("documentFileInput");
     if (input) input.click();
   };
@@ -431,20 +427,14 @@ const Documents = () => {
 
             {canUploadDocuments && (
               <UploadAndAttach title="Upload document">
-                <div className={styles.metadataControls}>
-                  <DocumentStatus label="Upload status" value={uploadStatus} disabled={uploading} onChange={(e) => setUploadStatus(e.target.value)} />
-                  <label>Upload category<SearchableSelect value={uploadCategory} disabled={uploading || !categories.length} onChange={(e) => setUploadCategory(e.target.value)}>{categoryOptions}</SearchableSelect></label>
-                  <label>Document date (optional)<input type="date" min="1000-01-01" max="9999-12-31" value={uploadDate} disabled={uploading} onChange={(e) => setUploadDate(e.target.value)} /></label>
-                </div>
-                <GuidanceNote className={styles.infoText}>Choose details before selecting a file. The document date is the date on the document, not its upload date.</GuidanceNote>
-                <GuidanceNote className={styles.infoText}>Final is a descriptive label, not approval or proof of signing.</GuidanceNote>
+                <DocumentUploadFields value={upload} onChange={setUpload} categories={categories} disabled={uploading} />
                 {/* Upload area */}
                 <UploadDropzone
                   onDrop={handleDrop}
                   onDragOver={handleDragOver}
                   onClick={handleClickPicker}
                   aria-label="Upload document"
-                  disabled={uploading || !categories.length}
+                  disabled={uploading || !uploadReady}
                 >
                   {uploadFile ? <FileTypeIcon fileName={uploadFile.name} mimeType={uploadFile.type} /> : <FiUploadCloud size={24} className={styles.uploadIcon} />}
                   <span>
@@ -458,7 +448,7 @@ const Documents = () => {
                 </UploadDropzone>
 
                 <input
-                  id="documentFileInput"
+                  id="documentFileInput" disabled={uploading || !uploadReady}
                   type="file"
                   accept={FILE_INPUT_ACCEPT}
                   className={styles.hiddenFileInput}
@@ -519,7 +509,7 @@ const Documents = () => {
                       <span data-record-title="true" className={styles.docName}>{doc.documentName}</span>
                       <RecordMeta as="span">{statusLabel(doc.status)} · Version {doc.versionNumber || 1} · {doc.isCurrent === true ? "Current" : doc.isCurrent === false ? "Historical · read-only" : "Version state unknown"}</RecordMeta>
                       <RecordMeta as="span">
-                        {categories.find((item) => item.id === doc.category)?.label || doc.category || "Uncategorized"} · Document date: {doc.documentDate || "Unknown"}
+                        {categories.find((item) => item.id === doc.category)?.label || doc.category || "Uncategorized"} · Document date: {doc.documentDate || (doc.documentDateUnknownReason ? "Unknown — " + doc.documentDateUnknownReason : "Not recorded")}
                       </RecordMeta>
                       <RecordMeta as="span">Uploaded by {uploaderLabel(doc)} · Uploaded: {uploadTimeLabel(doc.uploadedAt)}</RecordMeta>
                       <RecordMeta as="span">Employee attribution: {getEmployeeLabel(doc)}</RecordMeta>

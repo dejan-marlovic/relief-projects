@@ -1,3 +1,4 @@
+import DocumentUploadFields, { emptyMetadata, missingMetadata, appendMetadata } from "../../components/DocumentUploadFields/DocumentUploadFields";
 import PaginationControls from "../../components/PaginationControls/PaginationControls";
 import DocumentVersionSelect from "../../components/DocumentVersionSelect/DocumentVersionSelect";
 import AttentionNotice from "../../components/AttentionNotice/AttentionNotice";
@@ -8,7 +9,7 @@ import GuidanceNote from "../../components/GuidanceNote/GuidanceNote";
 import ActionButton from "../../components/ActionButton/ActionButton";
 import RecordIcon from "../../components/RecordIcon/RecordIcon";
 import DocumentLabel from "../../components/DocumentLabel/DocumentLabel";
-import SearchableSelect from "../../components/SearchableSelect/SearchableSelect";
+
 import React, { useEffect, useRef, useState } from "react";
 import { FiUploadCloud, FiDownload, FiLink } from "react-icons/fi";
 import { BASE_URL } from "../../config/api";
@@ -60,9 +61,7 @@ export default function FollowUpAttachments({ task, authFetch, disabled = false,
   const [documentsError, setDocumentsError] = useState("");
   const [documentAttempt, setDocumentAttempt] = useState(0);
   const [selected, setSelected] = useState("");
-  const [category, setCategory] = useState("UNCATEGORIZED");
-  const [status, setStatus] = useState("DRAFT");
-  const [date, setDate] = useState("");
+  const [metadata, setMetadata] = useState(emptyMetadata);
   const [downloading, setDownloading] = useState(null);
   const [chosenFile, setChosenFile] = useState(null);
   const uploadReady = useRef(null);
@@ -113,7 +112,7 @@ export default function FollowUpAttachments({ task, authFetch, disabled = false,
   }, [authFetch, task.projectId, showExisting, documentAttempt]);
 
   const blocked = disabled || busy || loading || !!readError || reviewRequired || !onOperation;
-  const canUpload = !editingId && !blocked && data?.permissions?.canUpload && !uploaded && !uncertainUpload && categories.some(item => item.id === category);
+  const canUpload = !editingId && !blocked && data?.permissions?.canUpload && !uploaded && !uncertainUpload && !missingMetadata(metadata, categories).length;
   const command = async (documentId, remove = false) => {
     const response = await authFetch(remove ? `${root}/${documentId}?expectedRevision=${data.followUpRevision}` : root, {
       method: remove ? "DELETE" : "POST", silentSuccess: true,
@@ -140,10 +139,9 @@ export default function FollowUpAttachments({ task, authFetch, disabled = false,
     if (!canUpload || running.current) return;
     const validation = validateDocumentFile(file);
     if (validation) { setError(validation); return; }
-    if (date && !/^[1-9]\d{3}-\d{2}-\d{2}$/.test(date)) { setError("Enter a complete document date."); return; }
     run(async () => {
       const body = new FormData(); body.append("file", file); body.append("projectId", task.projectId);
-      body.append("category", category); body.append("status", status); if (date) body.append("documentDate", date);
+      appendMetadata(body, metadata);
       let document;
       let knownRejection = false;
       try {
@@ -155,6 +153,7 @@ export default function FollowUpAttachments({ task, authFetch, disabled = false,
         document = await response.json();
         if (!Number.isSafeInteger(document.id) || document.id <= 0 || document.projectId !== task.projectId) throw new Error("The uploaded document reference could not be confirmed.");
       } catch (err) { if (!knownRejection) setUncertainUpload(true); throw err; }
+      setMetadata(emptyMetadata());
       setUploaded({ id: document.id, name: document.documentName || file.name });
       return command(document.id);
     });
@@ -188,14 +187,14 @@ export default function FollowUpAttachments({ task, authFetch, disabled = false,
       {!data.content.length && <EmptyState>No attachments on this page.</EmptyState>}
       <ul className={styles.attachmentList}>{data.content.map(item => <AttachmentItem key={item.documentId}>
         <strong><DocumentLabel>{item.documentName}</DocumentLabel></strong>
-        <p className={styles.muted}>Version {item.versionNumber} · {item.isCurrent ? "Current version" : "Historical version"} · {statusLabel(item.status)} · {categories.find(c => c.id === item.category)?.label || item.category}<br />Document date: {item.documentDate || "Not recorded"}</p>
+        <p className={styles.muted}>Version {item.versionNumber} · {item.isCurrent ? "Current version" : "Historical version"} · {statusLabel(item.status)} · {categories.find(c => c.id === item.category)?.label || item.category}<br />Document date: {item.documentDate || (item.documentDateUnknownReason ? "Unknown — " + item.documentDateUnknownReason : "Not recorded")}</p>
         <details><summary>Upload and link details</summary><p className={styles.muted}>Uploaded: {uploadTimeLabel(item.uploadedAt)} · {actor(item.uploadedBy)}<br />Linked: {uploadTimeLabel(item.linkedAt)} · {actor(item.linkedBy)}</p></details>
         {item.hasNewerVersion && <p className={styles.muted}>A newer version exists. This card still links to version {item.versionNumber}.</p>}
         {!item.downloadEligible && <p>Document unavailable. The link is retained.</p>}
         {item.isCurrent && item.downloadEligible && data.permissions?.canLink && <span data-action-group="section"><ActionButton editorBlocked={Boolean(editingId)} type="button" disabled={blocked || !!editingId || !categories.length} onClick={() => setEditingId(item.documentId)}>Edit details</ActionButton></span>}
         {editingId === item.documentId && <AttachmentDetailsEditor item={item} projectId={task.projectId} authFetch={authFetch} categories={categories} disabled={disabled || busy || !data.permissions?.canLink || !item.isCurrent || !item.downloadEligible} onOperation={onOperation} onClose={() => setEditingId(null)} onSaved={doc => {
           readController.current?.abort(); setLoading(false);
-          setData(current => ({ ...current, content: current.content.map(row => row.documentId === doc.id ? { ...row, category: doc.category, status: doc.status, documentDate: doc.documentDate } : row) }));
+          setData(current => ({ ...current, content: current.content.map(row => row.documentId === doc.id ? { ...row, category: doc.category, status: doc.status, documentDate: doc.documentDate, documentDateUnknownReason: doc.documentDateUnknownReason } : row) }));
           setAttempt(value => value + 1); setDocumentAttempt(value => value + 1);
         }} />}
         <div data-action-group="section" className={styles.actions}><ActionButton type="button" disabled={!item.downloadEligible || downloading !== null} onClick={() => download(item.documentId)}><FiDownload aria-hidden="true" /> {downloading === item.documentId ? "Downloading…" : "Download linked version"}</ActionButton>{item.canUnlink && <ActionButton editorBlocked={Boolean(editingId)} type="button" disabled={!!editingId || blocked || !data.permissions?.canUnlink} onClick={() => { if (window.confirm(`Remove the link to ${item.documentName}? The document will remain in Project Documents.`)) run(() => command(item.documentId, true), "Attachment link removed. The file remains in Project Documents."); }}>Remove link</ActionButton>}</div>
@@ -213,10 +212,9 @@ export default function FollowUpAttachments({ task, authFetch, disabled = false,
       {data.permissions?.canUpload && <UploadAndAttach>
 
         {categoryError && <ErrorState>{categoryError} <ActionButton type="button" onClick={retryCategories}>Retry categories</ActionButton></ErrorState>}
-        <div className={styles.grid}><label>Upload category<SearchableSelect value={category} disabled={blocked} onChange={event => setCategory(event.target.value)}>{categories.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}</SearchableSelect></label><label>Upload status<select value={status} disabled={blocked} onChange={event => setStatus(event.target.value)}><option value="DRAFT">Draft</option><option value="FINAL">Final</option></select></label><label>Document date (optional)<input type="date" min="1000-01-01" max="9999-12-31" value={date} disabled={blocked} onChange={event => setDate(event.target.value)} /></label></div>
-        <GuidanceNote className={styles.muted}>You can upload using the defaults: Uncategorized and Draft. Change the details first if needed; the date is optional. Final is a descriptive label, not approval or proof of signing.</GuidanceNote>
+        <DocumentUploadFields value={metadata} onChange={setMetadata} categories={categories} disabled={blocked || !!chosenFile} />
         <UploadDropzone disabled={!canUpload || !!chosenFile} onClick={() => input.current?.click()} onDragOver={event => { event.preventDefault(); event.stopPropagation(); }} onDrop={event => { event.preventDefault(); event.stopPropagation(); if (!canUpload || chosenFile) return; if (event.dataTransfer.files.length !== 1) { setError("Choose one file at a time."); return; } setChosenFile(event.dataTransfer.files[0]); }}><FiUploadCloud aria-hidden="true" /><span>Choose a file, or drag and drop it here</span><small>{ALLOWED_FORMATS_LABEL} · max {MAX_UPLOAD_MB}MB</small></UploadDropzone>
-        <input ref={input} type="file" aria-label="Upload follow-up attachment" hidden accept={FILE_INPUT_ACCEPT} disabled={busy || !!uploaded || uncertainUpload || reviewRequired || !data.permissions?.canUpload} onChange={event => { const file = event.target.files?.[0]; event.target.value = ""; if (file) setChosenFile(file); }} />
+        <input ref={input} type="file" aria-label="Upload follow-up attachment" hidden accept={FILE_INPUT_ACCEPT} disabled={!canUpload || !!chosenFile} onChange={event => { const file = event.target.files?.[0]; event.target.value = ""; if (file) setChosenFile(file); }} />
       </UploadAndAttach>}
     </>}
   </section>;
