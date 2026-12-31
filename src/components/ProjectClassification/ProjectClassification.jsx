@@ -66,7 +66,7 @@ export default function ProjectClassification({ projectId, authFetch, canEdit, o
     {!original && !error && <p>Loading optional details…</p>}
     {original && !supportsClassification(original) && <p>Optional details are unavailable on this backend. You can add them after the backend is updated.</p>}
     {supportsClassification(original) && <>
-      {canEdit ? <ClassificationFields values={draft} onChange={e => change(e.target.name, e.target.value)} errors={errors} /> : <DetailsGrid>{classificationFields.map(f => <React.Fragment key={f.name}><dt>{f.label}</dt><dd>{original[f.name] || "Not recorded"}</dd></React.Fragment>)}</DetailsGrid>}
+      {canEdit ? <ClassificationFields showAssessmentHint={false} values={draft} onChange={e => change(e.target.name, e.target.value)} errors={errors} /> : <DetailsGrid>{classificationFields.map(f => <React.Fragment key={f.name}><dt>{f.label}</dt><dd>{original[f.name] || "Not recorded"}</dd></React.Fragment>)}</DetailsGrid>}
       {supportsGeography(original) && (canEdit ? <CountryPicker codes={draft.operatingCountryCodes} savedCountries={original.operatingCountries} catalogue={catalogue} onChange={codes => change("operatingCountryCodes", codes, true)} /> : <DetailsGrid><dt>Operating countries/territories</dt><dd>{geographyExport(original)}</dd></DetailsGrid>)}
       <p className={styles.hint}>{projectApprovalLabel(original)}</p>
       {canEdit && <><GuidanceNote className={styles.hint}>These details save automatically. Wait for the corner save notification before leaving.</GuidanceNote><AutosaveStatus save={save} /></>}

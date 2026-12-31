@@ -4,7 +4,7 @@ import React from "react";
 import { classificationFields } from "../../utils/projectClassification";
 import styles from "./ProjectClassification.module.scss";
 
-export default function ClassificationFields({ values, onChange, errors = {}, disabled = false }) {
+export default function ClassificationFields({ values, onChange, errors = {}, disabled = false, showAssessmentHint = true }) {
   return <div className={styles.fields}>
     <GuidanceNote className={styles.hint}>Optional language titles supplement the project name used in headings and selectors. Blank means not recorded.</GuidanceNote>
     {classificationFields.map(({ name, label, max }) => <label key={name}>
@@ -13,6 +13,6 @@ export default function ClassificationFields({ values, onChange, errors = {}, di
       <small>{(values[name] || "").length} / {max} characters</small>
       {errors[name] && <ErrorState as="span" >{errors[name]}</ErrorState>}
     </label>)}
-    <GuidanceNote className={styles.hint}>Changing the target group can require assessment resubmission before approval, or review of an existing approval. Language titles alone do not affect assessment decisions.</GuidanceNote>
+    {showAssessmentHint && <GuidanceNote className={styles.hint}>Changing the target group can require assessment resubmission before approval, or review of an existing approval. Language titles alone do not affect assessment decisions.</GuidanceNote>}
   </div>;
 }
