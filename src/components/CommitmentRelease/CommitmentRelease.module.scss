@@ -1,0 +1,46 @@
+@use "../../styles/forms" as forms;
+
+.panel {
+  margin: 1rem 0;
+  padding: .85rem 1rem;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: .75rem;
+  overflow-wrap: anywhere;
+  summary { cursor: pointer; font-weight: 700; }
+  article { border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); padding: .8rem 0; }
+  small { display: block; margin-top: .5rem; }
+}
+
+.form {
+  label {
+    display: block;
+    font-size: .9rem;
+    white-space: normal;
+  }
+
+  label + label, small + label { margin-top: 1rem; }
+
+  input[type="number"], select { @include forms.text-input; }
+  textarea { @include forms.textarea-input; }
+
+  input[type="number"], select, textarea {
+    display: block;
+    min-width: 0;
+    margin-top: .35rem;
+  }
+
+  .confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    line-height: 1.5;
+
+    input[type="checkbox"] {
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+      margin: .15rem 0 0;
+      accent-color: var(--color-primary);
+    }
+  }
+}
